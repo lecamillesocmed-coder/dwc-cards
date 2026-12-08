@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DWC Cards Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:#320f2c;font-family:"DM Sans",Arial,sans-serif;font-size:16px;line-height:1.5;}
+  main{max-width:720px;margin:0 auto;padding:30px 20px 60px;}
+  h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:30px;margin:0 0 20px;}
+  h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:22px;margin:0 0 14px;}
+  .panel{border:1px solid #eadbe5;border-radius:12px;padding:22px;margin:0 0 22px;}
+  label{display:block;font-weight:500;font-size:14px;margin:0 0 6px;}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;color:#320f2c;padding:10px 12px;border:1px solid #d9c3d2;border-radius:8px;background:#fff;margin:0 0 14px;}
+  textarea{min-height:160px;font-family:monospace;font-size:14px;}
+  .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  .btn{display:inline-block;font:inherit;font-size:15px;font-weight:500;padding:11px 22px;border-radius:999px;border:1px solid #320f2c;background:#320f2c;color:#fff;cursor:pointer;margin:0 8px 8px 0;}
+  .btn-ghost{background:#fff;color:#320f2c;}
+  .msg{font-size:14px;background:#f5ecf2;border-radius:8px;padding:10px 14px;margin:0 0 14px;}
+  .small{font-size:13px;color:#8a6b80;}
+  code{background:#f5ecf2;padding:2px 6px;border-radius:4px;}
+  [hidden]{display:none !important;}
+  @media (max-width:600px){ .row{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<main>
+  <h1>DWC Cards Admin</h1>
+  <p class="msg" id="demoMsg" hidden>Demo mode. Add your Firebase settings to cards-core.js to use this page.</p>
+
+  <section class="panel" id="signin" hidden>
+    <h2>Sign in</h2>
+    <label for="aEmail">Email</label><input type="email" id="aEmail" autocomplete="username">
+    <label for="aPass">Password</label><input type="password" id="aPass" autocomplete="current-password">
+    <p class="msg" id="signMsg" hidden></p>
+    <button class="btn" id="signBtn" type="button">Sign in</button>
+  </section>
+
+  <div id="app" hidden>
+    <p class="small">Signed in as <span id="who"></span>. Your admin UID: <code id="uid"></code>
+      <button class="btn btn-ghost" id="outBtn" type="button" style="margin-left:8px;">Sign out</button></p>
+
+    <section class="panel">
+      <h2>Create card codes</h2>
+      <div class="row">
+        <div><label for="tier">Option</label>
+          <select id="tier"><option value="single">One card</option><option value="month">1 month pass</option><option value="quarter">3 month pass</option><option value="year">1 year pass</option><option value="gift">Gift</option></select></div>
+        <div><label for="count">How many codes</label><input type="number" id="count" min="1" max="200" value="1"></div>
+        <div><label for="item">Gift (for gift codes)</label><select id="item"></select></div>
+      </div>
+      <p class="small">Passes start on the day the first card is sent.</p>
+      <label for="note">Note (optional, for example a Shopify order number)</label>
+      <input type="text" id="note" maxlength="80">
+      <p class="msg" id="genMsg" hidden></p>
+      <button class="btn" id="genBtn" type="button">Create codes</button>
+      <div id="genOut" hidden>
+        <label for="codesOut">New codes</label>
+        <textarea id="codesOut" readonly></textarea>
+        <button class="btn btn-ghost" id="copyCodes" type="button">Copy codes</button>
+        <button class="btn btn-ghost" id="csvCodes" type="button">Download CSV</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Check a code</h2>
+      <input type="text" id="lookCode" placeholder="DWC-XXXX-XXXX">
+      <button class="btn" id="lookBtn" type="button">Check</button>
+      <p class="msg" id="lookMsg" hidden></p>
+    </section>
+
+    <section class="panel">
+      <h2>Free card sign-ups</h2>
+      <p class="small">Everyone who sent a free card, with whether they opted in to news and offers.</p>
+      <button class="btn" id="leadsBtn" type="button">Download sign-ups (CSV)</button>
+      <p class="msg" id="leadsMsg" hidden></p>
+    </section>
+  </div>
+</main>
+
+<script src="cards-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DWCCards;
+  var $ = function (id) { return document.getElementById(id); };
+  var fb;
+  var ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+
+  function show(id, text) { $(id).textContent = text; $(id).hidden = !text; }
+  function newCode() {
+    var b = new Uint8Array(8), s = '';
+    crypto.getRandomValues(b);
+    for (var i = 0; i < 8; i++) s += ALPHA[b[i] % ALPHA.length];
+    return 'DWC-' + s.slice(0, 4) + '-' + s.slice(4);
+  }
+  function download(name, text) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function csvCell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+
+  $('item').innerHTML = (D.config.gifts || []).filter(function (g) { return !g.free; }).map(function (g) { return '<option value="' + g.id + '">' + D.esc(g.name) + '</option>'; }).join('');
+  if (D.demo) { $('demoMsg').hidden = false; return; }
+
+  D.firebaseReady(true).then(function (f) {
+    fb = f;
+    fb.auth().onAuthStateChanged(function (user) {
+      $('signin').hidden = !!user; $('app').hidden = !user;
+      if (user) { $('who').textContent = user.email; $('uid').textContent = user.uid; }
+    });
+  }).catch(function () { $('signin').hidden = false; show('signMsg', 'Firebase failed to load. Check your connection.'); });
+
+  $('signBtn').onclick = function () {
+    show('signMsg', '');
+    fb.auth().signInWithEmailAndPassword($('aEmail').value.trim(), $('aPass').value)
+      .catch(function (e) { show('signMsg', 'Sign-in failed: ' + e.message); });
+  };
+  $('outBtn').onclick = function () { fb.auth().signOut(); };
+
+  var lastCodes = [];
+  $('genBtn').onclick = function () {
+    var tier = $('tier').value;
+    var n = Math.max(1, Math.min(200, parseInt($('count').value, 10) || 1));
+    var note = $('note').value.trim();
+    var u = {}, list = [];
+    for (var i = 0; i < n; i++) {
+      var code = newCode();
+      var rec = { tier: tier, created: fb.database.ServerValue.TIMESTAMP, note: note };
+      if (D.passDays[tier]) rec.days = D.passDays[tier];
+      else rec.remaining = 1;
+      if (tier === 'gift') rec.item = $('item').value;
+      u['codes/' + code] = rec;
+      list.push(code);
+    }
+    show('genMsg', 'Saving...');
+    fb.database().ref().update(u).then(function () {
+      lastCodes = list.map(function (c) { return { code: c, tier: tier === 'gift' ? 'gift:' + $('item').value : tier, note: note }; });
+      $('codesOut').value = list.join('\n');
+      $('genOut').hidden = false;
+      show('genMsg', n + ' code' + (n === 1 ? '' : 's') + ' saved.');
+    }).catch(function (e) { show('genMsg', 'Save failed: ' + e.message + ' (check the admin UID in your database rules)'); });
+  };
+  $('copyCodes').onclick = function () { navigator.clipboard.writeText($('codesOut').value); $('copyCodes').textContent = 'Copied'; };
+  $('csvCodes').onclick = function () {
+    download('dwc-card-codes.csv', 'code,tier,note\n' + lastCodes.map(function (r) { return [r.code, r.tier, r.note].map(csvCell).join(','); }).join('\n'));
+  };
+
+  $('lookBtn').onclick = function () {
+    var code = D.normCode($('lookCode').value);
+    if (!code) return;
+    fb.database().ref('codes/' + code).once('value').then(function (s) {
+      var c = s.val();
+      if (!c) return show('lookMsg', 'No code matches ' + code + '.');
+      var t = code + ': ';
+      if (c.tier === 'gift') t += 'gift (' + ((D.getGift(c.item) || {}).name || c.item) + '), ' + (c.remaining > 0 ? 'unused' : 'used');
+      else if (c.days) t += c.days + '-day pass, ' + (c.activated ? 'started ' + D.fmtDate(c.activated) + ', ends ' + D.fmtDate(c.activated + c.days * 86400000) : 'waiting for its first card');
+      else t += c.remaining > 0 ? 'one card, unused' : 'one card, used';
+      if (c.created) t += '. Created ' + D.fmtDate(c.created);
+      if (c.note) t += '. Note: ' + c.note;
+      show('lookMsg', t + '.');
+    }).catch(function (e) { show('lookMsg', 'Lookup failed: ' + e.message); });
+  };
+
+  $('leadsBtn').onclick = function () {
+    fb.database().ref('leads').once('value').then(function (s) {
+      var rows = [];
+      s.forEach(function (ch) { var v = ch.val(); rows.push([v.email, v.marketing ? 'yes' : 'no', v.created ? new Date(v.created).toISOString().slice(0, 10) : ''].map(csvCell).join(',')); });
+      download('dwc-card-signups.csv', 'email,marketing_opt_in,date\n' + rows.join('\n'));
+      show('leadsMsg', rows.length + ' sign-up' + (rows.length === 1 ? '' : 's') + ' downloaded.');
+    }).catch(function (e) { show('leadsMsg', 'Download failed: ' + e.message); });
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A card for you | DWC Magazine</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="You have a card from DWC Magazine">
+<meta property="og:description" content="Someone sent you a card. Tap to open it.">
+<meta property="og:image" content="YOUR_SHARE_IMAGE_URL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Libre+Bodoni:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;min-height:100vh;background:linear-gradient(180deg,#f5ecf2 0%,#ffffff 60%);color:#320f2c;font-family:"DM Sans",Arial,sans-serif;font-size:16px;line-height:1.55;display:flex;flex-direction:column;}
+  .top{text-align:center;padding:22px 20px 0;}
+  .top a{font-family:"Libre Bodoni",Georgia,serif;font-size:26px;letter-spacing:4px;color:#320f2c;text-decoration:none;}
+  .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px 40px;}
+  .status{text-align:center;max-width:420px;}
+  .status h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:28px;margin:0 0 8px;}
+
+  /* envelope */
+  .envelope{position:relative;width:320px;height:214px;perspective:900px;cursor:pointer;border:0;padding:0;background:none;font:inherit;}
+  .env-body{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#5c2d4e,#320f2c);box-shadow:0 16px 36px rgba(50,15,44,0.28);}
+  .env-flap{position:absolute;left:0;right:0;top:0;height:96px;background:#6b2760;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform 0.6s ease;border-radius:10px 10px 0 0;z-index:2;}
+  .env-label{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#fff;z-index:3;}
+  .env-label .for{font-family:"Playfair Display",Georgia,serif;font-size:24px;display:block;}
+  .env-label .by{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:0.8;}
+  .seal{position:absolute;left:50%;top:78px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:#fff;color:#320f2c;font-family:"Libre Bodoni",Georgia,serif;font-size:11px;letter-spacing:1px;display:flex;align-items:center;justify-content:center;z-index:4;transition:opacity 0.3s;}
+  .envelope.opening .env-flap{transform:rotateX(180deg);}
+  .envelope.opening .seal{opacity:0;}
+  .envelope.gone{animation:drop 0.5s ease-in forwards;}
+  @keyframes drop{to{transform:translateY(60px);opacity:0;}}
+  .tap{margin-top:22px;}
+
+  /* card flip */
+  .flip{width:300px;height:400px;perspective:1400px;animation:rise 0.7s ease-out;}
+  @keyframes rise{from{transform:translateY(40px);opacity:0;}to{transform:none;opacity:1;}}
+  .flip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 0.9s ease;}
+  .flip.open .flip-inner{transform:rotateY(180deg);}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+  .face.back{transform:rotateY(180deg);}
+  .controls{display:flex;gap:10px;justify-content:center;margin-top:24px;}
+  @media (min-width:700px){ .controls{margin-top:40px;} }
+
+  .btn{display:inline-block;font:inherit;font-size:16px;font-weight:500;padding:13px 26px;border-radius:999px;border:1px solid #320f2c;background:#320f2c;color:#fff;cursor:pointer;text-decoration:none;text-align:center;}
+  .btn:hover{background:#5c2d4e;border-color:#5c2d4e;}
+  .btn-ghost{background:#fff;color:#320f2c;}
+  .btn-ghost:hover{background:#f5ecf2;border-color:#320f2c;}
+  .cta{margin-top:40px;text-align:center;max-width:420px;animation:rise 0.7s ease-out;}
+  .cta h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:24px;margin:0 0 6px;}
+  .cta p{margin:0 0 16px;color:#5c2d4e;}
+  footer{text-align:center;font-size:13px;color:#8a6b80;padding:18px 20px;}
+  footer a{color:#6b2760;}
+  [hidden]{display:none !important;}
+  @media (min-width:700px){ .flip{transform:scale(1.15);margin:30px 0;} .flip{animation:none;} }
+</style>
+</head>
+<body>
+<header class="top"><a href="https://dwcmagazine.com">DWC</a></header>
+
+<div class="stage" id="stage">
+  <div class="status" id="status"><p>Opening your card...</p></div>
+</div>
+
+<footer><a href="https://dwcmagazine.com">DWC Magazine</a> &middot; Strong Women, Strong Voices</footer>
+
+<script src="cards-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DWCCards;
+  var stage = document.getElementById('stage');
+  D.injectStyles();
+
+  function showStatus(title, text) {
+    stage.innerHTML = '<div class="status"><h1>' + D.esc(title) + '</h1><p>' + D.esc(text) + '</p><p><a class="btn" href="index.html">Send a card</a></p></div>';
+  }
+
+  async function load() {
+    var hash = location.hash.match(/^#d=(.+)$/);
+    if (hash) { try { return D.b64decode(hash[1]); } catch (e) { return null; } }
+    var id = new URLSearchParams(location.search).get('id');
+    if (!id || !/^[a-z0-9]{6,20}$/.test(id) || D.demo) return null;
+    return D.store.getCard(id);
+  }
+
+  function showEnvelope(card, design) {
+    stage.innerHTML =
+      '<button type="button" class="envelope" id="env" aria-label="Open your card">' +
+        '<span class="env-body"></span><span class="env-flap"></span><span class="seal">DWC</span>' +
+        '<span class="env-label"><span class="for">For ' + D.esc(card.to) + '</span><span class="by">From ' + D.esc(card.from) + '</span></span>' +
+      '</button>' +
+      '<button type="button" class="btn tap" id="tap">Open your card</button>';
+    function open() {
+      var env = document.getElementById('env');
+      env.classList.add('opening');
+      document.getElementById('tap').hidden = true;
+      setTimeout(function () { env.classList.add('gone'); }, 650);
+      setTimeout(function () { showCard(card, design); }, 1100);
+    }
+    document.getElementById('env').onclick = open;
+    document.getElementById('tap').onclick = open;
+  }
+
+  function showCard(card, design) {
+    stage.innerHTML =
+      '<div class="flip" id="flip"><div class="flip-inner">' +
+        '<div class="face front">' + D.frontHtml(design, card) + '</div>' +
+        '<div class="face back">' + D.insideHtml(design, card) + '</div>' +
+      '</div></div>' +
+      '<div class="controls"><button type="button" class="btn" id="turn">Read your message</button></div>' +
+      '<div id="gift" hidden>' + D.giftPanelHtml(card) + '</div>' +
+      '<div class="cta" id="cta" hidden><h2>Send a card back</h2><p>Your first DWC card is free.</p><a class="btn" href="index.html">Choose a card</a></div>';
+    var flip = document.getElementById('flip');
+    var turn = document.getElementById('turn');
+    turn.onclick = function () {
+      var open = flip.classList.toggle('open');
+      turn.textContent = open ? 'See the front' : 'Read your message';
+      turn.className = open ? 'btn btn-ghost' : 'btn';
+      document.getElementById('cta').hidden = false;
+      document.getElementById('gift').hidden = false;
+    };
+  }
+
+  load().then(function (card) {
+    var design = card && D.getDesign(card.design);
+    if (!card || !design) {
+      showStatus('This card link needs checking', 'Part of the link may be missing. Ask the sender to share it again.');
+      return;
+    }
+    document.title = 'A card for ' + card.to + ' | DWC Magazine';
+    showEnvelope(card, design);
+  }).catch(function (err) {
+    console.error(err);
+    showStatus('This card is taking a while to open', 'Check your connection and try again.');
+  });
+})();
+</script>
+</body>
+</html>

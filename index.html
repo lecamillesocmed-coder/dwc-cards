@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send a Card | DWC Magazine</title>
+<meta name="description" content="Send an animated card from DWC Magazine. Choose a card, write your message and share it in minutes. Your first card is free.">
+<meta property="og:title" content="Send a Card | DWC Magazine">
+<meta property="og:description" content="Animated cards featuring DWC Women. Your first card is free.">
+<meta property="og:image" content="YOUR_SHARE_IMAGE_URL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Libre+Bodoni:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:#320f2c;font-family:"DM Sans",Arial,sans-serif;font-size:16px;line-height:1.55;}
+  a{color:#6b2760;}
+  .top{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:22px 20px 18px;border-bottom:1px solid #eadbe5;}
+  .top .wordmark{font-family:"Libre Bodoni",Georgia,serif;font-size:30px;letter-spacing:4px;color:#320f2c;text-decoration:none;}
+  .top .label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#6b2760;}
+  .demo-bar{background:#f5ecf2;color:#320f2c;font-size:14px;text-align:center;padding:10px 16px;}
+  .demo-bar button{margin-left:8px;}
+  main{max-width:980px;margin:0 auto;padding:0 20px 60px;}
+  .intro{text-align:center;padding:36px 0 10px;}
+  .intro h1{margin:0 0 8px;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:38px;line-height:1.15;}
+  .intro p{margin:0 auto;max-width:520px;color:#5c2d4e;}
+  .steps{display:flex;justify-content:center;gap:10px;list-style:none;margin:24px 0 28px;padding:0;}
+  .steps li{font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:7px 16px;border-radius:999px;border:1px solid #eadbe5;color:#9b7f92;}
+  .steps li.on{background:#320f2c;border-color:#320f2c;color:#fff;}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px;}
+  .chip{font:inherit;font-size:14px;padding:7px 15px;border-radius:999px;border:1px solid #d9c3d2;background:#fff;color:#320f2c;cursor:pointer;}
+  .chip.on{background:#6b2760;border-color:#6b2760;color:#fff;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px;margin-top:26px;justify-items:center;}
+  .thumb{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:center;color:#320f2c;}
+  .thumb .scale{width:150px;height:200px;border-radius:8px;overflow:hidden;transition:transform 0.2s;}
+  .thumb .scale > .dwcc-card{transform:scale(0.5);transform-origin:0 0;}
+  .thumb:hover .scale,.thumb:focus-visible .scale{transform:translateY(-4px);}
+  .thumb .cap{display:block;margin-top:10px;font-size:13px;line-height:1.35;}
+  .thumb .cap strong{display:block;font-weight:500;}
+  .empty{grid-column:1/-1;text-align:center;color:#9b7f92;}
+  .write{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start;}
+  .preview-col{position:sticky;top:20px;display:flex;flex-direction:column;align-items:center;}
+  .toggle{display:flex;gap:6px;margin-bottom:16px;}
+  .toggle button{font:inherit;font-size:13px;padding:6px 16px;border-radius:999px;border:1px solid #d9c3d2;background:#fff;color:#320f2c;cursor:pointer;}
+  .toggle button.on{background:#320f2c;border-color:#320f2c;color:#fff;}
+  .link-btn{font:inherit;font-size:14px;background:none;border:0;color:#6b2760;text-decoration:underline;cursor:pointer;margin-top:16px;padding:4px;}
+  .field{margin:0 0 18px;}
+  .field label{display:block;font-weight:500;font-size:15px;margin:0 0 6px;}
+  .field .hint{display:block;font-size:13px;color:#8a6b80;margin-top:5px;}
+  .field input[type=text],.field input[type=email],.field textarea{width:100%;font:inherit;font-size:16px;color:#320f2c;padding:12px 14px;border:1px solid #d9c3d2;border-radius:8px;background:#fff;}
+  .field textarea{min-height:150px;resize:vertical;}
+  .field input:focus,.field textarea:focus{outline:none;border-color:#6b2760;box-shadow:0 0 0 3px rgba(107,39,96,0.15);}
+  .counter{float:right;font-weight:400;font-size:13px;color:#8a6b80;}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:0 0 14px;}
+  .check input{margin-top:4px;width:16px;height:16px;accent-color:#6b2760;}
+  .small{font-size:13px;color:#8a6b80;}
+  .free-note{background:#f5ecf2;border-radius:8px;padding:12px 16px;font-size:14px;margin:0 0 20px;}
+  .error{display:none;background:#fff;border:1px solid #6b2760;border-left-width:4px;border-radius:8px;padding:12px 16px;margin:0 0 16px;font-size:14px;}
+  .error.show{display:block;}
+  .btn{display:inline-block;font:inherit;font-size:16px;font-weight:500;padding:14px 28px;border-radius:999px;border:1px solid #320f2c;background:#320f2c;color:#fff;cursor:pointer;text-decoration:none;text-align:center;}
+  .btn:hover{background:#5c2d4e;border-color:#5c2d4e;}
+  .btn[disabled]{opacity:0.6;cursor:wait;}
+  .btn-ghost{background:#fff;color:#320f2c;}
+  .btn-ghost:hover{background:#f5ecf2;border-color:#320f2c;}
+  .sent{max-width:560px;margin:0 auto;text-align:center;}
+  .sent h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:32px;margin:0 0 8px;}
+  .copy-row{display:flex;gap:8px;margin:22px 0 16px;}
+  .copy-row input{flex:1;min-width:0;font:inherit;font-size:14px;padding:12px 14px;border:1px solid #d9c3d2;border-radius:8px;color:#320f2c;}
+  .share-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px;}
+  .share-row .btn{padding:11px 20px;font-size:15px;}
+  .credit{background:#f5ecf2;border-radius:8px;padding:12px 16px;font-size:14px;margin:6px 0 22px;}
+  .pricing{margin-top:70px;padding-top:44px;border-top:1px solid #eadbe5;text-align:center;scroll-margin-top:20px;}
+  .pricing h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:30px;margin:0 0 6px;}
+  .pricing > p{margin:0 auto 26px;max-width:520px;color:#5c2d4e;}
+  .pricing.flash{animation:flash 1.6s ease-out;}
+  @keyframes flash{0%{background:#f5ecf2;}100%{background:#fff;}}
+  .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .tier{border:1px solid #eadbe5;border-radius:12px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;}
+  .tier h3{margin:0 0 4px;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:22px;}
+  .tier .price{font-size:28px;font-weight:700;margin:8px 0;}
+  .tier p{margin:0 0 18px;font-size:14px;color:#5c2d4e;flex:1;}
+  footer{border-top:1px solid #eadbe5;padding:22px 20px;text-align:center;font-size:13px;color:#8a6b80;}
+  .tone-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+  .tone-chips .chip{font-size:13px;padding:6px 13px;}
+  .lines{display:flex;flex-direction:column;gap:6px;}
+  .line-opt{font:inherit;font-size:14px;text-align:left;padding:10px 14px;border:1px solid #eadbe5;border-radius:8px;background:#fff;color:#320f2c;cursor:pointer;line-height:1.4;}
+  .line-opt:hover{border-color:#c9a3bf;}
+  .line-opt.on{border-color:#6b2760;background:#f5ecf2;box-shadow:inset 3px 0 0 #6b2760;}
+  .line-opt.none{font-size:13px;color:#8a6b80;}
+  .gift-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px;}
+  .gift{font:inherit;text-align:left;color:#320f2c;background:#fff;cursor:pointer;border:1px solid #eadbe5;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;}
+  .gift:hover{border-color:#c9a3bf;}
+  .gift.on{border-color:#6b2760;background:#f5ecf2;box-shadow:inset 3px 0 0 #6b2760;}
+  .gift em{font-style:normal;font-size:12px;color:#6b2760;margin-top:4px;}
+  .gift strong{font-weight:500;font-size:15px;line-height:1.3;}
+  .gift span{font-size:13px;color:#8a6b80;}
+  .gift .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+  .gift .price{font-weight:700;color:#320f2c;font-size:15px;}
+  .gift a{font-size:13px;font-weight:500;}
+  @media (max-width:420px){ .gift-list{grid-template-columns:1fr;} }
+  [hidden]{display:none !important;}
+  @media (max-width:760px){
+    .intro h1{font-size:30px;}
+    .write{grid-template-columns:1fr;gap:28px;}
+    .preview-col{position:static;}
+    .tiers{grid-template-columns:1fr 1fr;}
+    .grid{grid-template-columns:repeat(2,150px);justify-content:center;gap:22px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="wordmark" href="https://dwcmagazine.com">DWC</a>
+  <span class="label">Cards</span>
+</header>
+
+<div class="demo-bar" id="demoBar" hidden>
+  Demo mode: nothing is saved online. Test codes: DEMO1 (one card), DEMOMONTH, DEMOYEAR. Report gift codes: GIFTREPORT, GIFTREPORT2.
+  <button class="chip" id="demoReset" type="button">Reset demo</button>
+</div>
+
+<main>
+  <section class="intro">
+    <h1>Send a DWC card</h1>
+    <p>Choose a card, write your message and share it in minutes. Your first card is free.</p>
+  </section>
+
+  <ol class="steps" id="steps">
+    <li data-step="1" class="on">1 Choose</li>
+    <li data-step="2">2 Write</li>
+    <li data-step="3">3 Send</li>
+  </ol>
+
+  <!-- STEP 1: choose -->
+  <section id="step1">
+        <div class="chips" id="occChips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- STEP 2: write -->
+  <section id="step2" hidden>
+    <div class="write">
+      <div class="preview-col">
+        <div class="toggle" id="toggle">
+          <button type="button" data-side="front" class="on">Front</button>
+          <button type="button" data-side="inside">Inside</button>
+        </div>
+        <div id="preview"></div>
+        <button type="button" class="link-btn" id="changeCard">Choose a different card</button>
+      </div>
+
+      <form id="form" novalidate>
+        <p class="free-note" id="draftNote" hidden>Your card is just as you left it. Enter your code below to send it.</p>
+        <p class="free-note" id="freeNote">Your first card is free. After that, send one card for &pound;3 or choose a pass for unlimited cards.</p>
+        <div class="field">
+          <label for="to">To</label>
+          <input type="text" id="to" maxlength="60" autocomplete="off" placeholder="Their first name">
+        </div>
+        <div class="field">
+          <label>Add a line <span class="small">(optional)</span></label>
+          <div class="tone-chips" id="toneChips"></div>
+          <div class="lines" id="lines"></div>
+          <span class="hint" id="lineHint"></span>
+        </div>
+        <div class="field">
+          <label for="message">Your message <span class="counter" id="counter">0 / 600</span></label>
+          <textarea id="message" maxlength="600" placeholder="Write something from the heart"></textarea>
+        </div>
+        <div class="field">
+          <label for="from">From</label>
+          <input type="text" id="from" maxlength="60" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="email">Your email</label>
+          <input type="email" id="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
+          <span class="hint">Your email unlocks your free card.</span>
+        </div>
+        <div class="field" id="toEmailWrap" hidden>
+          <label for="toEmail">Their email</label>
+          <input type="email" id="toEmail" maxlength="120" autocomplete="off" placeholder="them@example.com">
+          <span class="hint">We email the card to them for you.</span>
+        </div>
+        <div class="field" id="codeField">
+          <label for="code">Card code <span class="small">(if you have one)</span></label>
+          <input type="text" id="code" maxlength="30" autocomplete="off" placeholder="DWC-XXXX-XXXX">
+          <span class="hint">Leave this blank to use your free card.</span>
+        </div>
+        <div class="field">
+          <label>Add a gift <span class="small">(optional)</span></label>
+          <div class="gift-list" id="giftList"></div>
+          <div id="giftCodeWrap" hidden>
+            <label for="giftCode">Gift code</label>
+            <input type="text" id="giftCode" maxlength="30" autocomplete="off" placeholder="DWC-XXXX-XXXX">
+            <span class="hint" id="giftHint"></span>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="marketing"> <span>Send me DWC Weekly news and offers</span></label>
+        <p class="small">By creating a card you agree to our <a id="privacyLink" href="#" target="_blank" rel="noopener">privacy policy</a>.</p>
+        <div class="error" id="formError" role="alert"></div>
+        <button type="submit" class="btn" id="sendBtn">Create my card</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- STEP 3: send -->
+  <section id="step3" hidden>
+    <div class="sent">
+      <h2>Your card is ready</h2>
+      <p id="sentNote">Share the link below. Your card opens with its animation and message.</p>
+      <div class="copy-row">
+        <input type="text" id="link" readonly aria-label="Your card link">
+        <button type="button" class="btn" id="copyBtn">Copy</button>
+      </div>
+      <div class="share-row">
+        <button type="button" class="btn btn-ghost" id="shareBtn" hidden>Share</button>
+        <a class="btn btn-ghost" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost" id="mailBtn">Email</a>
+        <a class="btn btn-ghost" id="openBtn" target="_blank" rel="noopener">View card</a>
+      </div>
+      <p class="credit" id="creditNote"></p>
+      <button type="button" class="btn" id="againBtn">Send another card</button>
+    </div>
+  </section>
+
+  <!-- BUNDLES -->
+  <section class="pricing" id="pricing">
+    <h2>Keep sending</h2>
+    <p>Your code arrives by email straight after checkout. Enter it when you create your next card.</p>
+    <div class="tiers" id="tiers"></div>
+  </section>
+</main>
+
+<footer>
+  <a href="https://dwcmagazine.com">DWC Magazine</a> &middot; Strong Women, Strong Voices
+</footer>
+
+<script src="cards-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.DWCCards;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { gift: '', tone: 'classic', line: '', occ: 'all', design: null, side: 'front', busy: false };
+
+  D.injectStyles();
+  $('privacyLink').href = D.config.privacyUrl;
+  if (D.demo) {
+    $('demoBar').hidden = false;
+    $('demoReset').onclick = function () { D.store.reset(); alertBox(''); flashMsg('Demo reset. Your free card is available again.'); };
+  }
+  if (D.config.makeWebhook) $('toEmailWrap').hidden = false;
+
+  // Remember the sender on this device
+  var saved = D.lsGet('dwcc_sender') || {};
+  if (saved.from) $('from').value = saved.from;
+  if (saved.email) $('email').value = saved.email;
+  if (saved.code) $('code').value = saved.code;
+  if (saved.marketing) $('marketing').checked = true;
+  if (saved.freeUsed) $('freeNote').textContent = 'You have used your free card. Enter your card code below, or choose an option.';
+
+  /* ---- Step 1 ---- */
+  function chip(label, value, current, group) {
+    return '<button type="button" class="chip' + (value === current ? ' on' : '') + '" data-group="' + group + '" data-value="' + value + '">' + D.esc(label) + '</button>';
+  }
+  function renderChips() {
+    var h = chip('All cards', 'all', state.occ, 'occ');
+    Object.keys(D.occasions).forEach(function (k) {
+      var has = D.designs.some(function (d) { return d.occasion === k; });
+      if (has) h += chip(D.occasions[k], k, state.occ, 'occ');
+    });
+    $('occChips').innerHTML = h;
+  }
+  function renderGrid() {
+    var list = D.designs.filter(function (d) {
+      if (state.occ !== 'all' && d.occasion !== state.occ) return false;
+      return true;
+    });
+    if (!list.length) { $('grid').innerHTML = '<p class="empty">More cards for this occasion are on the way.</p>'; return; }
+    $('grid').innerHTML = list.map(function (d) {
+      var who = d.woman ? '<strong>' + D.esc(D.women[d.woman].name) + '</strong>' : '';
+      return '<button type="button" class="thumb" data-id="' + d.id + '"><div class="scale">' + D.frontHtml(d) + '</div><span class="cap">' + who + D.esc(D.occasions[d.occasion]) + '</span></button>';
+    }).join('');
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('.chip[data-group]');
+    if (c) { state[c.dataset.group] = c.dataset.value; renderChips(); renderGrid(); return; }
+    var t = e.target.closest('.thumb');
+    if (t) choose(t.dataset.id);
+  });
+
+  function choose(id) {
+    state.design = D.getDesign(id);
+    if (!state.design) return;
+    state.line = '';
+    renderLines();
+    setSide('front');
+    goStep(2);
+    saveDraft();
+  }
+
+  /* ---- Step 2 ---- */
+  function cardData() {
+    return { to: $('to').value.trim(), from: $('from').value.trim(), message: $('message').value.trim(), line: state.line };
+  }
+  function renderPreview() {
+    if (!state.design) return;
+    $('preview').innerHTML = state.side === 'front' ? D.frontHtml(state.design, cardData()) : D.insideHtml(state.design, cardData());
+  }
+  function setSide(side) {
+    state.side = side;
+    Array.prototype.forEach.call($('toggle').children, function (b) { b.classList.toggle('on', b.dataset.side === side); });
+    renderPreview();
+  }
+  $('toggle').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setSide(b.dataset.side); });
+  ['to', 'message', 'from'].forEach(function (id) {
+    $(id).addEventListener('focus', function () { if (state.side !== 'inside') setSide('inside'); });
+    $(id).addEventListener('input', function () { if (state.side === 'inside') renderPreview(); saveDraft(); });
+  });
+
+  /* ---- Draft: keeps the card safe while she pays in another tab ---- */
+  function saveDraft() {
+    if (!state.design) return;
+    D.lsSet('dwcc_draft', { design: state.design.id, to: $('to').value, message: $('message').value,
+      line: state.line, tone: state.tone, gift: state.gift, ts: Date.now() });
+  }
+  function clearDraft() { D.lsSet('dwcc_draft', null); $('draftNote').hidden = true; }
+  function restoreDraft() {
+    var d = D.lsGet('dwcc_draft');
+    if (!d || !d.design || !D.getDesign(d.design) || Date.now() - d.ts > 14 * 86400000) return false;
+    choose(d.design);
+    $('to').value = d.to || ''; $('message').value = d.message || '';
+    $('counter').textContent = $('message').value.length + ' / 600';
+    state.tone = d.tone || 'classic'; state.line = d.line || ''; state.gift = d.gift || '';
+    renderLines(); renderGifts(); setSide('inside');
+    $('draftNote').hidden = false;
+    saveDraft();
+    return true;
+  }
+  $('message').addEventListener('input', function () { $('counter').textContent = $('message').value.length + ' / 600'; });
+  $('changeCard').onclick = function () { goStep(1); };
+
+  /* ---- One-liners ---- */
+  function renderLines() {
+    var set = D.lines[state.design.occasion] || {};
+    var tones = Object.keys(D.tones).filter(function (t) { return set[t] && set[t].length; });
+    if (!tones.length) { $('toneChips').innerHTML = ''; $('lines').innerHTML = ''; $('lineHint').textContent = ''; return; }
+    if (tones.indexOf(state.tone) < 0) state.tone = tones[0];
+    $('toneChips').innerHTML = tones.map(function (t) {
+      return '<button type="button" class="chip' + (t === state.tone ? ' on' : '') + '" data-tone="' + t + '">' + D.tones[t] + '</button>';
+    }).join('');
+    var h = '<button type="button" class="line-opt none' + (state.line ? '' : ' on') + '" data-line="">Keep the card\'s own words</button>';
+    set[state.tone].forEach(function (l) {
+      h += '<button type="button" class="line-opt' + (l === state.line ? ' on' : '') + '" data-line="' + D.esc(l) + '">' + D.esc(l) + '</button>';
+    });
+    $('lines').innerHTML = h;
+    $('lineHint').textContent = state.design.woman
+      ? 'Your line appears inside the card, above your message.'
+      : 'Your line replaces the words on the front of the card.';
+  }
+  $('toneChips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tone]'); if (!b) return;
+    state.tone = b.dataset.tone; renderLines();
+  });
+  $('lines').addEventListener('click', function (e) {
+    var b = e.target.closest('.line-opt'); if (!b) return;
+    state.line = b.dataset.line; renderLines(); saveDraft();
+    setSide(state.design.woman && state.line ? 'inside' : 'front');
+  });
+
+  /* ---- Gifts ---- */
+  function renderGifts() {
+    $('giftList').innerHTML = (D.config.gifts || []).map(function (g) {
+      var row = g.free
+        ? '<span class="price">Free</span>'
+        : '<span class="price">' + D.esc(g.price) + '</span><a href="' + D.esc(g.buyUrl) + '" target="_blank" rel="noopener">Buy gift</a>';
+      return '<div class="gift' + (state.gift === g.id ? ' on' : '') + '" role="button" tabindex="0" data-gift="' + g.id + '">' +
+        '<strong>' + D.esc(g.name) + '</strong><span>by ' + D.esc(g.by) + '</span>' +
+        (g.free ? '' : '<em>Your card is included</em>') + '<div class="row">' + row + '</div></div>';
+    }).join('');
+    var sel = state.gift && D.getGift(state.gift);
+    var paid = !!(sel && !sel.free);
+    $('giftCodeWrap').hidden = !paid;
+    $('codeField').hidden = paid;
+    if (paid) $('giftHint').textContent = 'Buy the ' + sel.name + ' first (' + sel.price + ', your card included). Your gift code arrives by email: enter it here.';
+    $('freeNote').hidden = paid;
+  }
+  function pickGift(el) {
+    var id = el.dataset.gift;
+    state.gift = state.gift === id ? '' : id;
+    renderGifts(); saveDraft();
+  }
+  $('giftList').addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    var el = e.target.closest('[data-gift]'); if (el) pickGift(el);
+  });
+  $('giftList').addEventListener('keydown', function (e) {
+    var el = e.target.closest('[data-gift]');
+    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickGift(el); }
+  });
+  renderGifts();
+
+  function alertBox(msg) { $('formError').textContent = msg; $('formError').classList.toggle('show', !!msg); }
+  function flashMsg(msg) { $('freeNote').textContent = msg; }
+  function validEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); }
+  function showBundles() {
+    var p = $('pricing');
+    p.scrollIntoView({ behavior: 'smooth' });
+    p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash');
+  }
+
+  $('form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (state.busy) return;
+    alertBox('');
+    var c = cardData();
+    var email = $('email').value.trim();
+    var toEmail = $('toEmail').value.trim();
+    var code = D.normCode($('code').value);
+    var marketing = $('marketing').checked;
+    var giftCode = D.normCode($('giftCode').value);
+    if (!c.to) return alertBox('Add the name of the person receiving the card.');
+    if (!c.message) return alertBox('Write your message.');
+    if (!c.from) return alertBox('Add your name so they know who the card is from.');
+    if (!validEmail(email)) return alertBox('Add a valid email address.');
+    if (D.config.makeWebhook && toEmail && !validEmail(toEmail)) return alertBox('Check their email address.');
+
+    state.busy = true; $('sendBtn').disabled = true; $('sendBtn').textContent = 'Creating your card...';
+    try {
+      var key = await D.emailKey(email);
+      var opts = { key: key, email: email, marketing: marketing };
+      var status = null;
+      var gsel = state.gift ? D.getGift(state.gift) : null;
+      if (gsel && !gsel.free) {
+        if (!giftCode) { alertBox('Enter the gift code from your email. It arrives straight after you buy the ' + gsel.name + '.'); return; }
+        var g = await D.store.getCode(giftCode);
+        if (!g || g.tier !== 'gift' || g.item !== gsel.id) {
+          alertBox('We could find no match for that gift code. Check it and try again.'); return;
+        }
+        if (!(g.remaining > 0)) { alertBox('This gift code has already been used.'); return; }
+        opts.gift = { item: g.item, code: giftCode };
+        opts.access = 'gift';
+      } else if (gsel) {
+        opts.freeGift = gsel.id;
+      }
+      if (opts.access === 'gift') {
+        // card included with the paid gift
+      } else if (code) {
+        var codeData = await D.store.getCode(code);
+        status = D.codeStatus(codeData);
+        if (!status.ok) { alertBox(status.msg); if (codeData) showBundles(); return; }
+        opts.access = 'code'; opts.code = code; opts.codeData = codeData;
+      } else {
+        if (await D.store.isFreeUsed(key)) {
+          saveSender({ freeUsed: true });
+          flashMsg('You have used your free card. Enter your card code below, or choose an option.');
+          alertBox('You have already sent your free card with this email. Choose an option below, then enter your code here.');
+          showBundles();
+          return;
+        }
+        opts.access = 'free';
+      }
+      var res = await D.store.createCard({ design: state.design.id, to: c.to, from: c.from, message: c.message, line: c.line }, opts);
+      saveSender({ from: c.from, email: email, code: code, marketing: marketing, freeUsed: true });
+      clearDraft();
+      if (D.config.makeWebhook && toEmail) emailCard(res.link, c, toEmail);
+      showSent(res, c, opts, status, toEmail);
+    } catch (err) {
+      console.error(err);
+      alertBox('Something went wrong while saving your card. Check your connection and try again.');
+    } finally {
+      state.busy = false; $('sendBtn').disabled = false; $('sendBtn').textContent = 'Create my card';
+    }
+  });
+
+  function saveSender(patch) {
+    var s = D.lsGet('dwcc_sender') || {};
+    Object.keys(patch).forEach(function (k) { s[k] = patch[k]; });
+    D.lsSet('dwcc_sender', s);
+  }
+
+  function emailCard(link, c, toEmail) {
+    var body = new URLSearchParams({ link: link, toName: c.to, toEmail: toEmail, fromName: c.from });
+    fetch(D.config.makeWebhook, { method: 'POST', mode: 'no-cors', body: body }).catch(function () {});
+  }
+
+  /* ---- Step 3 ---- */
+  function showSent(res, c, opts, status, toEmail) {
+    var link = res.link;
+    var text = c.from + ' sent you a card from DWC Magazine. Open it here: ' + link;
+    $('link').value = link;
+    $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+    $('mailBtn').href = 'mailto:?subject=' + encodeURIComponent('A card for you, ' + c.to) + '&body=' + encodeURIComponent('Hi ' + c.to + ',\n\n' + text + '\n\n' + c.from);
+    $('openBtn').href = link;
+    $('shareBtn').hidden = !navigator.share;
+    $('shareBtn').onclick = function () { navigator.share({ title: 'A card for you', text: c.from + ' sent you a card from DWC Magazine.', url: link }).catch(function () {}); };
+    $('sentNote').textContent = toEmail
+      ? 'We are emailing your card to ' + c.to + '. You can also share the link yourself.'
+      : 'Share the link below with ' + c.to + '. Your card opens with its animation and message.';
+    var credit;
+    if (opts.access === 'gift') credit = 'Your card came free with your gift.';
+    else if (opts.access === 'free') credit = 'This was your free card. Your next card is \u00A33, or choose a pass below.';
+    else if (status && status.pass) credit = (status.firstUse ? 'Your pass starts today and' : 'Your pass') + ' runs until ' + D.fmtDate(status.expires) + '. Send as many cards as you like.';
+    else credit = 'Your one-card code is now used. For your next card, choose an option below.';
+    var gid = opts.gift ? opts.gift.item : opts.freeGift;
+    if (gid) credit += ' Your gift, ' + D.getGift(gid).name + ', is attached to this card.';
+    $('creditNote').textContent = credit;
+    goStep(3);
+  }
+  $('copyBtn').onclick = function () {
+    var inp = $('link');
+    function done() { $('copyBtn').textContent = 'Copied'; setTimeout(function () { $('copyBtn').textContent = 'Copy'; }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText(inp.value).then(done, function () { inp.select(); document.execCommand('copy'); done(); });
+    else { inp.select(); document.execCommand('copy'); done(); }
+  };
+  $('againBtn').onclick = function () {
+    $('to').value = ''; $('message').value = ''; $('toEmail').value = ''; $('giftCode').value = ''; state.gift = ''; renderGifts();
+    $('counter').textContent = '0 / 600';
+    var s = D.lsGet('dwcc_sender') || {};
+    if (s.freeUsed) flashMsg(s.code ? 'Your card code is filled in below, ready for your next card.' : 'You have used your free card. Enter your card code below, or choose an option.');
+    goStep(1);
+  };
+
+  /* ---- Steps and bundles ---- */
+  function goStep(n) {
+    [1, 2, 3].forEach(function (i) { $('step' + i).hidden = i !== n; });
+    Array.prototype.forEach.call($('steps').children, function (li) { li.classList.toggle('on', +li.dataset.step === n); });
+    if (n === 2) { alertBox(''); renderPreview(); }
+    $('steps').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('tiers').innerHTML = D.config.bundles.map(function (b) {
+    return '<div class="tier"><h3>' + D.esc(b.name) + '</h3><div class="price">' + D.esc(b.price) + '</div><p>' + D.esc(b.detail) + '</p><a class="btn" href="' + D.esc(b.url) + '" target="_blank" rel="noopener">Buy</a></div>';
+  }).join('');
+
+  renderChips();
+  renderGrid();
+  // Link straight to a design: index.html?card=jh-birthday
+  var pre = new URLSearchParams(location.search).get('card');
+  if (pre && D.getDesign(pre)) choose(pre);
+  else restoreDraft();
+})();
+</script>
+</body>
+</html>
