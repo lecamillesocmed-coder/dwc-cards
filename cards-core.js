@@ -10,10 +10,10 @@
     // From Firebase console > Project settings > Your apps > Web app.
     // While apiKey still starts with YOUR_ the pages run in demo mode.
     firebase: {
-      apiKey: 'YOUR_API_KEY',
-      authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-      databaseURL: 'https://YOUR_PROJECT_ID-default-rtdb.europe-west1.firebasedatabase.app',
-      projectId: 'YOUR_PROJECT_ID'
+      apiKey: 'AIzaSyBsApS0kznreDty0zDCh3m9shps_6lLxZw',
+      authDomain: 'dwc-cards.firebaseapp.com',
+      databaseURL: 'https://dwc-cards-default-rtdb.europe-west1.firebasedatabase.app',
+      projectId: 'dwc-cards'
     },
     // Leave blank: links use the folder these pages are published in.
     siteBase: '',
