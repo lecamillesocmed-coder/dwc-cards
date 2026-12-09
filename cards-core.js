@@ -78,6 +78,8 @@
     christmas: 'Christmas',
     newyear: 'New Year 2027',
     birthday: 'Birthdays',
+    birthdayhim: 'Birthdays for him',
+    birthdayher: 'Birthdays for her',
     empowerment: 'Empowerment',
     smallbiz: 'Small business thoughts',
     thinking: 'Thinking of you',
@@ -115,13 +117,33 @@
     sage: { bg: 'linear-gradient(180deg,#eaf1e8 0%,#ffffff 70%)', fg: '#23402f', a1: '#23402f', a2: '#4f7a5c', a3: '#a9c7a0', a4: '#dde9d9',
       d: ['#4f7a5c', '#a9c7a0', '#23402f', '#cfe0c9'], sn: '#cfe0c9', sp: '#a9c7a0', bd: '#d9e6d5', ray: 'rgba(79,122,92,0.08)' },
     dawn: { bg: 'linear-gradient(180deg,#ffe3d3 0%,#fff3ea 45%,#ffffff 80%)', fg: '#4a2340', a1: '#4a2340', a2: '#e0703f', a3: '#f4b860', a4: '#fde6cf',
-      d: ['#e0703f', '#f4b860', '#f08a5d', '#f7c9b0'], sn: '#f7c9b0', sp: '#f4b860', bd: '#f6dccd', ray: 'rgba(224,112,63,0.08)' }
+      d: ['#e0703f', '#f4b860', '#f08a5d', '#f7c9b0'], sn: '#f7c9b0', sp: '#f4b860', bd: '#f6dccd', ray: 'rgba(224,112,63,0.08)' },
+    lilac: { bg: 'linear-gradient(180deg,#efe8fb 0%,#ffffff 70%)', fg: '#3b2a63', a1: '#3b2a63', a2: '#7b62c9', a3: '#f4a7c0', a4: '#e4dcf7',
+      d: ['#7b62c9', '#f4a7c0', '#3b2a63', '#c9b8f0'], sn: '#c9b8f0', sp: '#f4a7c0', bd: '#e2d9f5', ray: 'rgba(123,98,201,0.08)' },
+    sky: { bg: 'linear-gradient(180deg,#e3f1fb 0%,#ffffff 70%)', fg: '#17405e', a1: '#17405e', a2: '#2f86c4', a3: '#f2b544', a4: '#d4e9f7',
+      d: ['#2f86c4', '#f2b544', '#e5654e', '#9fd0ef'], sn: '#9fd0ef', sp: '#f2b544', bd: '#d2e6f3', ray: 'rgba(47,134,196,0.08)' },
+    sunshine: { bg: 'linear-gradient(180deg,#fff4cc 0%,#ffffff 70%)', fg: '#5a3d00', a1: '#5a3d00', a2: '#e08a00', a3: '#e5654e', a4: '#ffe9a8',
+      d: ['#f2b544', '#e5654e', '#3f8f8a', '#f08aa0'], sn: '#ffe9a8', sp: '#f2b544', bd: '#f6e6b0', ray: 'rgba(224,138,0,0.10)' },
+    berry: { dark: true, bg: 'linear-gradient(160deg,#4a0d2e 0%,#7a1650 58%,#a3256b 100%)', fg: '#ffffff',
+      a1: '#4a0d2e', a2: '#7a1650', a3: '#ffc861', a4: '#ffe3ef', d: ['#ffffff', '#ffc861', '#ff9ccd', '#8fe0d6'], ray: 'rgba(255,255,255,0.07)' },
+    slate: { dark: true, bg: 'linear-gradient(160deg,#1c262e 0%,#2d3e4b 58%,#3e566a 100%)', fg: '#ffffff',
+      a1: '#1c262e', a2: '#2d3e4b', a3: '#e8a65d', a4: '#e9eef2', d: ['#ffffff', '#e8a65d', '#a9bccb', '#e9eef2'], ray: 'rgba(255,255,255,0.07)' },
+    ocean: { dark: true, bg: 'linear-gradient(160deg,#08303a 0%,#0f4f5c 58%,#16707e 100%)', fg: '#ffffff',
+      a1: '#08303a', a2: '#0f4f5c', a3: '#f2c14e', a4: '#d8f1f2', d: ['#ffffff', '#f2c14e', '#8fd6d9', '#d8f1f2'], ray: 'rgba(255,255,255,0.07)' },
+    stone: { bg: 'linear-gradient(180deg,#eeebe6 0%,#ffffff 70%)', fg: '#2f2a24', a1: '#2f2a24', a2: '#6f6556', a3: '#c58b4a', a4: '#e5e0d8',
+      d: ['#6f6556', '#c58b4a', '#2f2a24', '#cfc6b8'], sn: '#cfc6b8', sp: '#c58b4a', bd: '#e2ddd5', ray: 'rgba(111,101,86,0.08)' }
   };
 
   // decor: confetti, petals, bubbles, glow, rays, snow, sparkle, fireworks
   // art:   tree, baubles, wreath, clock, numerals (uses year),
   //        star, gift, candle, globe, snowflake, cocoa,
-  //        hourglass, glasses, countdown (uses year), balloons (uses year), sparkler, calendar, sunrise
+  //        hourglass, glasses, countdown (uses year), balloons (uses word, else year), sparkler, calendar, sunrise,
+  //        cake, cupcake, cat, dog, popper, crown, mugs, vinyl, peaks, trophy,
+  //        dachshund, coolcat, spotlight, suit,
+  //        bouquet, catbox, poodle, tiara, bottle, teacup, butterflies, hearts, disco,
+  //        shopfront, laptopcat, corgi, rocket, chart, plant, bulb, bag,
+  //        envelope, curlcat, liedog, umbrella, cloudsun, moon, tulip, paperplane,
+  //        medal, siamese, dalmatian, gradcap, ribboncut, bullseye, stars5, bunting
   // theme: any key in THEMES       size: 'xl' for a one-word headline
   var DESIGNS = [
     // Christmas
@@ -146,15 +168,78 @@
     { id: 'ny-sparkler', occasion: 'newyear', art: 'sparkler', headline: 'Make It Sparkle', sub: 'Wishing you a dazzling year ahead.', decor: 'sparkle', theme: 'noir' },
     { id: 'ny-calendar', occasion: 'newyear', art: 'calendar', headline: 'Fresh Start', sub: 'A whole new year of possibility.', decor: 'petals', theme: 'sage' },
     { id: 'ny-sunrise', occasion: 'newyear', art: 'sunrise', headline: 'Rise & Shine', sub: 'May 2027 bring you brighter days.', decor: 'glow', theme: 'dawn' },
+    // Birthdays (g-birthday keeps its id so cards already sent still open)
+    { id: 'g-birthday', occasion: 'birthday', art: 'cake', headline: 'Happy Birthday', sub: 'Here is to you, today and every day.', decor: 'confetti', theme: 'plum' },
+    { id: 'bd-cupcake', occasion: 'birthday', art: 'cupcake', headline: 'Make a Wish', sub: 'May every one of them come true.', decor: 'sparkle', theme: 'blush' },
+    { id: 'bd-yay', occasion: 'birthday', headline: 'Yay!', size: 'xl', sub: 'It\'s your birthday. Celebrate big.', decor: 'confetti', theme: 'mist' },
+    { id: 'bd-balloons', occasion: 'birthday', art: 'balloons', word: '', headline: 'Here\'s to You', sub: 'Another year of being brilliant.', decor: 'sparkle', theme: 'plum' },
+    { id: 'bd-cat', occasion: 'birthday', art: 'cat', headline: 'Have a Purr-fect Birthday', sub: 'Curl up, treat yourself and ignore everyone.', decor: 'confetti', theme: 'lilac' },
+    { id: 'bd-dog', occasion: 'birthday', art: 'dog', headline: 'Have a Pawsome Birthday', sub: 'Wishing you belly rubs, treats and zero baths.', decor: 'bubbles', theme: 'sky' },
+    { id: 'bd-gift', occasion: 'birthday', art: 'gift', headline: 'It\'s Your Day', sub: 'Unwrap something wonderful this year.', decor: 'confetti', theme: 'sunshine' },
+    { id: 'bd-popper', occasion: 'birthday', art: 'popper', headline: 'Let\'s Celebrate', sub: 'Pop the corks. It\'s your birthday.', decor: 'sparkle', theme: 'berry' },
+    { id: 'bd-crown', occasion: 'birthday', art: 'crown', headline: 'Birthday Royalty', sub: 'Today, the crown is yours.', decor: 'sparkle', theme: 'noir' },
+    { id: 'bd-cheers', occasion: 'birthday', art: 'glasses', headline: 'Cheers to You', sub: 'Here\'s to another fabulous year.', decor: 'bubbles', theme: 'champagne' },
+    // Birthdays for him
+    { id: 'him-cake', occasion: 'birthdayhim', art: 'cake', headline: 'Happy Birthday', sub: 'Wishing you a brilliant year ahead.', decor: 'confetti', theme: 'noir' },
+    { id: 'him-dog', occasion: 'birthdayhim', art: 'dachshund', headline: 'Long Live the Birthday Boy', sub: 'Here\'s to another year of being a very good boy.', decor: 'bubbles', theme: 'sky' },
+    { id: 'him-cat', occasion: 'birthdayhim', art: 'coolcat', headline: 'Happy Birthday, Cool Cat', sub: 'Stay laid-back. Nap often. Eat the cake.', decor: 'confetti', theme: 'stone' },
+    { id: 'him-mugs', occasion: 'birthdayhim', art: 'mugs', headline: 'Raise a Glass', sub: 'Happy birthday. Here\'s to you.', decor: 'bubbles', theme: 'caramel' },
+    { id: 'him-bowtie', occasion: 'birthdayhim', art: 'suit', headline: 'Looking Sharp', sub: 'Another year older and still the best dressed in the room.', decor: 'sparkle', theme: 'midnight' },
+    { id: 'him-vinyl', occasion: 'birthdayhim', art: 'vinyl', headline: 'Turn It Up', sub: 'Happy birthday. Play it loud.', decor: 'rays', theme: 'slate' },
+    { id: 'him-peaks', occasion: 'birthdayhim', art: 'peaks', headline: 'Another Peak Reached', sub: 'Here\'s to the next adventure.', decor: 'sparkle', theme: 'ocean' },
+    { id: 'him-trophy', occasion: 'birthdayhim', art: 'trophy', headline: 'Birthday Champion', sub: 'Officially brilliant for another year.', decor: 'confetti', theme: 'forest' },
+    { id: 'him-legend', occasion: 'birthdayhim', headline: 'Legend', size: 'xl', sub: 'Happy birthday to a true one.', decor: 'rays', theme: 'plum' },
+    { id: 'him-star', occasion: 'birthdayhim', art: 'spotlight', headline: 'Star of the Show', sub: 'Happy birthday. Take a bow.', decor: 'sparkle', theme: 'plum' },
+    // Birthdays for her
+    { id: 'her-bouquet', occasion: 'birthdayher', art: 'bouquet', headline: 'Blooming Lovely', sub: 'Happy birthday. Here\'s to you.', decor: 'petals', theme: 'plum' },
+    { id: 'her-cat', occasion: 'birthdayher', art: 'catbox', headline: 'You\'re Purr-fect', sub: 'Happy birthday. Never change.', decor: 'confetti', theme: 'blush' },
+    { id: 'her-dog', occasion: 'birthdayher', art: 'poodle', headline: 'Happy Birthday, Bestie', sub: 'Sending puppy kisses and plenty of cake.', decor: 'confetti', theme: 'coral' },
+    { id: 'her-tiara', occasion: 'birthdayher', art: 'tiara', headline: 'Birthday Queen', sub: 'Wear the crown. You\'ve earned it.', decor: 'sparkle', theme: 'lilac' },
+    { id: 'her-bubbly', occasion: 'birthdayher', art: 'bottle', headline: 'Pop the Bubbly', sub: 'It\'s your birthday. Let\'s celebrate properly.', decor: 'bubbles', theme: 'mist' },
+    { id: 'her-tea', occasion: 'birthdayher', art: 'teacup', headline: 'Tea, Cake and You', sub: 'The perfect birthday trio.', decor: 'petals', theme: 'lilac' },
+    { id: 'her-wings', occasion: 'birthdayher', art: 'butterflies', headline: 'Spread Your Wings', sub: 'Happy birthday. This is your year.', decor: 'sparkle', theme: 'mist' },
+    { id: 'her-hearts', occasion: 'birthdayher', art: 'hearts', headline: 'Sending Birthday Love', sub: 'Wishing you a day full of everything you love.', decor: 'confetti', theme: 'coral' },
+    { id: 'her-disco', occasion: 'birthdayher', art: 'disco', headline: 'Dance Like It\'s Your Birthday', sub: 'Because it is. Have the best night.', decor: 'sparkle', theme: 'plum' },
+    { id: 'her-icon', occasion: 'birthdayher', headline: 'Icon', size: 'xl', sub: 'Happy birthday to a true original.', decor: 'confetti', theme: 'blush' },
+    // Small business thoughts
+    { id: 'sb-shop', occasion: 'smallbiz', art: 'shopfront', headline: 'Look What You Built', sub: 'Every small business started with one brave yes.', decor: 'sparkle', theme: 'blush' },
+    { id: 'sb-cat', occasion: 'smallbiz', art: 'laptopcat', headline: 'Your New Assistant', sub: 'Hard at work. Mostly napping.', decor: 'petals', theme: 'sage' },
+    { id: 'sb-dog', occasion: 'smallbiz', art: 'corgi', headline: 'Special Delivery', sub: 'Every order is a little celebration.', decor: 'confetti', theme: 'coral' },
+    { id: 'sb-rocket', occasion: 'smallbiz', art: 'rocket', headline: 'Ready for Lift-off', sub: 'Here\'s to big things ahead.', decor: 'sparkle', theme: 'midnight' },
+    { id: 'sb-chart', occasion: 'smallbiz', art: 'chart', headline: 'Onwards and Upwards', sub: 'Every sale counts. Keep going.', decor: 'glow', theme: 'plum' },
+    { id: 'sb-plant', occasion: 'smallbiz', art: 'plant', headline: 'Growing Something Good', sub: 'Small steps. Deep roots.', decor: 'petals', theme: 'mist' },
+    { id: 'sb-bulb', occasion: 'smallbiz', art: 'bulb', headline: 'Big Ideas Live Here', sub: 'Keep dreaming out loud.', decor: 'sparkle', theme: 'ocean' },
+    { id: 'sb-bag', occasion: 'smallbiz', art: 'bag', headline: 'Thank You for Shopping Small', sub: 'You made a small business very happy.', decor: 'confetti', theme: 'plum' },
+    { id: 'sb-sold', occasion: 'smallbiz', headline: 'Sold!', size: 'xl', sub: 'Here\'s to many more of those.', decor: 'confetti', theme: 'champagne' },
+    { id: 'sb-coffee', occasion: 'smallbiz', art: 'cocoa', headline: 'Powered by Coffee', sub: 'And a whole lot of determination.', decor: 'sparkle', theme: 'caramel' },
+    // Thinking of you (g-thinking keeps its id so cards already sent still open)
+    { id: 'g-thinking', occasion: 'thinking', art: 'envelope', headline: 'Thinking of You', sub: 'Sending you warmth today.', decor: 'petals', theme: 'mist' },
+    { id: 'ty-cat', occasion: 'thinking', art: 'curlcat', headline: 'Curl Up and Rest', sub: 'Thinking of you and sending calm.', decor: 'sparkle', theme: 'lilac' },
+    { id: 'ty-dog', occasion: 'thinking', art: 'liedog', headline: 'Here If You Need Me', sub: 'Always just a message away.', decor: 'glow', theme: 'dawn' },
+    { id: 'ty-umbrella', occasion: 'thinking', art: 'umbrella', headline: 'Here Through Every Storm', sub: 'You are not alone.', decor: 'glow', theme: 'frost' },
+    { id: 'ty-sun', occasion: 'thinking', art: 'cloudsun', headline: 'Brighter Days Ahead', sub: 'Thinking of you today.', decor: 'glow', theme: 'sunshine' },
+    { id: 'ty-moon', occasion: 'thinking', art: 'moon', headline: 'Rest Easy Tonight', sub: 'Sending you peaceful thoughts.', decor: 'sparkle', theme: 'plum' },
+    { id: 'ty-tulip', occasion: 'thinking', art: 'tulip', headline: 'Just Because', sub: 'You have been on my mind.', decor: 'petals', theme: 'blush' },
+    { id: 'ty-plane', occasion: 'thinking', art: 'paperplane', headline: 'Sending Love Your Way', sub: 'Wherever you are today.', decor: 'sparkle', theme: 'sage' },
+    { id: 'ty-tea', occasion: 'thinking', art: 'teacup', headline: 'Let\'s Catch Up Soon', sub: 'The kettle is on whenever you need it.', decor: 'petals', theme: 'caramel' },
+    { id: 'ty-hugs', occasion: 'thinking', headline: 'Hugs', size: 'xl', sub: 'Sending you a big one.', decor: 'petals', theme: 'plum' },
+    // Congratulations (g-congrats keeps its id so cards already sent still open)
+    { id: 'g-congrats', occasion: 'congrats', art: 'medal', headline: 'Congratulations', sub: 'You did it.', decor: 'rays', theme: 'blush' },
+    { id: 'cg-cat', occasion: 'congrats', art: 'siamese', headline: 'Paw-sitively Brilliant', sub: 'Congratulations. You nailed it.', decor: 'sparkle', theme: 'ocean' },
+    { id: 'cg-dog', occasion: 'congrats', art: 'dalmatian', headline: 'Best in Show', sub: 'Congratulations. You earned this.', decor: 'confetti', theme: 'scarlet' },
+    { id: 'cg-grad', occasion: 'congrats', art: 'gradcap', headline: 'Congrats, Graduate', sub: 'The world is ready for you.', decor: 'sparkle', theme: 'midnight' },
+    { id: 'cg-ribbon', occasion: 'congrats', art: 'ribboncut', headline: 'What a Milestone', sub: 'Congratulations on everything you have achieved.', decor: 'confetti', theme: 'coral' },
+    { id: 'cg-target', occasion: 'congrats', art: 'bullseye', headline: 'Nailed It', sub: 'Congratulations. Bang on target.', decor: 'glow', theme: 'plum' },
+    { id: 'cg-stars', occasion: 'congrats', art: 'stars5', headline: 'Gold Star', sub: 'For being absolutely brilliant.', decor: 'sparkle', theme: 'champagne' },
+    { id: 'cg-bunting', occasion: 'congrats', art: 'bunting', headline: 'So Proud of You', sub: 'You worked so hard for this.', decor: 'confetti', theme: 'mist' },
+    { id: 'cg-yay', occasion: 'congrats', art: 'balloons', word: 'YAY!', headline: 'You Did It!', sub: 'Time to celebrate.', decor: 'confetti', theme: 'sky' },
+    { id: 'cg-bravo', occasion: 'congrats', headline: 'Bravo', size: 'xl', sub: 'Congratulations. Take a bow.', decor: 'fireworks', theme: 'plum' },
     // Empowerment (DWC Women) - placeholder headlines
     { id: 'jh-empower-1', woman: 'julie-hayes', occasion: 'empowerment', headline: 'Keep Going', decor: 'glow', theme: 'plum' },
     { id: 'jh-empower-2', woman: 'julie-hayes', occasion: 'empowerment', headline: 'Your Voice Matters', decor: 'bubbles', theme: 'plum' },
     { id: 'mw-empower-1', woman: 'michelle-wollaston', occasion: 'empowerment', headline: 'Back Yourself', decor: 'petals', theme: 'plum' },
     { id: 'mw-empower-2', woman: 'michelle-wollaston', occasion: 'empowerment', headline: 'Rise', decor: 'rays', theme: 'plum' },
     // Everyday (first drafts, to be redesigned)
-    { id: 'g-birthday', occasion: 'birthday', headline: 'Happy Birthday', sub: 'Here is to you, today and every day.', decor: 'confetti', theme: 'blush' },
-    { id: 'g-thinking', occasion: 'thinking', headline: 'Thinking of You', sub: 'Sending you warmth today.', decor: 'bubbles', theme: 'mist' },
-    { id: 'g-congrats', occasion: 'congrats', headline: 'Congratulations', sub: 'You did it.', decor: 'rays', theme: 'blush' }
   ];
 
 
@@ -179,6 +264,18 @@
       funny: ["Another year older, and still no instruction manual.", "Eat the cake. Birthday calories are a myth. Probably.", "Age is just a number. Yours is simply a more impressive one."],
       snarky: ["Happy birthday. I'd sing, but I like you too much.", "Relax, you look a day over fabulous at most.", "Congratulations on surviving another lap of the sun."],
       inspiring: ["Here's to the woman you are becoming.", "Every year you grow braver. This one will be the same.", "May this be the year you remember most."]
+    },
+    birthdayhim: {
+      classic: ["Happy birthday. Wishing you a brilliant year ahead.", "Here's to you and everything this year brings.", "Have a great day. You deserve it."],
+      funny: ["Another year older. Still no idea where the remote is.", "You're not getting older, you're becoming a classic.", "Happy birthday. Try not to pull anything blowing out the candles."],
+      snarky: ["Happy birthday. Don't worry, the grey suits you.", "At your age, every candle is a fire hazard.", "Happy birthday. I got you nothing, as requested."],
+      inspiring: ["Here's to the man you are and the year ahead of you.", "May this year bring every adventure you've been waiting for.", "Keep being the kind of man people are lucky to know."]
+    },
+    birthdayher: {
+      classic: ["Happy birthday. Wishing you a day as lovely as you are.", "Here's to you and the year ahead.", "Celebrating you today and always."],
+      funny: ["Happy birthday. Your real age is safe with me. Mostly.", "Calories don't count on your birthday. Science says so. Probably.", "You're not old. You're vintage, and vintage is expensive."],
+      snarky: ["Happy birthday. Act your age? Never heard of it.", "Another year fabulous. Some of us are just built that way.", "Happy birthday. I'd lie about your age too."],
+      inspiring: ["Here's to the woman you are and everything you're becoming.", "This is your year. Take up space and shine.", "May this year be as bold and brilliant as you."]
     },
     empowerment: {
       classic: ["You are stronger than you know.", "Keep going. You are doing better than you think.", "Proud of you, always."],
@@ -439,7 +536,7 @@
         return '<div class="dwcc-art dwcc-countdown" aria-hidden="true"><span class="n n0">3</span><span class="n n1">2</span>' +
           '<span class="n n2">1</span><span class="yr">' + esc(d.year || '2027') + '</span></div>';
       case 'balloons':
-        var yr = String(d.year || '2027').split('');
+        var yr = String(d.word != null ? d.word : (d.year || '2027')).split('');
         var bx = [[30, 36], [64, 28], [98, 38], [132, 30]];
         h = '<svg class="dwcc-art dwcc-balloons" viewBox="0 0 162 132" width="156" height="127" aria-hidden="true">';
         bx.forEach(function (p, k) {
@@ -477,8 +574,592 @@
           '<path class="hill back" d="M0 82 Q30 68 60 78 Q90 88 120 74 V108 H0 Z"/>' +
           '<path class="hill front" d="M0 96 Q40 84 80 94 Q100 99 120 92 V108 H0 Z"/></svg>';
         return h;
+      case 'cake':
+        h = '<svg class="dwcc-art dwcc-cake" viewBox="0 0 120 120" width="116" height="116" aria-hidden="true">' +
+          '<ellipse class="plate" cx="60" cy="110" rx="50" ry="5"/>' +
+          '<rect class="t1" x="20" y="76" width="80" height="32" rx="5"/>' +
+          '<path class="ice" d="M20 81 Q20 76 25 76 H95 Q100 76 100 81 V86 q-5 6 -10 0 q-5 6 -10 0 q-5 6 -10 0 q-5 6 -10 0 q-5 6 -10 0 q-5 6 -10 0 q-5 6 -10 0 q-5 6 -10 0 Z"/>';
+        [[30, 99], [44, 95], [58, 101], [72, 96], [86, 100]].forEach(function (p, k) {
+          h += '<circle class="dot c' + (k % 3 + 1) + '" cx="' + p[0] + '" cy="' + p[1] + '" r="2.2"/>';
+        });
+        h += '<rect class="t2" x="32" y="52" width="56" height="26" rx="5"/>' +
+          '<path class="ice" d="M32 57 Q32 52 37 52 H83 Q88 52 88 57 V61 q-7 6 -14 0 q-7 6 -14 0 q-7 6 -14 0 q-7 6 -14 0 Z"/>';
+        [44, 57, 70].forEach(function (x, k) {
+          h += '<rect class="wax" x="' + x + '" y="32" width="6" height="20" rx="1"/>' + flameSvg(x + 3, 32, k);
+        });
+        return h + '</svg>';
+      case 'cupcake':
+        h = '<svg class="dwcc-art dwcc-cupcake" viewBox="0 0 120 124" width="112" height="116" aria-hidden="true">' +
+          '<path class="wrap" d="M32 76 H88 L80 116 H40 Z"/>';
+        [[42, 46], [54, 56], [66, 64], [78, 74]].forEach(function (p) {
+          h += '<line class="pleat" x1="' + p[0] + '" y1="77" x2="' + p[1] + '" y2="115"/>';
+        });
+        h += '<ellipse class="frost" cx="60" cy="74" rx="32" ry="9"/><ellipse class="frost" cx="60" cy="64" rx="26" ry="9"/>' +
+          '<ellipse class="frost" cx="60" cy="54" rx="18" ry="8"/><ellipse class="frost" cx="60" cy="46" rx="9" ry="6"/>';
+        [[44, 70, 30], [56, 66, -40], [70, 72, 60], [62, 56, 10], [50, 58, -70], [74, 62, -20], [60, 76, 80]].forEach(function (p, k) {
+          h += '<rect class="sprinkle c' + (k % 4) + '" x="' + (p[0] - 1) + '" y="' + (p[1] - 3) + '" width="2.4" height="6" rx="1.2" transform="rotate(' + p[2] + ' ' + p[0] + ' ' + p[1] + ')"/>';
+        });
+        h += '<rect class="wax" x="57" y="24" width="6" height="18" rx="1"/>' + flameSvg(60, 24, 0);
+        return h + '</svg>';
+      case 'cat':
+        return '<svg class="dwcc-art dwcc-cat" viewBox="0 0 120 128" width="130" height="139" aria-hidden="true">' +
+          '<path class="tail" d="M84 108 C106 108 110 82 98 74"/>' +
+          '<ellipse class="fur" cx="60" cy="98" rx="26" ry="22"/><ellipse class="cream" cx="60" cy="104" rx="14" ry="14"/>' +
+          '<ellipse class="cream" cx="49" cy="118" rx="8" ry="5"/><ellipse class="cream" cx="71" cy="118" rx="8" ry="5"/>' +
+          '<polygon class="fur" points="40,52 38,26 57,40"/><polygon class="fur" points="80,52 82,26 63,40"/>' +
+          '<polygon class="pink" points="42,45 41,32 52,40"/><polygon class="pink" points="78,45 79,32 68,40"/>' +
+          '<circle class="fur" cx="60" cy="58" r="23"/>' +
+          '<path class="stripe" d="M54 38 L56 46 M60 36 L60 45 M66 38 L64 46"/>' +
+          '<ellipse class="cream" cx="60" cy="67" rx="11" ry="8"/>' +
+          '<g class="eye"><ellipse class="iris" cx="51" cy="56" rx="4" ry="5"/><ellipse class="pupil" cx="51" cy="56" rx="1.6" ry="4"/><circle class="glint" cx="52.5" cy="54" r="1"/></g>' +
+          '<g class="eye"><ellipse class="iris" cx="69" cy="56" rx="4" ry="5"/><ellipse class="pupil" cx="69" cy="56" rx="1.6" ry="4"/><circle class="glint" cx="70.5" cy="54" r="1"/></g>' +
+          '<polygon class="pink" points="57,63 63,63 60,66.5"/>' +
+          '<path class="line" d="M60 66.5 Q57 71 54 69 M60 66.5 Q63 71 66 69"/>' +
+          '<path class="whisker" d="M47 66 L31 62 M47 69 L31 70 M73 66 L89 62 M73 69 L89 70"/>' +
+          partyHat(60, 8, 34) + '</svg>';
+      case 'dog':
+        return '<svg class="dwcc-art dwcc-dog" viewBox="0 0 120 128" width="130" height="139" aria-hidden="true">' +
+          '<path class="tail" d="M82 104 Q100 98 100 80"/>' +
+          '<ellipse class="fur" cx="60" cy="100" rx="24" ry="20"/><ellipse class="cream" cx="60" cy="104" rx="12" ry="14"/>' +
+          '<ellipse class="cream" cx="50" cy="118" rx="8" ry="5"/><ellipse class="cream" cx="70" cy="118" rx="8" ry="5"/>' +
+          '<path class="collar" d="M44 78 Q60 86 76 78"/><circle class="tag" cx="60" cy="84" r="3.5"/>' +
+          '<g class="ear l"><ellipse class="brown" cx="39" cy="56" rx="8" ry="16" transform="rotate(18 39 56)"/></g>' +
+          '<g class="ear r"><ellipse class="brown" cx="81" cy="56" rx="8" ry="16" transform="rotate(-18 81 56)"/></g>' +
+          '<circle class="fur" cx="60" cy="56" r="22"/><circle class="brown" cx="69" cy="51" r="7.5"/>' +
+          '<circle class="dark" cx="51" cy="51" r="3"/><circle class="dark" cx="69" cy="51" r="3"/>' +
+          '<circle class="glint" cx="52" cy="50" r="1"/><circle class="glint" cx="70" cy="50" r="1"/>' +
+          '<ellipse class="cream" cx="60" cy="66" rx="12" ry="9"/>' +
+          '<path class="tongue" d="M56.5 69 Q56.5 78 60 78 Q63.5 78 63.5 69 Z"/>' +
+          '<ellipse class="dark" cx="60" cy="61" rx="4.5" ry="3.2"/>' +
+          '<path class="line" d="M60 64 V68 M60 68 Q56 72 53 69 M60 68 Q64 72 67 69"/>' +
+          partyHat(60, 10, 34) + '</svg>';
+      case 'popper':
+        h = '<svg class="dwcc-art dwcc-popper" viewBox="0 0 120 120" width="116" height="116" aria-hidden="true">' +
+          '<path class="streamer c1" d="M56 78 q6 -18 20 -16 q14 2 16 -18"/>' +
+          '<path class="streamer c2" d="M58 80 q14 -6 22 4 q8 10 22 2" style="animation-delay:0.15s"/>' +
+          '<path class="streamer c3" d="M54 76 q-2 -18 10 -26 q12 -8 8 -22" style="animation-delay:0.3s"/>';
+        for (i = 0; i < 12; i++) {
+          var ang = (-100 + i * 10) * Math.PI / 180, dist = 40 + (i * 9) % 24;
+          h += '<rect class="bit c' + (i % 4) + '" x="53" y="76" width="4" height="7" rx="1" style="--tx:' + (Math.cos(ang) * dist).toFixed(1) +
+            'px;--ty:' + (Math.sin(ang) * dist).toFixed(1) + 'px;--r:' + (180 + i * 40) + 'deg;animation-delay:' + ((i % 4) * 0.08).toFixed(2) + 's"/>';
+        }
+        h += '<polygon class="cone" points="22,112 44,68 66,90"/>' +
+          '<line class="band" x1="30.8" y1="94.4" x2="39.6" y2="103.2"/><line class="band" x1="37.4" y1="81.2" x2="52.8" y2="96.6"/>' +
+          '<line class="lip" x1="44" y1="68" x2="66" y2="90"/>';
+        return h + '</svg>';
+      case 'crown':
+        h = '<svg class="dwcc-art dwcc-crown" viewBox="0 0 120 108" width="120" height="108" aria-hidden="true"><g class="float">' +
+          '<path class="gold" d="M22 86 L18 42 L40 62 L60 30 L80 62 L102 42 L98 86 Z"/>' +
+          '<rect class="gold" x="20" y="84" width="80" height="14" rx="3"/><rect class="shade" x="20" y="84" width="80" height="3"/>' +
+          '<circle class="tipball" cx="18" cy="42" r="5"/><circle class="tipball" cx="60" cy="30" r="6"/><circle class="tipball" cx="102" cy="42" r="5"/>' +
+          '<circle class="gem g0" cx="36" cy="91" r="4"/><circle class="gem g1" cx="60" cy="91" r="5"/><circle class="gem g2" cx="84" cy="91" r="4"/>' +
+          '<path class="gem g1" d="M60 52 L66 62 L60 72 L54 62 Z"/></g>';
+        [[8, 30, 0], [74, 16, 0.7], [112, 28, 1.4], [30, 24, 2]].forEach(function (p) {
+          h += '<polygon class="tw" points="' + starPts(p[0], p[1], 5, 1.4, 4, 0) + '" style="animation-delay:' + p[2] + 's"/>';
+        });
+        return h + '</svg>';
+      case 'mugs':
+        h = '<svg class="dwcc-art dwcc-mugs" viewBox="0 0 120 108" width="124" height="112" aria-hidden="true">';
+        [[22, 'l', -1], [68, 'r', 1]].forEach(function (m) {
+          var x = m[0], hx = m[2] < 0 ? x : x + 30, dir = m[2];
+          h += '<g class="tank ' + m[1] + '" style="transform-origin:' + (x + 15) + 'px 98px">' +
+            '<path class="handle" d="M' + hx + ' 56 h' + (8 * dir) + ' q' + (4 * dir) + ' 0 ' + (4 * dir) + ' 4 v18 q0 4 ' + (-4 * dir) + ' 4 h' + (-8 * dir) + '"/>' +
+            '<rect class="beer" x="' + x + '" y="44" width="30" height="54" rx="4"/>' +
+            '<line class="shine" x1="' + (x + 7) + '" y1="54" x2="' + (x + 7) + '" y2="88"/>';
+          for (var k = 0; k < 3; k++) {
+            h += '<circle class="fizz" cx="' + (x + 12 + k * 5) + '" cy="92" r="1.4" style="animation-delay:' + (k * 0.45) + 's"/>';
+          }
+          h += '<rect class="foam" x="' + (x - 2) + '" y="40" width="34" height="8" rx="3"/>' +
+            '<circle class="foam" cx="' + (x + 5) + '" cy="40" r="6"/><circle class="foam" cx="' + (x + 15) + '" cy="37" r="7"/><circle class="foam" cx="' + (x + 25) + '" cy="40" r="6"/></g>';
+        });
+        [[56, 34], [62, 30], [66, 36]].forEach(function (p, k) {
+          h += '<circle class="splash" cx="' + p[0] + '" cy="' + p[1] + '" r="2.4" style="animation-delay:' + (k * 0.05) + 's"/>';
+        });
+        return h + '</svg>';
+      case 'dachshund':
+        return '<svg class="dwcc-art dwcc-dachs" viewBox="0 0 146 112" width="150" height="115" aria-hidden="true"><g class="trot">' +
+          '<path class="tail" d="M28 58 Q14 52 12 38"/>' +
+          '<rect class="far" x="36" y="70" width="9" height="24" rx="4"/><rect class="far" x="92" y="70" width="9" height="24" rx="4"/>' +
+          '<rect class="choc" x="28" y="70" width="9" height="26" rx="4"/><rect class="choc" x="84" y="70" width="9" height="26" rx="4"/>' +
+          '<ellipse class="choc" cx="64" cy="64" rx="44" ry="17"/><ellipse class="tan" cx="99" cy="68" rx="8" ry="9"/>' +
+          '<polygon class="scarf" points="96,54 114,60 100,72"/>' +
+          '<circle class="choc" cx="110" cy="46" r="16"/><ellipse class="choc" cx="126" cy="52" rx="14" ry="8"/>' +
+          '<ellipse class="tan" cx="129" cy="56" rx="10" ry="4.5"/><circle class="dark" cx="139" cy="50" r="3.6"/>' +
+          '<circle class="dark" cx="117" cy="42" r="2.6"/><circle class="glint" cx="118" cy="41" r="0.9"/><circle class="tan" cx="118" cy="37" r="1.6"/>' +
+          '<path class="line" d="M124 58 Q130 61 136 57"/>' +
+          '<g class="ear"><ellipse class="far" cx="104" cy="52" rx="7" ry="13" transform="rotate(14 104 52)"/></g>' +
+          partyHat(110, 10, 31) + '</g></svg>';
+      case 'coolcat':
+        return '<svg class="dwcc-art dwcc-coolcat" viewBox="0 0 120 128" width="130" height="139" aria-hidden="true">' +
+          '<path class="tail" d="M82 112 Q102 118 98 100 Q94 88 104 82"/>' +
+          '<ellipse class="fur" cx="60" cy="96" rx="25" ry="24"/><ellipse class="chest" cx="60" cy="101" rx="11" ry="14"/>' +
+          '<ellipse class="paw" cx="50" cy="118" rx="8" ry="5"/><ellipse class="paw" cx="69" cy="118" rx="8" ry="5"/>' +
+          '<g class="head"><polygon class="fur" points="38,50 40,26 57,38"/><polygon class="fur" points="82,50 80,26 63,38"/>' +
+          '<polygon class="pink" points="41,44 42,31 51,38"/><polygon class="pink" points="79,44 78,31 69,38"/>' +
+          '<circle class="fur" cx="60" cy="56" r="23"/>' +
+          '<path class="whisker" d="M46 66 L30 63 M46 69 L30 71 M74 66 L90 63 M74 69 L90 71"/>' +
+          '<line class="frame" x1="42" y1="53" x2="37" y2="50"/><line class="frame" x1="78" y1="53" x2="83" y2="50"/><line class="frame" x1="58" y1="54" x2="62" y2="54"/>' +
+          '<rect class="lens" x="42" y="49" width="16" height="11" rx="4"/><rect class="lens" x="62" y="49" width="16" height="11" rx="4"/>' +
+          '<line class="glare" x1="45" y1="57" x2="50" y2="51"/><line class="glare" x1="65" y1="57" x2="70" y2="51"/>' +
+          '<polygon class="pink" points="57,64 63,64 60,67"/><path class="smirk" d="M60 67 Q58 71 55 69 M60 67 Q64 70 68 66"/></g></svg>';
+      case 'spotlight':
+        h = '<svg class="dwcc-art dwcc-spotlight" viewBox="0 0 140 116" width="150" height="124" aria-hidden="true">' +
+          '<rect class="stage" x="0" y="100" width="140" height="8"/>' +
+          '<g class="beam"><polygon class="cone" points="64,4 76,4 104,102 36,102"/><ellipse class="pool" cx="70" cy="101" rx="34" ry="6"/></g>' +
+          '<g class="hero"><polygon class="glow" points="' + starPts(70, 66, 22, 10, 5, 0) + '"/><polygon class="star5" points="' + starPts(70, 66, 16, 7, 5, 0) + '"/></g>' +
+          '<path class="curtain" d="M0 0 H36 Q24 46 34 108 H0 Z"/><path class="curtain" d="M140 0 H104 Q116 46 106 108 H140 Z"/>' +
+          '<path class="fold" d="M12 6 Q8 56 12 104 M24 6 Q18 56 22 104"/><path class="fold" d="M128 6 Q132 56 128 104 M116 6 Q122 56 118 104"/>' +
+          '<path class="valance" d="M0 0 H140 V10';
+        for (i = 0; i < 7; i++) h += ' q-10 8 -20 0';
+        h += ' Z"/><circle class="lamp" cx="70" cy="4" r="5"/>';
+        return h + '</svg>';
+      case 'suit':
+        return '<svg class="dwcc-art dwcc-suit" viewBox="0 0 120 126" width="114" height="120" aria-hidden="true"><g class="sway">' +
+          '<path class="hook" d="M60 24 V14 Q60 6 66 6 Q72 6 72 12"/>' +
+          '<path class="jacket" d="M26 40 Q18 44 18 56 L20 120 H100 L102 56 Q102 44 94 40 L74 34 L60 70 L46 34 Z"/>' +
+          '<polygon class="shirt" points="46,34 60,70 74,34 60,32"/>' +
+          '<polygon class="lapel" points="46,34 60,70 52,76 34,44"/><polygon class="lapel" points="74,34 60,70 68,76 86,44"/>' +
+          '<path class="seam" d="M30 62 L32 116 M90 62 L88 116"/>' +
+          '<polygon class="tie" points="60,42 50,36 50,48"/><polygon class="tie" points="60,42 70,36 70,48"/><rect class="tie" x="57" y="39" width="6" height="6" rx="1.5"/>' +
+          '<line class="pocket" x1="76" y1="72" x2="92" y2="72"/><polygon class="square" points="78,72 81,63 85,67 89,62 91,72"/>' +
+          '<circle class="btn" cx="60" cy="88" r="2.6"/><circle class="btn" cx="60" cy="102" r="2.6"/>' +
+          '<path class="bar" d="M60 24 L22 42 H98 Z"/></g>' +
+          '<polygon class="tw" points="' + starPts(100, 30, 6, 1.6, 4, 0) + '"/><polygon class="tw" points="' + starPts(16, 92, 5, 1.4, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'bouquet':
+        h = '<svg class="dwcc-art dwcc-bouquet" viewBox="24 18 72 104" width="94" height="136" aria-hidden="true"><g class="sway">';
+        var fl = [[40, 48], [60, 34], [80, 48], [47, 66], [73, 66]];
+        fl.forEach(function (f) { h += '<line class="stem" x1="60" y1="104" x2="' + f[0] + '" y2="' + f[1] + '"/>'; });
+        h += '<ellipse class="leaf" cx="38" cy="78" rx="5" ry="11" transform="rotate(-40 38 78)"/><ellipse class="leaf" cx="82" cy="78" rx="5" ry="11" transform="rotate(40 82 78)"/>';
+        fl.forEach(function (f, k) {
+          h += '<g class="bloom f' + (k % 3) + '" style="animation-delay:' + (k * 0.18).toFixed(2) + 's">';
+          for (var q = 0; q < 6; q++) {
+            h += '<ellipse class="petal" cx="' + f[0] + '" cy="' + (f[1] - 7) + '" rx="4.6" ry="7" transform="rotate(' + (q * 60) + ' ' + f[0] + ' ' + f[1] + ')"/>';
+          }
+          h += '<circle class="eye" cx="' + f[0] + '" cy="' + f[1] + '" r="3.6"/></g>';
+        });
+        h += '<polygon class="wrap" points="38,80 82,80 66,120 54,120"/><polyline class="crease" points="46,82 58,118"/>' +
+          '<polygon class="bow" points="60,100 48,94 48,106"/><polygon class="bow" points="60,100 72,94 72,106"/><circle class="bow" cx="60" cy="100" r="3"/></g>';
+        return h + '</svg>';
+      case 'catbox':
+        return '<svg class="dwcc-art dwcc-catbox" viewBox="16 22 88 98" width="124" height="138" aria-hidden="true"><g class="peek">' +
+          '<polygon class="grey" points="43,50 42,26 58,40"/><g class="twitch"><polygon class="grey" points="77,50 78,26 62,40"/><polygon class="pink" points="75,44 76,32 67,40"/></g>' +
+          '<polygon class="pink" points="45,44 44,32 53,40"/>' +
+          '<circle class="grey" cx="60" cy="58" r="21"/>' +
+          '<path class="stripe" d="M54 40 L56 47 M60 38 L60 46 M66 40 L64 47 M40 56 L46 57 M80 56 L74 57"/>' +
+          '<g class="eye"><circle class="iris" cx="52" cy="57" r="4.8"/><ellipse class="pupil" cx="52" cy="57" rx="1.8" ry="3.6"/><circle class="glint" cx="53.6" cy="55.4" r="1.1"/></g>' +
+          '<g class="eye"><circle class="iris" cx="68" cy="57" r="4.8"/><ellipse class="pupil" cx="68" cy="57" rx="1.8" ry="3.6"/><circle class="glint" cx="69.6" cy="55.4" r="1.1"/></g>' +
+          '<polygon class="pink" points="57,64 63,64 60,67"/><path class="line" d="M60 67 Q57 71 54 69 M60 67 Q63 71 66 69"/>' +
+          '<path class="whisker" d="M47 66 L33 63 M47 69 L33 71 M73 66 L87 63 M73 69 L87 71"/></g>' +
+          '<rect class="box" x="24" y="80" width="72" height="38" rx="2"/><rect class="rib" x="55" y="80" width="10" height="38"/><rect class="rib" x="24" y="94" width="72" height="8"/>' +
+          '<rect class="rim" x="20" y="76" width="80" height="8" rx="2"/>' +
+          '<g class="peek"><ellipse class="grey" cx="47" cy="77" rx="7.5" ry="5"/><ellipse class="grey" cx="73" cy="77" rx="7.5" ry="5"/>' +
+          '<path class="line" d="M45 74 V78 M49 74 V78 M71 74 V78 M75 74 V78"/></g></svg>';
+      case 'poodle':
+        return '<svg class="dwcc-art dwcc-poodle" viewBox="30 12 86 116" width="104" height="140" aria-hidden="true">' +
+          '<g class="float"><path class="string" d="M80 96 Q96 70 100 46"/><ellipse class="balloon" cx="100" cy="30" rx="12" ry="15"/>' +
+          '<polygon class="balloon" points="100,44 97,49 103,49"/><ellipse class="gleam" cx="95" cy="24" rx="2.5" ry="4.5"/></g>' +
+          '<g class="tail"><circle class="fluff" cx="82" cy="104" r="6"/></g>' +
+          '<circle class="fluff" cx="60" cy="100" r="18"/><circle class="fluff" cx="48" cy="118" r="7"/><circle class="fluff" cx="72" cy="118" r="7"/>' +
+          '<ellipse class="fluff" cx="43" cy="68" rx="8" ry="14"/><ellipse class="fluff" cx="77" cy="68" rx="8" ry="14"/>' +
+          '<circle class="fluff" cx="60" cy="60" r="16"/><circle class="fluff" cx="51" cy="44" r="8"/><circle class="fluff" cx="69" cy="44" r="8"/><circle class="fluff" cx="60" cy="40" r="9"/>' +
+          '<ellipse class="muzzle" cx="60" cy="68" rx="8" ry="6"/>' +
+          '<circle class="dark" cx="54" cy="58" r="2.5"/><circle class="dark" cx="66" cy="58" r="2.5"/><circle class="dark" cx="60" cy="65" r="3"/>' +
+          '<path class="tongue" d="M58 70 Q58 75 60 75 Q62 75 62 70 Z"/>' +
+          '<g class="bow"><polygon class="ribbon" points="70,38 62,32 62,44"/><polygon class="ribbon" points="70,38 78,32 78,44"/><circle class="ribbon" cx="70" cy="38" r="3"/></g></svg>';
+      case 'tiara':
+        h = '<svg class="dwcc-art dwcc-tiara" viewBox="12 10 96 84" width="150" height="131" aria-hidden="true"><g class="float">' +
+          '<path class="band" d="M18 86 Q60 70 102 86"/>' +
+          '<path class="body" d="M20 84 Q60 68 100 84 L94 68 L84 74 L76 54 L67 68 L60 36 L53 68 L44 54 L36 74 L26 68 Z"/>' +
+          '<circle class="gem top" cx="60" cy="36" r="6"/><circle class="gem side" cx="44" cy="54" r="4"/><circle class="gem side" cx="76" cy="54" r="4"/>';
+        [[30, 79], [45, 75], [60, 73], [75, 75], [90, 79]].forEach(function (p) {
+          h += '<circle class="pearl" cx="' + p[0] + '" cy="' + p[1] + '" r="2.2"/>';
+        });
+        h += '</g>';
+        [[60, 18, 0], [24, 50, 0.8], [98, 50, 1.6], [104, 22, 2.2]].forEach(function (p) {
+          h += '<polygon class="tw" points="' + starPts(p[0], p[1], 5, 1.4, 4, 0) + '" style="animation-delay:' + p[2] + 's"/>';
+        });
+        return h + '</svg>';
+      case 'bottle':
+        h = '<svg class="dwcc-art dwcc-bottle" viewBox="0 0 120 124" width="134" height="138" aria-hidden="true"><g transform="rotate(-24 60 104)">';
+        for (i = 0; i < 10; i++) {
+          var ba = (-118 + i * 6) * Math.PI / 180, bd = 26 + (i * 7) % 20;
+          h += '<circle class="spray c' + (i % 2) + '" cx="60" cy="26" r="' + (1.6 + (i % 3) * 0.6) + '" style="--tx:' + (Math.cos(ba) * bd + 24).toFixed(1) + 'px;--ty:' + (Math.sin(ba) * bd).toFixed(1) + 'px;animation-delay:' + ((i % 5) * 0.06).toFixed(2) + 's"/>';
+        }
+        h += '<rect class="cork" x="55" y="16" width="10" height="11" rx="2"/>' +
+          '<path class="glass" d="M48 62 Q48 54 54 50 V30 H66 V50 Q72 54 72 62 V108 Q72 112 68 112 H52 Q48 112 48 108 Z"/>' +
+          '<rect class="foil" x="54" y="28" width="12" height="18" rx="1.5"/><rect class="label" x="51" y="76" width="18" height="20" rx="2"/>' +
+          '<line class="mark" x1="55" y1="83" x2="65" y2="83"/><line class="mark" x1="57" y1="88" x2="63" y2="88"/>' +
+          '<line class="sheen" x1="52" y1="64" x2="52" y2="104"/></g></svg>';
+        return h;
+      case 'teacup':
+        h = '<svg class="dwcc-art dwcc-teacup" viewBox="24 22 96 88" width="142" height="130" aria-hidden="true">';
+        [44, 56, 68].forEach(function (x, k) {
+          h += '<path class="steam" d="M' + x + ' 52 q-5 -6 0 -12 q5 -6 0 -12" style="animation-delay:' + (k * 0.8) + 's"/>';
+        });
+        h += '<ellipse class="saucer" cx="56" cy="100" rx="40" ry="7"/>' +
+          '<path class="handle" d="M82 68 Q97 68 95 79 Q93 88 80 87"/>' +
+          '<path class="cup" d="M30 62 H82 Q82 93 56 97 Q30 93 30 62 Z"/><ellipse class="tea" cx="56" cy="62" rx="26" ry="5"/>';
+        [[40, 74], [56, 80], [72, 74], [48, 86], [64, 86]].forEach(function (p) {
+          h += '<circle class="dot" cx="' + p[0] + '" cy="' + p[1] + '" r="2.4"/>';
+        });
+        h += '<g class="mac"><ellipse class="m1" cx="104" cy="100" rx="11" ry="5"/><rect class="fill" x="93" y="94" width="22" height="3" rx="1.5"/><ellipse class="m1" cx="104" cy="92" rx="11" ry="5"/></g>' +
+          '<g class="mac"><ellipse class="m2" cx="104" cy="84" rx="10" ry="4.5"/><rect class="fill" x="94" y="79" width="20" height="3" rx="1.5"/><ellipse class="m2" cx="104" cy="77" rx="10" ry="4.5"/></g>';
+        return h + '</svg>';
+      case 'butterflies':
+        h = '<svg class="dwcc-art dwcc-butterflies" viewBox="2 2 116 112" width="150" height="145" aria-hidden="true">';
+        [[58, 60, 1.7, 0], [22, 98, 0.95, 0.6], [98, 26, 1.0, 1.2]].forEach(function (b, k) {
+          h += '<g transform="translate(' + b[0] + ' ' + b[1] + ') scale(' + b[2] + ')"><g class="flutter" style="animation-delay:-' + b[3] + 's">' +
+            '<g class="wings" style="animation-delay:-' + (k * 0.13).toFixed(2) + 's">' +
+            '<ellipse class="up" cx="-11" cy="-7" rx="11" ry="8" transform="rotate(-25 -11 -7)"/><ellipse class="up" cx="11" cy="-7" rx="11" ry="8" transform="rotate(25 11 -7)"/>' +
+            '<ellipse class="low" cx="-8" cy="7" rx="7" ry="6" transform="rotate(25 -8 7)"/><ellipse class="low" cx="8" cy="7" rx="7" ry="6" transform="rotate(-25 8 7)"/>' +
+            '<circle class="spot" cx="-12" cy="-8" r="2.2"/><circle class="spot" cx="12" cy="-8" r="2.2"/></g>' +
+            '<ellipse class="body" cx="0" cy="0" rx="2" ry="11"/><path class="ant" d="M-1 -10 Q-4 -18 -8 -19 M1 -10 Q4 -18 8 -19"/></g></g>';
+        });
+        return h + '</svg>';
+      case 'hearts':
+        var hb = [[36, 40, 15, 0], [62, 28, 17, 1], [88, 42, 15, 3]];
+        h = '<svg class="dwcc-art dwcc-hearts" viewBox="14 8 96 118" width="112" height="138" aria-hidden="true">';
+        hb.forEach(function (b, k) {
+          var x = b[0], y = b[1], z = b[2];
+          h += '<g class="bob" style="animation-delay:-' + (k * 0.8) + 's">' +
+            '<path class="string" d="M' + x + ' ' + (y + z * 0.9) + ' Q' + (x + (k - 1) * -6) + ' ' + (y + 50) + ' 62 124"/>' +
+            '<path class="hb b' + b[3] + '" d="M' + x + ' ' + (y + z * 0.9) + ' C' + (x - z * 1.4) + ' ' + (y + z * 0.1) + ' ' + (x - z * 0.9) + ' ' + (y - z * 1.1) + ' ' + x + ' ' + (y - z * 0.4) +
+            ' C' + (x + z * 0.9) + ' ' + (y - z * 1.1) + ' ' + (x + z * 1.4) + ' ' + (y + z * 0.1) + ' ' + x + ' ' + (y + z * 0.9) + ' Z"/>' +
+            '<ellipse class="gleam" cx="' + (x - z * 0.55) + '" cy="' + (y - z * 0.35) + '" rx="2.4" ry="4" transform="rotate(-30 ' + (x - z * 0.55) + ' ' + (y - z * 0.35) + ')"/></g>';
+        });
+        return h + '</svg>';
+      case 'disco':
+        h = '<svg class="dwcc-art dwcc-disco" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">' +
+          '<line class="cord" x1="60" y1="0" x2="60" y2="24"/><g class="flecks">';
+        for (i = 0; i < 12; i++) {
+          var fa = i * 30 * Math.PI / 180, fd = 44 + (i % 3) * 7;
+          h += '<rect class="fleck" x="' + (60 + Math.cos(fa) * fd - 2).toFixed(1) + '" y="' + (58 + Math.sin(fa) * fd - 2).toFixed(1) + '" width="4" height="4" style="animation-delay:' + ((i * 0.23) % 1.6).toFixed(2) + 's"/>';
+        }
+        h += '</g><circle class="ball" cx="60" cy="58" r="32"/>' +
+          '<ellipse class="grid" cx="60" cy="58" rx="32" ry="10"/><ellipse class="grid" cx="60" cy="58" rx="32" ry="22"/><line class="grid" x1="28" y1="58" x2="92" y2="58"/>' +
+          '<g class="spin"><ellipse class="grid" cx="60" cy="58" rx="10" ry="32"/><ellipse class="grid" cx="60" cy="58" rx="22" ry="32"/><line class="grid" x1="60" y1="26" x2="60" y2="90"/></g>';
+        [[48, 44, 0], [70, 50, 0.6], [56, 70, 1.2], [76, 68, 1.8], [44, 62, 2.4]].forEach(function (p) {
+          h += '<rect class="glint" x="' + (p[0] - 3) + '" y="' + (p[1] - 3) + '" width="6" height="6" style="animation-delay:' + p[2] + 's"/>';
+        });
+        return h + '</svg>';
+      case 'shopfront':
+        h = '<svg class="dwcc-art dwcc-shop" viewBox="4 4 112 102" width="150" height="137" aria-hidden="true">' +
+          '<rect class="wall" x="14" y="36" width="92" height="66"/><rect class="board" x="30" y="8" width="60" height="16" rx="2"/>' +
+          '<text class="word" x="60" y="19.5">SHOP</text><line class="post" x1="34" y1="24" x2="34" y2="28"/><line class="post" x1="86" y1="24" x2="86" y2="28"/>';
+        for (i = 0; i < 8; i++) {
+          var sx = 8 + i * 13, sc = i % 2 ? 'aw1' : 'aw0';
+          h += '<rect class="' + sc + '" x="' + sx + '" y="28" width="13" height="12"/><circle class="' + sc + '" cx="' + (sx + 6.5) + '" cy="40" r="6.5"/>';
+        }
+        h += '<rect class="win" x="22" y="54" width="38" height="30"/><rect class="item a" x="27" y="70" width="8" height="14" rx="1"/>' +
+          '<circle class="item b" cx="42" cy="77" r="6"/><rect class="item a" x="50" y="64" width="6" height="20" rx="1"/>' +
+          '<rect class="door" x="70" y="54" width="26" height="48"/><rect class="pane" x="74" y="58" width="18" height="12"/><circle class="knob" cx="91" cy="80" r="1.8"/>' +
+          '<g class="sign"><line class="cord" x1="79" y1="58" x2="77" y2="64"/><line class="cord" x1="87" y1="58" x2="89" y2="64"/>' +
+          '<rect class="tag" x="73" y="64" width="20" height="9" rx="1.5"/><text class="open" x="83" y="70.6">OPEN</text></g>' +
+          '<rect class="step" x="10" y="102" width="100" height="4" rx="1"/>' +
+          '<polygon class="tw" points="' + starPts(110, 16, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(12, 16, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/>';
+        return h + '</svg>';
+      case 'laptopcat':
+        return '<svg class="dwcc-art dwcc-lapcat" viewBox="8 6 122 92" width="160" height="121" aria-hidden="true">' +
+          '<rect class="lid" x="30" y="14" width="70" height="48" rx="3"/><rect class="screen" x="34" y="18" width="62" height="40"/>' +
+          '<rect class="type" x="39" y="24" width="44" height="3" rx="1.5"/><rect class="type t2" x="39" y="31" width="50" height="3" rx="1.5"/>' +
+          '<rect class="type t3" x="39" y="38" width="36" height="3" rx="1.5"/><rect class="type t4" x="39" y="45" width="48" height="3" rx="1.5"/>' +
+          '<polygon class="base" points="20,62 110,62 118,72 12,72"/>' +
+          '<path class="tail" d="M36 62 Q18 64 18 80 Q18 90 25 92"/>' +
+          '<ellipse class="cream" cx="62" cy="58" rx="30" ry="11"/><ellipse class="orange" cx="50" cy="54" rx="11" ry="6"/><ellipse class="black" cx="72" cy="56" rx="8" ry="5"/>' +
+          '<ellipse class="cream" cx="86" cy="66" rx="7" ry="3.6"/><ellipse class="cream" cx="78" cy="67" rx="7" ry="3.6"/>' +
+          '<polygon class="orange" points="86,46 86,32 96,42"/><polygon class="black" points="104,44 108,31 97,41"/>' +
+          '<circle class="cream" cx="96" cy="53" r="13"/><ellipse class="orange" cx="90" cy="47" rx="6" ry="4"/>' +
+          '<path class="sleep" d="M88 54 q3 2.4 6 0 M98 54 q3 2.4 6 0"/><polygon class="pink" points="94,58 98,58 96,60.5"/>' +
+          '<path class="whisker" d="M88 60 L78 58 M104 60 L114 58"/>' +
+          '<text class="zz z1" x="108" y="38">z</text><text class="zz z2" x="114" y="30">z</text><text class="zz z3" x="120" y="22">z</text></svg>';
+      case 'corgi':
+        return '<svg class="dwcc-art dwcc-corgi" viewBox="16 14 116 84" width="160" height="116" aria-hidden="true"><g class="trot">' +
+          '<rect class="far" x="40" y="72" width="8" height="18" rx="4"/><rect class="far" x="80" y="72" width="8" height="18" rx="4"/>' +
+          '<rect class="white" x="32" y="72" width="8" height="20" rx="4"/><rect class="white" x="72" y="72" width="8" height="20" rx="4"/>' +
+          '<g class="fluff"><circle class="cream" cx="28" cy="64" r="9"/></g>' +
+          '<ellipse class="coat" cx="58" cy="64" rx="32" ry="15"/><ellipse class="white" cx="66" cy="72" rx="20" ry="5.5"/>' +
+          '<polygon class="coat" points="84,42 82,20 95,36"/><polygon class="coat" points="94,38 99,18 105,38"/>' +
+          '<polygon class="pink" points="86,38 85,25 92,35"/><polygon class="pink" points="97,36 100,24 103,36"/>' +
+          '<circle class="coat" cx="94" cy="49" r="14"/><ellipse class="white" cx="99" cy="56" rx="8" ry="9"/><ellipse class="white" cx="106" cy="57" rx="9" ry="6"/>' +
+          '<circle class="dark" cx="114" cy="55" r="3"/><circle class="dark" cx="98" cy="45" r="2.4"/><circle class="glint" cx="98.8" cy="44.2" r="0.8"/>' +
+          '<g class="parcel"><rect class="box" x="104" y="57" width="24" height="17" rx="1.5"/><rect class="strap" x="114" y="57" width="4" height="17"/>' +
+          '<rect class="label" x="106" y="66" width="7" height="5" rx="0.8"/></g></g></svg>';
+      case 'rocket':
+        h = '<svg class="dwcc-art dwcc-rocket" viewBox="10 4 100 120" width="104" height="125" aria-hidden="true">';
+        [[26, 0], [94, 0.5], [38, 1.0], [84, 1.5], [60, 0.25]].forEach(function (p) {
+          h += '<line class="streak" x1="' + p[0] + '" y1="10" x2="' + p[0] + '" y2="26" style="animation-delay:' + p[1] + 's"/>';
+        });
+        h += '<g class="fly"><g class="burn"><path class="flame" d="M50 78 Q60 112 70 78 Z"/><path class="core" d="M54 78 Q60 98 66 78 Z"/></g>' +
+          '<polygon class="fin" points="44,56 30,82 44,76"/><polygon class="fin" points="76,56 90,82 76,76"/>' +
+          '<path class="hull" d="M60 10 Q78 30 76 74 H44 Q42 30 60 10 Z"/><rect class="nozzle" x="49" y="72" width="22" height="7" rx="2"/>' +
+          '<circle class="port" cx="60" cy="42" r="8"/><line class="fin" x1="60" y1="56" x2="60" y2="70"/></g>';
+        [[48, 112, 0], [64, 116, 0.4], [56, 120, 0.8]].forEach(function (p) {
+          h += '<circle class="puff" cx="' + p[0] + '" cy="' + p[1] + '" r="5" style="animation-delay:' + p[2] + 's"/>';
+        });
+        return h + '</svg>';
+      case 'chart':
+        h = '<svg class="dwcc-art dwcc-chart" viewBox="8 14 108 92" width="140" height="119" aria-hidden="true">' +
+          '<line class="axis" x1="16" y1="98" x2="110" y2="98"/><line class="axis" x1="16" y1="22" x2="16" y2="98"/>';
+        [[24, 22], [44, 36], [64, 50], [84, 68]].forEach(function (b, k) {
+          h += '<rect class="bar b' + k + '" x="' + b[0] + '" y="' + (98 - b[1]) + '" width="14" height="' + b[1] + '" rx="2" style="animation-delay:' + (k * 0.25) + 's"/>';
+        });
+        h += '<polyline class="trend" points="22,84 46,66 62,72 100,30"/><polygon class="tip" points="104,24 92,28 100,36"/>';
+        return h + '</svg>';
+      case 'plant':
+        h = '<svg class="dwcc-art dwcc-plant" viewBox="24 16 72 102" width="96" height="136" aria-hidden="true">' +
+          '<path class="stem" d="M60 84 Q57 62 60 36"/>';
+        [[50, 66, -40, 13, 0.4], [70, 56, 40, 13, 0.7], [52, 46, -36, 10, 1.0], [68, 40, 34, 9, 1.2]].forEach(function (l) {
+          h += '<g class="grow" style="animation-delay:' + l[4] + 's"><ellipse class="leaf" cx="' + l[0] + '" cy="' + l[1] + '" rx="5.5" ry="' + l[3] + '" transform="rotate(' + l[2] + ' ' + l[0] + ' ' + l[1] + ')"/></g>';
+        });
+        h += '<circle class="bud" cx="60" cy="34" r="4.5"/>' +
+          '<path class="pot" d="M40 88 H80 L76 116 H44 Z"/><rect class="rim" x="36" y="82" width="48" height="9" rx="2"/>' +
+          '<polygon class="tw" points="' + starPts(84, 26, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(34, 34, 4, 1.2, 4, 0) + '" style="animation-delay:1.1s"/>';
+        return h + '</svg>';
+      case 'bulb':
+        h = '<svg class="dwcc-art dwcc-bulb" viewBox="10 4 100 112" width="108" height="121" aria-hidden="true"><circle class="glow" cx="60" cy="46" r="34"/>';
+        for (i = 0; i < 7; i++) {
+          h += '<line class="ray" x1="60" y1="2" x2="60" y2="10" transform="rotate(' + (-90 + i * 30) + ' 60 46)" style="animation-delay:' + (i * 0.15).toFixed(2) + 's"/>';
+        }
+        h += '<path class="glass" d="M60 14 C80 14 92 30 90 48 C88 62 76 68 74 82 H46 C44 68 32 62 30 48 C28 30 40 14 60 14 Z"/>' +
+          '<path class="wire" d="M52 82 V64 Q56 56 60 64 Q64 56 68 64 V82"/>' +
+          '<rect class="cap" x="45" y="82" width="30" height="7" rx="2"/><rect class="cap" x="47" y="90" width="26" height="7" rx="2"/>' +
+          '<rect class="cap" x="51" y="98" width="18" height="7" rx="2"/><rect class="cap" x="56" y="106" width="8" height="4" rx="1.5"/>';
+        return h + '</svg>';
+      case 'bag':
+        h = '<svg class="dwcc-art dwcc-bag" viewBox="14 12 92 104" width="112" height="127" aria-hidden="true"><g class="hop">' +
+          '<path class="handle" d="M44 46 V34 Q44 20 60 20 Q76 20 76 34 V46"/>' +
+          '<path class="body" d="M28 44 H92 L98 112 H22 Z"/><rect class="fold" x="28" y="44" width="64" height="8"/>' +
+          '<path class="heart" d="' + heartPath(60, 78, 14) + '"/><text class="word" x="60" y="104">SHOP SMALL</text></g>' +
+          '<polygon class="tw" points="' + starPts(100, 28, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(20, 36, 4, 1.2, 4, 0) + '" style="animation-delay:1s"/>';
+        return h + '</svg>';
+      case 'envelope':
+        h = '<svg class="dwcc-art dwcc-env" viewBox="14 10 92 90" width="134" height="131" aria-hidden="true"><g class="float">' +
+          '<rect class="back" x="20" y="40" width="80" height="54" rx="3"/>' +
+          '<g class="letter"><rect class="paper" x="28" y="24" width="64" height="44" rx="2"/>' +
+          '<line class="ln" x1="36" y1="34" x2="76" y2="34"/><line class="ln" x1="36" y1="41" x2="84" y2="41"/><line class="ln" x1="36" y1="48" x2="70" y2="48"/></g>' +
+          '<path class="front" d="M20 42 L60 70 L100 42 V92 Q100 94 98 94 H22 Q20 94 20 92 Z"/>' +
+          '<path class="fold" d="M22 92 L50 66 M98 92 L70 66"/><path class="seal" d="' + heartPath(60, 70, 7) + '"/></g>';
+        [[30, 20, 0], [94, 26, 1.2]].forEach(function (q) {
+          h += '<path class="rise" d="' + heartPath(q[0], q[1], 4) + '" style="animation-delay:' + q[2] + 's"/>';
+        });
+        return h + '</svg>';
+      case 'curlcat':
+        return '<svg class="dwcc-art dwcc-curlcat" viewBox="22 28 92 70" width="160" height="122" aria-hidden="true">' +
+          '<g class="breathe"><ellipse class="fur" cx="60" cy="74" rx="34" ry="21"/>' +
+          '<path class="tailline" d="M30 82 Q36 96 62 94 Q82 92 88 84"/><path class="tailfill" d="M30 82 Q36 96 62 94 Q82 92 88 84"/>' +
+          '<polygon class="fur" points="74,58 73,44 83,53"/><polygon class="fur" points="91,53 99,43 97,58"/>' +
+          '<polygon class="pink" points="76,54 75.5,47 81,52"/><polygon class="pink" points="93,52 97.5,46.5 96,55"/>' +
+          '<circle class="fur" cx="86" cy="66" r="15"/>' +
+          '<path class="lid" d="M78 66 q3 2.4 6 0 M89 66 q3 2.4 6 0"/><polygon class="pink" points="85,70 89,70 87,72.5"/>' +
+          '<path class="lid" d="M87 72.5 Q85 75 83 74 M87 72.5 Q89 75 91 74"/><circle class="blush" cx="80" cy="71" r="2.2"/><circle class="blush" cx="94" cy="71" r="2.2"/></g>' +
+          '<path class="rise" d="' + heartPath(104, 44, 4.5) + '"/><path class="rise" d="' + heartPath(110, 34, 3.2) + '" style="animation-delay:1.3s"/></svg>';
+      case 'liedog':
+        return '<svg class="dwcc-art dwcc-liedog" viewBox="24 32 90 72" width="160" height="128" aria-hidden="true">' +
+          '<path class="tail" d="M94 88 Q108 82 110 70"/>' +
+          '<ellipse class="gold" cx="60" cy="88" rx="38" ry="13"/>' +
+          '<g class="ear l"><ellipse class="deep" cx="41" cy="70" rx="8" ry="15" transform="rotate(16 41 70)"/></g>' +
+          '<g class="ear r"><ellipse class="deep" cx="79" cy="70" rx="8" ry="15" transform="rotate(-16 79 70)"/></g>' +
+          '<ellipse class="gold" cx="60" cy="70" rx="20" ry="18"/><ellipse class="snout" cx="60" cy="80" rx="10" ry="7"/>' +
+          '<ellipse class="dark" cx="60" cy="76" rx="4.5" ry="3"/>' +
+          '<circle class="dark" cx="52" cy="65" r="3"/><circle class="dark" cx="68" cy="65" r="3"/><circle class="glint" cx="53" cy="63.8" r="1"/><circle class="glint" cx="69" cy="63.8" r="1"/>' +
+          '<g class="brows"><path class="brow" d="M48 59 Q51 57 54 58 M66 58 Q69 57 72 59"/></g>' +
+          '<ellipse class="paw" cx="46" cy="96" rx="12" ry="6"/><ellipse class="paw" cx="74" cy="96" rx="12" ry="6"/>' +
+          '<path class="rise" d="' + heartPath(90, 40, 5) + '"/></svg>';
+      case 'umbrella':
+        h = '<svg class="dwcc-art dwcc-umbrella" viewBox="12 6 96 104" width="118" height="128" aria-hidden="true">';
+        for (i = 0; i < 12; i++) {
+          var rx = 14 + i * 8, inside = rx > 24 && rx < 96;
+          h += '<line class="drop ' + (inside ? 'short' : 'long') + '" x1="' + rx + '" y1="6" x2="' + (rx - 2) + '" y2="14" style="animation-delay:' + ((i * 0.37) % 1.2).toFixed(2) + 's"/>';
+        }
+        h += '<g class="sway"><line class="shaft" x1="60" y1="16" x2="60" y2="96"/><path class="hook" d="M60 96 Q60 104 54 104 Q48 104 48 98"/>' +
+          '<path class="canopy" d="M22 56 Q60 10 98 56 Q91 50 85 56 Q79 50 72.5 56 Q66 50 60 56 Q54 50 47.5 56 Q41 50 35 56 Q29 50 22 56 Z"/>' +
+          '<path class="rib" d="M60 24 Q46 36 47.5 56 M60 24 Q74 36 72.5 56 M60 24 V56"/></g>' +
+          '<path class="heart" d="' + heartPath(60, 80, 11) + '"/>';
+        return h + '</svg>';
+      case 'cloudsun':
+        h = '<svg class="dwcc-art dwcc-cloudsun" viewBox="10 10 104 84" width="150" height="121" aria-hidden="true"><g class="rays">';
+        for (i = 0; i < 12; i++) {
+          h += '<line class="ray" x1="76" y1="14" x2="76" y2="20" transform="rotate(' + (i * 30) + ' 76 44)"/>';
+        }
+        h += '</g><circle class="sun" cx="76" cy="44" r="19"/><g class="drift">' +
+          '<circle class="edge" cx="44" cy="64" r="14"/><circle class="edge" cx="61" cy="57" r="18"/><circle class="edge" cx="80" cy="64" r="14"/><rect class="edge" x="30" y="64" width="64" height="14" rx="7"/>' +
+          '<circle class="puff" cx="44" cy="64" r="14"/><circle class="puff" cx="61" cy="57" r="18"/><circle class="puff" cx="80" cy="64" r="14"/><rect class="puff" x="30" y="64" width="64" height="14" rx="7"/></g>';
+        return h + '</svg>';
+      case 'moon':
+        h = '<svg class="dwcc-art dwcc-moon" viewBox="12 10 96 92" width="130" height="125" aria-hidden="true"><circle class="glow" cx="56" cy="58" r="40"/>' +
+          '<g class="rock"><path class="crescent" d="M66 22 A36 36 0 1 0 94 76 A30 30 0 1 1 66 22 Z"/>' +
+          '<path class="lid" d="M40 56 q4 3.4 8 0"/><circle class="blush" cx="38" cy="64" r="3"/></g>';
+        [[84, 24, 6, 0], [100, 46, 4, 0.7], [76, 92, 4, 1.4], [26, 22, 4, 2.1], [102, 90, 5, 1.0]].forEach(function (p) {
+          h += '<polygon class="tw" points="' + starPts(p[0], p[1], p[2], p[2] / 3.5, 4, 0) + '" style="animation-delay:' + p[3] + 's"/>';
+        });
+        return h + '</svg>';
+      case 'tulip':
+        return '<svg class="dwcc-art dwcc-tulip" viewBox="26 10 68 106" width="90" height="140" aria-hidden="true">' +
+          '<ellipse class="fall" cx="76" cy="40" rx="3" ry="5"/>' +
+          '<g class="sway"><path class="stem" d="M60 86 Q57 62 60 44"/>' +
+          '<ellipse class="leaf" cx="52" cy="70" rx="4" ry="12" transform="rotate(-30 52 70)"/><ellipse class="leaf" cx="67" cy="64" rx="4" ry="11" transform="rotate(30 67 64)"/>' +
+          '<path class="bloom" d="M47 26 Q47 46 60 48 Q73 46 73 26 L66.5 33 L60 22 L53.5 33 Z"/><path class="sheen" d="M52 32 Q52 42 58 44"/></g>' +
+          '<path class="vase" d="M48 84 Q44 98 48 112 H72 Q76 98 72 84 Z"/><rect class="band" x="46.5" y="90" width="27" height="4" rx="1"/></svg>';
+      case 'paperplane':
+        return '<svg class="dwcc-art dwcc-plane" viewBox="6 12 116 86" width="156" height="116" aria-hidden="true">' +
+          '<path class="trail" d="M10 88 Q38 96 48 74 Q58 52 40 52 Q24 54 38 68 Q58 82 90 44"/>' +
+          '<path class="tiny" d="' + heartPath(22, 66, 4) + '"/><path class="tiny" d="' + heartPath(66, 82, 3.4) + '" style="animation-delay:1.2s"/>' +
+          '<g class="fly"><path class="wing" d="M86 46 L116 22 L102 56 L96 46 Z"/><path class="wingfold" d="M96 46 L116 22 L90 50 Z"/><path class="crease" d="M96 46 L116 22"/></g></svg>';
+      case 'medal':
+        return '<svg class="dwcc-art dwcc-medal" viewBox="26 4 68 112" width="84" height="138" aria-hidden="true"><g class="swing">' +
+          '<polygon class="strap a" points="42,6 56,6 66,62 54,64"/><polygon class="strap b" points="78,6 64,6 54,62 66,64"/>' +
+          '<circle class="disc" cx="60" cy="86" r="24"/><circle class="inner" cx="60" cy="86" r="17"/>' +
+          '<polygon class="emblem" points="' + starPts(60, 86, 11, 4.6, 5, 0) + '"/><path class="shine" d="M45 76 A18 18 0 0 1 56 68"/></g>' +
+          '<polygon class="tw" points="' + starPts(86, 70, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(32, 100, 4, 1.2, 4, 0) + '" style="animation-delay:1.1s"/></svg>';
+      case 'siamese':
+        return '<svg class="dwcc-art dwcc-siamese" viewBox="16 18 92 106" width="122" height="140" aria-hidden="true">' +
+          '<path class="tail" d="M80 114 Q102 112 98 92"/>' +
+          '<ellipse class="cream" cx="58" cy="98" rx="24" ry="22"/><ellipse class="point" cx="47" cy="118" rx="7.5" ry="5"/><ellipse class="point" cx="66" cy="119" rx="7.5" ry="5"/>' +
+          '<polygon class="point" points="37,50 36,26 54,40"/><polygon class="point" points="79,50 80,26 62,40"/>' +
+          '<circle class="cream" cx="58" cy="58" r="22"/><ellipse class="mask" cx="58" cy="65" rx="13" ry="11"/>' +
+          '<ellipse class="iris" cx="50" cy="57" rx="4.6" ry="3.4"/><ellipse class="iris" cx="66" cy="57" rx="4.6" ry="3.4"/>' +
+          '<ellipse class="pupil" cx="50" cy="57" rx="1.4" ry="3"/><ellipse class="pupil" cx="66" cy="57" rx="1.4" ry="3"/>' +
+          '<polygon class="nose" points="55.5,64 60.5,64 58,66.5"/><path class="smile" d="M58 66.5 Q55 70.5 52 68.5 M58 66.5 Q61 70.5 64 68.5"/>' +
+          '<path class="whisker" d="M45 66 L30 63 M45 69 L30 71 M71 66 L86 63 M71 69 L86 71"/>' +
+          '<g class="wave"><path class="arm" d="M72 100 Q84 88 85 72"/><ellipse class="point" cx="85" cy="68" rx="6.5" ry="7"/></g>' +
+          '<polygon class="tw" points="' + starPts(98, 52, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(102, 74, 3.5, 1, 4, 0) + '" style="animation-delay:0.6s"/></svg>';
+      case 'dalmatian':
+        return '<svg class="dwcc-art dwcc-dalm" viewBox="18 22 88 104" width="118" height="140" aria-hidden="true">' +
+          '<path class="tail" d="M80 106 Q100 100 100 82"/>' +
+          '<ellipse class="white" cx="60" cy="100" rx="24" ry="21"/>' +
+          '<circle class="spot" cx="46" cy="98" r="3.5"/><circle class="spot" cx="74" cy="106" r="3"/><circle class="spot" cx="70" cy="92" r="2.4"/><circle class="spot" cx="50" cy="112" r="2.2"/>' +
+          '<ellipse class="white" cx="49" cy="120" rx="8" ry="5"/><ellipse class="white" cx="71" cy="120" rx="8" ry="5"/>' +
+          '<g class="ear l"><ellipse class="black" cx="40" cy="56" rx="8" ry="15" transform="rotate(16 40 56)"/></g>' +
+          '<g class="ear r"><ellipse class="black" cx="80" cy="56" rx="8" ry="15" transform="rotate(-16 80 56)"/></g>' +
+          '<circle class="white" cx="60" cy="56" r="21"/><circle class="spot" cx="52" cy="43" r="2.8"/><circle class="spot" cx="71" cy="48" r="2.4"/><circle class="spot" cx="46" cy="61" r="2"/>' +
+          '<circle class="dark" cx="52" cy="54" r="2.8"/><circle class="dark" cx="68" cy="54" r="2.8"/><circle class="glint" cx="53" cy="53" r="0.9"/><circle class="glint" cx="69" cy="53" r="0.9"/>' +
+          '<ellipse class="muzzle" cx="60" cy="66" rx="10" ry="7.5"/><ellipse class="dark" cx="60" cy="62" rx="4.2" ry="3"/>' +
+          '<path class="tongue" d="M57.5 69 Q57.5 76 60 76 Q62.5 76 62.5 69 Z"/><path class="line" d="M60 65 V68.5 M60 68.5 Q56.5 71.5 54 69.5 M60 68.5 Q63.5 71.5 66 69.5"/>' +
+          '<g class="rosette"><polygon class="tails" points="55,88 59,88 55,104 51,100"/><polygon class="tails" points="61,88 65,88 69,100 65,104"/>' +
+          rosettePetals(60, 84) + '<circle class="centre" cx="60" cy="84" r="5"/></g></svg>';
+      case 'gradcap':
+        return '<svg class="dwcc-art dwcc-grad" viewBox="14 8 92 96" width="128" height="134" aria-hidden="true"><g class="toss">' +
+          '<path class="cap" d="M38 44 V58 Q60 68 82 58 V44 L60 52 Z"/><polygon class="board" points="60,20 100,36 60,52 20,36"/>' +
+          '<circle class="button" cx="60" cy="36" r="3"/><g class="tassel"><path class="cord" d="M60 36 L88 44 V62"/>' +
+          '<polygon class="end" points="85,62 91,62 93,74 83,74"/></g></g>' +
+          '<g class="scroll"><rect class="paper" x="32" y="84" width="56" height="12" rx="6"/><rect class="tie" x="56" y="83" width="8" height="14" rx="1"/>' +
+          '<circle class="roll" cx="88" cy="90" r="6"/></g>' +
+          '<polygon class="tw" points="' + starPts(22, 18, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(100, 84, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'ribboncut':
+        return '<svg class="dwcc-art dwcc-ribbon" viewBox="6 22 112 66" width="164" height="97" aria-hidden="true">' +
+          '<rect class="band" x="6" y="58" width="112" height="9"/>' +
+          '<polygon class="tailr" points="70,64 64,86 70,82 74,88"/><polygon class="tailr" points="74,64 82,86 76,82 72,88"/>' +
+          '<ellipse class="loop" cx="61" cy="56" rx="12" ry="7" transform="rotate(-22 61 56)"/><ellipse class="loop" cx="83" cy="56" rx="12" ry="7" transform="rotate(22 83 56)"/>' +
+          '<ellipse class="fold" cx="63" cy="57" rx="6" ry="3" transform="rotate(-22 63 57)"/><ellipse class="fold" cx="81" cy="57" rx="6" ry="3" transform="rotate(22 81 57)"/>' +
+          '<circle class="knot" cx="72" cy="62" r="5"/>' +
+          '<polygon class="snip" points="' + starPts(36, 62, 8, 2, 4, 0) + '"/>' +
+          '<g class="sa"><circle class="ring" cx="30" cy="30" r="6"/><line class="arm" x1="33" y1="35" x2="36" y2="44"/><polygon class="blade" points="36,42 40,44 40,72 37,66"/></g>' +
+          '<g class="sb"><circle class="ring" cx="44" cy="30" r="6"/><line class="arm" x1="41" y1="35" x2="38" y2="44"/><polygon class="blade" points="36,44 40,42 35,66 32,72"/></g>' +
+          '<circle class="pivot" cx="38" cy="44" r="1.8"/></svg>';
+      case 'bullseye':
+        h = '<svg class="dwcc-art dwcc-bull" viewBox="16 12 100 90" width="150" height="135" aria-hidden="true">' +
+          '<circle class="r0" cx="56" cy="62" r="34"/><circle class="r1" cx="56" cy="62" r="26"/><circle class="r0" cx="56" cy="62" r="18"/>' +
+          '<circle class="r2" cx="56" cy="62" r="10"/><circle class="r1" cx="56" cy="62" r="3.5"/><circle class="hit" cx="56" cy="62" r="10"/>' +
+          '<g class="arrow"><line class="shaft" x1="56" y1="62" x2="100" y2="26"/>' +
+          '<polygon class="fletch" points="96,29 104,16 106,24"/><polygon class="fletch" points="96,29 108,28 102,34"/></g>';
+        return h + '</svg>';
+      case 'stars5':
+        h = '<svg class="dwcc-art dwcc-stars5" viewBox="6 2 108 82" width="156" height="118" aria-hidden="true">' +
+          '<g class="big"><polygon class="gold" points="' + starPts(60, 30, 24, 10, 5, 0) + '"/><polygon class="gleam" points="' + starPts(60, 30, 13, 5.4, 5, 0) + '"/></g>';
+        for (i = 0; i < 5; i++) {
+          var sx5 = 20 + i * 20;
+          h += '<polygon class="empty" points="' + starPts(sx5, 72, 8.5, 3.6, 5, 0) + '"/>' +
+            '<polygon class="fillstar" points="' + starPts(sx5, 72, 8.5, 3.6, 5, 0) + '" style="animation-delay:' + (0.4 + i * 0.25).toFixed(2) + 's"/>';
+        }
+        h += '<polygon class="tw" points="' + starPts(94, 16, 4, 1.2, 4, 0) + '"/><polygon class="tw" points="' + starPts(26, 22, 4, 1.2, 4, 0) + '" style="animation-delay:1s"/>';
+        return h + '</svg>';
+      case 'bunting':
+        h = '<svg class="dwcc-art dwcc-bunting" viewBox="6 12 108 78" width="160" height="116" aria-hidden="true">';
+        [['M8 20 Q60 48 112 20', [8, 20], [60, 48], [112, 20], 'WELL'], ['M14 54 Q60 82 106 54', [14, 54], [60, 82], [106, 54], 'DONE']].forEach(function (row, r) {
+          h += '<path class="line" d="' + row[0] + '"/>';
+          row[4].split('').forEach(function (ch, k) {
+            var t = 0.2 + k * 0.2, u = 1 - t;
+            var px = u * u * row[1][0] + 2 * u * t * row[2][0] + t * t * row[3][0];
+            var py = u * u * row[1][1] + 2 * u * t * row[2][1] + t * t * row[3][1];
+            var c = (k + r) % 3;
+            h += '<g class="flag" style="transform-origin:' + px.toFixed(1) + 'px ' + py.toFixed(1) + 'px;animation-delay:-' + ((k + r * 2) * 0.35).toFixed(2) + 's">' +
+              '<polygon class="pn p' + c + '" points="' + (px - 8).toFixed(1) + ',' + py.toFixed(1) + ' ' + (px + 8).toFixed(1) + ',' + py.toFixed(1) + ' ' + px.toFixed(1) + ',' + (py + 19).toFixed(1) + '"/>' +
+              '<text class="lt l' + c + '" x="' + px.toFixed(1) + '" y="' + (py + 9).toFixed(1) + '">' + ch + '</text></g>';
+          });
+        });
+        return h + '</svg>';
+      case 'vinyl':
+        h = '<svg class="dwcc-art dwcc-vinyl" viewBox="0 0 124 120" width="120" height="116" aria-hidden="true"><g class="disc">' +
+          '<circle class="rec" cx="58" cy="62" r="46"/><circle class="groove" cx="58" cy="62" r="40"/><circle class="groove" cx="58" cy="62" r="33"/>' +
+          '<circle class="groove" cx="58" cy="62" r="26"/><circle class="label" cx="58" cy="62" r="14"/><circle class="hole" cx="58" cy="62" r="2.5"/>' +
+          '<path class="sheen" d="M28 40 A38 38 0 0 1 50 26"/></g>' +
+          '<circle class="pivot" cx="108" cy="18" r="6"/><line class="arm" x1="108" y1="18" x2="96" y2="64"/>' +
+          '<rect class="head" x="91" y="62" width="10" height="7" rx="1.5" transform="rotate(14 96 65)"/>';
+        [[18, 30, 0], [100, 92, 1.4]].forEach(function (n) {
+          h += '<g class="note" style="animation-delay:' + n[2] + 's"><ellipse cx="' + n[0] + '" cy="' + n[1] + '" rx="4" ry="3" transform="rotate(-20 ' + n[0] + ' ' + n[1] + ')"/>' +
+            '<line x1="' + (n[0] + 3.6) + '" y1="' + n[1] + '" x2="' + (n[0] + 3.6) + '" y2="' + (n[1] - 14) + '"/></g>';
+        });
+        return h + '</svg>';
+      case 'peaks':
+        h = '<svg class="dwcc-art dwcc-peaks" viewBox="0 0 120 104" width="128" height="111" aria-hidden="true">' +
+          '<circle class="moon" cx="24" cy="28" r="9"/>' +
+          '<polygon class="far" points="4,100 46,40 88,100"/><polygon class="near" points="36,100 76,28 116,100"/>' +
+          '<polygon class="cap" points="46,40 39,52 44,49 46,54 49,49 54,52"/><polygon class="cap" points="76,28 67,44 72,41 76,47 80,41 85,44"/>' +
+          '<line class="pole" x1="76" y1="28" x2="76" y2="10"/><polygon class="flag" points="76,10 92,14 76,19"/>';
+        [[100, 22, 0], [58, 14, 0.9], [10, 56, 1.8]].forEach(function (p) {
+          h += '<polygon class="tw" points="' + starPts(p[0], p[1], 4, 1.2, 4, 0) + '" style="animation-delay:' + p[2] + 's"/>';
+        });
+        return h + '</svg>';
+      case 'trophy':
+        h = '<svg class="dwcc-art dwcc-trophy" viewBox="0 0 120 108" width="118" height="106" aria-hidden="true"><g class="float">' +
+          '<path class="ear" d="M38 32 H28 Q22 32 22 40 Q22 54 40 58"/><path class="ear" d="M82 32 H92 Q98 32 98 40 Q98 54 80 58"/>' +
+          '<path class="gold" d="M36 24 H84 V44 Q84 70 60 74 Q36 70 36 44 Z"/>' +
+          '<rect class="gold" x="55" y="73" width="10" height="13"/><rect class="gold" x="42" y="85" width="36" height="8" rx="2"/>' +
+          '<rect class="plinth" x="36" y="93" width="48" height="11" rx="2"/>' +
+          '<polygon class="badge" points="' + starPts(60, 46, 10, 4.2, 5, 0) + '"/>' +
+          '<path class="gleam" d="M43 30 V46 Q43 60 52 66"/></g>';
+        [[14, 22, 0], [106, 18, 0.8], [104, 70, 1.6], [16, 76, 2.2]].forEach(function (p) {
+          h += '<polygon class="tw" points="' + starPts(p[0], p[1], 5, 1.4, 4, 0) + '" style="animation-delay:' + p[2] + 's"/>';
+        });
+        return h + '</svg>';
     }
     return '';
+  }
+
+  // Rosette petals around (x, y).
+  function rosettePetals(x, y) {
+    var out = '';
+    for (var k = 0; k < 10; k++) {
+      var a = k * 36 * Math.PI / 180;
+      out += '<circle class="petal" cx="' + (x + Math.cos(a) * 7).toFixed(1) + '" cy="' + (y + Math.sin(a) * 7).toFixed(1) + '" r="4"/>';
+    }
+    return out;
+  }
+
+  // Heart centred on (x, y) with size z.
+  function heartPath(x, y, z) {
+    return 'M' + x + ' ' + (y + z * 0.9) + ' C' + (x - z * 1.4) + ' ' + (y + z * 0.1) + ' ' + (x - z * 0.9) + ' ' + (y - z * 1.1) + ' ' + x + ' ' + (y - z * 0.4) +
+      ' C' + (x + z * 0.9) + ' ' + (y - z * 1.1) + ' ' + (x + z * 1.4) + ' ' + (y + z * 0.1) + ' ' + x + ' ' + (y + z * 0.9) + ' Z';
+  }
+
+  // A candle flame centred on x with its base at y. k staggers the flicker.
+  function flameSvg(x, y, k) {
+    return '<g class="dwcc-flame" style="transform-origin:' + x + 'px ' + y + 'px;animation-delay:-' + (k * 0.4) + 's">' +
+      '<path class="outer" d="M' + x + ' ' + (y - 14) + ' C' + (x + 5) + ' ' + (y - 7) + ' ' + (x + 5) + ' ' + (y - 3) + ' ' + x + ' ' + y +
+      ' C' + (x - 5) + ' ' + (y - 3) + ' ' + (x - 5) + ' ' + (y - 7) + ' ' + x + ' ' + (y - 14) + ' Z"/>' +
+      '<path class="inner" d="M' + x + ' ' + (y - 8) + ' C' + (x + 2) + ' ' + (y - 5) + ' ' + (x + 2) + ' ' + (y - 2) + ' ' + x + ' ' + (y - 1) +
+      ' C' + (x - 2) + ' ' + (y - 2) + ' ' + (x - 2) + ' ' + (y - 5) + ' ' + x + ' ' + (y - 8) + ' Z"/></g>';
+  }
+
+  // Party hat: tip at (x, top), brim at y = base.
+  function partyHat(x, top, base) {
+    var hw = 10, f = function (y) { return hw * (y - top) / (base - top); };
+    var b1 = top + (base - top) * 0.6, b2 = top + (base - top) * 0.72;
+    return '<g class="dwcc-hat" style="transform-origin:' + x + 'px ' + base + 'px">' +
+      '<polygon class="cone" points="' + x + ',' + top + ' ' + (x - hw) + ',' + base + ' ' + (x + hw) + ',' + base + '"/>' +
+      '<polygon class="band" points="' + (x - f(b1)).toFixed(1) + ',' + b1.toFixed(1) + ' ' + (x + f(b1)).toFixed(1) + ',' + b1.toFixed(1) + ' ' +
+      (x + f(b2)).toFixed(1) + ',' + b2.toFixed(1) + ' ' + (x - f(b2)).toFixed(1) + ',' + b2.toFixed(1) + '"/>' +
+      '<circle class="pom" cx="' + x + '" cy="' + top + '" r="4"/></g>';
   }
 
   // Points for an n-pointed star: outer radius R, inner radius r, turned by rot degrees.
@@ -507,7 +1188,7 @@
       h += '<p class="dwcc-quote">&ldquo;' + esc(wm.quote) + '&rdquo;</p>';
       h += '<p class="dwcc-name">' + esc(wm.name) + '</p>';
     } else {
-      h += '<h2 class="dwcc-headline ' + (d.size === 'xl' ? 'dwcc-headline-xl' : d.art ? 'dwcc-headline-md' : 'dwcc-headline-lg') + '">' + esc(d.headline) + '</h2>';
+      h += '<h2 class="dwcc-headline ' + (d.size === 'xl' ? 'dwcc-headline-xl' + (String(d.headline).length > 4 ? ' dwcc-xl-long' : '') : d.art ? 'dwcc-headline-md' : 'dwcc-headline-lg') + '">' + esc(d.headline) + '</h2>';
       var sub = line || d.sub;
       if (sub) h += '<span class="dwcc-rule"></span><p class="dwcc-sub">' + esc(sub) + '</p>';
     }
@@ -603,6 +1284,7 @@
     '.dwcc-headline-md{font-size:30px;}',
     '.dwcc-headline-xl,.dwcc-numerals{font-family:"Libre Bodoni",Georgia,serif;font-weight:400;line-height:1;background:linear-gradient(100deg,var(--fg) 30%,var(--a3) 45%,var(--fg) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:dwcc-shimmer 5s linear infinite;}',
     '.dwcc-headline-xl{font-size:104px;margin-bottom:4px;}',
+    '.dwcc-headline-xl.dwcc-xl-long{font-size:66px;margin-bottom:10px;}',
     '.dwcc-numerals{font-size:78px;letter-spacing:4px;margin:0 0 10px;}',
     '.dwcc-tree .tier{fill:rgba(255,255,255,0.06);stroke:rgba(255,255,255,0.8);stroke-width:1.5;stroke-dasharray:320;animation:dwcc-draw 2.4s ease-out both;}',
     '.dwcc-tree .tier:nth-child(2){animation-delay:0.3s;}.dwcc-tree .tier:nth-child(3){animation-delay:0.6s;}',
@@ -679,7 +1361,7 @@
     '.dwcc-countdown .n1{animation-delay:1s;}.dwcc-countdown .n2{animation-delay:2s;}',
     '.dwcc-countdown .yr{font-size:70px;letter-spacing:3px;color:var(--a3);animation:dwcc-year 8s ease-out 3s infinite;}',
     '.dwcc-balloons .bob{animation:dwcc-bob 3.4s ease-in-out infinite alternate;}',
-    '.dwcc-balloons .string{fill:none;stroke:var(--a1);stroke-width:1;opacity:0.45;}',
+    '.dwcc-balloons .string{fill:none;stroke:currentColor;stroke-width:1;opacity:0.45;}',
     '.dwcc-balloons .b0{fill:var(--d0);}.dwcc-balloons .b1{fill:var(--d1);}.dwcc-balloons .b2{fill:var(--d2);}.dwcc-balloons .b3{fill:var(--d3);}',
     '.dwcc-balloons .gleam{fill:#ffffff;opacity:0.45;}',
     '.dwcc-balloons .digit{fill:#ffffff;font-family:"Libre Bodoni",Georgia,serif;font-size:21px;text-anchor:middle;}',
@@ -699,6 +1381,299 @@
     '.dwcc-sunrise .ray{stroke:var(--a2);stroke-width:3;stroke-linecap:round;opacity:0.7;}',
     '.dwcc-sunrise .sun{fill:var(--a3);}',
     '.dwcc-sunrise .back{fill:var(--a4);}.dwcc-sunrise .front{fill:var(--a2);opacity:0.35;}',
+    /* Birthday art */
+    '.dwcc-flame{animation:dwcc-flicker 1.6s ease-in-out infinite;}.dwcc-flame .outer{fill:#ffffff;}.dwcc-flame .inner{fill:#f4b860;}',
+    '.dwcc-light .dwcc-flame .outer{fill:#ffd27a;}.dwcc-light .dwcc-flame .inner{fill:#e5654e;}',
+    '.dwcc-cupcake .c0,.dwcc-popper .c0{fill:var(--d0);}.dwcc-cupcake .c1,.dwcc-popper .c1{fill:var(--d1);}.dwcc-cupcake .c2,.dwcc-popper .c2{fill:var(--d2);}.dwcc-cupcake .c3,.dwcc-popper .c3{fill:var(--d3);}',
+    '.dwcc-cake .plate{fill:rgba(255,255,255,0.22);}.dwcc-cake .t1{fill:var(--a4);}.dwcc-cake .t2{fill:var(--a3);}.dwcc-cake .ice{fill:#ffffff;}',
+    '.dwcc-cake .wax{fill:#ffffff;}.dwcc-cake .dot.c1{fill:var(--a2);}.dwcc-cake .dot.c2{fill:var(--a3);}.dwcc-cake .dot.c3{fill:var(--a1);}',
+    '.dwcc-cupcake .wrap{fill:var(--a2);}.dwcc-cupcake .pleat{stroke:var(--a1);stroke-width:2;opacity:0.35;}',
+    '.dwcc-cupcake .frost{fill:var(--a4);stroke:var(--a3);stroke-width:1.5;}.dwcc-cupcake .wax{fill:var(--a3);}',
+    '.dwcc-hat{animation:dwcc-wobble 2.8s ease-in-out infinite alternate;}',
+    '.dwcc-hat .cone{fill:var(--a3);}.dwcc-hat .band{fill:var(--a2);}.dwcc-hat .pom{fill:var(--a2);}',
+    '.dwcc-cat .fur{fill:#e39a4c;}.dwcc-cat .cream{fill:#fbe3cc;}.dwcc-cat .pink{fill:#f4a7c0;}',
+    '.dwcc-cat .tail{fill:none;stroke:#e39a4c;stroke-width:7;stroke-linecap:round;transform-origin:84px 108px;animation:dwcc-swish 2.2s ease-in-out infinite alternate;}',
+    '.dwcc-cat .stripe{stroke:#b86a2a;stroke-width:2.5;stroke-linecap:round;fill:none;}',
+    '.dwcc-cat .iris{fill:#6bb37a;}.dwcc-cat .pupil{fill:#1d1d1d;}.dwcc-cat .glint,.dwcc-dog .glint{fill:#ffffff;}',
+    '.dwcc-cat .eye{transform-box:fill-box;transform-origin:center;animation:dwcc-blink 4.5s ease-in-out infinite;}',
+    '.dwcc-cat .line,.dwcc-dog .line{fill:none;stroke:#2a1a10;stroke-width:1.5;stroke-linecap:round;}',
+    '.dwcc-cat .whisker{fill:none;stroke:#7a4a22;stroke-width:1.2;opacity:0.6;stroke-linecap:round;}',
+    '.dwcc-dog .fur{fill:#d39b62;}.dwcc-dog .cream{fill:#f6e3cc;}.dwcc-dog .brown{fill:#8a5a3b;}.dwcc-dog .dark{fill:#2a1a10;}',
+    '.dwcc-dog .tail{fill:none;stroke:#d39b62;stroke-width:6;stroke-linecap:round;transform-origin:82px 104px;animation:dwcc-wag 0.45s ease-in-out infinite alternate;}',
+    '.dwcc-dog .collar{fill:none;stroke:var(--a2);stroke-width:5;stroke-linecap:round;}.dwcc-dog .tag{fill:var(--a3);}',
+    '.dwcc-dog .ear.l{transform-origin:42px 42px;animation:dwcc-flop 1.8s ease-in-out infinite alternate;}',
+    '.dwcc-dog .ear.r{transform-origin:78px 42px;animation:dwcc-flop 1.8s ease-in-out infinite alternate-reverse;}',
+    '.dwcc-dog .tongue{fill:#f08aa0;transform-origin:60px 69px;animation:dwcc-pant 0.6s ease-in-out infinite alternate;}',
+    '.dwcc-popper .cone{fill:var(--a3);}.dwcc-popper .band{stroke:#ffffff;stroke-width:3;opacity:0.7;}.dwcc-popper .lip{stroke:var(--a4);stroke-width:4;stroke-linecap:round;}',
+    '.dwcc-popper .streamer{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:80;animation:dwcc-streamer 2.4s ease-out infinite;}',
+    '.dwcc-popper .streamer.c1{stroke:var(--d1);}.dwcc-popper .streamer.c2{stroke:var(--d2);}.dwcc-popper .streamer.c3{stroke:var(--d3);}',
+    '.dwcc-popper .bit{opacity:0;transform-box:fill-box;transform-origin:center;animation:dwcc-burstout 2.4s ease-out infinite;}',
+    '.dwcc-crown .float{animation:dwcc-bob 3s ease-in-out infinite alternate;}',
+    '.dwcc-crown .gold{fill:var(--a3);stroke:rgba(0,0,0,0.18);stroke-width:1;}.dwcc-crown .shade{fill:rgba(0,0,0,0.15);}',
+    '.dwcc-crown .tipball{fill:var(--a4);}.dwcc-crown .g0{fill:#c2185b;}.dwcc-crown .g1{fill:#2f6fd1;}.dwcc-crown .g2{fill:#2e9e6b;}',
+    '.dwcc-crown .tw{fill:#ffffff;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    /* Birthdays for him art */
+    '.dwcc-mugs .beer{fill:var(--a3);stroke:var(--a1);stroke-width:2;}.dwcc-mugs .handle{fill:none;stroke:var(--a1);stroke-width:4;stroke-linecap:round;}',
+    '.dwcc-mugs .foam{fill:#ffffff;}.dwcc-mugs .shine{stroke:#ffffff;stroke-width:3;stroke-linecap:round;opacity:0.45;}',
+    '.dwcc-mugs .fizz{fill:#ffffff;opacity:0;animation:dwcc-fizz 1.6s ease-in infinite;}',
+    '.dwcc-mugs .l{animation:dwcc-tank-l 3.2s ease-in-out infinite;}.dwcc-mugs .r{animation:dwcc-tank-r 3.2s ease-in-out infinite;}',
+    '.dwcc-mugs .splash{fill:var(--a4);stroke:var(--a3);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center;animation:dwcc-clinkspark 3.2s ease-out infinite;}',
+    '.dwcc-suit .tw,.dwcc-peaks .tw,.dwcc-trophy .tw{fill:#ffffff;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-vinyl .disc{transform-origin:58px 62px;animation:dwcc-spin 4s linear infinite;}',
+    '.dwcc-vinyl .rec{fill:#111111;}.dwcc-vinyl .groove{fill:none;stroke:#3a3a3a;stroke-width:1;}.dwcc-vinyl .label{fill:var(--a3);}.dwcc-vinyl .hole{fill:var(--a1);}',
+    '.dwcc-vinyl .sheen{fill:none;stroke:#ffffff;stroke-width:3;stroke-linecap:round;opacity:0.2;}',
+    '.dwcc-vinyl .pivot{fill:var(--a4);}.dwcc-vinyl .arm{stroke:var(--a4);stroke-width:3;stroke-linecap:round;}.dwcc-vinyl .head{fill:var(--a4);}',
+    '.dwcc-vinyl .note{opacity:0;animation:dwcc-note 2.8s ease-out infinite;}.dwcc-vinyl .note ellipse{fill:#ffffff;}.dwcc-vinyl .note line{stroke:#ffffff;stroke-width:1.6;}',
+    '.dwcc-peaks .moon{fill:var(--a3);opacity:0.9;}.dwcc-peaks .far{fill:rgba(255,255,255,0.18);}.dwcc-peaks .near{fill:rgba(255,255,255,0.32);}',
+    '.dwcc-peaks .cap{fill:#ffffff;}.dwcc-peaks .pole{stroke:#ffffff;stroke-width:1.6;}',
+    '.dwcc-peaks .flag{fill:var(--a3);transform-origin:76px 14px;animation:dwcc-flag 1.4s ease-in-out infinite alternate;}',
+    '.dwcc-trophy .float{animation:dwcc-bob 3s ease-in-out infinite alternate;}',
+    '.dwcc-trophy .gold{fill:var(--a3);}.dwcc-trophy .ear{fill:none;stroke:var(--a3);stroke-width:4;stroke-linecap:round;}',
+    '.dwcc-trophy .plinth{fill:var(--a4);}.dwcc-trophy .badge{fill:var(--a1);opacity:0.75;}',
+    '.dwcc-trophy .gleam{fill:none;stroke:#ffffff;stroke-width:3;stroke-linecap:round;animation:dwcc-gleam 2.6s ease-in-out infinite;}',
+    '.dwcc-dachs .trot{animation:dwcc-bob 0.9s ease-in-out infinite alternate;}',
+    '.dwcc-dachs .choc{fill:#6b3f22;}.dwcc-dachs .far{fill:#4e2c17;}.dwcc-dachs .tan{fill:#c58b4a;}.dwcc-dachs .dark{fill:#1d120a;}.dwcc-dachs .glint{fill:#ffffff;}',
+    '.dwcc-dachs .scarf{fill:var(--a2);}.dwcc-dachs .line{fill:none;stroke:#1d120a;stroke-width:1.4;stroke-linecap:round;}',
+    '.dwcc-dachs .tail{fill:none;stroke:#6b3f22;stroke-width:5;stroke-linecap:round;transform-origin:28px 58px;animation:dwcc-wag 0.4s ease-in-out infinite alternate;}',
+    '.dwcc-dachs .ear{transform-origin:104px 42px;animation:dwcc-flop 1.6s ease-in-out infinite alternate;}',
+    '.dwcc-coolcat .fur{fill:#2b2b2b;}.dwcc-coolcat .chest{fill:#f2f2f2;}.dwcc-coolcat .paw{fill:#3a3a3a;}.dwcc-coolcat .pink{fill:#e89ab5;}',
+    '.dwcc-coolcat .tail{fill:none;stroke:#2b2b2b;stroke-width:7;stroke-linecap:round;transform-origin:82px 112px;animation:dwcc-flop 1.8s ease-in-out infinite alternate;}',
+    '.dwcc-coolcat .head{transform-origin:60px 78px;animation:dwcc-nod 2.4s ease-in-out infinite alternate;}',
+    '.dwcc-coolcat .lens{fill:#0d0d0d;stroke:var(--a3);stroke-width:1.5;}.dwcc-coolcat .frame{stroke:var(--a3);stroke-width:1.5;stroke-linecap:round;}',
+    '.dwcc-coolcat .glare{stroke:#ffffff;stroke-width:1.6;stroke-linecap:round;animation:dwcc-gleam 2.4s ease-in-out infinite;}',
+    '.dwcc-coolcat .whisker{fill:none;stroke:#9a9a9a;stroke-width:1.2;stroke-linecap:round;}.dwcc-coolcat .smirk{fill:none;stroke:#8a8a8a;stroke-width:1.4;stroke-linecap:round;}',
+    '.dwcc-spotlight .stage{fill:rgba(255,255,255,0.14);}',
+    '.dwcc-spotlight .beam{transform-origin:70px 4px;animation:dwcc-sweep 4s ease-in-out infinite alternate;}',
+    '.dwcc-spotlight .cone{fill:#ffffff;opacity:0.13;}.dwcc-spotlight .pool{fill:#ffffff;opacity:0.22;}',
+    '.dwcc-spotlight .hero{animation:dwcc-bob 2.4s ease-in-out infinite alternate;}',
+    '.dwcc-spotlight .glow{fill:#ffffff;opacity:0.18;}.dwcc-spotlight .star5{fill:var(--a4);}',
+    '.dwcc-spotlight .curtain{fill:var(--a1);}.dwcc-spotlight .fold{fill:none;stroke:rgba(255,255,255,0.12);stroke-width:2;}',
+    '.dwcc-spotlight .valance{fill:var(--a3);}.dwcc-spotlight .lamp{fill:#ffffff;}',
+    '.dwcc-suit .sway{transform-origin:66px 6px;animation:dwcc-sway 3.2s ease-in-out infinite alternate;}',
+    '.dwcc-suit .hook,.dwcc-suit .bar{fill:none;stroke:var(--a4);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}',
+    '.dwcc-suit .jacket{fill:var(--a1);stroke:rgba(255,255,255,0.4);stroke-width:1.2;stroke-linejoin:round;}',
+    '.dwcc-suit .shirt{fill:#ffffff;}.dwcc-suit .lapel{fill:rgba(255,255,255,0.08);stroke:rgba(255,255,255,0.4);stroke-width:1.2;stroke-linejoin:round;}',
+    '.dwcc-suit .seam{fill:none;stroke:rgba(255,255,255,0.18);stroke-width:1;}',
+    '.dwcc-suit .tie,.dwcc-suit .square,.dwcc-suit .btn{fill:var(--a3);}.dwcc-suit .pocket{stroke:rgba(255,255,255,0.4);stroke-width:1.2;}',
+    '.dwcc-bouquet .sway{transform-origin:60px 120px;animation:dwcc-sway 3.4s ease-in-out infinite alternate;}',
+    '.dwcc-bouquet .stem{stroke:#8fbf9a;stroke-width:2;}.dwcc-bouquet .leaf{fill:#8fbf9a;}',
+    '.dwcc-bouquet .bloom{transform-box:fill-box;transform-origin:center;animation:dwcc-bloom 1.4s ease-out both;}',
+    '.dwcc-bouquet .f0 .petal{fill:#ffffff;}.dwcc-bouquet .f1 .petal{fill:var(--a3);}.dwcc-bouquet .f2 .petal{fill:#f4a7c0;}.dwcc-bouquet .eye{fill:#f4b860;}',
+    '.dwcc-bouquet .wrap{fill:var(--a4);}.dwcc-bouquet .crease{fill:none;stroke:var(--a3);stroke-width:1.2;}.dwcc-bouquet .bow{fill:var(--a3);}',
+    '.dwcc-catbox .grey{fill:#9aa3ad;}.dwcc-catbox .pink{fill:#f4a7c0;}.dwcc-catbox .stripe{fill:none;stroke:#6f7882;stroke-width:2.4;stroke-linecap:round;}',
+    '.dwcc-catbox .iris{fill:#f2c14e;}.dwcc-catbox .pupil{fill:#1d1d1d;}.dwcc-catbox .glint{fill:#ffffff;}',
+    '.dwcc-catbox .eye{transform-box:fill-box;transform-origin:center;animation:dwcc-blink 4s ease-in-out infinite;}',
+    '.dwcc-catbox .line{fill:none;stroke:#4a4f55;stroke-width:1.4;stroke-linecap:round;}.dwcc-catbox .whisker{fill:none;stroke:#6f7882;stroke-width:1.1;opacity:0.7;}',
+    '.dwcc-catbox .peek{animation:dwcc-peek 4.2s ease-in-out infinite;}',
+    '.dwcc-catbox .twitch{transform-origin:70px 46px;animation:dwcc-twitch 3s ease-in-out infinite;}',
+    '.dwcc-catbox .box{fill:var(--a2);}.dwcc-catbox .rib{fill:var(--a3);}.dwcc-catbox .rim{fill:var(--a1);}',
+    '.dwcc-poodle .fluff{fill:#f8dcc4;stroke:#e6b896;stroke-width:1.5;}.dwcc-poodle .muzzle{fill:#fff1e6;}.dwcc-poodle .dark{fill:#2a1a10;}',
+    '.dwcc-poodle .tongue{fill:#f08aa0;transform-origin:60px 70px;animation:dwcc-pant 0.7s ease-in-out infinite alternate;}',
+    '.dwcc-poodle .ribbon{fill:var(--a2);}.dwcc-poodle .bow{transform-origin:70px 38px;animation:dwcc-wobble 2.4s ease-in-out infinite alternate;}',
+    '.dwcc-poodle .tail{transform-origin:76px 108px;animation:dwcc-wag 0.5s ease-in-out infinite alternate;}',
+    '.dwcc-poodle .float{animation:dwcc-bob 2.6s ease-in-out infinite alternate;}',
+    '.dwcc-poodle .string{fill:none;stroke:var(--a1);stroke-width:1;opacity:0.45;}.dwcc-poodle .balloon{fill:var(--a3);}.dwcc-poodle .gleam{fill:#ffffff;opacity:0.5;}',
+    '.dwcc-tiara .float{animation:dwcc-bob 3s ease-in-out infinite alternate;}',
+    '.dwcc-tiara .band{fill:none;stroke:var(--a2);stroke-width:4;stroke-linecap:round;}',
+    '.dwcc-tiara .body{fill:var(--a4);stroke:var(--a2);stroke-width:2;stroke-linejoin:round;}',
+    '.dwcc-tiara .top{fill:var(--a3);}.dwcc-tiara .side{fill:var(--a2);}.dwcc-tiara .pearl{fill:#ffffff;stroke:var(--a2);stroke-width:1;}',
+    '.dwcc-tiara .tw{fill:var(--a3);transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-bottle .glass{fill:var(--a1);}.dwcc-bottle .foil{fill:var(--a3);}.dwcc-bottle .label{fill:#ffffff;}',
+    '.dwcc-bottle .mark{stroke:var(--a2);stroke-width:1.6;stroke-linecap:round;}.dwcc-bottle .sheen{stroke:#ffffff;stroke-width:2.4;stroke-linecap:round;opacity:0.25;}',
+    '.dwcc-bottle .cork{fill:#d9b48a;transform-box:fill-box;transform-origin:center;animation:dwcc-cork 3s ease-out infinite;}',
+    '.dwcc-bottle .spray{opacity:0;transform-box:fill-box;transform-origin:center;animation:dwcc-spray 3s ease-out infinite;}',
+    '.dwcc-bottle .spray.c0{fill:var(--a3);}.dwcc-bottle .spray.c1{fill:var(--a2);}',
+    '.dwcc-teacup .steam{fill:none;stroke:var(--a2);stroke-width:2.6;stroke-linecap:round;opacity:0;animation:dwcc-steam 3s ease-out infinite;}',
+    '.dwcc-teacup .saucer,.dwcc-teacup .cup{fill:#ffffff;stroke:var(--a2);stroke-width:2;}.dwcc-teacup .handle{fill:none;stroke:var(--a2);stroke-width:4;stroke-linecap:round;}',
+    '.dwcc-teacup .tea{fill:#b07a4a;}.dwcc-teacup .dot{fill:var(--a3);}',
+    '.dwcc-teacup .m1{fill:var(--a3);}.dwcc-teacup .m2{fill:var(--a2);opacity:0.8;}.dwcc-teacup .fill{fill:#ffffff;}',
+    '.dwcc-butterflies .flutter{animation:dwcc-flutter 6s ease-in-out infinite;}',
+    '.dwcc-butterflies .wings{transform-box:fill-box;transform-origin:center;animation:dwcc-flap 0.5s ease-in-out infinite alternate;}',
+    '.dwcc-butterflies .up{fill:var(--a2);}.dwcc-butterflies .low{fill:var(--a3);}.dwcc-butterflies .spot{fill:#ffffff;}',
+    '.dwcc-butterflies .body{fill:var(--a1);}.dwcc-butterflies .ant{fill:none;stroke:var(--a1);stroke-width:1.2;stroke-linecap:round;}',
+    '.dwcc-hearts .bob{animation:dwcc-bob 3.2s ease-in-out infinite alternate;}',
+    '.dwcc-hearts .string{fill:none;stroke:currentColor;stroke-width:1;opacity:0.45;}',
+    '.dwcc-hearts .b0{fill:var(--d0);}.dwcc-hearts .b1{fill:var(--d1);}.dwcc-hearts .b3{fill:var(--d3);}.dwcc-hearts .gleam{fill:#ffffff;opacity:0.5;}',
+    '.dwcc-disco .cord{stroke:var(--a3);stroke-width:1.6;}',
+    '.dwcc-disco .ball{fill:var(--a4);}.dwcc-disco .grid{fill:none;stroke:var(--a2);stroke-width:1.2;opacity:0.55;}',
+    '.dwcc-disco .spin{transform-origin:60px 58px;animation:dwcc-squeeze 2.4s ease-in-out infinite alternate;}',
+    '.dwcc-disco .glint{fill:#ffffff;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 1.6s ease-in-out infinite;}',
+    '.dwcc-disco .flecks{transform-origin:60px 58px;animation:dwcc-spin 12s linear infinite;}',
+    '.dwcc-disco .fleck{fill:#ffffff;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 1.6s ease-in-out infinite;}',
+    '@keyframes dwcc-bloom{0%{transform:scale(0) rotate(-40deg);}70%{transform:scale(1.12) rotate(4deg);}100%{transform:scale(1) rotate(0deg);}}',
+    '@keyframes dwcc-peek{0%,100%{transform:translateY(7px);}22%,78%{transform:translateY(0);}}',
+    '@keyframes dwcc-twitch{0%,80%,100%{transform:rotate(0deg);}85%{transform:rotate(-12deg);}90%{transform:rotate(4deg);}}',
+    '@keyframes dwcc-cork{0%,20%{transform:translate(0,0) rotate(0deg);opacity:1;}45%{transform:translate(26px,-34px) rotate(200deg);opacity:1;}60%,90%{transform:translate(34px,-46px) rotate(260deg);opacity:0;}100%{transform:translate(0,0);opacity:1;}}',
+    '@keyframes dwcc-spray{0%,20%{transform:translate(0,0);opacity:0;}26%{opacity:1;}70%{opacity:0.9;}100%{transform:translate(var(--tx),var(--ty));opacity:0;}}',
+    '@keyframes dwcc-flap{from{transform:scaleX(1);}to{transform:scaleX(0.35);}}',
+    '@keyframes dwcc-flutter{0%,100%{transform:translate(0,0);}25%{transform:translate(4px,-6px);}50%{transform:translate(-3px,-10px);}75%{transform:translate(-5px,-3px);}}',
+    '@keyframes dwcc-squeeze{from{transform:scaleX(1);}to{transform:scaleX(0.55);}}',
+    '.dwcc-shop .wall{fill:#ffffff;stroke:var(--a1);stroke-width:2;}.dwcc-shop .board{fill:var(--a1);}.dwcc-shop .post{stroke:var(--a1);stroke-width:2;}',
+    '.dwcc-shop .word{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-size:8px;letter-spacing:3px;text-anchor:middle;}',
+    '.dwcc-shop .aw0{fill:var(--a2);}.dwcc-shop .aw1{fill:var(--a4);}',
+    '.dwcc-shop .win{fill:var(--a4);stroke:var(--a1);stroke-width:2;}.dwcc-shop .item.a{fill:var(--a2);}.dwcc-shop .item.b{fill:var(--a3);}',
+    '.dwcc-shop .door{fill:var(--a2);}.dwcc-shop .pane{fill:var(--a4);}.dwcc-shop .knob{fill:var(--a3);}.dwcc-shop .step{fill:var(--a1);}',
+    '.dwcc-shop .sign{transform-origin:83px 58px;animation:dwcc-wobble 1.8s ease-in-out infinite alternate;}',
+    '.dwcc-shop .cord{stroke:var(--a1);stroke-width:0.8;}.dwcc-shop .tag{fill:#ffffff;stroke:var(--a1);stroke-width:1;}',
+    '.dwcc-shop .open{fill:var(--a1);font-family:"DM Sans",Arial,sans-serif;font-size:5px;font-weight:700;letter-spacing:0.6px;text-anchor:middle;}',
+    '.dwcc-shop .tw,.dwcc-plant .tw,.dwcc-bag .tw{fill:var(--a3);transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-lapcat .lid{fill:var(--a1);}.dwcc-lapcat .screen{fill:var(--a4);}.dwcc-lapcat .base{fill:#cfd6d2;}',
+    '.dwcc-lapcat .type{fill:var(--a2);transform-box:fill-box;transform-origin:left center;animation:dwcc-type 3.2s steps(8) infinite;}',
+    '.dwcc-lapcat .t2{animation-delay:0.4s;}.dwcc-lapcat .t3{animation-delay:0.8s;}.dwcc-lapcat .t4{animation-delay:1.2s;}',
+    '.dwcc-lapcat .cream{fill:#f6efe4;}.dwcc-lapcat .orange{fill:#e39a4c;}.dwcc-lapcat .black{fill:#2b2b2b;}.dwcc-lapcat .pink{fill:#f4a7c0;}',
+    '.dwcc-lapcat .tail{fill:none;stroke:#e39a4c;stroke-width:6;stroke-linecap:round;transform-origin:36px 62px;animation:dwcc-flop 2s ease-in-out infinite alternate;}',
+    '.dwcc-lapcat .sleep{fill:none;stroke:#2b2b2b;stroke-width:1.5;stroke-linecap:round;}.dwcc-lapcat .whisker{fill:none;stroke:#9a8f84;stroke-width:1;}',
+    '.dwcc-lapcat .zz{fill:var(--a2);font-family:"Libre Bodoni",Georgia,serif;font-size:9px;opacity:0;animation:dwcc-zz 3s ease-out infinite;}',
+    '.dwcc-lapcat .z2{animation-delay:0.6s;font-size:11px;}.dwcc-lapcat .z3{animation-delay:1.2s;font-size:13px;}',
+    '.dwcc-corgi .trot{animation:dwcc-bob 0.8s ease-in-out infinite alternate;}',
+    '.dwcc-corgi .coat{fill:#e08a3c;}.dwcc-corgi .white{fill:#ffffff;stroke:#ead9c9;stroke-width:1.2;}.dwcc-corgi .far{fill:#e9d8c8;}.dwcc-corgi .cream{fill:#f6d7b8;}',
+    '.dwcc-corgi .pink{fill:#f4b7a0;}.dwcc-corgi .dark{fill:#1d120a;}.dwcc-corgi .glint{fill:#ffffff;}',
+    '.dwcc-corgi .fluff{transform-origin:34px 64px;animation:dwcc-wag 0.4s ease-in-out infinite alternate;}',
+    '.dwcc-corgi .box{fill:#c89a62;}.dwcc-corgi .strap{fill:var(--a2);}.dwcc-corgi .label{fill:#ffffff;}',
+    '.dwcc-rocket .fly{animation:dwcc-bob 1.2s ease-in-out infinite alternate;}',
+    '.dwcc-rocket .hull{fill:#ffffff;}.dwcc-rocket .port{fill:var(--a2);stroke:var(--a3);stroke-width:3;}.dwcc-rocket .fin{fill:var(--a3);stroke:var(--a3);stroke-width:2;}',
+    '.dwcc-rocket .nozzle{fill:var(--a4);}.dwcc-rocket .flame{fill:#f2b544;}.dwcc-rocket .core{fill:#ffffff;}',
+    '.dwcc-rocket .burn{transform-origin:60px 78px;animation:dwcc-thrust 0.25s ease-in-out infinite alternate;}',
+    '.dwcc-rocket .streak{stroke:#ffffff;stroke-width:1.5;stroke-linecap:round;opacity:0;animation:dwcc-streak 1.6s linear infinite;}',
+    '.dwcc-rocket .puff{fill:#ffffff;opacity:0;transform-box:fill-box;transform-origin:center;animation:dwcc-puff 1.2s ease-out infinite;}',
+    '.dwcc-chart .axis{stroke:rgba(255,255,255,0.5);stroke-width:2;stroke-linecap:round;}',
+    '.dwcc-chart .bar{transform-box:fill-box;transform-origin:center bottom;animation:dwcc-grow 1.2s ease-out both;}',
+    '.dwcc-chart .b0{fill:var(--a4);opacity:0.6;}.dwcc-chart .b1{fill:var(--a4);opacity:0.75;}.dwcc-chart .b2{fill:var(--a3);}.dwcc-chart .b3{fill:#ffffff;}',
+    '.dwcc-chart .trend{fill:none;stroke:#ffffff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;animation:dwcc-draw-t 1.8s ease-out 0.8s both;}',
+    '.dwcc-chart .tip{fill:#ffffff;opacity:0;animation:dwcc-fadein 0.4s ease-out 2.4s both;}',
+    '.dwcc-plant .stem{fill:none;stroke:#6fa77b;stroke-width:3;stroke-linecap:round;stroke-dasharray:60;animation:dwcc-draw-s 1.2s ease-out both;}',
+    '.dwcc-plant .leaf{fill:#8fbf9a;}.dwcc-plant .grow{transform-box:fill-box;transform-origin:center;animation:dwcc-bloom 1s ease-out both;}',
+    '.dwcc-plant .bud{fill:var(--a3);animation:dwcc-fadein 0.6s ease-out 1.4s both;}',
+    '.dwcc-plant .pot{fill:var(--a2);}.dwcc-plant .rim{fill:var(--a1);}',
+    '.dwcc-bulb .glow{fill:var(--a3);opacity:0.12;transform-origin:60px 46px;animation:dwcc-halo 2.4s ease-in-out infinite;}',
+    '.dwcc-bulb .ray{stroke:var(--a3);stroke-width:3;stroke-linecap:round;animation:dwcc-gleam 2.4s ease-in-out infinite;}',
+    '.dwcc-bulb .glass{fill:rgba(255,255,255,0.14);stroke:#ffffff;stroke-width:2;}',
+    '.dwcc-bulb .wire{fill:none;stroke:var(--a3);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:dwcc-buzz 2.4s linear infinite;}',
+    '.dwcc-bulb .cap{fill:var(--a4);}',
+    '.dwcc-bag .hop{animation:dwcc-bob 1.8s ease-in-out infinite alternate;}',
+    '.dwcc-bag .handle{fill:none;stroke:var(--a3);stroke-width:4;stroke-linecap:round;}.dwcc-bag .body{fill:var(--a4);}.dwcc-bag .fold{fill:var(--a3);}',
+    '.dwcc-bag .heart{fill:var(--a2);transform-origin:60px 78px;animation:dwcc-beat 2.4s ease-in-out infinite;}',
+    '.dwcc-bag .word{fill:var(--a2);font-family:"DM Sans",Arial,sans-serif;font-size:6px;letter-spacing:2px;text-anchor:middle;}',
+    '@keyframes dwcc-type{0%{transform:scaleX(0);}60%,100%{transform:scaleX(1);}}',
+    '@keyframes dwcc-zz{0%{transform:translate(0,4px);opacity:0;}30%{opacity:0.9;}100%{transform:translate(4px,-8px);opacity:0;}}',
+    '@keyframes dwcc-thrust{from{transform:scaleY(0.85);}to{transform:scaleY(1.12);}}',
+    '@keyframes dwcc-streak{0%{transform:translateY(0);opacity:0;}20%{opacity:0.7;}100%{transform:translateY(90px);opacity:0;}}',
+    '@keyframes dwcc-puff{0%{transform:scale(0.4);opacity:0.5;}100%{transform:scale(1.6) translateY(4px);opacity:0;}}',
+    '@keyframes dwcc-grow{from{transform:scaleY(0);}to{transform:scaleY(1);}}',
+    '@keyframes dwcc-draw-t{from{stroke-dashoffset:120;}to{stroke-dashoffset:0;}}',
+    '@keyframes dwcc-fadein{from{opacity:0;}to{opacity:1;}}',
+    '@keyframes dwcc-buzz{0%,100%{opacity:1;}48%{opacity:1;}50%{opacity:0.4;}52%{opacity:1;}70%{opacity:0.7;}72%{opacity:1;}}',
+    '.dwcc-env .float{animation:dwcc-bob 3s ease-in-out infinite alternate;}',
+    '.dwcc-env .back{fill:var(--a4);}.dwcc-env .paper{fill:#ffffff;stroke:var(--a3);stroke-width:1.2;}.dwcc-env .ln{stroke:var(--a3);stroke-width:2;stroke-linecap:round;}',
+    '.dwcc-env .letter{animation:dwcc-letter 4s ease-in-out infinite;}',
+    '.dwcc-env .front{fill:#ffffff;stroke:var(--a2);stroke-width:1.6;stroke-linejoin:round;}.dwcc-env .fold{fill:none;stroke:var(--a3);stroke-width:1.2;}',
+    '.dwcc-env .seal{fill:var(--a2);transform-origin:60px 70px;animation:dwcc-beat 2.4s ease-in-out infinite;}',
+    '.dwcc-art .rise{fill:var(--a3);opacity:0;transform-box:fill-box;transform-origin:center;animation:dwcc-heartrise 3.2s ease-out infinite;}',
+    '.dwcc-curlcat .breathe{transform-origin:60px 96px;animation:dwcc-breath 3.6s ease-in-out infinite;}',
+    '.dwcc-curlcat .fur{fill:#ffffff;stroke:#d9cfea;stroke-width:1.5;}.dwcc-curlcat .pink{fill:#f4a7c0;}.dwcc-curlcat .blush{fill:#f4a7c0;opacity:0.5;}',
+    '.dwcc-curlcat .tailline{fill:none;stroke:#d9cfea;stroke-width:11;stroke-linecap:round;}.dwcc-curlcat .tailfill{fill:none;stroke:#ffffff;stroke-width:8;stroke-linecap:round;}',
+    '.dwcc-curlcat .lid{fill:none;stroke:#6b6080;stroke-width:1.4;stroke-linecap:round;}',
+    '.dwcc-liedog .gold{fill:#e6b56a;}.dwcc-liedog .deep{fill:#c9944a;}.dwcc-liedog .snout{fill:#f3d9a8;}.dwcc-liedog .dark{fill:#2a1a10;}.dwcc-liedog .glint{fill:#ffffff;}',
+    '.dwcc-liedog .paw{fill:#e6b56a;stroke:#c9944a;stroke-width:1.2;}.dwcc-liedog .brow{fill:none;stroke:#c9944a;stroke-width:2;stroke-linecap:round;}',
+    '.dwcc-liedog .brows{animation:dwcc-brow 3.4s ease-in-out infinite;}',
+    '.dwcc-liedog .tail{fill:none;stroke:#e6b56a;stroke-width:5;stroke-linecap:round;transform-origin:94px 88px;animation:dwcc-wag 0.6s ease-in-out infinite alternate;}',
+    '.dwcc-liedog .ear.l{transform-origin:44px 58px;animation:dwcc-flop 2.4s ease-in-out infinite alternate;}.dwcc-liedog .ear.r{transform-origin:76px 58px;animation:dwcc-flop 2.4s ease-in-out infinite alternate-reverse;}',
+    '.dwcc-umbrella .drop{stroke:var(--a2);stroke-width:1.6;stroke-linecap:round;opacity:0;}',
+    '.dwcc-umbrella .short{animation:dwcc-rain-s 1.2s linear infinite;}.dwcc-umbrella .long{animation:dwcc-rain-l 1.2s linear infinite;}',
+    '.dwcc-umbrella .sway{transform-origin:60px 96px;animation:dwcc-sway 3s ease-in-out infinite alternate;}',
+    '.dwcc-umbrella .canopy{fill:var(--a2);}.dwcc-umbrella .rib{fill:none;stroke:var(--a1);stroke-width:1.2;opacity:0.35;}',
+    '.dwcc-umbrella .shaft,.dwcc-umbrella .hook{fill:none;stroke:var(--a1);stroke-width:2.5;stroke-linecap:round;}',
+    '.dwcc-umbrella .heart{fill:#f08aa0;transform-origin:60px 80px;animation:dwcc-beat 2.4s ease-in-out infinite;}',
+    '.dwcc-cloudsun .rays{transform-origin:76px 44px;animation:dwcc-spin 24s linear infinite;}.dwcc-cloudsun .ray{stroke:#f2b544;stroke-width:3;stroke-linecap:round;}',
+    '.dwcc-cloudsun .sun{fill:#f2b544;}.dwcc-cloudsun .edge{fill:#ecd9a0;transform:translate(0,1.5px);}.dwcc-cloudsun .puff{fill:#ffffff;}',
+    '.dwcc-cloudsun .drift{animation:dwcc-drift 6s ease-in-out infinite alternate;}',
+    '.dwcc-moon .glow{fill:#ffffff;opacity:0.08;transform-origin:56px 58px;animation:dwcc-halo 4s ease-in-out infinite;}',
+    '.dwcc-moon .rock{transform-origin:60px 58px;animation:dwcc-wobble 4s ease-in-out infinite alternate;}',
+    '.dwcc-moon .crescent{fill:var(--a4);}.dwcc-moon .lid{fill:none;stroke:var(--a2);stroke-width:1.8;stroke-linecap:round;}.dwcc-moon .blush{fill:var(--a3);opacity:0.6;}',
+    '.dwcc-moon .tw{fill:#ffffff;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.8s ease-in-out infinite;}',
+    '.dwcc-tulip .sway{transform-origin:60px 86px;animation:dwcc-wobble 3.4s ease-in-out infinite alternate;}',
+    '.dwcc-tulip .stem{fill:none;stroke:#6fa77b;stroke-width:3;stroke-linecap:round;}.dwcc-tulip .leaf{fill:#8fbf9a;}',
+    '.dwcc-tulip .bloom{fill:var(--a2);}.dwcc-tulip .sheen{fill:none;stroke:#ffffff;stroke-width:2;stroke-linecap:round;opacity:0.35;}',
+    '.dwcc-tulip .vase{fill:var(--a4);stroke:var(--a2);stroke-width:1.5;}.dwcc-tulip .band{fill:var(--a3);}',
+    '.dwcc-tulip .fall{fill:var(--a2);opacity:0;transform-box:fill-box;transform-origin:center;animation:dwcc-petalfall 5s ease-in infinite 1s;}',
+    '.dwcc-plane .trail{fill:none;stroke:var(--a2);stroke-width:2;stroke-linecap:round;stroke-dasharray:4 6;animation:dwcc-dash 1.4s linear infinite;}',
+    '.dwcc-plane .fly{animation:dwcc-bob 1.6s ease-in-out infinite alternate;}',
+    '.dwcc-plane .wing{fill:#ffffff;stroke:var(--a1);stroke-width:1.4;stroke-linejoin:round;}.dwcc-plane .wingfold{fill:var(--a4);stroke:var(--a1);stroke-width:1.4;stroke-linejoin:round;}',
+    '.dwcc-plane .crease{fill:none;stroke:var(--a1);stroke-width:1.2;}',
+    '.dwcc-plane .tiny{fill:var(--a3);transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '@keyframes dwcc-letter{0%,100%{transform:translateY(10px);}40%,70%{transform:translateY(0);}}',
+    '@keyframes dwcc-heartrise{0%{transform:translateY(8px) scale(0.6);opacity:0;}25%{opacity:0.9;}100%{transform:translateY(-14px) scale(1);opacity:0;}}',
+    '@keyframes dwcc-breath{0%,100%{transform:scale(1,1);}50%{transform:scale(1.02,1.05);}}',
+    '@keyframes dwcc-brow{0%,70%,100%{transform:translateY(0);}78%,88%{transform:translateY(-2px);}}',
+    '@keyframes dwcc-rain-s{0%{transform:translateY(0);opacity:0;}20%{opacity:0.6;}100%{transform:translateY(26px);opacity:0;}}',
+    '@keyframes dwcc-rain-l{0%{transform:translateY(0);opacity:0;}15%{opacity:0.6;}100%{transform:translateY(90px);opacity:0;}}',
+    '@keyframes dwcc-drift{from{transform:translateX(-12px);}to{transform:translateX(6px);}}',
+    '@keyframes dwcc-petalfall{0%{transform:translate(0,0) rotate(0deg);opacity:0;}10%{opacity:0.9;}100%{transform:translate(10px,64px) rotate(160deg);opacity:0;}}',
+    '@keyframes dwcc-dash{to{stroke-dashoffset:-20;}}',
+    '.dwcc-medal .swing{transform-origin:60px 6px;animation:dwcc-sway 2.6s ease-in-out infinite alternate;}',
+    '.dwcc-medal .a{fill:var(--a2);}.dwcc-medal .b{fill:var(--a3);}',
+    '.dwcc-medal .disc{fill:#e0b64a;stroke:#c9982f;stroke-width:3;}.dwcc-medal .inner{fill:none;stroke:#f3d27a;stroke-width:1.5;}.dwcc-medal .emblem{fill:#fff3c4;}',
+    '.dwcc-medal .shine{fill:none;stroke:#ffffff;stroke-width:2.4;stroke-linecap:round;animation:dwcc-gleam 2.4s ease-in-out infinite;}',
+    '.dwcc-medal .tw,.dwcc-grad .tw,.dwcc-stars5 .tw{fill:var(--a3);transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-siamese .cream{fill:#f3e6d3;}.dwcc-siamese .point{fill:#5b4334;}.dwcc-siamese .mask{fill:#8a6a55;opacity:0.75;}',
+    '.dwcc-siamese .iris{fill:#6fb7e6;}.dwcc-siamese .pupil{fill:#1d1d1d;}.dwcc-siamese .nose{fill:#3b2a20;}',
+    '.dwcc-siamese .smile{fill:none;stroke:#3b2a20;stroke-width:1.3;stroke-linecap:round;}.dwcc-siamese .whisker{fill:none;stroke:#ffffff;stroke-width:1.1;opacity:0.75;}',
+    '.dwcc-siamese .tail{fill:none;stroke:#5b4334;stroke-width:7;stroke-linecap:round;transform-origin:80px 114px;animation:dwcc-swish 2.2s ease-in-out infinite alternate;}',
+    '.dwcc-siamese .arm{fill:none;stroke:#f3e6d3;stroke-width:10;stroke-linecap:round;}',
+    '.dwcc-siamese .wave{transform-origin:72px 100px;animation:dwcc-wave 0.9s ease-in-out infinite alternate;}',
+    '.dwcc-siamese .tw{fill:#ffffff;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 1.8s ease-in-out infinite;}',
+    '.dwcc-dalm .white{fill:#ffffff;stroke:#e6cfca;stroke-width:1.4;}.dwcc-dalm .spot,.dwcc-dalm .black{fill:#1f1f1f;}.dwcc-dalm .dark{fill:#1f1f1f;}.dwcc-dalm .glint{fill:#ffffff;}',
+    '.dwcc-dalm .muzzle{fill:#ffffff;}.dwcc-dalm .tongue{fill:#f08aa0;}.dwcc-dalm .line{fill:none;stroke:#1f1f1f;stroke-width:1.3;stroke-linecap:round;}',
+    '.dwcc-dalm .tail{fill:none;stroke:#ffffff;stroke-width:5;stroke-linecap:round;transform-origin:80px 106px;animation:dwcc-wag 0.45s ease-in-out infinite alternate;}',
+    '.dwcc-dalm .ear.l{transform-origin:43px 43px;animation:dwcc-flop 2s ease-in-out infinite alternate;}.dwcc-dalm .ear.r{transform-origin:77px 43px;animation:dwcc-flop 2s ease-in-out infinite alternate-reverse;}',
+    '.dwcc-dalm .petal{fill:var(--a2);}.dwcc-dalm .centre{fill:var(--a3);}.dwcc-dalm .tails{fill:var(--a2);}',
+    '.dwcc-dalm .rosette{transform-origin:60px 78px;animation:dwcc-wobble 2.4s ease-in-out infinite alternate;}',
+    '.dwcc-grad .toss{animation:dwcc-toss 3.2s ease-in-out infinite;}',
+    '.dwcc-grad .board,.dwcc-grad .cap{fill:#0b0f1c;stroke:var(--a4);stroke-width:1.2;stroke-linejoin:round;}',
+    '.dwcc-grad .button,.dwcc-grad .end{fill:var(--a3);}.dwcc-grad .cord{fill:none;stroke:var(--a3);stroke-width:2;stroke-linejoin:round;}',
+    '.dwcc-grad .tassel{transform-origin:88px 44px;animation:dwcc-wobble 1.4s ease-in-out infinite alternate;}',
+    '.dwcc-grad .paper{fill:#ffffff;}.dwcc-grad .roll{fill:#f1ead8;stroke:#d8ccb0;stroke-width:1;}.dwcc-grad .tie{fill:var(--a3);}',
+    '.dwcc-ribbon .fold{fill:var(--a1);opacity:0.35;}.dwcc-ribbon .loop{stroke:var(--a1);stroke-width:1;stroke-opacity:0.4;}.dwcc-ribbon .band,.dwcc-ribbon .loop,.dwcc-ribbon .tailr{fill:var(--a2);}.dwcc-ribbon .knot{fill:var(--a1);}',
+    '.dwcc-ribbon .ring{fill:none;stroke:var(--a1);stroke-width:2.6;}.dwcc-ribbon .arm{stroke:var(--a1);stroke-width:2.6;stroke-linecap:round;}',
+    '.dwcc-ribbon .blade{fill:#d7dde3;stroke:#8a96a3;stroke-width:1;stroke-linejoin:round;}.dwcc-ribbon .pivot{fill:var(--a1);}',
+    '.dwcc-ribbon .sa{transform-origin:38px 44px;animation:dwcc-snip-a 1.2s ease-in-out infinite;}',
+    '.dwcc-ribbon .sb{transform-origin:38px 44px;animation:dwcc-snip-b 1.2s ease-in-out infinite;}',
+    '.dwcc-ribbon .snip{fill:var(--a3);opacity:0;transform-box:fill-box;transform-origin:center;animation:dwcc-snippop 1.2s ease-out infinite;}',
+    '.dwcc-bull .r0{fill:var(--a4);}.dwcc-bull .r1{fill:var(--a2);}.dwcc-bull .r2{fill:var(--a3);}',
+    '.dwcc-bull .hit{fill:none;stroke:#ffffff;stroke-width:2;opacity:0;transform-origin:56px 62px;animation:dwcc-hit 3.6s ease-out infinite;}',
+    '.dwcc-bull .arrow{animation:dwcc-arrow 3.6s ease-out infinite;}',
+    '.dwcc-bull .shaft{stroke:#ffffff;stroke-width:3;stroke-linecap:round;}.dwcc-bull .fletch{fill:var(--a3);}',
+    '.dwcc-stars5 .big{transform-origin:60px 30px;animation:dwcc-breathe 2.6s ease-in-out infinite alternate;}',
+    '.dwcc-stars5 .gold{fill:var(--a3);}.dwcc-stars5 .gleam{fill:#ffffff;opacity:0.35;}',
+    '.dwcc-stars5 .empty{fill:none;stroke:var(--a2);stroke-width:1.4;stroke-linejoin:round;}',
+    '.dwcc-stars5 .fillstar{fill:var(--a3);transform-box:fill-box;transform-origin:center;animation:dwcc-bloom 0.6s ease-out both;}',
+    '.dwcc-bunting .line{fill:none;stroke:var(--a1);stroke-width:1.2;}',
+    '.dwcc-bunting .flag{animation:dwcc-wobble 2.2s ease-in-out infinite alternate;}',
+    '.dwcc-bunting .p0{fill:var(--a2);}.dwcc-bunting .p1{fill:var(--a3);}.dwcc-bunting .p2{fill:var(--a1);}',
+    '.dwcc-bunting .lt{font-family:"Libre Bodoni",Georgia,serif;font-size:9px;text-anchor:middle;}.dwcc-bunting .l0,.dwcc-bunting .l2{fill:#ffffff;}.dwcc-bunting .l1{fill:var(--a1);}',
+    '@keyframes dwcc-wave{from{transform:rotate(-14deg);}to{transform:rotate(10deg);}}',
+    '@keyframes dwcc-toss{0%,100%{transform:translateY(0) rotate(0deg);}40%{transform:translateY(-10px) rotate(-8deg);}60%{transform:translateY(-12px) rotate(6deg);}}',
+    '@keyframes dwcc-snip-a{0%,100%{transform:rotate(-12deg);}50%{transform:rotate(0deg);}}',
+    '@keyframes dwcc-snip-b{0%,100%{transform:rotate(12deg);}50%{transform:rotate(0deg);}}',
+    '@keyframes dwcc-snippop{0%,40%{opacity:0;transform:scale(0.3);}55%{opacity:1;transform:scale(1.1);}80%,100%{opacity:0;transform:scale(0.6);}}',
+    '@keyframes dwcc-arrow{0%{transform:translate(46px,-38px);opacity:0;}8%{opacity:1;}20%{transform:translate(0,0);}24%{transform:translate(1.5px,-1.2px);}28%,100%{transform:translate(0,0);opacity:1;}}',
+    '@keyframes dwcc-hit{0%,19%{opacity:0;transform:scale(1);}22%{opacity:0.9;}45%,100%{opacity:0;transform:scale(2.6);}}',
+    '@keyframes dwcc-nod{from{transform:rotate(-5deg);}to{transform:rotate(4deg);}}',
+    '@keyframes dwcc-sweep{from{transform:rotate(-7deg);}to{transform:rotate(7deg);}}',
+    '@keyframes dwcc-sway{from{transform:rotate(-3deg);}to{transform:rotate(3deg);}}',
+    '@keyframes dwcc-tank-l{0%,30%,70%,100%{transform:rotate(-6deg);}45%{transform:rotate(9deg);}52%{transform:rotate(7deg);}}',
+    '@keyframes dwcc-tank-r{0%,30%,70%,100%{transform:rotate(6deg);}45%{transform:rotate(-9deg);}52%{transform:rotate(-7deg);}}',
+    '@keyframes dwcc-note{0%{transform:translateY(6px);opacity:0;}25%{opacity:0.9;}100%{transform:translateY(-14px);opacity:0;}}',
+    '@keyframes dwcc-flag{from{transform:scaleX(1) skewY(0deg);}to{transform:scaleX(0.82) skewY(-6deg);}}',
+    '@keyframes dwcc-gleam{0%,100%{opacity:0.2;}50%{opacity:0.75;}}',
+    '@keyframes dwcc-wobble{from{transform:rotate(-6deg);}to{transform:rotate(6deg);}}',
+    '@keyframes dwcc-swish{from{transform:rotate(-10deg);}to{transform:rotate(12deg);}}',
+    '@keyframes dwcc-blink{0%,92%,100%{transform:scaleY(1);}95%{transform:scaleY(0.1);}}',
+    '@keyframes dwcc-wag{from{transform:rotate(-16deg);}to{transform:rotate(16deg);}}',
+    '@keyframes dwcc-flop{from{transform:rotate(-4deg);}to{transform:rotate(5deg);}}',
+    '@keyframes dwcc-pant{from{transform:scaleY(0.85);}to{transform:scaleY(1.1);}}',
+    '@keyframes dwcc-streamer{0%{stroke-dashoffset:80;opacity:1;}55%{stroke-dashoffset:0;opacity:1;}100%{stroke-dashoffset:0;opacity:0;}}',
+    '@keyframes dwcc-burstout{0%{transform:translate(0,0) rotate(0deg);opacity:0;}10%{opacity:1;}70%{opacity:1;}100%{transform:translate(var(--tx),var(--ty)) rotate(var(--r));opacity:0;}}',
     '@keyframes dwcc-flip{0%,80%{transform:rotate(0deg);}100%{transform:rotate(180deg);}}',
     '@keyframes dwcc-drain{0%{transform:scale(1,1);}78%,100%{transform:scale(0.15,0);}}',
     '@keyframes dwcc-fill{0%{transform:scale(1,0);}78%,100%{transform:scale(1,1);}}',
@@ -722,7 +1697,7 @@
     '@keyframes dwcc-globesnow{0%{transform:translateY(0);opacity:0;}15%{opacity:0.75;}85%{opacity:0.75;}100%{transform:translateY(54px);opacity:0;}}',
     '@keyframes dwcc-steam{0%{transform:translateY(6px);opacity:0;}30%{opacity:0.9;}100%{transform:translateY(-10px);opacity:0;}}',
     '@keyframes dwcc-beat{0%,60%,100%{transform:scale(1);}70%{transform:scale(1.14);}80%{transform:scale(0.98);}}',
-    '@media (prefers-reduced-motion: reduce){.dwcc-decor span,.dwcc-ray,.dwcc-art *,.dwcc-burst i,.dwcc-headline-xl,.dwcc-numerals{animation:none !important;}.dwcc-confetti span,.dwcc-petals span,.dwcc-snow span{top:auto;bottom:8px;}.dwcc-burst i{opacity:0.8;}.dwcc-cocoa .steam,.dwcc-globe .flake{opacity:0.7;}.dwcc-countdown .yr{opacity:1;}.dwcc-calendar .old{opacity:0;}.dwcc-glasses .fizz{opacity:0.6;}.dwcc-hourglass .bottom,.dwcc-hourglass .stream{opacity:0;}}',
+    '@media (prefers-reduced-motion: reduce){.dwcc-decor span,.dwcc-ray,.dwcc-art *,.dwcc-burst i,.dwcc-headline-xl,.dwcc-numerals{animation:none !important;}.dwcc-confetti span,.dwcc-petals span,.dwcc-snow span{top:auto;bottom:8px;}.dwcc-burst i{opacity:0.8;}.dwcc-cocoa .steam,.dwcc-globe .flake{opacity:0.7;}.dwcc-countdown .yr{opacity:1;}.dwcc-calendar .old{opacity:0;}.dwcc-glasses .fizz{opacity:0.6;}.dwcc-hourglass .bottom,.dwcc-hourglass .stream{opacity:0;}.dwcc-popper .streamer{opacity:1;}.dwcc-vinyl .note{opacity:0.8;}.dwcc-chart .tip,.dwcc-plant .bud{opacity:1;}.dwcc-lapcat .zz{opacity:0.8;}}',
     /* inside */
     '.dwcc-inside{background:#fff;color:#320f2c;border:1px solid #eadbe5;display:flex;flex-direction:column;}',
     '.dwcc-inside-mark{margin:0;padding:16px 0 0;text-align:center;font-family:"Libre Bodoni",Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#6b2760;}',
