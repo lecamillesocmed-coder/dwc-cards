@@ -1,68 +1,191 @@
-# DWC Cards - setup
+# DWC Cards - project notes
+
+Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
+Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
+
+House rules for every file: px only (no rem), ASCII-only files (use HTML entities or \u escapes), brand plum #320f2c / #5c2d4e / #6b2760 on white, fonts Libre Bodoni, Playfair Display and DM Sans.
 
 ## Files
 
-- `index.html` - card maker (choose, write, send) with bundle pricing
-- `card.html` - what the recipient sees (envelope, animated front, message inside)
-- `admin.html` - your page for creating card codes and downloading free-card sign-ups
-- `cards-core.js` - settings, card designs and shared drawing code. Add new cards here once and they appear on every page.
-- `database.rules.json` - Firebase security rules
+| File | What it does | Edit often? |
+|---|---|---|
+| `cards-core.js` | Settings, prices, gifts, colour themes, categories, every card design, one-liners, and the drawing code. Used by all three pages. | Yes |
+| `index.html` | The card maker: DWC header, hero, browse by group, write, send, passes, DWC footer. | Sometimes |
+| `card.html` | What the recipient opens: envelope, animated front, message inside, gift panel. | Rarely |
+| `admin.html` | Your page for creating card codes and downloading free-card sign-ups. | Rarely |
+| `database.rules.json` | Firebase security rules. | Only for a new free gift |
+| `promo/` | Ad image template and the five Christmas and New Year 9:16 images. Not uploaded to GitHub. | When making new ads |
 
-## 1. Try the demo (5 minutes)
+Upload changed files in the GitHub web editor (Add file > Upload files, or open the file > pencil > paste). When `index.html` and `cards-core.js` both change, upload both together.
 
-1. Create a new GitHub repository called `dwc-cards`.
-2. Upload all five files (Add file > Upload files).
-3. Settings > Pages > Deploy from branch `main`, folder `/ (root)`.
-4. Open `https://YOUR-USERNAME.github.io/dwc-cards/`.
+## What is built (December 2026)
 
-While `cards-core.js` still has `YOUR_API_KEY`, the site runs in demo mode: the card travels inside the link, and the test codes DEMO1 (one card), DEMOMONTH and DEMOYEAR work, plus report gift codes GIFTREPORT and GIFTREPORT2.
+41 categories, 404 designs (124 of them watercolour). Every category has 10 designs except DWC Women (4).
 
-## 2. Connect Firebase (all in the browser)
+| Group on the page | Categories (key in `cards-core.js`) |
+|---|---|
+| Seasonal | Christmas (`christmas`), Christmas after a loss (`xmasgrief`), Christmas for someone facing cancer (`xmascancer`), Christmas after divorce (`xmasdivorce`), New Year 2027 (`newyear`) |
+| Christmas for Family | Partner (`xmaspartner`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`) |
+| Christmas for Friends & More | Small business owner (`xmasbizowner`), Book lover (`xmasbooks`), New friend (`xmasnewfriend`), Close friend (`xmasclosefriend`) |
+| Birthdays | Birthdays (`birthday`), Birthdays for him (`birthdayhim`), Birthdays for her (`birthdayher`) |
+| Love | I love you (`loveyou`), Not quite a couple yet (`dating`) |
+| Celebrate | Congratulations (`congrats`), Thank you (`thankyou`) |
+| Care | Thinking of you (`thinking`), Get well soon (`getwell`), With sympathy (`sympathy`) |
+| Inspire | Empowerment (`empowerment`), DWC Women (`dwcwomen`), Small business thoughts (`smallbiz`) |
 
-Use a new Firebase project for cards, separate from `dwc-magazine`, so these rules stay apart from your reactions and forum rules.
+Standing design decisions:
 
-1. console.firebase.google.com > Add project > `dwc-cards`.
-2. Build > Realtime Database > Create database > Belgium (europe-west1) > Start in locked mode.
-3. Build > Authentication > Get started > Email/Password > Enable. Users tab > Add user (your email and a strong password). Copy the User UID.
-4. Realtime Database > Rules: paste `database.rules.json`, replace `YOUR_ADMIN_UID` (it appears twice) with your UID, then Publish.
-5. Project settings > Your apps > Web (</>) > register `dwc-cards`. Copy apiKey, authDomain, databaseURL and projectId into section 1 of `cards-core.js`.
-6. Authentication > Settings > Authorised domains > add `YOUR-USERNAME.github.io` (and your custom domain if you use one).
+- Christmas categories need not be plum. Each Christmas-for category has 5 watercolour and 5 flat cards (Mum: all flat; Dad: 4 watercolour).
+- Never reuse a drawing in another category. Each category has its own cat and its own dog.
+- Sad categories (With sympathy, Christmas after a loss, Christmas for someone facing cancer) use muted colours and no confetti, and replace Funny and Snarky with heartfelt tones.
+- Tones: With sympathy and Christmas after a loss use Heartfelt, Comforting, Remembering, Inspiring. Cancer uses Heartfelt, Comforting, Hopeful, Inspiring (no recovery promises, no fight or battle words). Every other category uses Classic, Funny, Snarky, Inspiring.
+- Funny lines about divorce are about freedom and fresh starts, never about the ex. Stepmum and Stepdad lines are about thanks and choosing each other, never replacement.
+- DWC Women shares the Empowerment one-liners.
+- Build new categories two at a time: build, check, send, then the next pair.
 
-The free Spark plan covers all of this.
+## cards-core.js, section by section
 
-## 3. Shopify product
+### Section 1: settings
 
-One product with four variants: One Card (£3), 1 Month (£7), 3 Months, 1 Year. Paste each variant's link and price into `bundles` in `cards-core.js`.
+`CONFIG.firebase` (live keys), `CONFIG.bundles` (prices and Shopify direct-checkout links), `CONFIG.gifts`, `PASS_DAYS`.
 
-Codes must reach the buyer automatically; a £3 buyer will give up waiting for a hand-sent code. Options:
+| Option | Price | Shopify variant |
+|---|---|---|
+| First card | Free (one per email) | - |
+| One Card | 3 GBP | 68940695437533 |
+| 1 Month | 7 GBP | 68940695470301 |
+| 3 Months | 15 GBP | 68940695503069 |
+| 1 Year | 29 GBP | 68940695535837 |
+| Life Direction Report (gift, card included) | 15 GBP | 68948469579997 |
 
-- If Big Digital Download supports licence keys or serial numbers, create a batch of codes per option in `admin.html`, download the CSV and upload it as that variant's key pool. (Unconfirmed: check this in the app.)
-- Otherwise a Make scenario on new orders that takes a code from a list and emails it.
+Passes start on the day the first card is sent, not on the day of purchase.
 
-Passes start on the day the first card is sent, so codes made in advance lose no time.
+Gifts: Potato Possibilities (Mike Devlin), Moon Phases (Michelle Wollaston) and the 2027 DWC Journal are free. The Life Direction Report is paid; the recipient sees her gift code to enter on Michelle's Google Form.
 
-## 3b. Gifts
+### Section 2: designs
 
-Free gifts (Potato Possibilities, Moon Phases, 2027 DWC Journal) attach to any card with no code. The recipient gets a button to the page.
+**THEMES.** Each theme sets the background, text colour, four art colours (`a1` deepest, `a2` mid, `a3` accent, `a4` pale), four decor colours, and snow/sparkle colours for light themes. `dark: true` means white text.
 
-The Life Direction Report is the paid gift: 15 GBP on Shopify, and the card is included. Paste its product link into `gifts` in `cards-core.js`. Create report gift codes in `admin.html` (Option: Gift) and load them into the same Make scenario as the card codes. The recipient sees her gift code and enters it on Michelle's form: add a short "Gift code" question to the Google Form, and check codes in `admin.html`.
+Plum family: `plum` (dark), `blush`, `mist`.
+Paper (for watercolour cards): `paper` (warm cream), `snowpaper` (cool blue-white), `rosepaper` (pale pink).
+Colour: `midnight`, `forest`, `noir`, `slate`, `ocean`, `berry` (dark); `scarlet`, `frost`, `caramel`, `champagne`, `coral`, `sage`, `dawn`, `lilac`, `sky`, `sunshine`, `stone` (light).
 
-Adding another free gift later: add it to `gifts` with `free: true`, and add its id to the free gift list in `database.rules.json`.
+To add a theme, copy one of the same kind (dark or light) and change the colours. The art picks them up automatically.
 
-## 3c. One-liners
+**WOMEN.** Julie Hayes and Michelle Wollaston. Photos, quotes and author page links are still placeholders.
 
-Senders can add a line in four tones: Classic, Funny, Snarky, Inspiring. Edit them in `LINES` in `cards-core.js`. On DWC Women cards the line sits inside, above the message; on every other card it replaces the words on the front.
+**OCCASIONS.** The categories and their order. A category with no designs stays hidden.
 
-## 4. Placeholders to replace
+**DESIGNS.** One line per card:
 
-In `cards-core.js`: Firebase settings, bundle prices and variant links, Julie and Michelle's photos (bare CDN URL with no `?v=` or `&width=`), their approved quotes, and their author page links. In `index.html` and `card.html`: `YOUR_SHARE_IMAGE_URL` (the preview image WhatsApp and Facebook show for a link, 1200 x 630 px).
+    { id: 'ly-roses', occasion: 'loveyou', art: 'roses', headline: 'Just Because I Love You', sub: 'No occasion needed.', decor: 'petals', theme: 'scarlet' }
 
-## 5. Adding a card
+- `id`: unique, 40 characters max. Never change the id of a live card: sent cards look up their design by id.
+- `art`: the animated drawing (list in the comment above DESIGNS). Leave it out for a text-only card.
+- `size: 'xl'`: one big shimmering word instead of art. Four letters or fewer print largest; longer words get a slightly smaller size automatically.
+- `word`: letters for the `balloons` art (for example `'YAY!'`). Blank for plain balloons.
+- `year`: the year used by `numerals`, `countdown`, `balloons` and `calendar`.
+- `decor`: confetti, petals, bubbles, glow, rays, snow, sparkle, fireworks.
+- `woman`: a key from WOMEN, for DWC Women cards only.
 
-Add one line to `DESIGNS` in `cards-core.js`. For a new DWC woman, add her to `WOMEN` first, only once her written permission is on file.
+Changing a design's theme or art changes how cards already sent with it look. Their words stay the same.
 
-## Known limits of this version
+**TONES and LINES.** One-liners per category and tone, three per tone. A category shows only the tones it has lines for, in TONES order. Each sent card stores its own words, so editing a line never changes cards already sent. Lines must be 160 characters or fewer (Firebase rule).
+
+### Sections 3 onwards: drawing code
+
+**Watercolour.** `wc(inner)` paints soft washes and `ink(inner)` adds fine hand-drawn lines on top. Both use SVG filters (`dwcc-wc`, `dwcc-ink`) that `injectStyles()` adds once per page in a hidden `dwcc-defs` element, so never replace `document.body.innerHTML` on a page that shows cards. Watercolour art keys start with `wc`. `pine()` and `hollyLeaf()` are watercolour helpers. Watercolour takes more work for a phone to draw: if a grid stutters on older phones, keep the watercolour cards still in the grid and animate only the opened card.
+
+Class names inside art must be unique to that art (prefix them with the art's own class, for example `.dwcc-lanterns .lrise`). `.dwcc-art .rise` is a shared rising-heart style.
+
+
+Every art piece is a `case` in `artHtml()`, with its styles in the `CSS` list. Reusable helpers:
+
+- `catFront(options)` and `dogFront(options)` draw a front-facing sitting cat or dog in any colours, with optional extras (held heart, cape, rose, mask, podium, medal). Use these for new pets.
+- `heartPath`, `starPts`, `flameSvg`, `partyHat`, `rosettePetals`.
+
+Every animation stops for visitors who turn on reduced motion.
+
+## index.html (card maker)
+
+- DWC site header and DWC footer are the house standard (from DWC Weekly Issue 116), converted to px.
+- Browse groups are set in `GROUPS` near the top of the script. A new category not listed there appears under More. Hero sample cards are set in `HERO`.
+- `SEE_ALSO` adds a cross-link line under a category heading (Small business thoughts and Christmas for a small business owner point to each other).
+- All cards view: a row of 5 per category with "See all". Category view: the full grid.
+- Step 2 (write) and step 3 (send) are unchanged from the original build: one-liners, gifts, codes, free card, drafts saved while she pays in another tab, link to a design with `index.html?card=DESIGN-ID`.
+- The footer newsletter sign-up is a link to dwcmagazine.com, because the PushOwl form only works on Shopify pages.
+
+## Make: emailing codes after payment
+
+Scenario "DWC Cards: Shopify codes" (working and tested):
+
+Shopify Order payment webhook > Iterator (line items) > Tools Switch on `variant_id` > Set variable `tier` > Repeater (quantity) > Google Sheets search and update in "DWC Card Codes (live)" > Gmail.
+
+Sheet columns: `code`, `tier`, `note`, `status`, `order`, `email`, `date`. Empty status means available.
+`tier` values: `single`, `month`, `quarter`, `year`, `gift:report`. The report is sold on Shopify (variant 68948469579997) through the same scenario.
+
+To top up codes: create a batch in `admin.html`, download the CSV, File > Import > Append in the sheet.
+
+## Seeing free cards and sign-ups
+
+- **Sign-up list:** https://cards.dwcmagazine.com/admin.html > sign in > Free card sign-ups > Download sign-ups (CSV). One row per free card: sender email, news-and-offers opt-in, date. Only the admin login can read it (locked to the admin UID in the rules).
+- **The cards themselves:** Firebase console > dwc-cards > Realtime Database > Data.
+  - `leads`: the same sender list as the CSV.
+  - `cards`: every card sent, with design, To, From, message, line, gift and time. Free cards show `access: free`; paid ones show `code` or `gift`.
+- The CSV has no recipient or message. To read what was sent, use `cards` in the console. The console cannot filter to free cards only.
+- Optional build: a "Recent free cards" list in `admin.html` showing recipient, message and design.
+
+## Marketing
+
+### Ad images (promo/)
+
+- Five 1080 x 1920 (9:16) images: `xmas-tree`, `xmas-gift`, `xmas-globe`, `ny-countdown`, `ny-champagne`.
+- Same text on every image: eyebrow "DWC Cards", caption "Forgot the Christmas cards? / We've got you." (second line italic plum), a "Your first card is free" button and cards.dwcmagazine.com.
+- Layout rule: all text and the card sit inside the centre 4:5 area (1080 x 1350, from 285px to 1635px down), so nothing is cut when Meta crops to 4:5. Measured positions: eyebrow 372px, caption 414-557px, card 596-1356px, button 1392-1467px, URL 1485-1522px.
+- Background: soft cream radial (#ffffff to #f9f4ee to #efe3ea). Card scaled 1.9x with a 24px radius and a soft shadow.
+- Made by rendering the real card designs from `cards-core.js` with `promo/tpl.html` (`?d=DESIGN-ID`) and `promo/render.py` in a headless browser with the brand fonts. To make images for another card, change the design ids and the caption in the template. A Claude session can re-run this; it does not run on a Chromebook.
+
+### Post captions (Christmas and New Year)
+
+Five variants, straightforward and conversion-focused. Lead with the problem, explain DWC Cards, end on "first card free" and the URL.
+
+1. Forgot the Christmas cards? We've got you. DWC Cards are animated cards you send by link. Pick a design, write your message and it lands on their phone in minutes, by WhatsApp or email. Your first card is free. cards.dwcmagazine.com
+2. No stamps. No queue at the post office. No "it'll arrive after Boxing Day." DWC Cards are animated Christmas and New Year cards that open on their phone. Choose a card, add a message, share the link. Your first one is on us. cards.dwcmagazine.com
+3. Still owe someone a Christmas card? There's time. Choose from 20 animated Christmas and New Year 2027 designs, write your message and send it in minutes. Your first card is free. Unlimited cards from 7 GBP a month. cards.dwcmagazine.com
+4. A card that moves. Snow falls, gifts open, glasses clink. DWC Cards are animated cards from DWC Magazine for Christmas, New Year and every occasion after. Send by link, WhatsApp or email. First card free. cards.dwcmagazine.com
+5. Christmas is in [X] days. Your cards don't need to be in the post. Send an animated DWC Card in under five minutes, with your own message and a free gift attached if you like. Try it now. Your first card is free. cards.dwcmagazine.com (update the day count daily)
+
+### Meta ads on the subdomain
+
+- **Decision:** no Meta pixel on the cards pages. One straightforward goal instead.
+- **Campaign:** Traffic objective, conversion location Website, performance goal Maximise number of link clicks (Landing page views needs a pixel).
+- **Placements:** Facebook and Instagram Feeds, Stories and Reels. Leave out Audience Network.
+- **Link:** `https://cards.dwcmagazine.com/?utm_source=meta&utm_campaign=xmas`
+- **Measuring:** compare daily free-card sign-ups (admin.html CSV) before and during the ads. Paid passes still show as Shopify orders.
+- **Domain verification:** verifying dwcmagazine.com covers cards.dwcmagazine.com.
+
+## Adding things
+
+- **A card:** add one line to DESIGNS.
+- **A category:** add it to OCCASIONS, add three lines per tone to LINES, add 10 designs (new art cases go before `case 'trophy':`, their styles before the reduced-motion rule), add the art names to the comment above DESIGNS, and add its key to a group in `GROUPS` in `index.html`.
+- **A tone:** add it to TONES. A category shows only the tones it has lines for, in TONES order.
+- **A free gift:** add it to `CONFIG.gifts` with `free: true`, and add its id to the free gift list in `database.rules.json`, then publish the rules in Firebase.
+- **A DWC woman:** add her to WOMEN only once her written permission is on file.
+
+## Still to do
+
+1. Christmas categories agreed, not yet built: Our first Christmas together, Mother-in-law, Father-in-law, Colleague, Boss, Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), New baby's first Christmas, From the pet.
+2. Other categories not yet built: New chapter, Support small business (fun, quirky), Husband, Wife, Cat lovers, Dog lovers.
+3. Julie and Michelle: photos (bare CDN URL, no `?v=` or `&width=`), approved quotes, author page links.
+4. Share preview image (1200 x 630) for `YOUR_SHARE_IMAGE_URL` in `index.html` and `card.html`.
+5. Newsletter sign-up URL for the footer link in `index.html`.
+6. Optional: give `card.html` the same DWC header and footer as `index.html`.
+7. Optional: `makeWebhook` in CONFIG, to email cards to recipients through Make.
+8. Optional: "Recent free cards" list in `admin.html`.
+9. Check the watercolour cards on an older phone.
+
+## Known limits
 
 - Sender emails are unverified, so someone can claim a second free card with a different email address.
-- Sharing is by link (WhatsApp, email app, copy). Emailing the card from DWC needs the optional Make webhook plus Brevo, sent from a subdomain such as cards.dwcmagazine.com.
+- Sharing is by link (WhatsApp, email app, copy and paste) until `makeWebhook` is set.
 - No scheduled sending yet.

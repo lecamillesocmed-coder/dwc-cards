@@ -78,6 +78,7 @@
   .row-head h3{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:24px;}
   .see-all{font:inherit;font-size:14px;font-weight:700;color:#6b2760;background:none;border:0;cursor:pointer;padding:4px 0;white-space:nowrap;}
   .see-all:hover{text-decoration:underline;}
+  .see-also{margin:0 0 14px;font-size:14px;color:#5c2d4e;}
   .row-cards{display:grid;grid-template-columns:repeat(5,150px);justify-content:space-between;gap:18px;}
   .chip{font:inherit;font-size:14px;padding:7px 15px;border-radius:999px;border:1px solid #d9c3d2;background:#fff;color:#320f2c;cursor:pointer;}
   .chip.on{background:#6b2760;border-color:#6b2760;color:#fff;}
@@ -409,13 +410,25 @@
   var state = { gift: '', tone: 'classic', line: '', grp: 'all', occ: 'all', design: null, side: 'front', busy: false };
   // Browse groups. A category not listed here appears under More.
   var GROUPS = [
-    { id: 'seasonal', name: 'Seasonal', keys: ['christmas', 'xmasmum', 'xmasdad', 'newyear'] },
+    { id: 'seasonal', name: 'Seasonal', keys: ['christmas', 'xmasgrief', 'xmascancer', 'xmasdivorce', 'newyear'] },
+    { id: 'xmasfamily', name: 'Christmas for Family', keys: ['xmaspartner', 'xmasmum', 'xmasdad', 'xmasstepmum', 'xmasstepdad', 'xmasbro', 'xmassis', 'xmasson', 'xmasdau', 'xmasgrandma', 'xmasgrandad', 'xmasuncle', 'xmasauntie', 'xmasniece', 'xmasnephew', 'xmasgodmother', 'xmasgodfather', 'xmasgodson', 'xmasgoddau'] },
+    { id: 'xmasfriends', name: 'Christmas for Friends & More', keys: ['xmasbizowner', 'xmasbooks', 'xmasnewfriend', 'xmasclosefriend'] },
     { id: 'birthdays', name: 'Birthdays', keys: ['birthday', 'birthdayhim', 'birthdayher'] },
     { id: 'love', name: 'Love', keys: ['loveyou', 'dating'] },
     { id: 'celebrate', name: 'Celebrate', keys: ['congrats', 'thankyou'] },
     { id: 'care', name: 'Care', keys: ['thinking', 'getwell', 'sympathy'] },
     { id: 'inspire', name: 'Inspire', keys: ['empowerment', 'dwcwomen', 'smallbiz'] }
   ];
+  // Cross-links between related categories, shown under the category's heading.
+  var SEE_ALSO = {
+    smallbiz: { occ: 'xmasbizowner', text: 'Sending Christmas wishes to a business owner?' },
+    xmasbizowner: { occ: 'smallbiz', text: 'Need a small business card for the rest of the year?' }
+  };
+  function seeAlso(k) {
+    var x = SEE_ALSO[k];
+    if (!x || !D.occasions[x.occ] || !count(x.occ)) return '';
+    return '<p class="see-also">' + D.esc(x.text) + ' <button type="button" class="see-all" data-occ="' + x.occ + '">' + D.esc(D.occasions[x.occ]) + ' &rarr;</button></p>';
+  }
   var HERO = ['xmas-star', 'ly-roses', 'bd-cat'];
 
   D.injectStyles();
@@ -464,7 +477,7 @@
   function renderGrid() {
     if (state.occ !== 'all') {
       var list = D.designs.filter(function (d) { return d.occasion === state.occ; });
-      $('grid').innerHTML = '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' +
+      $('grid').innerHTML = '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' + seeAlso(state.occ) +
         (list.length ? '<div class="grid">' + list.map(thumb).join('') + '</div>' : '<p class="empty">More cards for this occasion are on the way.</p>');
       return;
     }
@@ -473,7 +486,7 @@
     $('grid').innerHTML = keys.map(function (k) {
       var list = D.designs.filter(function (d) { return d.occasion === k; });
       return '<div class="row"><div class="row-head"><h3>' + D.esc(D.occasions[k]) + '</h3>' +
-        '<button type="button" class="see-all chip-link" data-occ="' + k + '">See all ' + list.length + ' &rarr;</button></div>' +
+        '<button type="button" class="see-all chip-link" data-occ="' + k + '">See all ' + list.length + ' &rarr;</button></div>' + seeAlso(k) +
         '<div class="row-cards">' + list.slice(0, 5).map(thumb).join('') + '</div></div>';
     }).join('');
   }
