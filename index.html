@@ -15,26 +15,79 @@
   *{box-sizing:border-box;}
   body{margin:0;background:#fff;color:#320f2c;font-family:"DM Sans",Arial,sans-serif;font-size:16px;line-height:1.55;}
   a{color:#6b2760;}
-  .top{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:22px 20px 18px;border-bottom:1px solid #eadbe5;}
-  .top .wordmark{font-family:"Libre Bodoni",Georgia,serif;font-size:30px;letter-spacing:4px;color:#320f2c;text-decoration:none;}
-  .top .label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#6b2760;}
+  /* DWC site header (house standard) */
+  .site-nav{background:#f9f4ee;border-bottom:1px solid #ede5d8;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:200;}
+  .nav-logo{font-family:"Libre Bodoni",Georgia,serif;color:#320f2c;font-size:20px;font-weight:700;letter-spacing:0.8px;text-decoration:none;}
+  .nav-links{display:flex;gap:24px;list-style:none;margin:0;padding:0;}
+  .nav-links a{color:#5a3a55;text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:500;}
+  .nav-links a:hover{color:#5c2d4e;}
+  .nav-links a.coffee{color:#5c2d4e;font-weight:700;}
+  .nav-play-badge{display:flex;align-items:center;flex-shrink:0;padding:8px 0;}
+  .nav-play-badge img{height:34px;width:auto;display:block;}
+  /* Cards bar */
+  .cards-bar{background:#fff;border-bottom:1px solid #eadbe5;padding:0 32px;}
+  .cards-bar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;}
+  .cards-brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#320f2c;}
+  .cards-brand b{font-family:"Libre Bodoni",Georgia,serif;font-weight:400;font-size:24px;letter-spacing:3px;}
+  .cards-brand span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#6b2760;}
+  .cards-links{display:flex;align-items:center;gap:18px;font-size:14px;}
+  .cards-links a{color:#320f2c;text-decoration:none;font-weight:500;}
+  .cards-links a:hover{color:#6b2760;text-decoration:underline;}
+  .free-pill{white-space:nowrap;background:#f5ecf2;color:#6b2760;border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:0.6px;font-weight:700;text-transform:uppercase;}
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#320f2c 0%,#5c2d4e 55%,#6b2760 100%);color:#fff;overflow:hidden;}
+  .hero-inner{max-width:1100px;margin:0 auto;padding:48px 32px;display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;}
+  .hero-eyebrow{margin:0 0 12px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e8d3e2;}
+  .hero h1{margin:0 0 14px;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:46px;line-height:1.1;}
+  .hero h1 em{color:#e8d3e2;}
+  .hero p.lede{margin:0 0 24px;font-size:17px;line-height:1.6;color:#f3e6ef;max-width:460px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;}
+  .btn-light{background:#fff;color:#320f2c;border-color:#fff;}
+  .btn-light:hover{background:#f5ecf2;border-color:#f5ecf2;color:#320f2c;}
+  .btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,0.6);}
+  .btn-outline-light:hover{background:rgba(255,255,255,0.12);border-color:#fff;}
+  .hero-cards{position:relative;height:300px;}
+  .hero-card{position:absolute;top:20px;width:150px;height:200px;border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.35);}
+  .hero-card > .dwcc-card{transform:scale(0.5);transform-origin:0 0;}
+  .hero-card.c0{left:20px;transform:rotate(-9deg);}
+  .hero-card.c1{left:135px;top:0;z-index:2;transform:scale(1.12);}
+  .hero-card.c2{left:250px;transform:rotate(9deg);}
+  /* Promise strip */
+  .promise{background:#f9f4ee;border-bottom:1px solid #ede5d8;}
+  .promise ul{max-width:1100px;margin:0 auto;padding:14px 32px;list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 36px;font-size:14px;color:#5a3a55;}
+  .promise li b{color:#320f2c;font-weight:700;}
   .demo-bar{background:#f5ecf2;color:#320f2c;font-size:14px;text-align:center;padding:10px 16px;}
   .demo-bar button{margin-left:8px;}
-  main{max-width:980px;margin:0 auto;padding:0 20px 60px;}
-  .intro{text-align:center;padding:36px 0 10px;}
-  .intro h1{margin:0 0 8px;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:38px;line-height:1.15;}
-  .intro p{margin:0 auto;max-width:520px;color:#5c2d4e;}
+  main{max-width:1100px;margin:0 auto;padding:0 32px 60px;}
   .steps{display:flex;justify-content:center;gap:10px;list-style:none;margin:24px 0 28px;padding:0;}
   .steps li{font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:7px 16px;border-radius:999px;border:1px solid #eadbe5;color:#9b7f92;}
   .steps li.on{background:#320f2c;border-color:#320f2c;color:#fff;}
-  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px;}
+  .browse-nav{position:sticky;top:64px;z-index:100;background:#fff;padding:12px 0 10px;border-bottom:1px solid #eadbe5;margin:0 0 8px;}
+  .groups{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;justify-content:center;flex-wrap:wrap;}
+  .groups::-webkit-scrollbar{display:none;}
+  .grp{font:inherit;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;padding:10px 16px;border:0;border-bottom:3px solid transparent;background:none;color:#5a3a55;cursor:pointer;white-space:nowrap;}
+  .grp:hover{color:#6b2760;}
+  .grp.on{color:#320f2c;border-bottom-color:#6b2760;}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 0;}
+  .chips:empty{display:none;}
+  .browse-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:30px 0 4px;}
+  .browse-head h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:30px;}
+  .browse-head .count{font-size:14px;color:#8a6b80;}
+  .row{margin:34px 0 0;}
+  .row-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 0 8px;border-bottom:1px solid #eadbe5;}
+  .row-head h3{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:24px;}
+  .see-all{font:inherit;font-size:14px;font-weight:700;color:#6b2760;background:none;border:0;cursor:pointer;padding:4px 0;white-space:nowrap;}
+  .see-all:hover{text-decoration:underline;}
+  .row-cards{display:grid;grid-template-columns:repeat(5,150px);justify-content:space-between;gap:18px;}
   .chip{font:inherit;font-size:14px;padding:7px 15px;border-radius:999px;border:1px solid #d9c3d2;background:#fff;color:#320f2c;cursor:pointer;}
   .chip.on{background:#6b2760;border-color:#6b2760;color:#fff;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px;margin-top:26px;justify-items:center;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 18px;margin-top:22px;justify-items:center;}
   .thumb{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:center;color:#320f2c;}
-  .thumb .scale{width:150px;height:200px;border-radius:8px;overflow:hidden;transition:transform 0.2s;}
+  .thumb .scale{width:150px;height:200px;border-radius:8px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 12px rgba(50,15,44,0.12);}
   .thumb .scale > .dwcc-card{transform:scale(0.5);transform-origin:0 0;}
-  .thumb:hover .scale,.thumb:focus-visible .scale{transform:translateY(-4px);}
+  .thumb:hover .scale,.thumb:focus-visible .scale{transform:translateY(-6px);box-shadow:0 14px 26px rgba(50,15,44,0.22);}
+  .thumb .send-tag{display:block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6b2760;opacity:0;transition:opacity 0.2s;}
+  .thumb:hover .send-tag,.thumb:focus-visible .send-tag{opacity:1;}
   .thumb .cap{display:block;margin-top:10px;font-size:13px;line-height:1.35;}
   .thumb .cap strong{display:block;font-weight:500;}
   .empty{grid-column:1/-1;text-align:center;color:#9b7f92;}
@@ -69,17 +122,39 @@
   .share-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px;}
   .share-row .btn{padding:11px 20px;font-size:15px;}
   .credit{background:#f5ecf2;border-radius:8px;padding:12px 16px;font-size:14px;margin:6px 0 22px;}
-  .pricing{margin-top:70px;padding-top:44px;border-top:1px solid #eadbe5;text-align:center;scroll-margin-top:20px;}
+  .pricing{margin-top:70px;padding:44px 28px 40px;border-radius:16px;background:#f9f4ee;text-align:center;scroll-margin-top:130px;}
+  .pricing .eyebrow{margin:0 auto 8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#6b2760;font-weight:700;}
   .pricing h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:30px;margin:0 0 6px;}
   .pricing > p{margin:0 auto 26px;max-width:520px;color:#5c2d4e;}
   .pricing.flash{animation:flash 1.6s ease-out;}
   @keyframes flash{0%{background:#f5ecf2;}100%{background:#fff;}}
   .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
-  .tier{border:1px solid #eadbe5;border-radius:12px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;}
+  .tier{position:relative;background:#fff;border:1px solid #eadbe5;border-radius:12px;padding:30px 20px 24px;display:flex;flex-direction:column;align-items:center;}
+  .tier.best{border:2px solid #6b2760;box-shadow:0 10px 26px rgba(50,15,44,0.12);}
+  .tier .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#6b2760;color:#fff;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap;}
   .tier h3{margin:0 0 4px;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:22px;}
   .tier .price{font-size:28px;font-weight:700;margin:8px 0;}
   .tier p{margin:0 0 18px;font-size:14px;color:#5c2d4e;flex:1;}
-  footer{border-top:1px solid #eadbe5;padding:22px 20px;text-align:center;font-size:13px;color:#8a6b80;}
+  /* DWC footer (house standard) */
+  .dwc-footer{background:#fff;border-top:2px solid #7a3868;padding:56px 32px 32px;margin-top:40px;}
+  .dwc-footer-inner{max-width:1100px;margin:0 auto;}
+  .dwc-footer-row{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;padding-bottom:40px;border-bottom:1px solid #e6dee4;flex-wrap:wrap;}
+  .dwc-footer-word{font-family:"Libre Bodoni",Georgia,serif;font-size:32px;font-weight:700;letter-spacing:3.8px;text-transform:uppercase;color:#320f2c;line-height:1;margin:0 0 10px;display:block;text-decoration:none;}
+  .dwc-footer-tag{font-size:8px;letter-spacing:2.4px;text-transform:uppercase;color:#5a3a55;display:block;margin:0 0 12px;}
+  .dwc-footer-tagline{font-size:13px;color:#5a3a55;max-width:280px;line-height:1.65;margin:0 0 14px;}
+  .dwc-footer-rule{width:28px;height:2px;background:#6b2760;}
+  .dwc-footer-col{flex:1;min-width:220px;max-width:340px;}
+  .dwc-footer-social{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;}
+  .dwc-footer-social a{font-weight:500;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5a3a55;text-decoration:none;border:1px solid rgba(92,45,78,0.2);padding:7px 14px;white-space:nowrap;}
+  .dwc-footer-social a:hover{color:#6b2760;border-color:#6b2760;}
+  .dwc-footer-note{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#6b2760;font-weight:500;margin:0 0 8px;}
+  .dwc-footer-sub{font-size:13px;color:#5a3a55;margin:0 0 14px;line-height:1.6;}
+  .dwc-footer-form{background:#f6f1f5;border:1px solid rgba(92,45,78,0.14);border-radius:3px;padding:12px 16px;}
+  .dwc-footer-form a{font-size:13px;font-weight:700;color:#5c2d4e;}
+  .dwc-footer-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-top:28px;flex-wrap:wrap;}
+  .dwc-footer-address{font-weight:300;font-size:12px;font-style:normal;color:#5a3a55;line-height:1.8;max-width:380px;}
+  .dwc-footer-address strong{display:block;font-weight:500;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#320f2c;margin:0 0 5px;}
+  .dwc-footer-copy{font-weight:300;font-size:11px;color:#5a3a55;letter-spacing:0.7px;text-align:right;margin:0;}
   .tone-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
   .tone-chips .chip{font-size:13px;padding:6px 13px;}
   .lines{display:flex;flex-direction:column;gap:6px;}
@@ -99,8 +174,26 @@
   .gift a{font-size:13px;font-weight:500;}
   @media (max-width:420px){ .gift-list{grid-template-columns:1fr;} }
   [hidden]{display:none !important;}
+  @media (max-width:960px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-cards{height:250px;max-width:420px;margin:0 auto;width:100%;}
+    .row-cards{grid-template-columns:repeat(5,150px);overflow-x:auto;justify-content:start;padding-bottom:10px;}
+  }
   @media (max-width:760px){
-    .intro h1{font-size:30px;}
+    .site-nav{padding:0 16px;}
+    .site-nav .nav-links{display:none;}
+    .cards-bar{padding:0 16px;}
+    .cards-links a.hide-sm{display:none;}
+    .hero-inner{padding:32px 20px;}
+    .hero h1{font-size:34px;}
+    .hero-card.c0{left:0;}.hero-card.c1{left:96px;}.hero-card.c2{left:192px;}
+    main{padding:0 16px 50px;}
+    .browse-nav{top:64px;}
+    .groups{justify-content:flex-start;flex-wrap:nowrap;}
+    .pricing{padding:36px 16px 30px;}
+    .dwc-footer{padding:40px 20px 24px;}
+    .dwc-footer-bottom{flex-direction:column;align-items:flex-start;}
+    .dwc-footer-copy{text-align:left;}
     .write{grid-template-columns:1fr;gap:28px;}
     .preview-col{position:static;}
     .tiers{grid-template-columns:1fr 1fr;}
@@ -110,23 +203,62 @@
 </head>
 <body>
 
-<header class="top">
-  <a class="wordmark" href="https://dwcmagazine.com">DWC</a>
-  <span class="label">Cards</span>
-</header>
+<nav class="site-nav">
+  <a class="nav-logo" href="https://dwcmagazine.com/">DWC</a>
+  <ul class="nav-links">
+    <li><a href="https://community.dwcmagazine.com/">Community</a></li>
+    <li><a href="https://dwcmagazine.com/pages/dwc-business-directory">Directory</a></li>
+    <li><a href="https://dwcmagazine.com/pages/dwc-reading-room">Reading Room</a></li>
+    <li><a href="https://dwcmagazine.com/pages/dwc-podcast-directory">Podcasts</a></li>
+    <li><a class="coffee" href="https://dwcmagazine.com/products/buy-us-a-coffee" target="_blank" rel="noopener">Buy Us a Coffee</a></li>
+  </ul>
+  <a href="https://play.google.com/store/apps/details?id=com.dwcmagazine.app" class="nav-play-badge" target="_blank" rel="noopener">
+    <img src="https://cdn.shopify.com/s/files/1/0703/3022/0765/files/GetItOnGooglePlay_Badge_Web_color_English.png?v=1783663926" alt="Get DWC Voices on Google Play">
+  </a>
+</nav>
+
+<div class="cards-bar">
+  <div class="cards-bar-inner">
+    <a class="cards-brand" href="#browse" id="brandLink"><b>DWC</b><span>Cards</span></a>
+    <div class="cards-links">
+      <a href="#browse" id="browseLink" class="hide-sm">Browse cards</a>
+      <a href="#pricing" class="hide-sm">Passes</a>
+      <span class="free-pill">First card free</span>
+    </div>
+  </div>
+</div>
 
 <div class="demo-bar" id="demoBar" hidden>
   Demo mode: nothing is saved online. Test codes: DEMO1 (one card), DEMOMONTH, DEMOYEAR. Report gift codes: GIFTREPORT, GIFTREPORT2.
   <button class="chip" id="demoReset" type="button">Reset demo</button>
 </div>
 
-<main>
-  <section class="intro">
-    <h1>Send a DWC card</h1>
-    <p>Choose a card, write your message and share it in minutes. Your first card is free.</p>
-  </section>
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">DWC Magazine &middot; Animated Cards</p>
+      <h1>Say it <em>beautifully.</em></h1>
+      <p class="lede">Animated cards for every occasion, from Christmas to &ldquo;not quite a couple yet&rdquo;. Choose a card, write from the heart and share it in minutes. Your first card is free.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#browse">Browse cards</a>
+        <a class="btn btn-outline-light" href="#pricing">Unlimited from &pound;7</a>
+      </div>
+    </div>
+    <div class="hero-cards" id="heroCards" aria-hidden="true"></div>
+  </div>
+</section>
 
-  <ol class="steps" id="steps">
+<div class="promise">
+  <ul>
+    <li><b>Animated</b> cards that open with an envelope</li>
+    <li><b>Free gifts</b> to attach, from cookbooks to guides</li>
+    <li><b>Share</b> by WhatsApp, email or link</li>
+  </ul>
+</div>
+
+<main>
+
+  <ol class="steps" id="steps" hidden>
     <li data-step="1" class="on">1 Choose</li>
     <li data-step="2">2 Write</li>
     <li data-step="3">3 Send</li>
@@ -134,8 +266,11 @@
 
   <!-- STEP 1: choose -->
   <section id="step1">
-        <div class="chips" id="occChips"></div>
-    <div class="grid" id="grid"></div>
+    <div class="browse-nav" id="browse">
+      <div class="groups" id="groupTabs"></div>
+      <div class="chips" id="occChips"></div>
+    </div>
+    <div id="grid"></div>
   </section>
 
   <!-- STEP 2: write -->
@@ -225,14 +360,44 @@
 
   <!-- BUNDLES -->
   <section class="pricing" id="pricing">
+    <p class="eyebrow">Passes</p>
     <h2>Keep sending</h2>
     <p>Your code arrives by email straight after checkout. Enter it when you create your next card.</p>
     <div class="tiers" id="tiers"></div>
   </section>
 </main>
 
-<footer>
-  <a href="https://dwcmagazine.com">DWC Magazine</a> &middot; Strong Women, Strong Voices
+<footer class="dwc-footer">
+  <div class="dwc-footer-inner">
+    <div class="dwc-footer-row">
+      <div style="flex-shrink:0;">
+        <a class="dwc-footer-word" href="https://dwcmagazine.com/">DWC</a>
+        <span class="dwc-footer-tag">Strong Women &middot; Strong Voices</span>
+        <p class="dwc-footer-tagline">A weekly digital magazine for women &#8212; celebrating courage, community, and the stories that don't get told anywhere else. Published every Tuesday. Read in 106 countries.</p>
+        <div class="dwc-footer-rule"></div>
+      </div>
+      <div class="dwc-footer-col">
+        <div class="dwc-footer-social">
+          <a href="https://www.facebook.com/share/19DHpU2FZT/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://maps.app.goo.gl/Vw51aYt9jdtTvFSw8?g_st=ac" target="_blank" rel="noopener">Google Guide</a>
+          <a href="https://community.dwcmagazine.com/" target="_blank" rel="noopener">Community</a>
+          <a href="https://play.google.com/store/apps/details?id=com.dwcmagazine.app" target="_blank" rel="noopener">Google Play</a>
+          <a href="https://dwcmagazine.com/products/buy-us-a-coffee" target="_blank" rel="noopener">Buy Us a Coffee</a>
+        </div>
+        <p class="dwc-footer-note">Never Miss an Issue</p>
+        <p class="dwc-footer-sub">Every Tuesday, in your inbox.</p>
+        <div class="dwc-footer-form"><a href="https://dwcmagazine.com/" target="_blank" rel="noopener">Sign up at dwcmagazine.com &rarr;</a></div>
+      </div>
+    </div>
+    <div class="dwc-footer-bottom">
+      <address class="dwc-footer-address">
+        <strong>DWC Magazine</strong>
+        Powered by Defiant Women's Resources &middot; England &amp; Wales 16925908<br>
+        128 City Road, London EC1V 2NX, United Kingdom
+      </address>
+      <p class="dwc-footer-copy">&copy; 2026 DWC Magazine. All rights reserved.</p>
+    </div>
+  </div>
 </footer>
 
 <script src="cards-core.js"></script>
@@ -241,7 +406,17 @@
   'use strict';
   var D = window.DWCCards;
   var $ = function (id) { return document.getElementById(id); };
-  var state = { gift: '', tone: 'classic', line: '', occ: 'all', design: null, side: 'front', busy: false };
+  var state = { gift: '', tone: 'classic', line: '', grp: 'all', occ: 'all', design: null, side: 'front', busy: false };
+  // Browse groups. A category not listed here appears under More.
+  var GROUPS = [
+    { id: 'seasonal', name: 'Seasonal', keys: ['christmas', 'newyear'] },
+    { id: 'birthdays', name: 'Birthdays', keys: ['birthday', 'birthdayhim', 'birthdayher'] },
+    { id: 'love', name: 'Love', keys: ['loveyou', 'dating'] },
+    { id: 'celebrate', name: 'Celebrate', keys: ['congrats', 'thankyou'] },
+    { id: 'care', name: 'Care', keys: ['thinking', 'getwell', 'sympathy'] },
+    { id: 'inspire', name: 'Inspire', keys: ['empowerment', 'dwcwomen', 'smallbiz'] }
+  ];
+  var HERO = ['xmas-star', 'ly-roses', 'bd-cat'];
 
   D.injectStyles();
   $('privacyLink').href = D.config.privacyUrl;
@@ -263,28 +438,58 @@
   function chip(label, value, current, group) {
     return '<button type="button" class="chip' + (value === current ? ' on' : '') + '" data-group="' + group + '" data-value="' + value + '">' + D.esc(label) + '</button>';
   }
+  function count(k) { return D.designs.filter(function (d) { return d.occasion === k; }).length; }
+  function liveKeys(keys) { return keys.filter(function (k) { return D.occasions[k] && count(k); }); }
+  function groupsLive() {
+    var listed = {}, out = [];
+    GROUPS.forEach(function (g) { g.keys.forEach(function (k) { listed[k] = 1; }); var ks = liveKeys(g.keys); if (ks.length) out.push({ id: g.id, name: g.name, keys: ks }); });
+    var more = liveKeys(Object.keys(D.occasions).filter(function (k) { return !listed[k]; }));
+    if (more.length) out.push({ id: 'more', name: 'More', keys: more });
+    return out;
+  }
+  function groupOf(k) { var g = groupsLive().filter(function (x) { return x.keys.indexOf(k) > -1; })[0]; return g ? g.id : 'all'; }
   function renderChips() {
-    var h = chip('All cards', 'all', state.occ, 'occ');
-    Object.keys(D.occasions).forEach(function (k) {
-      var has = D.designs.some(function (d) { return d.occasion === k; });
-      if (has) h += chip(D.occasions[k], k, state.occ, 'occ');
-    });
-    $('occChips').innerHTML = h;
+    var gs = groupsLive();
+    $('groupTabs').innerHTML = '<button type="button" class="grp' + (state.grp === 'all' ? ' on' : '') + '" data-grp="all">All cards</button>' +
+      gs.map(function (g) { return '<button type="button" class="grp' + (state.grp === g.id ? ' on' : '') + '" data-grp="' + g.id + '">' + D.esc(g.name) + '</button>'; }).join('');
+    var cur = gs.filter(function (g) { return g.id === state.grp; })[0];
+    $('occChips').innerHTML = cur && cur.keys.length > 1
+      ? chip('All ' + cur.name.toLowerCase(), 'all', state.occ, 'occ') + cur.keys.map(function (k) { return chip(D.occasions[k], k, state.occ, 'occ'); }).join('')
+      : '';
+  }
+  function thumb(d) {
+    var who = d.woman ? '<strong>' + D.esc(D.women[d.woman].name) + '</strong>' : '<strong>' + D.esc(d.headline) + '</strong>';
+    return '<button type="button" class="thumb" data-id="' + d.id + '"><div class="scale">' + D.frontHtml(d) + '</div><span class="cap">' + who + D.esc(D.occasions[d.occasion]) + '</span><span class="send-tag">Send this card</span></button>';
   }
   function renderGrid() {
-    var list = D.designs.filter(function (d) {
-      if (state.occ !== 'all' && d.occasion !== state.occ) return false;
-      return true;
-    });
-    if (!list.length) { $('grid').innerHTML = '<p class="empty">More cards for this occasion are on the way.</p>'; return; }
-    $('grid').innerHTML = list.map(function (d) {
-      var who = d.woman ? '<strong>' + D.esc(D.women[d.woman].name) + '</strong>' : '';
-      return '<button type="button" class="thumb" data-id="' + d.id + '"><div class="scale">' + D.frontHtml(d) + '</div><span class="cap">' + who + D.esc(D.occasions[d.occasion]) + '</span></button>';
+    if (state.occ !== 'all') {
+      var list = D.designs.filter(function (d) { return d.occasion === state.occ; });
+      $('grid').innerHTML = '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' +
+        (list.length ? '<div class="grid">' + list.map(thumb).join('') + '</div>' : '<p class="empty">More cards for this occasion are on the way.</p>');
+      return;
+    }
+    var gs = groupsLive(), keys = [];
+    gs.forEach(function (g) { if (state.grp === 'all' || state.grp === g.id) keys = keys.concat(g.keys); });
+    $('grid').innerHTML = keys.map(function (k) {
+      var list = D.designs.filter(function (d) { return d.occasion === k; });
+      return '<div class="row"><div class="row-head"><h3>' + D.esc(D.occasions[k]) + '</h3>' +
+        '<button type="button" class="see-all chip-link" data-occ="' + k + '">See all ' + list.length + ' &rarr;</button></div>' +
+        '<div class="row-cards">' + list.slice(0, 5).map(thumb).join('') + '</div></div>';
     }).join('');
   }
+  function showBrowse() { var top = $('step1').getBoundingClientRect().top + window.pageYOffset - 70; window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' }); }
+  $('heroCards').innerHTML = HERO.map(function (id, i) {
+    var d = D.getDesign(id); return d ? '<div class="hero-card c' + i + '">' + D.frontHtml(d) + '</div>' : '';
+  }).join('');
   document.addEventListener('click', function (e) {
+    var g = e.target.closest('.grp[data-grp]');
+    if (g) { state.grp = g.dataset.grp; state.occ = 'all'; renderChips(); renderGrid(); return; }
+    var sa = e.target.closest('.see-all[data-occ]');
+    if (sa) { state.occ = sa.dataset.occ; state.grp = groupOf(state.occ); renderChips(); renderGrid(); showBrowse(); return; }
     var c = e.target.closest('.chip[data-group]');
     if (c) { state[c.dataset.group] = c.dataset.value; renderChips(); renderGrid(); return; }
+    var a = e.target.closest('a[href="#browse"]');
+    if (a && $('step1').hidden) { e.preventDefault(); goStep(1); }
     var t = e.target.closest('.thumb');
     if (t) choose(t.dataset.id);
   });
@@ -524,12 +729,15 @@
   /* ---- Steps and bundles ---- */
   function goStep(n) {
     [1, 2, 3].forEach(function (i) { $('step' + i).hidden = i !== n; });
+    $('steps').hidden = n === 1;
+    $('hero').hidden = n !== 1;
     Array.prototype.forEach.call($('steps').children, function (li) { li.classList.toggle('on', +li.dataset.step === n); });
     if (n === 2) { alertBox(''); renderPreview(); }
-    $('steps').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (n === 1) showBrowse(); else window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   $('tiers').innerHTML = D.config.bundles.map(function (b) {
-    return '<div class="tier"><h3>' + D.esc(b.name) + '</h3><div class="price">' + D.esc(b.price) + '</div><p>' + D.esc(b.detail) + '</p><a class="btn" href="' + D.esc(b.url) + '" target="_blank" rel="noopener">Buy</a></div>';
+    var best = b.tier === 'year';
+    return '<div class="tier' + (best ? ' best' : '') + '">' + (best ? '<span class="badge">Best value</span>' : '') + '<h3>' + D.esc(b.name) + '</h3><div class="price">' + D.esc(b.price) + '</div><p>' + D.esc(b.detail) + '</p><a class="btn" href="' + D.esc(b.url) + '" target="_blank" rel="noopener">Buy</a></div>';
   }).join('');
 
   renderChips();
