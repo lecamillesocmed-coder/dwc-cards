@@ -68,7 +68,11 @@
   .grp{font:inherit;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;padding:10px 16px;border:0;border-bottom:3px solid transparent;background:none;color:#5a3a55;cursor:pointer;white-space:nowrap;}
   .grp:hover{color:#6b2760;}
   .grp.on{color:#320f2c;border-bottom-color:#6b2760;}
-  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 0;}
+  .chips{display:flex;flex-wrap:nowrap;gap:8px;margin:10px 0 0;overflow-x:auto;scrollbar-width:none;padding:0 4px 4px;-webkit-overflow-scrolling:touch;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chips > .chip{flex:0 0 auto;white-space:nowrap;}
+  .chips > .chip:first-child{margin-left:auto;}
+  .chips > .chip:last-child{margin-right:auto;}
   .chips:empty{display:none;}
   .browse-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:30px 0 4px;}
   .browse-head h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:30px;}
@@ -467,8 +471,16 @@
       gs.map(function (g) { return '<button type="button" class="grp' + (state.grp === g.id ? ' on' : '') + '" data-grp="' + g.id + '">' + D.esc(g.name) + '</button>'; }).join('');
     var cur = gs.filter(function (g) { return g.id === state.grp; })[0];
     $('occChips').innerHTML = cur && cur.keys.length > 1
-      ? chip('All ' + cur.name.toLowerCase(), 'all', state.occ, 'occ') + cur.keys.map(function (k) { return chip(D.occasions[k], k, state.occ, 'occ'); }).join('')
+      ? chip('All', 'all', state.occ, 'occ') + cur.keys.map(function (k) { return chip(D.occasions[k], k, state.occ, 'occ'); }).join('')
       : '';
+    keepInView($('groupTabs'), '.grp.on');
+    keepInView($('occChips'), '.chip.on');
+  }
+  // Scrolls a sideways row so its selected button is visible, without moving the page.
+  function keepInView(row, sel) {
+    var b = row && row.querySelector(sel);
+    if (!b || row.scrollWidth <= row.clientWidth) return;
+    row.scrollLeft = Math.max(0, b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2);
   }
   function thumb(d) {
     var who = d.woman ? '<strong>' + D.esc(D.women[d.woman].name) + '</strong>' : '<strong>' + D.esc(d.headline) + '</strong>';

@@ -110,6 +110,8 @@ Every animation stops for visitors who turn on reduced motion.
 
 - DWC site header and DWC footer are the house standard (from DWC Weekly Issue 116), converted to px.
 - Browse groups are set in `GROUPS` near the top of the script. A new category not listed there appears under More. Hero sample cards are set in `HERO`.
+- Category buttons sit in one row that scrolls sideways, so the sticky browse bar stays short on phones. Never let them wrap onto several lines: a tall sticky bar hides the cards. The selected tab and button scroll into view automatically.
+- Inside the Christmas for Family and Friends & More groups, category names are short (Mum, Dad, Book lover). The group name already says Christmas.
 - `SEE_ALSO` adds a cross-link line under a category heading (Small business thoughts and Christmas for a small business owner point to each other).
 - All cards view: a row of 5 per category with "See all". Category view: the full grid.
 - Step 2 (write) and step 3 (send) are unchanged from the original build: one-liners, gifts, codes, free card, drafts saved while she pays in another tab, link to a design with `index.html?card=DESIGN-ID`.
