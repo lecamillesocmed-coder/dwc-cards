@@ -26,13 +26,13 @@
     // A pass starts on the day its first card is sent, not on the day of purchase.
     bundles: [
       { tier: 'single', name: 'One Card', detail: 'One card, sent whenever you are ready', price: '\u00A33',
-        url: 'https://dwcmagazine.com/products/YOUR-CARDS-PRODUCT?variant=YOUR_VARIANT_ID_SINGLE' },
+        url: 'https://dwcmagazine.com/cart/68940695437533:1' },
       { tier: 'month', name: '1 Month', detail: 'Unlimited cards for one month', price: '\u00A37',
-        url: 'https://dwcmagazine.com/products/YOUR-CARDS-PRODUCT?variant=YOUR_VARIANT_ID_MONTH' },
+        url: 'https://dwcmagazine.com/cart/68940695470301:1' },
       { tier: 'quarter', name: '3 Months', detail: 'Unlimited cards for three months', price: '\u00A315',
-        url: 'https://dwcmagazine.com/products/YOUR-CARDS-PRODUCT?variant=YOUR_VARIANT_ID_QUARTER' },
+        url: 'https://dwcmagazine.com/cart/68940695503069:1' },
       { tier: 'year', name: '1 Year', detail: 'Unlimited cards for a whole year', price: '\u00A329',
-        url: 'https://dwcmagazine.com/products/YOUR-CARDS-PRODUCT?variant=YOUR_VARIANT_ID_YEAR' }
+        url: 'https://dwcmagazine.com/cart/68940695535837:1' }
     ]
     ,
     // Gift add-ons. free: true gifts attach with no code. Paid gifts: the sender buys on
@@ -42,8 +42,8 @@
     gifts: [
       { id: 'report', name: 'Life Direction Report', by: 'Michelle Wollaston', price: '\u00A315',
         detail: 'A personalised report written for them by Michelle Wollaston.',
-        // Shopify product link or a Stripe Payment Link: either works.
-        buyUrl: 'https://buy.stripe.com/YOUR_REPORT_PAYMENT_LINK',
+        // Shopify direct-checkout link (variant 68948469579997).
+        buyUrl: 'https://dwcmagazine.com/cart/68948469579997:1',
         openUrl: 'https://forms.gle/p21LUYXpCtSoMJ5y5', cta: 'Request your report', claim: true },
       { id: 'potato', name: 'Potato Possibilities', by: 'Mike Devlin', free: true,
         detail: 'Mike Devlin\'s potato cookbook.',
