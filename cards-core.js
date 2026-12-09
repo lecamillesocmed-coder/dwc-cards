@@ -84,19 +84,68 @@
     congrats: 'Congratulations'
   };
 
+  // Colour themes. dark: white text on a deep background; otherwise dark text on a light one.
+  // a1 deepest, a2 mid, a3 accent, a4 pale tint (used by the art). d: four decor colours.
+  // sn and sp: snow and sparkle colours on light themes. bd: border on light themes.
+  var THEMES = {
+    // DWC plum family
+    plum: { dark: true, bg: 'linear-gradient(160deg,#320f2c 0%,#5c2d4e 58%,#6b2760 100%)', fg: '#ffffff',
+      a1: '#320f2c', a2: '#5c2d4e', a3: '#c9a3bf', a4: '#f3e6ef', d: ['#ffffff', '#e8d3e2', '#c9a3bf', '#f3e6ef'], ray: 'rgba(255,255,255,0.07)' },
+    blush: { bg: '#ffffff', fg: '#320f2c', a1: '#320f2c', a2: '#6b2760', a3: '#c9a3bf', a4: '#eadbe5',
+      d: ['#320f2c', '#5c2d4e', '#6b2760', '#c9a3bf'], sn: '#d8bfd0', sp: '#c9a3bf', bd: '#eadbe5', ray: 'rgba(107,39,96,0.09)' },
+    mist: { bg: 'linear-gradient(180deg,#f5ecf2 0%,#ffffff 70%)', fg: '#320f2c', a1: '#320f2c', a2: '#6b2760', a3: '#c9a3bf', a4: '#eadbe5',
+      d: ['#320f2c', '#5c2d4e', '#6b2760', '#c9a3bf'], sn: '#d8bfd0', sp: '#c9a3bf', bd: '#eadbe5', ray: 'rgba(107,39,96,0.09)' },
+    // Colour
+    midnight: { dark: true, bg: 'linear-gradient(160deg,#0f1b3d 0%,#1f3466 58%,#2b4a8a 100%)', fg: '#ffffff',
+      a1: '#0f1b3d', a2: '#1f3466', a3: '#e3c27a', a4: '#f6ead0', d: ['#ffffff', '#e3c27a', '#c9d6f2', '#f6ead0'], ray: 'rgba(255,255,255,0.07)' },
+    forest: { dark: true, bg: 'linear-gradient(160deg,#0f2e22 0%,#1d4a36 58%,#2c6148 100%)', fg: '#ffffff',
+      a1: '#0f2e22', a2: '#1d4a36', a3: '#e3c27a', a4: '#f6ead0', d: ['#ffffff', '#e3c27a', '#b9d8c5', '#f6ead0'], ray: 'rgba(255,255,255,0.07)' },
+    noir: { dark: true, bg: 'linear-gradient(160deg,#121212 0%,#262626 60%,#3a3226 100%)', fg: '#ffffff',
+      a1: '#121212', a2: '#3a3226', a3: '#d4af55', a4: '#f1e4c2', d: ['#ffffff', '#d4af55', '#f1e4c2', '#bfa36a'], ray: 'rgba(212,175,85,0.08)' },
+    scarlet: { bg: 'linear-gradient(180deg,#fdeeea 0%,#ffffff 70%)', fg: '#7a1023', a1: '#7a1023', a2: '#b3182f', a3: '#d9a441', a4: '#f6dcd6',
+      d: ['#b3182f', '#d9a441', '#7a1023', '#f2b8b0'], sn: '#f2b8b0', sp: '#d9a441', bd: '#f3d6cf', ray: 'rgba(179,24,47,0.08)' },
+    frost: { bg: 'linear-gradient(180deg,#e6f0f7 0%,#ffffff 70%)', fg: '#1c3a52', a1: '#1c3a52', a2: '#3f7aa6', a3: '#9cc5e0', a4: '#dcebf5',
+      d: ['#3f7aa6', '#9cc5e0', '#1c3a52', '#c8dcea'], sn: '#9cc5e0', sp: '#9cc5e0', bd: '#d5e5f0', ray: 'rgba(63,122,166,0.08)' },
+    caramel: { bg: 'linear-gradient(180deg,#f7ece0 0%,#ffffff 70%)', fg: '#4a2c1a', a1: '#4a2c1a', a2: '#8a5a3b', a3: '#d9a45f', a4: '#efdcc6',
+      d: ['#8a5a3b', '#d9a45f', '#4a2c1a', '#e8c9a4'], sn: '#e8c9a4', sp: '#d9a45f', bd: '#eddccb', ray: 'rgba(138,90,59,0.08)' },
+    champagne: { bg: 'linear-gradient(180deg,#f8f1de 0%,#ffffff 72%)', fg: '#3d2f12', a1: '#3d2f12', a2: '#8c6d2c', a3: '#d4af55', a4: '#f1e4c2',
+      d: ['#d4af55', '#8c6d2c', '#3d2f12', '#ead7a4'], sn: '#ead7a4', sp: '#d4af55', bd: '#eee2c2', ray: 'rgba(140,109,44,0.08)' },
+    coral: { bg: 'linear-gradient(180deg,#ffece6 0%,#ffffff 70%)', fg: '#5a1f1a', a1: '#5a1f1a', a2: '#e5654e', a3: '#f2a541', a4: '#fbd9cf',
+      d: ['#e5654e', '#f2a541', '#3f8f8a', '#f08aa0'], sn: '#f7b6a6', sp: '#f2a541', bd: '#f7d8cf', ray: 'rgba(229,101,78,0.08)' },
+    sage: { bg: 'linear-gradient(180deg,#eaf1e8 0%,#ffffff 70%)', fg: '#23402f', a1: '#23402f', a2: '#4f7a5c', a3: '#a9c7a0', a4: '#dde9d9',
+      d: ['#4f7a5c', '#a9c7a0', '#23402f', '#cfe0c9'], sn: '#cfe0c9', sp: '#a9c7a0', bd: '#d9e6d5', ray: 'rgba(79,122,92,0.08)' },
+    dawn: { bg: 'linear-gradient(180deg,#ffe3d3 0%,#fff3ea 45%,#ffffff 80%)', fg: '#4a2340', a1: '#4a2340', a2: '#e0703f', a3: '#f4b860', a4: '#fde6cf',
+      d: ['#e0703f', '#f4b860', '#f08a5d', '#f7c9b0'], sn: '#f7c9b0', sp: '#f4b860', bd: '#f6dccd', ray: 'rgba(224,112,63,0.08)' }
+  };
+
   // decor: confetti, petals, bubbles, glow, rays, snow, sparkle, fireworks
-  // art:   tree, baubles, wreath, clock, numerals (uses year)
-  // theme: plum, blush, mist      size: 'xl' for a one-word headline
+  // art:   tree, baubles, wreath, clock, numerals (uses year),
+  //        star, gift, candle, globe, snowflake, cocoa,
+  //        hourglass, glasses, countdown (uses year), balloons (uses year), sparkler, calendar, sunrise
+  // theme: any key in THEMES       size: 'xl' for a one-word headline
   var DESIGNS = [
     // Christmas
     { id: 'xmas-tree', occasion: 'christmas', art: 'tree', headline: 'Merry Christmas', sub: 'Wishing you peace, warmth and joy.', decor: 'snow', theme: 'plum' },
     { id: 'xmas-baubles', occasion: 'christmas', art: 'baubles', headline: 'Season\'s Greetings', sub: 'With love this Christmas.', decor: 'sparkle', theme: 'blush' },
     { id: 'xmas-wreath', occasion: 'christmas', art: 'wreath', headline: 'Merry & Bright', sub: 'Have a wonderful Christmas.', decor: 'snow', theme: 'mist' },
     { id: 'xmas-joy', occasion: 'christmas', headline: 'Joy', size: 'xl', sub: 'To you and yours this Christmas.', decor: 'snow', theme: 'plum' },
+    { id: 'xmas-star', occasion: 'christmas', art: 'star', headline: 'Peace & Joy', sub: 'Wishing you a calm and peaceful Christmas.', decor: 'sparkle', theme: 'midnight' },
+    { id: 'xmas-gift', occasion: 'christmas', art: 'gift', headline: 'Unwrap the Joy', sub: 'Wishing you a Christmas full of good things.', decor: 'confetti', theme: 'scarlet' },
+    { id: 'xmas-candle', occasion: 'christmas', art: 'candle', headline: 'Light & Love', sub: 'May your Christmas glow with warmth.', decor: 'glow', theme: 'forest' },
+    { id: 'xmas-globe', occasion: 'christmas', art: 'globe', headline: 'Warmest Wishes', sub: 'For a cosy Christmas and a happy new year.', decor: 'snow', theme: 'frost' },
+    { id: 'xmas-snowflake', occasion: 'christmas', art: 'snowflake', headline: 'Merry Everything', sub: 'However you celebrate, I hope it is wonderful.', decor: 'snow', theme: 'mist' },
+    { id: 'xmas-cocoa', occasion: 'christmas', art: 'cocoa', headline: 'Cosy Christmas', sub: 'Warm drinks, warm hearts, warm wishes.', decor: 'sparkle', theme: 'caramel' },
     // New Year 2027
     { id: 'ny-fireworks', occasion: 'newyear', art: 'numerals', year: '2027', headline: 'Happy New Year', sub: 'Here is to your best year yet.', decor: 'fireworks', theme: 'plum' },
     { id: 'ny-clock', occasion: 'newyear', art: 'clock', headline: 'Here\'s to 2027', sub: 'May it bring you everything you are working for.', decor: 'sparkle', theme: 'blush' },
     { id: 'ny-chapter', occasion: 'newyear', art: 'numerals', year: '2027', headline: 'New Year, New Chapter', sub: 'Cheers to everything ahead.', decor: 'bubbles', theme: 'mist' },
+    { id: 'ny-hourglass', occasion: 'newyear', art: 'hourglass', headline: 'Out With the Old', sub: 'In with the wonderful. Happy New Year.', decor: 'sparkle', theme: 'plum' },
+    { id: 'ny-champagne', occasion: 'newyear', art: 'glasses', headline: 'Cheers to 2027', sub: 'To laughter, love and new adventures.', decor: 'bubbles', theme: 'champagne' },
+    { id: 'ny-countdown', occasion: 'newyear', art: 'countdown', year: '2027', headline: 'Happy New Year', sub: 'Wishing you a brilliant year ahead.', decor: 'fireworks', theme: 'midnight' },
+    { id: 'ny-balloons', occasion: 'newyear', art: 'balloons', year: '2027', headline: 'Hello, 2027', sub: 'Let\'s make it a good one.', decor: 'confetti', theme: 'coral' },
+    { id: 'ny-sparkler', occasion: 'newyear', art: 'sparkler', headline: 'Make It Sparkle', sub: 'Wishing you a dazzling year ahead.', decor: 'sparkle', theme: 'noir' },
+    { id: 'ny-calendar', occasion: 'newyear', art: 'calendar', headline: 'Fresh Start', sub: 'A whole new year of possibility.', decor: 'petals', theme: 'sage' },
+    { id: 'ny-sunrise', occasion: 'newyear', art: 'sunrise', headline: 'Rise & Shine', sub: 'May 2027 bring you brighter days.', decor: 'glow', theme: 'dawn' },
     // Empowerment (DWC Women) - placeholder headlines
     { id: 'jh-empower-1', woman: 'julie-hayes', occasion: 'empowerment', headline: 'Keep Going', decor: 'glow', theme: 'plum' },
     { id: 'jh-empower-2', woman: 'julie-hayes', occasion: 'empowerment', headline: 'Your Voice Matters', decor: 'bubbles', theme: 'plum' },
@@ -298,13 +347,155 @@
         return h;
       case 'numerals':
         return '<p class="dwcc-numerals">' + esc(d.year || '2027') + '</p>';
+      case 'star':
+        h = '<svg class="dwcc-art dwcc-star" viewBox="0 0 120 120" width="118" height="118" aria-hidden="true">' +
+          '<circle class="halo" cx="60" cy="60" r="30"/>' +
+          '<g class="back"><polygon points="' + starPts(60, 60, 36, 9, 4, 45) + '"/></g>' +
+          '<polygon class="main" points="' + starPts(60, 60, 56, 11, 4, 0) + '"/>';
+        [[16, 22, 0], [104, 30, 0.8], [98, 100, 1.6], [20, 94, 2.2]].forEach(function (p) {
+          h += '<polygon class="tiny" points="' + starPts(p[0], p[1], 6, 1.6, 4, 0) + '" style="animation-delay:' + p[2] + 's"/>';
+        });
+        return h + '</svg>';
+      case 'gift':
+        h = '<svg class="dwcc-art dwcc-gift-art" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">';
+        [[44, 1], [60, 0], [76, 1]].forEach(function (p, k) {
+          h += '<circle class="pop c' + p[1] + '" cx="' + p[0] + '" cy="30" r="3" style="animation-delay:' + (k * 0.12) + 's"/>';
+        });
+        h += '<rect class="body" x="20" y="54" width="80" height="58" rx="2"/><rect class="ribbon" x="54" y="54" width="12" height="58"/>' +
+          '<g class="lid"><rect class="lidbox" x="14" y="38" width="92" height="16" rx="2"/><rect class="ribbon" x="54" y="38" width="12" height="16"/>' +
+          '<ellipse class="bow" cx="48" cy="31" rx="12" ry="6.5" transform="rotate(-24 48 31)"/>' +
+          '<ellipse class="bow" cx="72" cy="31" rx="12" ry="6.5" transform="rotate(24 72 31)"/>' +
+          '<circle class="knot" cx="60" cy="35" r="4.5"/></g>';
+        return h + '</svg>';
+      case 'candle':
+        return '<svg class="dwcc-art dwcc-candle" viewBox="0 0 120 124" width="112" height="116" aria-hidden="true">' +
+          '<circle class="halo" cx="60" cy="34" r="30"/>' +
+          '<ellipse class="plate" cx="60" cy="116" rx="38" ry="5"/>' +
+          '<ellipse class="leaf" cx="36" cy="112" rx="13" ry="5.5" transform="rotate(-18 36 112)"/>' +
+          '<ellipse class="leaf" cx="84" cy="112" rx="13" ry="5.5" transform="rotate(18 84 112)"/>' +
+          '<circle class="berry" cx="44" cy="114" r="3"/><circle class="berry" cx="76" cy="114" r="3"/>' +
+          '<rect class="wax" x="46" y="52" width="28" height="62" rx="3"/>' +
+          '<path class="drip" d="M46 55 H58 V64 A3 3 0 0 1 52 64 V60 A3 3 0 0 0 46 60 Z"/>' +
+          '<line class="wick" x1="60" y1="52" x2="60" y2="45"/>' +
+          '<g class="flame"><path class="outer" d="M60 16 C69 29 71 38 60 47 C49 38 51 29 60 16 Z"/>' +
+          '<path class="inner" d="M60 28 C64 35 64 41 60 45 C56 41 56 35 60 28 Z"/></g></svg>';
+      case 'globe':
+        h = '<svg class="dwcc-art dwcc-globe" viewBox="0 0 120 120" width="116" height="116" aria-hidden="true">' +
+          '<circle class="glass" cx="60" cy="54" r="44"/>' +
+          '<path class="hill" d="M23 78 Q60 64 97 78 A44 44 0 0 1 23 78 Z"/>' +
+          '<polygon class="pine" points="50,42 61,70 39,70"/><polygon class="pine" points="73,52 81,72 65,72"/>';
+        for (i = 0; i < 10; i++) {
+          h += '<circle class="flake" cx="' + (38 + (i * 23) % 46) + '" cy="20" r="1.7" style="animation-delay:-' + ((i * 0.53) % 5).toFixed(2) + 's"/>';
+        }
+        h += '<path class="shine" d="M30 38 A34 34 0 0 1 48 20"/>' +
+          '<path class="base" d="M30 92 H90 L98 110 H22 Z"/><rect class="band" x="22" y="110" width="76" height="6" rx="2"/>';
+        return h + '</svg>';
+      case 'snowflake':
+        h = '<svg class="dwcc-art dwcc-snowflake" viewBox="0 0 120 120" width="116" height="116" aria-hidden="true">' +
+          '<circle class="halo" cx="60" cy="60" r="50"/><g class="spin">';
+        for (i = 0; i < 6; i++) {
+          h += '<g transform="rotate(' + (i * 60) + ' 60 60)"><line class="arm" x1="60" y1="60" x2="60" y2="12"/>' +
+            '<polyline class="arm" points="50,20 60,30 70,20"/><polyline class="arm" points="53,36 60,42 67,36"/>' +
+            '<circle class="tip" cx="60" cy="10" r="3"/></g>';
+        }
+        h += '<polygon class="core" points="' + starPts(60, 60, 9, 9, 3, 0) + '"/></g>';
+        return h + '</svg>';
+      case 'cocoa':
+        h = '<svg class="dwcc-art dwcc-cocoa" viewBox="0 0 120 124" width="112" height="116" aria-hidden="true">';
+        [46, 60, 74].forEach(function (x, k) {
+          h += '<path class="steam" d="M' + x + ' 40 q-6 -7 0 -14 q6 -7 0 -14" style="animation-delay:' + (k * 0.8) + 's"/>';
+        });
+        h += '<ellipse class="saucer" cx="60" cy="114" rx="42" ry="5"/>' +
+          '<path class="handle" d="M88 62 C106 62 106 94 86 94"/>' +
+          '<path class="mug" d="M30 50 H90 L86 106 Q85 112 79 112 H41 Q35 112 34 106 Z"/>' +
+          '<ellipse class="rim" cx="60" cy="50" rx="30" ry="5"/><ellipse class="drink" cx="60" cy="50" rx="26" ry="3.4"/>' +
+          '<rect class="mallow" x="48" y="45" width="8" height="6" rx="1.5" transform="rotate(-12 52 48)"/>' +
+          '<rect class="mallow" x="62" y="46" width="8" height="6" rx="1.5" transform="rotate(10 66 49)"/>' +
+          '<path class="heart" d="M60 92 C45 82 49 69 60 76 C71 69 75 82 60 92 Z"/>';
+        return h + '</svg>';
+      case 'hourglass':
+        return '<svg class="dwcc-art dwcc-hourglass" viewBox="0 0 120 124" width="110" height="114" aria-hidden="true"><g class="flip">' +
+          '<rect class="bar" x="28" y="14" width="64" height="7" rx="2"/><rect class="bar" x="28" y="103" width="64" height="7" rx="2"/>' +
+          '<line class="post" x1="32" y1="21" x2="32" y2="103"/><line class="post" x1="88" y1="21" x2="88" y2="103"/>' +
+          '<path class="glass" d="M38 21 H82 C82 44 63 54 61 62 C63 70 82 80 82 103 H38 C38 80 57 70 59 62 C57 54 38 44 38 21 Z"/>' +
+          '<polygon class="sand top" points="43,30 77,30 60,56"/><polygon class="sand bottom" points="43,94 77,94 60,68"/>' +
+          '<line class="stream" x1="60" y1="56" x2="60" y2="92"/></g></svg>';
+      case 'glasses':
+        h = '<svg class="dwcc-art dwcc-glasses" viewBox="0 0 120 112" width="120" height="112" aria-hidden="true">' +
+          '<polygon class="spark" points="' + starPts(60, 16, 9, 2.5, 4, 0) + '"/>';
+        [[44, 'l'], [76, 'r']].forEach(function (g) {
+          var x = g[0];
+          h += '<g class="flute ' + g[1] + '" style="transform-origin:' + x + 'px 104px">' +
+            '<path class="liquid" d="M' + (x - 8.5) + ' 34 H' + (x + 8.5) + ' L' + (x + 7) + ' 62 Q' + x + ' 70 ' + (x - 7) + ' 62 Z"/>';
+          for (var k = 0; k < 3; k++) {
+            h += '<circle class="fizz" cx="' + (x - 3 + k * 3) + '" cy="60" r="1.3" style="animation-delay:' + (k * 0.5) + 's"/>';
+          }
+          h += '<path class="bowl" d="M' + (x - 10) + ' 22 H' + (x + 10) + ' L' + (x + 7) + ' 62 Q' + x + ' 70 ' + (x - 7) + ' 62 Z"/>' +
+            '<line class="stem" x1="' + x + '" y1="67" x2="' + x + '" y2="102"/>' +
+            '<ellipse class="foot" cx="' + x + '" cy="103" rx="12" ry="3"/></g>';
+        });
+        return h + '</svg>';
+      case 'countdown':
+        return '<div class="dwcc-art dwcc-countdown" aria-hidden="true"><span class="n n0">3</span><span class="n n1">2</span>' +
+          '<span class="n n2">1</span><span class="yr">' + esc(d.year || '2027') + '</span></div>';
+      case 'balloons':
+        var yr = String(d.year || '2027').split('');
+        var bx = [[30, 36], [64, 28], [98, 38], [132, 30]];
+        h = '<svg class="dwcc-art dwcc-balloons" viewBox="0 0 162 132" width="156" height="127" aria-hidden="true">';
+        bx.forEach(function (p, k) {
+          h += '<g class="bob" style="animation-delay:-' + (k * 0.7) + 's">' +
+            '<path class="string" d="M' + p[0] + ' ' + (p[1] + 24) + ' Q' + (p[0] + (k % 2 ? -6 : 6)) + ' ' + (p[1] + 60) + ' 81 126"/>' +
+            '<ellipse class="b b' + k + '" cx="' + p[0] + '" cy="' + p[1] + '" rx="16" ry="20"/>' +
+            '<polygon class="b b' + k + '" points="' + p[0] + ',' + (p[1] + 18) + ' ' + (p[0] - 4) + ',' + (p[1] + 25) + ' ' + (p[0] + 4) + ',' + (p[1] + 25) + '"/>' +
+            '<ellipse class="gleam" cx="' + (p[0] - 6) + '" cy="' + (p[1] - 8) + '" rx="3" ry="5"/>' +
+            '<text class="digit" x="' + p[0] + '" y="' + (p[1] + 7) + '">' + esc(yr[k] || '') + '</text></g>';
+        });
+        return h + '</svg>';
+      case 'sparkler':
+        h = '<svg class="dwcc-art dwcc-sparkler" viewBox="0 0 120 124" width="112" height="116" aria-hidden="true">' +
+          '<circle class="halo" cx="74" cy="40" r="26"/><line class="stick" x1="36" y1="116" x2="72" y2="44"/>';
+        for (i = 0; i < 14; i++) {
+          var len = 22 + (i * 7) % 18;
+          h += '<g transform="rotate(' + (i * (360 / 14)).toFixed(1) + ' 74 40)"><line class="ray" x1="78" y1="40" x2="' + (78 + len) + '" y2="40" style="animation-delay:' + ((i * 0.13) % 0.9).toFixed(2) + 's"/></g>';
+        }
+        h += '<circle class="core" cx="74" cy="40" r="4"/>';
+        return h + '</svg>';
+      case 'calendar':
+        var y2 = parseInt(d.year || '2027', 10);
+        return '<svg class="dwcc-art dwcc-calendar" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">' +
+          '<g class="page"><rect class="sheet" x="22" y="22" width="76" height="88" rx="6"/><path class="head" d="M22 42 V28 A6 6 0 0 1 28 22 H92 A6 6 0 0 1 98 28 V42 Z"/>' +
+          '<text class="mon" x="60" y="36">JAN ' + y2 + '</text><text class="day" x="60" y="92">1</text></g>' +
+          '<g class="page old"><rect class="sheet" x="22" y="22" width="76" height="88" rx="6"/><path class="head" d="M22 42 V28 A6 6 0 0 1 28 22 H92 A6 6 0 0 1 98 28 V42 Z"/>' +
+          '<text class="mon" x="60" y="36">DEC ' + (y2 - 1) + '</text><text class="day" x="60" y="92">31</text></g>' +
+          '<circle class="ring" cx="42" cy="22" r="4"/><circle class="ring" cx="78" cy="22" r="4"/></svg>';
+      case 'sunrise':
+        h = '<svg class="dwcc-art dwcc-sunrise" viewBox="0 0 120 108" width="124" height="112" aria-hidden="true"><g class="rise"><g class="rays">';
+        for (i = 0; i < 12; i++) {
+          h += '<line class="ray" x1="60" y1="38" x2="60" y2="28" transform="rotate(' + (i * 30) + ' 60 70)"/>';
+        }
+        h += '</g><circle class="sun" cx="60" cy="70" r="24"/></g>' +
+          '<path class="hill back" d="M0 82 Q30 68 60 78 Q90 88 120 74 V108 H0 Z"/>' +
+          '<path class="hill front" d="M0 96 Q40 84 80 94 Q100 99 120 92 V108 H0 Z"/></svg>';
+        return h;
     }
     return '';
   }
 
+  // Points for an n-pointed star: outer radius R, inner radius r, turned by rot degrees.
+  function starPts(cx, cy, R, r, n, rot) {
+    var p = [];
+    for (var k = 0; k < n * 2; k++) {
+      var a = (Math.PI * k / n) - Math.PI / 2 + (rot || 0) * Math.PI / 180;
+      var rad = k % 2 ? r : R;
+      p.push((cx + rad * Math.cos(a)).toFixed(1) + ',' + (cy + rad * Math.sin(a)).toFixed(1));
+    }
+    return p.join(' ');
+  }
+
   function frontHtml(d, card) {
     var line = card && card.line;
-    var h = '<div class="dwcc-card dwcc-front dwcc-theme-' + d.theme + (d.art ? ' dwcc-has-art' : '') + '">' + decorHtml(d.decor) + '<div class="dwcc-front-body">';
+    var th = THEMES[d.theme] ? d.theme : 'plum';
+    var h = '<div class="dwcc-card dwcc-front dwcc-theme-' + th + (THEMES[th].dark ? ' dwcc-dark' : ' dwcc-light') + (d.art ? ' dwcc-has-art' : '') + '">' + decorHtml(d.decor) + '<div class="dwcc-front-body">';
     if (d.art) h += artHtml(d);
     if (d.woman && WOMEN[d.woman]) {
       var wm = WOMEN[d.woman];
@@ -363,9 +554,6 @@
     '.dwcc-card{position:relative;width:300px;height:400px;border-radius:14px;overflow:hidden;box-sizing:border-box;font-family:"DM Sans",Arial,sans-serif;box-shadow:0 14px 34px rgba(50,15,44,0.20);background:#fff;}',
     '.dwcc-card *{box-sizing:border-box;}',
     '.dwcc-front{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}',
-    '.dwcc-theme-plum{background:linear-gradient(160deg,#320f2c 0%,#5c2d4e 58%,#6b2760 100%);color:#fff;}',
-    '.dwcc-theme-blush{background:#fff;color:#320f2c;border:1px solid #eadbe5;}',
-    '.dwcc-theme-mist{background:linear-gradient(180deg,#f5ecf2 0%,#ffffff 70%);color:#320f2c;border:1px solid #eadbe5;}',
     '.dwcc-front-body{position:relative;z-index:2;padding:26px 26px 34px;width:100%;}',
     '.dwcc-eyebrow{margin:0 0 14px;font-size:10px;letter-spacing:3px;text-transform:uppercase;opacity:0.8;}',
     '.dwcc-portrait{width:116px;height:116px;margin:0 auto 16px;border-radius:50%;border:3px solid rgba(255,255,255,0.65);overflow:hidden;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;}',
@@ -381,8 +569,7 @@
     /* decor */
     '.dwcc-decor{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;}',
     '.dwcc-decor span{position:absolute;display:block;animation-iteration-count:infinite;animation-timing-function:linear;}',
-    '.dwcc-theme-plum .c0{background:#ffffff;}.dwcc-theme-plum .c1{background:#e8d3e2;}.dwcc-theme-plum .c2{background:#c9a3bf;}.dwcc-theme-plum .c3{background:#f3e6ef;}',
-    '.dwcc-theme-blush .c0,.dwcc-theme-mist .c0{background:#320f2c;}.dwcc-theme-blush .c1,.dwcc-theme-mist .c1{background:#5c2d4e;}.dwcc-theme-blush .c2,.dwcc-theme-mist .c2{background:#6b2760;}.dwcc-theme-blush .c3,.dwcc-theme-mist .c3{background:#c9a3bf;}',
+    '.dwcc-decor .c0{background:var(--d0);}.dwcc-decor .c1{background:var(--d1);}.dwcc-decor .c2{background:var(--d2);}.dwcc-decor .c3{background:var(--d3);}',
     '.dwcc-confetti span{top:-20px;width:6px;height:11px;border-radius:2px;opacity:0.75;animation-name:dwcc-fall;}',
     '.dwcc-confetti .s1{width:8px;height:8px;border-radius:50%;}.dwcc-confetti .s2{width:4px;height:13px;}',
     '.dwcc-petals span{top:-20px;width:13px;height:9px;border-radius:60% 0 60% 0;opacity:0.5;animation-name:dwcc-petal;animation-timing-function:ease-in-out;}',
@@ -391,8 +578,7 @@
     '.dwcc-bubbles .s1{width:10px;height:10px;}.dwcc-bubbles .s2{width:28px;height:28px;}',
     '.dwcc-glow span,.dwcc-rays span{width:5px;height:5px;border-radius:50%;animation-name:dwcc-twinkle;animation-timing-function:ease-in-out;}',
     '.dwcc-glow .s1,.dwcc-rays .s1{width:3px;height:3px;}.dwcc-glow .s2{width:70px;height:70px;filter:blur(18px);opacity:0.25;}',
-    '.dwcc-ray{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:repeating-conic-gradient(rgba(107,39,96,0.09) 0deg 9deg,rgba(255,255,255,0) 9deg 24deg);animation:dwcc-spin 60s linear infinite;}',
-    '.dwcc-theme-plum .dwcc-ray{background:repeating-conic-gradient(rgba(255,255,255,0.07) 0deg 9deg,rgba(255,255,255,0) 9deg 24deg);}',
+    '.dwcc-ray{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:repeating-conic-gradient(var(--ray) 0deg 9deg,rgba(255,255,255,0) 9deg 24deg);animation:dwcc-spin 60s linear infinite;}',
     '@keyframes dwcc-fall{0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(440px) rotate(540deg);}}',
     '@keyframes dwcc-petal{0%{transform:translate(0,0) rotate(0deg);}50%{transform:translate(20px,220px) rotate(140deg);}100%{transform:translate(-12px,440px) rotate(280deg);}}',
     '@keyframes dwcc-rise{0%{transform:translateY(0);opacity:0;}15%{opacity:0.35;}100%{transform:translateY(-460px);opacity:0;}}',
@@ -401,13 +587,13 @@
     /* snow, sparkle, fireworks */
     '.dwcc-snow span{top:-12px;width:5px;height:5px;border-radius:50%;opacity:0.85;animation-name:dwcc-snowfall;}',
     '.dwcc-snow .s1{width:3px;height:3px;}.dwcc-snow .s2{width:7px;height:7px;opacity:0.55;filter:blur(1px);}',
-    '.dwcc-theme-blush .dwcc-snow span,.dwcc-theme-mist .dwcc-snow span{background:#d8bfd0;}',
+    '.dwcc-light .dwcc-snow span{background:var(--sn);}',
     '.dwcc-sparkle span{width:4px;height:4px;border-radius:50%;animation-name:dwcc-twinkle;animation-timing-function:ease-in-out;}.dwcc-sparkle .s1{width:3px;height:3px;}.dwcc-sparkle .s2{width:6px;height:6px;}',
-    '.dwcc-theme-blush .dwcc-sparkle span,.dwcc-theme-mist .dwcc-sparkle span{background:#c9a3bf;}',
+    '.dwcc-light .dwcc-sparkle span{background:var(--sp);}',
     '.dwcc-burst{position:absolute;width:0;height:0;}',
     '.dwcc-burst b{position:absolute;left:0;top:0;width:40px;height:2px;transform-origin:0 50%;}',
     '.dwcc-burst i{display:block;width:9px;height:2px;border-radius:2px;opacity:0;animation:dwcc-pop 3.4s ease-out infinite;}',
-    '.dwcc-burst.c0 i{background:#ffffff;}.dwcc-burst.c1 i{background:#e8d3e2;}.dwcc-burst.c2 i{background:#c9a3bf;}.dwcc-burst.c3 i{background:#f3e6ef;}',
+    '.dwcc-burst.c0 i{background:var(--d0);}.dwcc-burst.c1 i{background:var(--d1);}.dwcc-burst.c2 i{background:var(--d2);}.dwcc-burst.c3 i{background:var(--d3);}',
     '@keyframes dwcc-snowfall{0%{transform:translate(0,0);}50%{transform:translate(10px,220px);}100%{transform:translate(-6px,440px);}}',
     '@keyframes dwcc-pop{0%{transform:translateX(0) scaleX(0.3);opacity:0;}6%{opacity:1;}55%{transform:translateX(30px) scaleX(1);opacity:0.9;}80%,100%{transform:translateX(40px) scaleX(0.4);opacity:0;}}',
     /* art */
@@ -415,8 +601,7 @@
     '.dwcc-art{display:block;margin:0 auto 14px;overflow:visible;}',
     '.dwcc-art *{transform-box:view-box;}',
     '.dwcc-headline-md{font-size:30px;}',
-    '.dwcc-headline-xl,.dwcc-numerals{font-family:"Libre Bodoni",Georgia,serif;font-weight:400;line-height:1;background:linear-gradient(100deg,#ffffff 30%,#c9a3bf 45%,#ffffff 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:dwcc-shimmer 5s linear infinite;}',
-    '.dwcc-theme-blush .dwcc-headline-xl,.dwcc-theme-blush .dwcc-numerals,.dwcc-theme-mist .dwcc-headline-xl,.dwcc-theme-mist .dwcc-numerals{background-image:linear-gradient(100deg,#320f2c 30%,#c9a3bf 45%,#320f2c 60%);}',
+    '.dwcc-headline-xl,.dwcc-numerals{font-family:"Libre Bodoni",Georgia,serif;font-weight:400;line-height:1;background:linear-gradient(100deg,var(--fg) 30%,var(--a3) 45%,var(--fg) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:dwcc-shimmer 5s linear infinite;}',
     '.dwcc-headline-xl{font-size:104px;margin-bottom:4px;}',
     '.dwcc-numerals{font-size:78px;letter-spacing:4px;margin:0 0 10px;}',
     '.dwcc-tree .tier{fill:rgba(255,255,255,0.06);stroke:rgba(255,255,255,0.8);stroke-width:1.5;stroke-dasharray:320;animation:dwcc-draw 2.4s ease-out both;}',
@@ -431,13 +616,13 @@
     '.dwcc-wreath .c0{fill:#5c2d4e;}.dwcc-wreath .c1{fill:#6b2760;}.dwcc-wreath .c2{fill:#8a4f7d;}',
     '.dwcc-wreath .berry{fill:#c9a3bf;animation:dwcc-twinkle 2.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box;}',
     '.dwcc-wreath .bow{fill:#320f2c;}',
-    '.dwcc-clock .face{fill:#ffffff;stroke:#320f2c;stroke-width:2;}',
-    '.dwcc-clock .tick{stroke:#320f2c;stroke-width:2;stroke-linecap:round;}',
-    '.dwcc-clock .hand{stroke:#320f2c;stroke-linecap:round;transform-origin:60px 60px;}',
+    '.dwcc-clock .face{fill:#ffffff;stroke:var(--a1);stroke-width:2;}',
+    '.dwcc-clock .tick{stroke:var(--a1);stroke-width:2;stroke-linecap:round;}',
+    '.dwcc-clock .hand{stroke:var(--a1);stroke-linecap:round;transform-origin:60px 60px;}',
     '.dwcc-clock .hour{stroke-width:4;animation:dwcc-hour 2.6s ease-out both;}',
     '.dwcc-clock .minute{stroke-width:3;animation:dwcc-minute 2.6s ease-out both;}',
-    '.dwcc-clock .pin{fill:#6b2760;}',
-    '.dwcc-clock .chime{fill:none;stroke:#6b2760;stroke-width:2;opacity:0;transform-origin:60px 60px;animation:dwcc-chime 2.4s ease-out 2.6s infinite;}',
+    '.dwcc-clock .pin{fill:var(--a2);}',
+    '.dwcc-clock .chime{fill:none;stroke:var(--a2);stroke-width:2;opacity:0;transform-origin:60px 60px;animation:dwcc-chime 2.4s ease-out 2.6s infinite;}',
     '@keyframes dwcc-draw{from{stroke-dashoffset:320;}to{stroke-dashoffset:0;}}',
     '@keyframes dwcc-pulse{0%,100%{transform:scale(0.8);opacity:0.7;}50%{transform:scale(1.25);opacity:1;}}',
     '@keyframes dwcc-swing{from{transform:rotate(-7deg);}to{transform:rotate(7deg);}}',
@@ -446,7 +631,98 @@
     '@keyframes dwcc-hour{from{transform:rotate(-30deg);}to{transform:rotate(0deg);}}',
     '@keyframes dwcc-chime{0%{transform:scale(1);opacity:0.6;}100%{transform:scale(1.3);opacity:0;}}',
     '@keyframes dwcc-shimmer{from{background-position:150% 0;}to{background-position:-150% 0;}}',
-    '@media (prefers-reduced-motion: reduce){.dwcc-decor span,.dwcc-ray,.dwcc-art *,.dwcc-burst i,.dwcc-headline-xl,.dwcc-numerals{animation:none !important;}.dwcc-confetti span,.dwcc-petals span,.dwcc-snow span{top:auto;bottom:8px;}.dwcc-burst i{opacity:0.8;}}',
+    /* Christmas art, set 2 (colours follow the card theme) */
+    '.dwcc-star .halo{fill:#ffffff;opacity:0.12;transform-origin:60px 60px;animation:dwcc-halo 3.2s ease-in-out infinite;}',
+    '.dwcc-star .back{transform-origin:60px 60px;animation:dwcc-spin 30s linear infinite;}',
+    '.dwcc-star .back polygon{fill:var(--a3);opacity:0.5;}',
+    '.dwcc-star .main{fill:rgba(255,255,255,0.14);stroke:#ffffff;stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:420;animation:dwcc-draw-l 2.6s ease-out both;}',
+    '.dwcc-star .tiny{fill:var(--a4);transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.6s ease-in-out infinite;}',
+    '.dwcc-gift-art .body{fill:var(--a2);}.dwcc-gift-art .lidbox{fill:var(--a1);}.dwcc-gift-art .ribbon,.dwcc-gift-art .bow{fill:var(--a3);}.dwcc-gift-art .knot{fill:var(--a1);}',
+    '.dwcc-gift-art .lid{transform-origin:20px 54px;animation:dwcc-lid 3.6s ease-in-out infinite;}',
+    '.dwcc-gift-art .pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:dwcc-giftpop 3.6s ease-out infinite;}',
+    '.dwcc-gift-art .pop.c0{fill:var(--a2);}.dwcc-gift-art .pop.c1{fill:var(--a3);}',
+    '.dwcc-candle .halo{fill:#ffffff;opacity:0.1;transform-origin:60px 34px;animation:dwcc-halo 2.4s ease-in-out infinite;}',
+    '.dwcc-candle .plate{fill:rgba(255,255,255,0.22);}.dwcc-candle .leaf{fill:var(--a3);}.dwcc-candle .berry{fill:#ffffff;}',
+    '.dwcc-candle .wax{fill:var(--a4);}.dwcc-candle .drip{fill:#ffffff;}',
+    '.dwcc-candle .wick{stroke:var(--a1);stroke-width:2;stroke-linecap:round;}',
+    '.dwcc-candle .flame{transform-origin:60px 47px;animation:dwcc-flicker 1.6s ease-in-out infinite;}',
+    '.dwcc-candle .outer{fill:#ffffff;}.dwcc-candle .inner{fill:var(--a3);}',
+    '.dwcc-globe .glass{fill:var(--a4);fill-opacity:0.55;stroke:var(--a1);stroke-width:2;}',
+    '.dwcc-globe .hill{fill:#ffffff;}.dwcc-globe .pine{fill:var(--a2);}',
+    '.dwcc-globe .flake{fill:var(--a2);opacity:0;animation:dwcc-globesnow 5s linear infinite;}',
+    '.dwcc-globe .shine{fill:none;stroke:#ffffff;stroke-width:4;stroke-linecap:round;opacity:0.9;}',
+    '.dwcc-globe .base{fill:var(--a1);}.dwcc-globe .band{fill:var(--a2);}',
+    '.dwcc-snowflake .halo{fill:var(--a3);opacity:0.15;transform-origin:60px 60px;animation:dwcc-breathe 4s ease-in-out infinite alternate;}',
+    '.dwcc-snowflake .spin{transform-origin:60px 60px;animation:dwcc-spin 40s linear infinite;}',
+    '.dwcc-snowflake .arm{fill:none;stroke:var(--a2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;animation:dwcc-draw-s 2s ease-out both;}',
+    '.dwcc-snowflake .tip{fill:var(--a3);}.dwcc-snowflake .core{fill:var(--a1);}',
+    '.dwcc-cocoa .steam{fill:none;stroke:var(--a3);stroke-width:3;stroke-linecap:round;opacity:0;animation:dwcc-steam 3s ease-out infinite;}',
+    '.dwcc-cocoa .saucer{fill:var(--a4);}.dwcc-cocoa .handle{fill:none;stroke:var(--a2);stroke-width:7;stroke-linecap:round;}',
+    '.dwcc-cocoa .mug{fill:var(--a2);}.dwcc-cocoa .rim{fill:var(--a1);}.dwcc-cocoa .drink{fill:var(--a1);opacity:0.75;}.dwcc-cocoa .mallow{fill:#ffffff;}',
+    '.dwcc-cocoa .heart{fill:var(--a3);transform-origin:60px 82px;animation:dwcc-beat 2.4s ease-in-out infinite;}',
+    /* New Year art, set 2 */
+    '.dwcc-hourglass .flip{transform-origin:60px 62px;animation:dwcc-flip 7s ease-in-out infinite;}',
+    '.dwcc-hourglass .bar{fill:var(--a3);}.dwcc-hourglass .post{stroke:var(--a3);stroke-width:2.5;}',
+    '.dwcc-hourglass .glass{fill:rgba(255,255,255,0.08);stroke:#ffffff;stroke-width:1.6;stroke-linejoin:round;}',
+    '.dwcc-hourglass .sand{fill:var(--a4);}',
+    '.dwcc-hourglass .top{transform-origin:60px 56px;animation:dwcc-drain 7s linear infinite;}',
+    '.dwcc-hourglass .bottom{transform-origin:60px 94px;animation:dwcc-fill 7s linear infinite;}',
+    '.dwcc-hourglass .stream{stroke:var(--a4);stroke-width:1.6;stroke-dasharray:3 3;animation:dwcc-stream 7s linear infinite;}',
+    '.dwcc-glasses .bowl{fill:#ffffff;fill-opacity:0.35;stroke:var(--a2);stroke-width:1.6;stroke-linejoin:round;}',
+    '.dwcc-glasses .liquid{fill:var(--a3);}.dwcc-glasses .stem{stroke:var(--a2);stroke-width:2;}.dwcc-glasses .foot{fill:var(--a2);}',
+    '.dwcc-glasses .fizz{fill:#ffffff;opacity:0;animation:dwcc-fizz 1.6s ease-in infinite;}',
+    '.dwcc-glasses .l{animation:dwcc-clink-l 3.2s ease-in-out infinite;}.dwcc-glasses .r{animation:dwcc-clink-r 3.2s ease-in-out infinite;}',
+    '.dwcc-glasses .spark{fill:var(--a3);opacity:0;transform-box:fill-box;transform-origin:center;animation:dwcc-clinkspark 3.2s ease-out infinite;}',
+    '.dwcc-countdown{position:relative;width:220px;height:104px;}',
+    '.dwcc-countdown span{position:absolute;left:0;right:0;top:0;opacity:0;font-family:"Libre Bodoni",Georgia,serif;line-height:104px;text-align:center;}',
+    '.dwcc-countdown .n{font-size:92px;animation:dwcc-tick 8s ease-out infinite;}',
+    '.dwcc-countdown .n1{animation-delay:1s;}.dwcc-countdown .n2{animation-delay:2s;}',
+    '.dwcc-countdown .yr{font-size:70px;letter-spacing:3px;color:var(--a3);animation:dwcc-year 8s ease-out 3s infinite;}',
+    '.dwcc-balloons .bob{animation:dwcc-bob 3.4s ease-in-out infinite alternate;}',
+    '.dwcc-balloons .string{fill:none;stroke:var(--a1);stroke-width:1;opacity:0.45;}',
+    '.dwcc-balloons .b0{fill:var(--d0);}.dwcc-balloons .b1{fill:var(--d1);}.dwcc-balloons .b2{fill:var(--d2);}.dwcc-balloons .b3{fill:var(--d3);}',
+    '.dwcc-balloons .gleam{fill:#ffffff;opacity:0.45;}',
+    '.dwcc-balloons .digit{fill:#ffffff;font-family:"Libre Bodoni",Georgia,serif;font-size:21px;text-anchor:middle;}',
+    '.dwcc-sparkler .halo{fill:#ffffff;opacity:0.1;transform-origin:74px 40px;animation:dwcc-halo 1.2s ease-in-out infinite;}',
+    '.dwcc-sparkler .stick{stroke:#8a8a8a;stroke-width:3;stroke-linecap:round;}',
+    '.dwcc-sparkler .ray{stroke:var(--a3);stroke-width:2.2;stroke-linecap:round;transform-origin:78px 40px;animation:dwcc-sparkray 0.9s ease-out infinite;}',
+    '.dwcc-sparkler g:nth-child(odd) .ray{stroke:#ffffff;}',
+    '.dwcc-sparkler .core{fill:#ffffff;}',
+    '.dwcc-calendar .sheet{fill:#ffffff;stroke:var(--a3);stroke-width:1.5;}.dwcc-calendar .head{fill:var(--a2);}',
+    '.dwcc-calendar .mon{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-size:10px;letter-spacing:2px;text-anchor:middle;}',
+    '.dwcc-calendar .day{fill:var(--a1);font-family:"Libre Bodoni",Georgia,serif;font-size:42px;text-anchor:middle;}',
+    '.dwcc-calendar .old .head{fill:var(--a3);}.dwcc-calendar .old .day{fill:var(--a3);}',
+    '.dwcc-calendar .old{transform-origin:60px 22px;animation:dwcc-pageflip 6s ease-in infinite;}',
+    '.dwcc-calendar .ring{fill:var(--a1);}',
+    '.dwcc-sunrise .rise{animation:dwcc-sunup 3s ease-out both;}',
+    '.dwcc-sunrise .rays{transform-origin:60px 70px;animation:dwcc-spin 30s linear infinite;}',
+    '.dwcc-sunrise .ray{stroke:var(--a2);stroke-width:3;stroke-linecap:round;opacity:0.7;}',
+    '.dwcc-sunrise .sun{fill:var(--a3);}',
+    '.dwcc-sunrise .back{fill:var(--a4);}.dwcc-sunrise .front{fill:var(--a2);opacity:0.35;}',
+    '@keyframes dwcc-flip{0%,80%{transform:rotate(0deg);}100%{transform:rotate(180deg);}}',
+    '@keyframes dwcc-drain{0%{transform:scale(1,1);}78%,100%{transform:scale(0.15,0);}}',
+    '@keyframes dwcc-fill{0%{transform:scale(1,0);}78%,100%{transform:scale(1,1);}}',
+    '@keyframes dwcc-stream{0%{stroke-dashoffset:0;opacity:1;}76%{stroke-dashoffset:-60;opacity:1;}79%,100%{stroke-dashoffset:-62;opacity:0;}}',
+    '@keyframes dwcc-clink-l{0%,30%,70%,100%{transform:rotate(-8deg);}45%{transform:rotate(4deg);}52%{transform:rotate(2deg);}}',
+    '@keyframes dwcc-clink-r{0%,30%,70%,100%{transform:rotate(8deg);}45%{transform:rotate(-4deg);}52%{transform:rotate(-2deg);}}',
+    '@keyframes dwcc-clinkspark{0%,42%{opacity:0;transform:scale(0.3);}48%{opacity:1;transform:scale(1.2);}62%,100%{opacity:0;transform:scale(0.6);}}',
+    '@keyframes dwcc-fizz{0%{transform:translateY(0);opacity:0;}20%{opacity:0.9;}100%{transform:translateY(-24px);opacity:0;}}',
+    '@keyframes dwcc-tick{0%{opacity:0;transform:scale(1.4);}3%{opacity:1;transform:scale(1);}10%{opacity:1;}12.5%,100%{opacity:0;transform:scale(0.8);}}',
+    '@keyframes dwcc-year{0%{opacity:0;transform:scale(0.6);}5%{opacity:1;transform:scale(1);}58%{opacity:1;transform:scale(1);}62.5%,100%{opacity:0;transform:scale(1);}}',
+    '@keyframes dwcc-bob{from{transform:translateY(-4px);}to{transform:translateY(4px);}}',
+    '@keyframes dwcc-sparkray{0%{transform:scaleX(0.2);opacity:0;}20%{opacity:1;}100%{transform:scaleX(1);opacity:0;}}',
+    '@keyframes dwcc-pageflip{0%,35%{transform:scaleY(1);opacity:1;}50%{transform:scaleY(0);opacity:1;}51%,88%{transform:scaleY(0);opacity:0;}89%{transform:scaleY(1);opacity:0;}100%{transform:scaleY(1);opacity:1;}}',
+    '@keyframes dwcc-sunup{from{transform:translateY(30px);}to{transform:translateY(0);}}',
+    '@keyframes dwcc-draw-l{from{stroke-dashoffset:420;}to{stroke-dashoffset:0;}}',
+    '@keyframes dwcc-draw-s{from{stroke-dashoffset:60;}to{stroke-dashoffset:0;}}',
+    '@keyframes dwcc-halo{0%,100%{opacity:0.08;transform:scale(0.85);}50%{opacity:0.22;transform:scale(1.1);}}',
+    '@keyframes dwcc-lid{0%,55%,100%{transform:translateY(0) rotate(0deg);}66%{transform:translateY(-14px) rotate(-9deg);}78%{transform:translateY(-4px) rotate(-3deg);}86%{transform:translateY(0) rotate(0deg);}}',
+    '@keyframes dwcc-giftpop{0%,58%{opacity:0;transform:translateY(0) scale(0.4);}70%{opacity:1;transform:translateY(-14px) scale(1);}90%,100%{opacity:0;transform:translateY(-24px) scale(0.6);}}',
+    '@keyframes dwcc-flicker{0%,100%{transform:scale(1,1) skewX(0deg);}25%{transform:scale(0.94,1.06) skewX(2deg);}50%{transform:scale(1.04,0.95) skewX(-2deg);}75%{transform:scale(0.97,1.03) skewX(1deg);}}',
+    '@keyframes dwcc-globesnow{0%{transform:translateY(0);opacity:0;}15%{opacity:0.75;}85%{opacity:0.75;}100%{transform:translateY(54px);opacity:0;}}',
+    '@keyframes dwcc-steam{0%{transform:translateY(6px);opacity:0;}30%{opacity:0.9;}100%{transform:translateY(-10px);opacity:0;}}',
+    '@keyframes dwcc-beat{0%,60%,100%{transform:scale(1);}70%{transform:scale(1.14);}80%{transform:scale(0.98);}}',
+    '@media (prefers-reduced-motion: reduce){.dwcc-decor span,.dwcc-ray,.dwcc-art *,.dwcc-burst i,.dwcc-headline-xl,.dwcc-numerals{animation:none !important;}.dwcc-confetti span,.dwcc-petals span,.dwcc-snow span{top:auto;bottom:8px;}.dwcc-burst i{opacity:0.8;}.dwcc-cocoa .steam,.dwcc-globe .flake{opacity:0.7;}.dwcc-countdown .yr{opacity:1;}.dwcc-calendar .old{opacity:0;}.dwcc-glasses .fizz{opacity:0.6;}.dwcc-hourglass .bottom,.dwcc-hourglass .stream{opacity:0;}}',
     /* inside */
     '.dwcc-inside{background:#fff;color:#320f2c;border:1px solid #eadbe5;display:flex;flex-direction:column;}',
     '.dwcc-inside-mark{margin:0;padding:16px 0 0;text-align:center;font-family:"Libre Bodoni",Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#6b2760;}',
@@ -466,11 +742,23 @@
     '.dwcc-gift-btn{display:inline-block;padding:12px 24px;border-radius:999px;background:#320f2c;color:#fff;text-decoration:none;font-weight:500;font-size:15px;}'
   ].join('\n');
 
+  // One rule per theme: background, text colour and the colour variables the art reads.
+  function themeCss() {
+    return Object.keys(THEMES).map(function (k) {
+      var t = THEMES[k];
+      return '.dwcc-theme-' + k + '{background:' + t.bg + ';color:' + t.fg + ';--fg:' + t.fg +
+        ';--a1:' + t.a1 + ';--a2:' + t.a2 + ';--a3:' + t.a3 + ';--a4:' + t.a4 +
+        ';--d0:' + t.d[0] + ';--d1:' + t.d[1] + ';--d2:' + t.d[2] + ';--d3:' + t.d[3] +
+        ';--sn:' + (t.sn || t.d[0]) + ';--sp:' + (t.sp || t.d[0]) + ';--ray:' + t.ray + ';' +
+        (t.dark ? '' : 'border:1px solid ' + t.bd + ';') + '}';
+    }).join('\n');
+  }
+
   function injectStyles() {
     if (document.getElementById('dwcc-core-css')) return;
     var s = document.createElement('style');
     s.id = 'dwcc-core-css';
-    s.textContent = CSS;
+    s.textContent = CSS + '\n' + themeCss();
     document.head.appendChild(s);
   }
 
@@ -599,7 +887,7 @@
     config: CONFIG, passDays: PASS_DAYS, demo: DEMO, tones: TONES, lines: LINES,
     getGift: getGift, giftPanelHtml: giftPanelHtml, women: WOMEN, occasions: OCCASIONS, designs: DESIGNS,
     esc: esc, getDesign: getDesign, frontHtml: frontHtml, insideHtml: insideHtml,
-    injectStyles: injectStyles, emailKey: emailKey, normCode: normCode, codeStatus: codeStatus,
+    themes: THEMES, injectStyles: injectStyles, emailKey: emailKey, normCode: normCode, codeStatus: codeStatus,
     fmtDate: fmtDate, siteBase: siteBase, randomId: randomId, b64decode: b64decode,
     firebaseReady: firebaseReady, lsGet: lsGet, lsSet: lsSet,
     store: DEMO ? demoStore : firebaseStore
