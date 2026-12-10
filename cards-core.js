@@ -149,6 +149,12 @@
     dating: 'Not quite a couple yet',
     annicouple: 'For a couple',
     annipartner: 'For my partner',
+    anni1: '1st Paper',
+    anni2: '2nd Cotton',
+    anni3: '3rd Leather',
+    anni5: '5th Wood',
+    anni10: '10th Tin',
+    anni15: '15th Crystal',
     congrats: 'Congratulations',
     thankyou: 'Thank you',
     newchapter: 'New chapter',
@@ -306,6 +312,8 @@
   //        wcsparklerslice, wcnewdoor, wcsoaringkite, wcpassport, wcnewdawn, bedsprawlcat, lilopup, corkpop, mirrorlipstick
   //        anniversary for a couple and for my partner: wcanweddingcake, wcanswans, wcanlovebirds, wcanlovelock, wcanbouquet, wcanringbox, wcancottage, wcanmugs, wcanballoonride, wcancarvedtree,
   //        wcanbreakfast, wcanloveletter, wcandanceshoes, wcanpicnic, wcanstarsky, anniframecat, bowtiepup, circledate, toothbrushes
+  //        anniversary milestones 1st to 15th: wcanpaperhearts, wcanorigamicrane, paperplane1, wcancottonstems, wcanwashline, yarnheart, wcansatchel, wcanleatherjournal, twowatches,
+  //        wcanwoodbox, wcanplanttree, heartboard, wcantinbox, wcantinlantern, tincanphone, wcancrystalvase, wcancrystalcandles, chandelier
   // theme: any key in THEMES       size: 'xl' for a one-word headline
   var DESIGNS = [
     // Christmas
@@ -1259,6 +1267,25 @@
     { id: 'anp-date', occasion: 'annipartner', art: 'circledate', headline: 'Best Day of the Year', sub: 'Happy anniversary. I circled it in red.', decor: 'confetti', theme: 'champagne' },
     { id: 'anp-sink', occasion: 'annipartner', art: 'toothbrushes', headline: 'Still Sharing a Sink', sub: 'Happy anniversary. And everything else.', decor: 'bubbles', theme: 'frost' },
     { id: 'anp-us', occasion: 'annipartner', headline: 'Us', size: 'xl', sub: 'Happy anniversary. My favourite word.', decor: 'sparkle', theme: 'berry' },
+    // Anniversaries: milestones, batch 1
+    { id: 'am1-hearts', occasion: 'anni1', art: 'wcanpaperhearts', headline: 'Happy 1st Anniversary', sub: 'One year, written on paper.', decor: 'petals', theme: 'rosepaper' },
+    { id: 'am1-cranes', occasion: 'anni1', art: 'wcanorigamicrane', headline: 'One Year Down', sub: 'Happy first anniversary. A lifetime to go.', decor: 'sparkle', theme: 'paper' },
+    { id: 'am1-plane', occasion: 'anni1', art: 'paperplane1', headline: 'Year One, Done', sub: 'Happy paper anniversary. Here\'s to many more.', decor: 'confetti', theme: 'sky' },
+    { id: 'am2-cotton', occasion: 'anni2', art: 'wcancottonstems', headline: 'Happy 2nd Anniversary', sub: 'Two years, soft and strong.', decor: 'glow', theme: 'rosepaper' },
+    { id: 'am2-line', occasion: 'anni2', art: 'wcanwashline', headline: 'Two Years Together', sub: 'Happy cotton anniversary.', decor: 'confetti', theme: 'snowpaper' },
+    { id: 'am2-thread', occasion: 'anni2', art: 'yarnheart', headline: 'Sewn Together', sub: 'Happy 2nd anniversary.', decor: 'confetti', theme: 'blush' },
+    { id: 'am3-satchel', occasion: 'anni3', art: 'wcansatchel', headline: 'Happy 3rd Anniversary', sub: 'Three years and going strong.', decor: 'sparkle', theme: 'paper' },
+    { id: 'am3-journal', occasion: 'anni3', art: 'wcanleatherjournal', headline: 'Three Years of Us', sub: 'Happy leather anniversary.', decor: 'glow', theme: 'paper' },
+    { id: 'am3-watches', occasion: 'anni3', art: 'twowatches', headline: 'Time Flies Together', sub: 'Happy 3rd anniversary.', decor: 'confetti', theme: 'caramel' },
+    { id: 'am5-box', occasion: 'anni5', art: 'wcanwoodbox', headline: 'Happy 5th Anniversary', sub: 'Five years of treasured moments.', decor: 'sparkle', theme: 'paper' },
+    { id: 'am5-sapling', occasion: 'anni5', art: 'wcanplanttree', headline: 'Five Years Growing', sub: 'Happy wood anniversary.', decor: 'petals', theme: 'snowpaper' },
+    { id: 'am5-board', occasion: 'anni5', art: 'heartboard', headline: 'High Five', sub: 'Happy 5th anniversary. Five years of shared dinners.', decor: 'confetti', theme: 'sage' },
+    { id: 'am10-tin', occasion: 'anni10', art: 'wcantinbox', headline: 'Happy 10th Anniversary', sub: 'A decade of treasured moments.', decor: 'sparkle', theme: 'snowpaper' },
+    { id: 'am10-lantern', occasion: 'anni10', art: 'wcantinlantern', headline: 'Ten Years of Light', sub: 'Happy tin anniversary.', decor: 'glow', theme: 'paper' },
+    { id: 'am10-phone', occasion: 'anni10', art: 'tincanphone', headline: 'Still on the Same Line', sub: 'Happy 10th anniversary.', decor: 'confetti', theme: 'lilac' },
+    { id: 'am15-vase', occasion: 'anni15', art: 'wcancrystalvase', headline: 'Happy 15th Anniversary', sub: 'Fifteen years, crystal clear.', decor: 'sparkle', theme: 'snowpaper' },
+    { id: 'am15-candles', occasion: 'anni15', art: 'wcancrystalcandles', headline: 'Fifteen Years of Sparkle', sub: 'Happy crystal anniversary.', decor: 'glow', theme: 'rosepaper' },
+    { id: 'am15-chandelier', occasion: 'anni15', art: 'chandelier', headline: 'Still Shining', sub: 'Happy 15th anniversary.', decor: 'sparkle', theme: 'midnight' },
     // Everyday (first drafts, to be redesigned)
   ];
 
@@ -1784,6 +1811,42 @@
       funny: ["Happy anniversary. You still laugh at my jokes, so I'm keeping you.", "Happy anniversary to my favourite person to share snacks with. Most of them.", "Happy anniversary. Thanks for putting up with me. You're doing brilliantly."],
       snarky: ["Happy anniversary. Still putting up with your snoring. That's love.", "Happy anniversary. You're stuck with me now. No refunds.", "Happy anniversary. I'd still pick you, even on a bin day."],
       inspiring: ["Every year with you is my favourite chapter. Happy anniversary.", "Here's to us, to everything we've built and everything still to come.", "Loving you is the best thing I've ever done. Happy anniversary."]
+    },
+    anni1: {
+      classic: ["Happy first anniversary.", "One year together and many happy years ahead. Happy anniversary.", "Happy 1st anniversary. Here's to the first of many."],
+      funny: ["Happy first anniversary. The thank-you cards are finally done.", "One year in and still nobody has read the instructions. Happy anniversary.", "Happy paper anniversary. Cheaper than gold, but give it time."],
+      snarky: ["Happy first anniversary. Officially past the trial period.", "One year down. The rest is just the same, only with better jokes.", "Happy first anniversary. Too late to change your minds now."],
+      inspiring: ["The first page of a long and beautiful story. Happy anniversary.", "One year of love, with a lifetime still to write. Happy anniversary.", "Here's to the year that started it all. Happy 1st anniversary."]
+    },
+    anni2: {
+      classic: ["Happy 2nd anniversary.", "Two years together and still going strong. Happy anniversary.", "Wishing you a lovely cotton anniversary and many more to come."],
+      funny: ["Happy 2nd anniversary. Two years of fighting over the duvet.", "Two years in and the towels still don't match. Happy anniversary.", "Happy cotton anniversary. Soft on the outside, strong on the inside."],
+      snarky: ["Happy 2nd anniversary. Still no ironing done, still in love.", "Two years down. The honeymoon glow now comes from the telly.", "Happy 2nd anniversary. Still adorable. Still slightly annoying."],
+      inspiring: ["Two years of love, woven tighter every day. Happy anniversary.", "Here's to two years of love and all the years still to come.", "Two years of growing side by side. Happy anniversary."]
+    },
+    anni3: {
+      classic: ["Happy 3rd anniversary.", "Three years together and still going strong. Happy anniversary.", "Wishing you a happy leather anniversary and many more to come."],
+      funny: ["Happy 3rd anniversary. Three years and still sharing the remote. Mostly.", "Happy leather anniversary. Tough enough to survive flat-pack furniture.", "Three years in and you still pretend to like each other's music."],
+      snarky: ["Happy 3rd anniversary. Tough as old boots, the pair of you.", "Three years down. Nobody is keeping score. Except maybe one of you.", "Happy 3rd anniversary. Hardwearing and only slightly scuffed."],
+      inspiring: ["Three years of love that only gets stronger. Happy anniversary.", "Here's to three years of love and everything built along the way.", "Love that lasts is made a day at a time. Happy 3rd anniversary."]
+    },
+    anni5: {
+      classic: ["Happy 5th anniversary.", "Five wonderful years together. Happy anniversary.", "Wishing you a happy wood anniversary and many more to come."],
+      funny: ["Happy 5th anniversary. Five years and still no agreement on dinner.", "Happy wood anniversary. Touch wood, it's going brilliantly.", "Five years in and you both still think you're the funny one."],
+      snarky: ["Happy 5th anniversary. Five years and nobody has walked out over the dishwasher.", "Five years down. Officially too late for anyone to object.", "Happy 5th anniversary. Solid as oak and about as stubborn."],
+      inspiring: ["Five years of roots growing deeper. Happy anniversary.", "Here's to five years of love and everything still to grow.", "Strong roots, steady branches, five beautiful years. Happy anniversary."]
+    },
+    anni10: {
+      classic: ["Happy 10th anniversary.", "A whole decade together. Happy anniversary.", "Wishing you a happy tin anniversary and many more years to come."],
+      funny: ["Happy 10th anniversary. Ten years and still finishing each other's crisps.", "A decade together. Some people can't keep a houseplant alive that long.", "Happy tin anniversary. Ten years and nobody's lost their bottle."],
+      snarky: ["Happy 10th anniversary. A whole decade of putting up with each other.", "Ten years down. Too late to swap now.", "Happy 10th anniversary. You two make the rest of us look bad."],
+      inspiring: ["Ten years of love, laughter and choosing each other. Happy anniversary.", "A decade of memories and a future still bright. Happy 10th anniversary.", "Here's to ten years and every year still to come."]
+    },
+    anni15: {
+      classic: ["Happy 15th anniversary.", "Fifteen wonderful years together. Happy anniversary.", "Wishing you a happy crystal anniversary and many more to come."],
+      funny: ["Happy 15th anniversary. Fifteen years and still sharing the last biscuit.", "Happy crystal anniversary. Handle with care, you're both fragile before coffee.", "Fifteen years in and you still can't load a dishwasher the same way."],
+      snarky: ["Happy 15th anniversary. Fifteen years. Very impressive. Slightly smug.", "Happy crystal anniversary. Clear for all to see, you two are still daft about each other.", "Fifteen years down and still no sign of an escape plan."],
+      inspiring: ["Fifteen years of love that only shines brighter. Happy anniversary.", "Here's to fifteen years of building something beautiful together.", "Fifteen years of love, as clear as crystal. Happy 15th anniversary."]
     }
   };
 
@@ -8874,6 +8937,173 @@
           '<g class="b2"><rect class="h2" x="67" y="18" width="6" height="66" rx="3" transform="rotate(14 70 84)"/><rect class="bh" x="68" y="12" width="8" height="14" rx="2" transform="rotate(14 70 84)"/></g>' +
           '<path class="cup" d="M36 62 H84 L80 102 Q80 106 76 106 H44 Q40 106 40 102 Z"/><path class="sh" d="M44 70 V96"/>' +
           '<path class="hrt" d="' + heartPath(60, 8, 5) + '"/></svg>';
+      // Anniversaries: 1st Paper
+      case 'wcanpaperhearts':
+        h = '<svg class="dwcc-art dwcc-wc dwcc-amphg" viewBox="4 10 112 84" width="140" height="105" aria-hidden="true">' +
+          '<path class="str" d="M8 22 Q60 70 112 22"/>';
+        [[0.12, '#f2b8c6'], [0.31, '#fbe3c8'], [0.5, '#f2b8c6'], [0.69, '#cfe3ee'], [0.88, '#fbe3c8']].forEach(function (p, k) {
+          var t = p[0], x = (1 - t) * (1 - t) * 8 + 2 * (1 - t) * t * 60 + t * t * 112, y = (1 - t) * (1 - t) * 22 + 2 * (1 - t) * t * 70 + t * t * 22;
+          x = Math.round(x); y = Math.round(y);
+          h += '<g class="hg" style="transform-origin:' + x + 'px ' + y + 'px;animation-delay:-' + (k * 0.5) + 's"><path class="th" d="M' + x + ' ' + y + ' V' + (y + 8) + '"/>' +
+            wc('<path d="' + heartPath(x, y + 18, 9) + '" fill="' + p[1] + '"/>') + ink('<path d="' + heartPath(x, y + 18, 9) + '"/><path d="M' + x + ' ' + (y + 14) + ' V' + (y + 26) + '"/>') + '</g>';
+        });
+        return h + '</svg>';
+      case 'wcanorigamicrane':
+        var crane = function (x, y, c, d) {
+          return wc('<polygon points="' + x + ',' + y + ' ' + (x - 6) + ',' + (y - 24) + ' ' + (x + 10) + ',' + (y - 2) + '" fill="' + d + '"/>' +
+            '<polygon points="' + (x - 16) + ',' + y + ' ' + x + ',' + (y - 6) + ' ' + (x + 16) + ',' + y + ' ' + x + ',' + (y + 7) + '" fill="' + c + '"/>' +
+            '<polygon points="' + (x + 10) + ',' + y + ' ' + (x + 22) + ',' + (y - 18) + ' ' + (x + 15) + ',' + (y - 1) + '" fill="' + c + '"/><polygon points="' + (x + 22) + ',' + (y - 18) + ' ' + (x + 28) + ',' + (y - 15) + ' ' + (x + 21) + ',' + (y - 15) + '" fill="' + c + '"/>' +
+            '<polygon points="' + (x - 10) + ',' + y + ' ' + (x - 24) + ',' + (y - 14) + ' ' + (x - 14) + ',' + (y - 2) + '" fill="' + c + '"/>' +
+            '<polygon points="' + x + ',' + y + ' ' + (x + 6) + ',' + (y - 28) + ' ' + (x - 8) + ',' + (y - 2) + '" fill="' + c + '"/>') +
+            ink('<polygon points="' + (x - 16) + ',' + y + ' ' + x + ',' + (y - 6) + ' ' + (x + 16) + ',' + y + ' ' + x + ',' + (y + 7) + '"/><polygon points="' + x + ',' + y + ' ' + (x + 6) + ',' + (y - 28) + ' ' + (x - 8) + ',' + (y - 2) + '"/><path d="M' + (x + 10) + ' ' + y + ' L' + (x + 22) + ' ' + (y - 18) + ' L' + (x + 28) + ' ' + (y - 15) + '"/>');
+        };
+        return '<svg class="dwcc-art dwcc-wc dwcc-amcrane" viewBox="6 6 108 96" width="136" height="121" aria-hidden="true">' +
+          wc('<ellipse cx="60" cy="96" rx="44" ry="4" fill="#d9d4cc"/>') +
+          '<g class="c1">' + crane(36, 70, '#f2b8c6', '#e48fa8') + '</g><g class="c2">' + crane(82, 50, '#9fc3e0', '#7aa6cc') + '</g>' +
+          '<path class="hrt" d="' + heartPath(62, 22, 5) + '"/></svg>';
+      case 'paperplane1':
+        return '<svg class="dwcc-art dwcc-amplane" viewBox="6 4 108 100" width="134" height="124" aria-hidden="true">' +
+          '<path class="tr" d="M10 96 Q30 90 44 74 Q26 56 40 42 Q52 32 60 46 Q68 32 80 42 Q94 56 76 74 L64 84"/>' +
+          '<g class="pl"><polygon class="w1" points="64,84 98,62 76,90"/><polygon class="w2" points="76,90 98,62 80,98"/><path class="fd" d="M98 62 L74 88"/></g></svg>';
+      // Anniversaries: 2nd Cotton
+      case 'wcancottonstems':
+        h = '<svg class="dwcc-art dwcc-wc dwcc-amcot" viewBox="10 4 100 104" width="124" height="129" aria-hidden="true"><g class="sw">' +
+          wc('<path d="M60 106 Q58 70 60 44 M60 74 Q44 62 36 44 M60 64 Q76 54 84 36 M60 44 Q60 30 60 22" stroke="#8a6a52" stroke-width="3" fill="none"/>' +
+            '<ellipse cx="46" cy="84" rx="9" ry="4" transform="rotate(-30 46 84)" fill="#9fbf8f"/><ellipse cx="74" cy="90" rx="9" ry="4" transform="rotate(30 74 90)" fill="#9fbf8f"/>');
+        [[36, 40], [84, 32], [60, 20]].forEach(function (b) {
+          h += wc('<polygon points="' + starPts(b[0], b[1] + 6, 10, 4, 5, 0) + '" fill="#9a7458"/>' +
+            '<circle cx="' + (b[0] - 6) + '" cy="' + b[1] + '" r="7.4" fill="#fffdf9"/><circle cx="' + (b[0] + 6) + '" cy="' + b[1] + '" r="7.4" fill="#fffdf9"/><circle cx="' + b[0] + '" cy="' + (b[1] - 6) + '" r="7.4" fill="#ffffff"/><circle cx="' + b[0] + '" cy="' + (b[1] + 3) + '" r="6.4" fill="#f1e8da"/>') +
+            ink('<circle cx="' + (b[0] - 6) + '" cy="' + b[1] + '" r="7.4"/><circle cx="' + (b[0] + 6) + '" cy="' + b[1] + '" r="7.4"/><circle cx="' + b[0] + '" cy="' + (b[1] - 6) + '" r="7.4"/>');
+        });
+        return h + '</g></svg>';
+      case 'wcanwashline':
+        var tee = function (x, y, c) {
+          return '<path d="M' + (x - 12) + ' ' + y + ' L' + (x - 21) + ' ' + (y + 8) + ' L' + (x - 15) + ' ' + (y + 15) + ' L' + (x - 11) + ' ' + (y + 11) + ' V' + (y + 34) + ' H' + (x + 11) + ' V' + (y + 11) +
+            ' L' + (x + 15) + ' ' + (y + 15) + ' L' + (x + 21) + ' ' + (y + 8) + ' L' + (x + 12) + ' ' + y + ' Q' + x + ' ' + (y + 7) + ' ' + (x - 12) + ' ' + y + ' Z" fill="' + c + '"/>';
+        };
+        return '<svg class="dwcc-art dwcc-wc dwcc-amline" viewBox="6 6 108 96" width="136" height="121" aria-hidden="true">' +
+          wc('<ellipse cx="60" cy="98" rx="54" ry="5" fill="#a9c7a0"/><rect x="10" y="18" width="4" height="82" fill="#9a7a5e"/><rect x="106" y="18" width="4" height="82" fill="#9a7a5e"/>') +
+          '<path class="ln" d="M12 24 Q60 40 108 24"/>' +
+          '<g class="t1">' + wc(tee(40, 30, '#8fa7c9')) + ink('<path d="M40 52 m0 0"/>') + '<rect class="pg" x="30" y="26" width="3" height="8"/><rect class="pg" x="47" y="27" width="3" height="8"/></g>' +
+          '<g class="t2">' + wc(tee(80, 30, '#f2b8c6')) + '<path class="hm" d="' + heartPath(80, 48, 5) + '"/><rect class="pg" x="70" y="27" width="3" height="8"/><rect class="pg" x="87" y="26" width="3" height="8"/></g></svg>';
+      case 'yarnheart':
+        return '<svg class="dwcc-art dwcc-amspool" viewBox="6 4 108 100" width="134" height="124" aria-hidden="true">' +
+          '<path class="th" d="M44 74 Q60 86 70 70 Q50 58 54 42 Q58 30 70 36 Q76 40 76 46 Q76 40 82 36 Q96 30 98 44 Q100 58 76 76 Q72 82 70 88"/>' +
+          '<rect class="sp" x="16" y="58" width="36" height="8" rx="2"/><rect class="tb" x="20" y="66" width="28" height="26"/><rect class="sp" x="16" y="92" width="36" height="8" rx="2"/>' +
+          '<path class="ln" d="M22 72 H46 M22 78 H46 M22 84 H46"/><g class="nd"><path class="ne" d="M74 92 L104 70"/><ellipse class="ey" cx="102" cy="71.4" rx="2.6" ry="1.2" transform="rotate(-36 102 71.4)"/></g></svg>';
+      // Anniversaries: 3rd Leather
+      case 'wcansatchel':
+        return '<svg class="dwcc-art dwcc-wc dwcc-amsatch" viewBox="8 2 104 104" width="128" height="128" aria-hidden="true">' +
+          wc('<ellipse cx="60" cy="100" rx="46" ry="4" fill="#d9d4cc"/><path d="M48 30 Q48 16 60 16 Q72 16 72 30" stroke="#7a4a2c" stroke-width="5" fill="none"/>' +
+            '<rect x="20" y="30" width="80" height="66" rx="8" fill="#a8673e"/><path d="M20 38 Q20 30 28 30 H92 Q100 30 100 38 V66 Q60 74 20 66 Z" fill="#8a5232"/>' +
+            '<rect x="36" y="56" width="8" height="28" rx="2" fill="#7a4a2c"/><rect x="76" y="56" width="8" height="28" rx="2" fill="#7a4a2c"/>') +
+          ink('<rect x="20" y="30" width="80" height="66" rx="8"/><path d="M20 66 Q60 74 100 66"/><path class="dot" d="M26 40 H94" stroke-dasharray="2 3"/>') +
+          '<rect class="bk" x="35" y="70" width="10" height="9" rx="1.6"/><rect class="bk" x="75" y="70" width="10" height="9" rx="1.6"/>' +
+          '<g class="tg"><path class="cd" d="M92 36 Q100 46 98 56"/><path class="hrt" d="' + heartPath(98, 62, 6) + '"/></g></svg>';
+      case 'wcanleatherjournal':
+        return '<svg class="dwcc-art dwcc-wc dwcc-amjour" viewBox="8 4 104 100" width="128" height="123" aria-hidden="true">' +
+          wc('<ellipse cx="56" cy="98" rx="44" ry="4" fill="#d9d4cc"/><rect x="24" y="16" width="62" height="80" rx="4" fill="#9a5e3a"/><rect x="82" y="18" width="6" height="76" fill="#f4e6d2"/>' +
+            '<rect x="18" y="54" width="74" height="6" fill="#7a4a2c"/><path d="' + heartPath(55, 36, 9) + '" fill="#8a5232"/>' +
+            '<path d="M92 92 L106 30" stroke="#2f4a7a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M92 92 L90 98" stroke="#e3b04b" stroke-width="2" fill="none"/>') +
+          ink('<rect x="24" y="16" width="62" height="80" rx="4"/><path d="' + heartPath(55, 36, 9) + '"/><path d="M30 22 H80 V90 H30 Z" stroke-dasharray="2 3"/>') +
+          '<g class="rb"><path class="rbn" d="M70 96 V108 L73 104 L76 108 V96"/></g><circle class="bt" cx="20" cy="57" r="3"/></svg>';
+      case 'twowatches':
+        var watch = function (x, c, k) {
+          return '<rect class="st" x="' + (x - 8) + '" y="14" width="16" height="84" rx="4" fill="' + c + '"/><circle class="cs" cx="' + x + '" cy="56" r="17"/><circle class="fc" cx="' + x + '" cy="56" r="13.4"/>' +
+            '<path class="tk" d="M' + x + ' 45 V47 M' + x + ' 65 V67 M' + (x - 11) + ' 56 H' + (x - 9) + ' M' + (x + 9) + ' 56 H' + (x + 11) + '"/>' +
+            '<g class="mh" style="transform-origin:' + x + 'px 56px;animation-delay:-' + k + 's"><path d="M' + x + ' 56 V46"/></g><g class="hh" style="transform-origin:' + x + 'px 56px;animation-delay:-' + (k * 12) + 's"><path d="M' + x + ' 56 L' + (x + 6) + ' 56"/></g>' +
+            '<circle class="ct" cx="' + x + '" cy="56" r="1.4"/>';
+        };
+        return '<svg class="dwcc-art dwcc-amwatch" viewBox="10 6 100 100" width="124" height="124" aria-hidden="true">' +
+          watch(40, '#8a5232', 1) + watch(80, '#b37a50', 3) + '<path class="hrt" d="' + heartPath(60, 24, 6) + '"/></svg>';
+      // Anniversaries: 5th Wood
+      case 'wcanwoodbox':
+        h = '<svg class="dwcc-art dwcc-wc dwcc-ambox" viewBox="8 2 104 104" width="128" height="128" aria-hidden="true">' +
+          wc('<ellipse cx="60" cy="100" rx="46" ry="4" fill="#d9d4cc"/><rect x="22" y="56" width="76" height="42" rx="3" fill="#c48d5a"/><rect x="22" y="56" width="76" height="6" fill="#a8703f"/>') +
+          ink('<rect x="22" y="56" width="76" height="42" rx="3"/><path d="M28 70 Q44 66 58 72 M62 84 Q80 80 94 86 M28 90 Q38 88 48 92"/><path d="' + heartPath(60, 78, 8) + '"/>') +
+          '<g class="ld">' + wc('<rect x="20" y="40" width="80" height="16" rx="3" fill="#b07a48"/>') + ink('<rect x="20" y="40" width="80" height="16" rx="3"/><path d="M30 48 Q50 44 70 50"/>') + '</g>';
+        [[44, 46, 0], [60, 38, 0.6], [76, 44, 1.2]].forEach(function (p) {
+          h += '<path class="hs" d="' + heartPath(p[0], p[1], 4) + '" style="animation-delay:' + p[2] + 's"/>';
+        });
+        return h + '</svg>';
+      case 'wcanplanttree':
+        h = '<svg class="dwcc-art dwcc-wc dwcc-amsap" viewBox="8 6 104 100" width="128" height="123" aria-hidden="true">' +
+          wc('<ellipse cx="60" cy="96" rx="44" ry="10" fill="#8a6a52"/><ellipse cx="60" cy="92" rx="30" ry="6" fill="#a7826a"/>' +
+            '<path d="M92 92 L100 60" stroke="#9a7a5e" stroke-width="3" fill="none"/><path d="M96 92 Q90 104 100 104 Q110 104 104 92 Z" fill="#9aa3ad"/>') +
+          '<path class="stem" d="M60 92 Q58 70 60 40"/><g class="lv">';
+        [[60, 40, 0, 0], [50, 56, -50, 0.3], [70, 52, 50, 0.6], [52, 72, -60, 0.9], [68, 68, 60, 1.2]].forEach(function (l) {
+          h += '<g style="transform-origin:' + l[0] + 'px ' + l[1] + 'px;animation-delay:' + l[3] + 's" class="lf">' + wc('<ellipse cx="' + l[0] + '" cy="' + (l[1] - 7) + '" rx="5" ry="9" transform="rotate(' + l[2] + ' ' + l[0] + ' ' + l[1] + ')" fill="#7fae6a"/>') + '</g>';
+        });
+        return h + '</g></svg>';
+      case 'heartboard':
+        return '<svg class="dwcc-art dwcc-amboard" viewBox="8 2 104 104" width="128" height="128" aria-hidden="true">' +
+          '<rect class="bd" x="54" y="4" width="12" height="20" rx="5"/><circle class="hl" cx="60" cy="11" r="2.6"/>' +
+          '<path class="bd" d="' + heartPath(60, 58, 40) + '"/><path class="gr" d="M34 52 Q50 46 66 54 Q80 60 92 54 M34 66 Q52 62 70 70 Q80 74 88 70 M46 80 Q60 76 74 84"/>' +
+          '<g class="kn"><rect class="bl" x="62" y="88" width="42" height="7" rx="3.4" transform="rotate(-30 62 92)"/><rect class="hd" x="44" y="99" width="20" height="8" rx="3" transform="rotate(-30 62 92)"/></g></svg>';
+      // Anniversaries: 10th Tin
+      case 'wcantinbox':
+        h = '<svg class="dwcc-art dwcc-wc dwcc-amtin" viewBox="8 2 104 104" width="128" height="128" aria-hidden="true">' +
+          wc('<ellipse cx="60" cy="98" rx="40" ry="5" fill="#d9d4cc"/><path d="M26 66 V90 Q26 98 60 98 Q94 98 94 90 V66 Z" fill="#b5bcc4"/><ellipse cx="60" cy="66" rx="34" ry="8" fill="#8f98a3"/>' +
+            '<path d="M26 78 Q60 86 94 78" stroke="#d9a3b0" stroke-width="5" fill="none"/>' +
+            '<rect x="44" y="52" width="14" height="16" rx="1" fill="#fdf8f1" transform="rotate(-12 51 60)"/><rect x="62" y="50" width="14" height="18" rx="1" fill="#f4dcc4" transform="rotate(10 69 59)"/>') +
+          ink('<path d="M26 66 V90 Q26 98 60 98 Q94 98 94 90 V66"/><ellipse cx="60" cy="66" rx="34" ry="8"/>') +
+          '<path class="hm" d="' + heartPath(60, 88, 5) + '"/>' +
+          '<g class="ld">' + wc('<ellipse cx="60" cy="32" rx="36" ry="9" fill="#c4cad2"/><rect x="24" y="32" width="72" height="8" fill="#c4cad2"/><ellipse cx="60" cy="40" rx="36" ry="9" fill="#a9b1bb"/>') +
+          ink('<ellipse cx="60" cy="32" rx="36" ry="9"/>') + '<text class="t" x="60" y="35">10</text></g>';
+        return h + '</svg>';
+      case 'wcantinlantern':
+        h = '<svg class="dwcc-art dwcc-wc dwcc-amlant" viewBox="14 0 92 108" width="114" height="134" aria-hidden="true"><circle class="gw" cx="60" cy="68" r="34"/>' +
+          wc('<ellipse cx="60" cy="102" rx="30" ry="4" fill="#d9d4cc"/><path d="M60 6 A6 6 0 1 1 60 18" stroke="#8f98a3" stroke-width="2.4" fill="none"/><path d="M60 18 L38 38 H82 Z" fill="#5f6a76"/>' +
+            '<rect x="38" y="38" width="44" height="60" rx="3" fill="#6f7a86"/><rect x="34" y="94" width="52" height="6" rx="2" fill="#8f98a3"/>') +
+          ink('<path d="M60 18 L38 38 H82 Z"/><rect x="38" y="38" width="44" height="60" rx="3"/>');
+        [[60, 74], [52, 62], [68, 62], [46, 54], [74, 54], [50, 48], [70, 48], [56, 66], [64, 66], [60, 54], [44, 80], [76, 80], [52, 88], [68, 88]].forEach(function (p, k) {
+          h += '<circle class="hole" cx="' + p[0] + '" cy="' + p[1] + '" r="2.4" style="animation-delay:' + (k % 5 * 0.3) + 's"/>';
+        });
+        return h + '</svg>';
+      case 'tincanphone':
+        return '<svg class="dwcc-art dwcc-amphone" viewBox="4 30 112 56" width="164" height="82" aria-hidden="true">' +
+          '<path class="str" d="M30 56 Q60 74 90 56"/>' +
+          '<g class="c1"><path class="cn" d="M8 44 L30 50 V62 L8 68 Z"/><path class="rm" d="M8 44 V68"/><path class="rd" d="M12 50 L26 53 M12 62 L26 59"/></g>' +
+          '<g class="c2"><path class="cn" d="M112 44 L90 50 V62 L112 68 Z"/><path class="rm" d="M112 44 V68"/><path class="rd" d="M108 50 L94 53 M108 62 L94 59"/></g>' +
+          '<g class="mv"><path class="hrt" d="' + heartPath(32, 54, 5) + '"/></g></svg>';
+      // Anniversaries: 15th Crystal
+      case 'wcancrystalvase':
+        h = '<svg class="dwcc-art dwcc-wc dwcc-amvase" viewBox="14 0 92 108" width="114" height="134" aria-hidden="true">' +
+          wc('<ellipse cx="60" cy="102" rx="30" ry="4" fill="#d9d4cc"/>' +
+            '<ellipse cx="44" cy="30" rx="9" ry="4" transform="rotate(-40 44 30)" fill="#8fb48a"/><ellipse cx="78" cy="28" rx="9" ry="4" transform="rotate(40 78 28)" fill="#8fb48a"/>' +
+            '<circle cx="50" cy="22" r="9" fill="#d9536e"/><circle cx="70" cy="20" r="9" fill="#e7a0b6"/><circle cx="60" cy="12" r="8" fill="#c8102e"/>' +
+            '<circle cx="50" cy="22" r="3.6" fill="#b03050"/><circle cx="70" cy="20" r="3.6" fill="#d5738f"/><circle cx="60" cy="12" r="3.2" fill="#9a0c22"/>' +
+            '<path d="M44 36 H76 L72 50 L82 70 L72 100 H48 L38 70 L48 50 Z" fill="#dfeef6"/>') +
+          ink('<path d="M44 36 H76 L72 50 L82 70 L72 100 H48 L38 70 L48 50 Z M48 50 H72 M38 70 H82 M48 50 L60 70 L72 50 M48 100 L60 70 L72 100 M54 36 L60 50 L66 36"/>');
+        [[34, 56, 0], [86, 50, 0.7], [84, 88, 1.4], [32, 90, 2.1], [60, 84, 1]].forEach(function (p) {
+          h += '<polygon class="tw" points="' + starPts(p[0], p[1], 4, 1.2, 4, 0) + '" style="animation-delay:' + p[2] + 's"/>';
+        });
+        return h + '</svg>';
+      case 'wcancrystalcandles':
+        var stick = function (x, top) {
+          return wc('<path d="M' + (x - 14) + ' 100 H' + (x + 14) + ' L' + (x + 8) + ' 92 H' + (x - 8) + ' Z" fill="#dfeef6"/><path d="M' + (x - 4) + ' 92 L' + (x - 6) + ' ' + (top + 18) + ' H' + (x + 6) + ' L' + (x + 4) + ' 92 Z" fill="#e8f2f8"/>' +
+            '<path d="M' + (x - 12) + ' ' + (top + 18) + ' H' + (x + 12) + ' L' + (x + 8) + ' ' + (top + 10) + ' H' + (x - 8) + ' Z" fill="#dfeef6"/><rect x="' + (x - 5) + '" y="' + (top - 8) + '" width="10" height="18" rx="1" fill="#fdf8f1"/>') +
+            ink('<path d="M' + (x - 14) + ' 100 H' + (x + 14) + ' L' + (x + 8) + ' 92 H' + (x - 8) + ' Z M' + (x - 4) + ' 92 L' + (x - 6) + ' ' + (top + 18) + ' M' + (x + 4) + ' 92 L' + (x + 6) + ' ' + (top + 18) + ' M' + (x - 12) + ' ' + (top + 18) + ' H' + (x + 12) + ' L' + (x + 8) + ' ' + (top + 10) + ' H' + (x - 8) + ' Z M' + x + ' 92 V' + (top + 18) + '"/>') +
+            flameSvg(x, top - 8, x % 3);
+        };
+        h = '<svg class="dwcc-art dwcc-wc dwcc-amcandle" viewBox="8 2 104 104" width="128" height="128" aria-hidden="true">' +
+          '<circle class="gw" cx="42" cy="34" r="16"/><circle class="gw" cx="78" cy="24" r="16"/>' +
+          wc('<ellipse cx="60" cy="102" rx="46" ry="4" fill="#d9d4cc"/>') + stick(42, 44) + stick(78, 34);
+        [[24, 60, 0], [96, 70, 0.8], [60, 56, 1.6]].forEach(function (p) {
+          h += '<polygon class="tw" points="' + starPts(p[0], p[1], 4, 1.2, 4, 0) + '" style="animation-delay:' + p[2] + 's"/>';
+        });
+        return h + '</svg>';
+      case 'chandelier':
+        h = '<svg class="dwcc-art dwcc-amchand" viewBox="8 0 104 108" width="124" height="129" aria-hidden="true"><g class="sw">' +
+          '<path class="ch" d="M60 0 V30"/><path class="arm" d="M60 52 Q36 54 28 42 M60 52 Q84 54 92 42 M60 52 Q48 46 46 36 M60 52 Q72 46 74 36"/>' +
+          '<path class="bd" d="M52 30 H68 L64 56 Q60 62 56 56 Z"/>';
+        [[28, 42], [46, 36], [74, 36], [92, 42]].forEach(function (c, k) {
+          h += '<rect class="cd" x="' + (c[0] - 3) + '" y="' + (c[1] - 12) + '" width="6" height="12" rx="1"/>' + flameSvg(c[0], c[1] - 12, k);
+        });
+        [[32, 50, 0], [44, 56, 0.4], [60, 66, 0.8], [76, 56, 1.2], [88, 50, 1.6]].forEach(function (d) {
+          h += '<path class="str" d="M' + d[0] + ' ' + (d[1] - 6) + ' V' + d[1] + '"/><polygon class="dr" points="' + d[0] + ',' + d[1] + ' ' + (d[0] + 4) + ',' + (d[1] + 6) + ' ' + d[0] + ',' + (d[1] + 14) + ' ' + (d[0] - 4) + ',' + (d[1] + 6) + '" style="animation-delay:' + d[2] + 's"/>';
+        });
+        return h + '</g></svg>';
       case 'trophy':
         h = '<svg class="dwcc-art dwcc-trophy" viewBox="0 0 120 108" width="118" height="106" aria-hidden="true"><g class="float">' +
           '<path class="ear" d="M38 32 H28 Q22 32 22 40 Q22 54 40 58"/><path class="ear" d="M82 32 H92 Q98 32 98 40 Q98 54 80 58"/>' +
@@ -11212,7 +11442,34 @@
     '.dwcc-andate .ring{fill:none;stroke:#c8102e;stroke-width:2;stroke-linecap:round;stroke-dasharray:80;stroke-dashoffset:80;animation:dwcc-anvdraw 3.2s ease-in-out infinite;}',
     '.dwcc-anbrush .h1{fill:#3fb8b0;}.dwcc-anbrush .h2{fill:#e9a3b8;}.dwcc-anbrush .bh{fill:#ffffff;stroke:#c9c3bd;stroke-width:0.8;}.dwcc-anbrush .cup{fill:var(--a3);}.dwcc-anbrush .sh{fill:none;stroke:#ffffff;stroke-width:2.4;stroke-linecap:round;opacity:0.6;}',
     '.dwcc-anbrush .b1{transform-origin:50px 84px;animation:dwcc-anvleanr 2.2s ease-in-out infinite alternate;}.dwcc-anbrush .b2{transform-origin:70px 84px;animation:dwcc-anvleanl 2.2s ease-in-out infinite alternate;}.dwcc-anbrush .hrt{fill:#d9536e;transform-box:fill-box;transform-origin:center;animation:dwcc-beat 1.6s ease-in-out infinite;}',
-    '@media (prefers-reduced-motion: reduce){.dwcc-decor span,.dwcc-ray,.dwcc-art *,.dwcc-burst i,.dwcc-headline-xl,.dwcc-numerals{animation:none !important;}.dwcc-confetti span,.dwcc-petals span,.dwcc-snow span{top:auto;bottom:8px;}.dwcc-burst i{opacity:0.8;}.dwcc-cocoa .steam,.dwcc-globe .flake{opacity:0.7;}.dwcc-countdown .yr{opacity:1;}.dwcc-calendar .old{opacity:0;}.dwcc-glasses .fizz{opacity:0.6;}.dwcc-hourglass .bottom,.dwcc-hourglass .stream{opacity:0;}.dwcc-popper .streamer{opacity:1;}.dwcc-vinyl .note{opacity:0.8;}.dwcc-chart .tip,.dwcc-plant .bud{opacity:1;}.dwcc-lapcat .zz,.dwcc-bed .zz,.dwcc-soup .steam{opacity:0.8;}.dwcc-paws .print{opacity:0.7;}.dwcc-kiss .stamp{opacity:1;}.dwcc-phone .sent{opacity:1;}.dwcc-phone .typing{opacity:0;}.dwcc-mega .wave{opacity:0.8;}.dwcc-pudding .steam{opacity:0.7;}.dwcc-cracker .crown{opacity:1;}.dwcc-turkey .steam{opacity:0.7;}.dwcc-lightscat .bulb{opacity:1;}.dwcc-mulled .steam{opacity:0.7;}.dwcc-snowballs .throw{opacity:0;}.dwcc-snowballs .splat circle{opacity:0;}.dwcc-ghouse .smoke{opacity:0.5;}.dwcc-sprouts .roll{transform:translate(100px,96px);}.dwcc-wcblanket .steam{opacity:0.7;}.dwcc-wcwheart .draw{stroke-dasharray:none;}.dwcc-wccocoa .steam{opacity:0.7;}.dwcc-gmug .steam{opacity:0.7;}.dwcc-bake .steam{opacity:0.7;}.dwcc-wcpot .steam{opacity:0.7;}.dwcc-basset .zz{opacity:0.8;}.dwcc-quill .ink{stroke-dashoffset:0;}.dwcc-wcobook .rs{opacity:0.8;}.dwcc-wcnote .steam,.dwcc-wcspecs .steam{opacity:0.7;}.dwcc-wcnook .steam{opacity:0.7;}.dwcc-wish .shoot{opacity:1;}.dwcc-wcgravy .steam,.dwcc-cakestand .steam{opacity:0.7;}.dwcc-wcperfume .ms,.dwcc-wctractor .puff{opacity:0.6;}.dwcc-wcrecipe .wl{stroke-dashoffset:0;}.dwcc-wctie .tie{transform:translateY(-4px);}.dwcc-wcplaster .pl,.dwcc-wcspeech .hh{opacity:1;}.dwcc-wcspeech .jm{opacity:0;}.dwcc-rainclear .arc{stroke-dashoffset:0;}.dwcc-rainclear .sun{opacity:1;}.dwcc-puddleboot .spl{opacity:0;}.dwcc-wceraser .crumb{opacity:0.7;}.dwcc-wccolander .lt{opacity:0.8;}.dwcc-wcteapour .steam,.dwcc-wchpie .steam{opacity:0.7;}.dwcc-bkspace .cur{opacity:1;}.dwcc-wcmissed .ring{stroke-dashoffset:0;}.dwcc-wcpbench .lf{opacity:0;}.dwcc-wcwater .drp{opacity:0;}.dwcc-tumble .tw{transform:translate(50px,84px);}.dwcc-wccoffee2 .steam{opacity:0.7;}.dwcc-deflate .ps{opacity:0;}.dwcc-wcgrill .smk{opacity:0.5;}.dwcc-wcbath .bub{opacity:0.7;}.dwcc-wcbmug .steam{opacity:0.7;}.dwcc-wcpaws .pp{opacity:1;}.dwcc-wccurl .zz,.dwcc-wcdsleep .zz{opacity:0.7;}.dwcc-stairs .climb{transform:translate(100px,31px);}.dwcc-compass .ndl{transform:rotate(180deg);}.dwcc-wcsprout .gr{transform:none;}.dwcc-bedtray .steam{opacity:0.7;}.dwcc-handbag .it{opacity:1;}.dwcc-pint .fz{opacity:0.7;}.dwcc-djoke .sm{opacity:0.8;}.dwcc-cologne .ms{opacity:0.5;}.dwcc-cafet .steam{opacity:0.7;}.dwcc-dnd .zz{opacity:0.8;}.dwcc-cocktail .fz{opacity:0.7;}.dwcc-bunk .zz{opacity:0.8;}.dwcc-hphones .nt,.dwcc-hbmic .nt{opacity:0.8;}.dwcc-popcorn .kn{opacity:0.8;}.dwcc-dandel .sd{opacity:0.8;}.dwcc-twocones .sp{opacity:0;}.dwcc-bwand .bb{opacity:0.8;}.dwcc-bball .bl{opacity:1;}.dwcc-gwcan .dr{opacity:0.7;}.dwcc-gcup .steam,.dwcc-gchips .steam{opacity:0.7;}.dwcc-ghug .mini{opacity:0.7;}.dwcc-bingo .dab{opacity:0.7;}.dwcc-vespa .pf,.dwcc-mbike .pf{opacity:0.5;}.dwcc-spritz .fz{opacity:0.7;}.dwcc-coaster .hrt{opacity:0.7;}.dwcc-vcrate .nt,.dwcc-rockcat .nt{opacity:0.8;}.dwcc-eight .msg{opacity:1;}.dwcc-trellis .pt{opacity:0.8;}.dwcc-kettle .pf{opacity:0.6;}.dwcc-trumpet .nt{opacity:0.8;}.dwcc-bbqf .smk{opacity:0.6;}.dwcc-volcano .cf{opacity:0.8;}.dwcc-nsub .bb{opacity:0.7;}.dwcc-fist .pow{opacity:0.8;}.dwcc-pancake .steam path{opacity:0.7;}.dwcc-ducky .bb{opacity:0.8;}.dwcc-whale .sp{opacity:1;}.dwcc-apron .steam path,.dwcc-cupstk .steam path,.dwcc-flask .steam path{opacity:0.7;}.dwcc-lemnade .fz{opacity:0.7;}.dwcc-boots .hb{opacity:1;}.dwcc-chbucket .bb,.dwcc-chcat .bb{opacity:0.8;}.dwcc-fpen .wl{stroke-dashoffset:0;}.dwcc-hifive .bm path{opacity:1;}.dwcc-magnif .lg{transform:none;}.dwcc-bzmug .steam,.dwcc-bktea .steam{opacity:0.7;}.dwcc-bzplan .ring{stroke-dashoffset:0;}.dwcc-bzrcpt .rw{opacity:1;}.dwcc-bklib .stp{opacity:1;}.dwcc-bkpop .pop{transform:none;}.dwcc-dlbed .zz{opacity:0.8;}.dwcc-dlblow .bx{transform:none;}.dwcc-clbag .hd{transform:none;}.dwcc-nfcoffee .steam{opacity:0.7;}.dwcc-freq .add{opacity:0;}.dwcc-freq .ok{opacity:1;}.dwcc-freq .hrt{transform:none;}.dwcc-cfclink .bb,.dwcc-shake .bb{opacity:0.7;}.dwcc-cfclink .sp{opacity:1;}.dwcc-cfumb .rd{opacity:0.7;}.dwcc-thats .cf{opacity:0.9;}.dwcc-cfcat .tw{opacity:1;}.dwcc-grtea .steam{opacity:0.7;}.dwcc-gbloom .rh{opacity:0.9;transform:none;}.dwcc-mirror .wr{opacity:1;}.dwcc-cpop .ck{opacity:1;}.dwcc-cpop .fz{opacity:0.8;}.dwcc-anvcot .pf{opacity:0.85;}.dwcc-anvbrk .steam,.dwcc-anvmugs .steam{opacity:0.7;}.dwcc-anvdance .nt{opacity:0.8;}.dwcc-anvsky .cl,.dwcc-andate .ring{stroke-dashoffset:0;}}',
+    '.dwcc-amphg .str,.dwcc-amphg .th{fill:none;stroke:#8a7a70;stroke-width:0.9;}.dwcc-amphg .hg{animation:dwcc-sway 1.8s ease-in-out infinite alternate;}',
+    '.dwcc-amcrane .c1{animation:dwcc-bob 2s ease-in-out infinite alternate;}.dwcc-amcrane .c2{animation:dwcc-bob 2s ease-in-out infinite alternate-reverse;}.dwcc-amcrane .hrt{fill:#d9536e;transform-box:fill-box;transform-origin:center;animation:dwcc-beat 1.6s ease-in-out infinite;}',
+    '.dwcc-amplane .tr{fill:none;stroke:var(--a2);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:4 5;}.dwcc-amplane .w1{fill:#ffffff;stroke:var(--a1);stroke-width:1.2;stroke-linejoin:round;}.dwcc-amplane .w2{fill:var(--a4);stroke:var(--a1);stroke-width:1.2;stroke-linejoin:round;}',
+    '.dwcc-amplane .fd{fill:none;stroke:var(--a1);stroke-width:0.9;}.dwcc-amplane .pl{animation:dwcc-bob 1.6s ease-in-out infinite alternate;}',
+    '.dwcc-amcot .sw{transform-origin:60px 106px;animation:dwcc-sway 2.6s ease-in-out infinite alternate;}',
+    '.dwcc-amline .ln{fill:none;stroke:#8a7a70;stroke-width:1;}.dwcc-amline .pg{fill:#c9a079;}.dwcc-amline .hm{fill:#ffffff;}.dwcc-amline .t1{transform-origin:40px 30px;animation:dwcc-sway 1.6s ease-in-out infinite alternate;}.dwcc-amline .t2{transform-origin:80px 30px;animation:dwcc-sway 1.6s ease-in-out infinite alternate-reverse;}',
+    '.dwcc-amspool .th{fill:none;stroke:#d9536e;stroke-width:2;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:dwcc-anvdraw 4s ease-in-out infinite;}.dwcc-amspool .sp{fill:#c9a079;}.dwcc-amspool .tb{fill:#d9536e;}.dwcc-amspool .ln{fill:none;stroke:#b03050;stroke-width:1;}',
+    '.dwcc-amspool .ne{fill:none;stroke:#8f98a3;stroke-width:1.8;stroke-linecap:round;}.dwcc-amspool .ey{fill:none;stroke:#8f98a3;stroke-width:0.8;}.dwcc-amspool .nd{transform-origin:88px 82px;animation:dwcc-nnjig 1.2s ease-in-out infinite alternate;}',
+    '.dwcc-amsatch .bk{fill:none;stroke:#e3b04b;stroke-width:1.8;}.dwcc-amsatch .cd{fill:none;stroke:#7a4a2c;stroke-width:1;}.dwcc-amsatch .hrt{fill:#d9536e;}.dwcc-amsatch .tg{transform-origin:92px 36px;animation:dwcc-sway 1.6s ease-in-out infinite alternate;}',
+    '.dwcc-amjour .rbn{fill:#c8102e;}.dwcc-amjour .rb{transform-origin:73px 96px;animation:dwcc-sway 1.4s ease-in-out infinite alternate;}.dwcc-amjour .bt{fill:#e3b04b;}',
+    '.dwcc-amwatch .cs{fill:#e3b04b;}.dwcc-amwatch .fc{fill:#fdf8f1;}.dwcc-amwatch .tk,.dwcc-amwatch .mh path,.dwcc-amwatch .hh path{fill:none;stroke:#320f2c;stroke-width:1.4;stroke-linecap:round;}.dwcc-amwatch .ct{fill:#320f2c;}',
+    '.dwcc-amwatch .mh{animation:dwcc-spin 4s linear infinite;}.dwcc-amwatch .hh{animation:dwcc-spin 48s linear infinite;}.dwcc-amwatch .hrt{fill:#d9536e;transform-box:fill-box;transform-origin:center;animation:dwcc-beat 1.6s ease-in-out infinite;}',
+    '.dwcc-ambox .ld{transform-origin:22px 56px;animation:dwcc-amlid 3s ease-in-out infinite;}.dwcc-ambox .hs{fill:#d9536e;opacity:0;transform-box:fill-box;transform-origin:center;animation:dwcc-anvpuff 3s ease-out infinite;}',
+    '@keyframes dwcc-amlid{0%,20%{transform:rotate(0);}45%,80%{transform:rotate(-24deg);}100%{transform:rotate(0);}}',
+    '.dwcc-amsap .stem{fill:none;stroke:#6f8f5a;stroke-width:2.4;stroke-linecap:round;}.dwcc-amsap .lf{animation:dwcc-amgrow 3.2s ease-in-out infinite alternate;}',
+    '@keyframes dwcc-amgrow{from{transform:scale(0.75);}to{transform:scale(1.05);}}',
+    '.dwcc-amboard .bd{fill:#d9a86c;stroke:#a8703f;stroke-width:1.4;}.dwcc-amboard .hl{fill:var(--a4);}.dwcc-amboard .gr{fill:none;stroke:#b8844e;stroke-width:1;stroke-linecap:round;}',
+    '.dwcc-amboard .bl{fill:#d4d9de;stroke:#9aa3ad;stroke-width:0.8;}.dwcc-amboard .hd{fill:#4a3528;}.dwcc-amboard .kn{transform-origin:62px 92px;animation:dwcc-nnjig 1.4s ease-in-out infinite alternate;}',
+    '.dwcc-amtin .hm{fill:#ffffff;opacity:0.85;}.dwcc-amtin .t{fill:#5a636e;font-family:"Playfair Display",Georgia,serif;font-size:10px;text-anchor:middle;}.dwcc-amtin .ld{animation:dwcc-bob 1.8s ease-in-out infinite alternate;}',
+    '.dwcc-amlant .gw{fill:#ffd27a;opacity:0.3;animation:dwcc-grglow 1.8s ease-in-out infinite alternate;transform-origin:60px 68px;}.dwcc-amlant .hole{fill:#ffd27a;animation:dwcc-gleam 1.6s ease-in-out infinite;}',
+    '.dwcc-amphone .str{fill:none;stroke:#8a6a52;stroke-width:1.2;}.dwcc-amphone .cn{fill:#c4cad2;stroke:#8f98a3;stroke-width:1.2;stroke-linejoin:round;}.dwcc-amphone .rm{fill:none;stroke:#5a636e;stroke-width:3;stroke-linecap:round;}.dwcc-amphone .rd{fill:none;stroke:#a9b1bb;stroke-width:1.2;}',
+    '.dwcc-amphone .hrt{fill:#d9536e;}.dwcc-amphone .mv{animation:dwcc-amcall 2.4s ease-in-out infinite;}.dwcc-amphone .c1{transform-origin:20px 56px;animation:dwcc-nnjig 1.2s ease-in-out infinite alternate;}',
+    '@keyframes dwcc-amcall{0%{transform:translate(0,0);opacity:0;}10%{opacity:1;}50%{transform:translate(28px,9px);}90%{opacity:1;}100%{transform:translate(56px,0);opacity:0;}}',
+    '.dwcc-amvase .tw{fill:#9fc3e0;animation:dwcc-twinkle 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}',
+    '.dwcc-amcandle .gw{fill:#ffd27a;opacity:0.3;animation:dwcc-grglow 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center;}.dwcc-amcandle .tw{fill:#9fc3e0;animation:dwcc-twinkle 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}',
+    '.dwcc-amchand .sw{transform-origin:60px 0;animation:dwcc-sway 2.6s ease-in-out infinite alternate;}.dwcc-amchand .ch,.dwcc-amchand .str{fill:none;stroke:#b8963a;stroke-width:1;}.dwcc-amchand .arm{fill:none;stroke:#e3b04b;stroke-width:2.4;stroke-linecap:round;}',
+    '.dwcc-amchand .bd{fill:#e3b04b;}.dwcc-amchand .cd{fill:#fdf8f1;stroke:#d9c6b0;stroke-width:0.6;}.dwcc-amchand .dr{fill:#dfeef6;stroke:#9fc3e0;stroke-width:0.8;animation:dwcc-gleam 2s ease-in-out infinite;}',
+    '@media (prefers-reduced-motion: reduce){.dwcc-decor span,.dwcc-ray,.dwcc-art *,.dwcc-burst i,.dwcc-headline-xl,.dwcc-numerals{animation:none !important;}.dwcc-confetti span,.dwcc-petals span,.dwcc-snow span{top:auto;bottom:8px;}.dwcc-burst i{opacity:0.8;}.dwcc-cocoa .steam,.dwcc-globe .flake{opacity:0.7;}.dwcc-countdown .yr{opacity:1;}.dwcc-calendar .old{opacity:0;}.dwcc-glasses .fizz{opacity:0.6;}.dwcc-hourglass .bottom,.dwcc-hourglass .stream{opacity:0;}.dwcc-popper .streamer{opacity:1;}.dwcc-vinyl .note{opacity:0.8;}.dwcc-chart .tip,.dwcc-plant .bud{opacity:1;}.dwcc-lapcat .zz,.dwcc-bed .zz,.dwcc-soup .steam{opacity:0.8;}.dwcc-paws .print{opacity:0.7;}.dwcc-kiss .stamp{opacity:1;}.dwcc-phone .sent{opacity:1;}.dwcc-phone .typing{opacity:0;}.dwcc-mega .wave{opacity:0.8;}.dwcc-pudding .steam{opacity:0.7;}.dwcc-cracker .crown{opacity:1;}.dwcc-turkey .steam{opacity:0.7;}.dwcc-lightscat .bulb{opacity:1;}.dwcc-mulled .steam{opacity:0.7;}.dwcc-snowballs .throw{opacity:0;}.dwcc-snowballs .splat circle{opacity:0;}.dwcc-ghouse .smoke{opacity:0.5;}.dwcc-sprouts .roll{transform:translate(100px,96px);}.dwcc-wcblanket .steam{opacity:0.7;}.dwcc-wcwheart .draw{stroke-dasharray:none;}.dwcc-wccocoa .steam{opacity:0.7;}.dwcc-gmug .steam{opacity:0.7;}.dwcc-bake .steam{opacity:0.7;}.dwcc-wcpot .steam{opacity:0.7;}.dwcc-basset .zz{opacity:0.8;}.dwcc-quill .ink{stroke-dashoffset:0;}.dwcc-wcobook .rs{opacity:0.8;}.dwcc-wcnote .steam,.dwcc-wcspecs .steam{opacity:0.7;}.dwcc-wcnook .steam{opacity:0.7;}.dwcc-wish .shoot{opacity:1;}.dwcc-wcgravy .steam,.dwcc-cakestand .steam{opacity:0.7;}.dwcc-wcperfume .ms,.dwcc-wctractor .puff{opacity:0.6;}.dwcc-wcrecipe .wl{stroke-dashoffset:0;}.dwcc-wctie .tie{transform:translateY(-4px);}.dwcc-wcplaster .pl,.dwcc-wcspeech .hh{opacity:1;}.dwcc-wcspeech .jm{opacity:0;}.dwcc-rainclear .arc{stroke-dashoffset:0;}.dwcc-rainclear .sun{opacity:1;}.dwcc-puddleboot .spl{opacity:0;}.dwcc-wceraser .crumb{opacity:0.7;}.dwcc-wccolander .lt{opacity:0.8;}.dwcc-wcteapour .steam,.dwcc-wchpie .steam{opacity:0.7;}.dwcc-bkspace .cur{opacity:1;}.dwcc-wcmissed .ring{stroke-dashoffset:0;}.dwcc-wcpbench .lf{opacity:0;}.dwcc-wcwater .drp{opacity:0;}.dwcc-tumble .tw{transform:translate(50px,84px);}.dwcc-wccoffee2 .steam{opacity:0.7;}.dwcc-deflate .ps{opacity:0;}.dwcc-wcgrill .smk{opacity:0.5;}.dwcc-wcbath .bub{opacity:0.7;}.dwcc-wcbmug .steam{opacity:0.7;}.dwcc-wcpaws .pp{opacity:1;}.dwcc-wccurl .zz,.dwcc-wcdsleep .zz{opacity:0.7;}.dwcc-stairs .climb{transform:translate(100px,31px);}.dwcc-compass .ndl{transform:rotate(180deg);}.dwcc-wcsprout .gr{transform:none;}.dwcc-bedtray .steam{opacity:0.7;}.dwcc-handbag .it{opacity:1;}.dwcc-pint .fz{opacity:0.7;}.dwcc-djoke .sm{opacity:0.8;}.dwcc-cologne .ms{opacity:0.5;}.dwcc-cafet .steam{opacity:0.7;}.dwcc-dnd .zz{opacity:0.8;}.dwcc-cocktail .fz{opacity:0.7;}.dwcc-bunk .zz{opacity:0.8;}.dwcc-hphones .nt,.dwcc-hbmic .nt{opacity:0.8;}.dwcc-popcorn .kn{opacity:0.8;}.dwcc-dandel .sd{opacity:0.8;}.dwcc-twocones .sp{opacity:0;}.dwcc-bwand .bb{opacity:0.8;}.dwcc-bball .bl{opacity:1;}.dwcc-gwcan .dr{opacity:0.7;}.dwcc-gcup .steam,.dwcc-gchips .steam{opacity:0.7;}.dwcc-ghug .mini{opacity:0.7;}.dwcc-bingo .dab{opacity:0.7;}.dwcc-vespa .pf,.dwcc-mbike .pf{opacity:0.5;}.dwcc-spritz .fz{opacity:0.7;}.dwcc-coaster .hrt{opacity:0.7;}.dwcc-vcrate .nt,.dwcc-rockcat .nt{opacity:0.8;}.dwcc-eight .msg{opacity:1;}.dwcc-trellis .pt{opacity:0.8;}.dwcc-kettle .pf{opacity:0.6;}.dwcc-trumpet .nt{opacity:0.8;}.dwcc-bbqf .smk{opacity:0.6;}.dwcc-volcano .cf{opacity:0.8;}.dwcc-nsub .bb{opacity:0.7;}.dwcc-fist .pow{opacity:0.8;}.dwcc-pancake .steam path{opacity:0.7;}.dwcc-ducky .bb{opacity:0.8;}.dwcc-whale .sp{opacity:1;}.dwcc-apron .steam path,.dwcc-cupstk .steam path,.dwcc-flask .steam path{opacity:0.7;}.dwcc-lemnade .fz{opacity:0.7;}.dwcc-boots .hb{opacity:1;}.dwcc-chbucket .bb,.dwcc-chcat .bb{opacity:0.8;}.dwcc-fpen .wl{stroke-dashoffset:0;}.dwcc-hifive .bm path{opacity:1;}.dwcc-magnif .lg{transform:none;}.dwcc-bzmug .steam,.dwcc-bktea .steam{opacity:0.7;}.dwcc-bzplan .ring{stroke-dashoffset:0;}.dwcc-bzrcpt .rw{opacity:1;}.dwcc-bklib .stp{opacity:1;}.dwcc-bkpop .pop{transform:none;}.dwcc-dlbed .zz{opacity:0.8;}.dwcc-dlblow .bx{transform:none;}.dwcc-clbag .hd{transform:none;}.dwcc-nfcoffee .steam{opacity:0.7;}.dwcc-freq .add{opacity:0;}.dwcc-freq .ok{opacity:1;}.dwcc-freq .hrt{transform:none;}.dwcc-cfclink .bb,.dwcc-shake .bb{opacity:0.7;}.dwcc-cfclink .sp{opacity:1;}.dwcc-cfumb .rd{opacity:0.7;}.dwcc-thats .cf{opacity:0.9;}.dwcc-cfcat .tw{opacity:1;}.dwcc-grtea .steam{opacity:0.7;}.dwcc-gbloom .rh{opacity:0.9;transform:none;}.dwcc-mirror .wr{opacity:1;}.dwcc-cpop .ck{opacity:1;}.dwcc-cpop .fz{opacity:0.8;}.dwcc-anvcot .pf{opacity:0.85;}.dwcc-anvbrk .steam,.dwcc-anvmugs .steam{opacity:0.7;}.dwcc-anvdance .nt{opacity:0.8;}.dwcc-anvsky .cl,.dwcc-andate .ring{stroke-dashoffset:0;}.dwcc-ambox .hs{opacity:0.85;}.dwcc-amspool .th{stroke-dashoffset:0;}}',
     /* inside */
     '.dwcc-inside{background:#fff;color:#320f2c;border:1px solid #eadbe5;display:flex;flex-direction:column;}',
     '.dwcc-inside-mark{margin:0;padding:16px 0 0;text-align:center;font-family:"Libre Bodoni",Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#6b2760;}',

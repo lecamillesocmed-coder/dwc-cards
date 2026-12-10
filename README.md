@@ -35,7 +35,7 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 
 ## What is built (December 2026)
 
-87 categories, 864 designs (358 of them watercolour). Every category has 10 designs except DWC Women (4).
+93 categories, 882 designs (370 of them watercolour). Every category has 10 designs except DWC Women (4) and the anniversary milestones (3 each).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
@@ -46,7 +46,7 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 | Birthdays for Family | My partner (`bdaypartner`), Husband (`bdayhusband`), Wife (`bdaywife`), Mum (`bdaymum`), Dad (`bdaydad`), Stepmum (`bdaystepmum`), Stepdad (`bdaystepdad`), Mother-in-law (`bdaymil`), Father-in-law (`bdayfil`), Brother (`bdaybro`), Sister (`bdaysis`), Son (`bdayson`), Daughter (`bdaydau`), Grandma (`bdaygrandma`), Grandad (`bdaygrandad`), Uncle (`bdayuncle`), Auntie (`bdayauntie`), Niece (`bdayniece`), Nephew (`bdaynephew`), Godmother (`bdaygodmother`), Godfather (`bdaygodfather`), Godson (`bdaygodson`), Goddaughter (`bdaygoddau`), Baby's first birthday (`bdaybaby`) |
 | Birthdays for Friends & More | Small business owner (`bdaybizowner`), Book lover (`bdaybooks`), Cat lover (`bdaycats`), Dog lover (`bdaydogs`), New friend (`bdaynewfriend`), Close friend (`bdayclosefriend`) |
 | Love | I love you (`loveyou`), Not quite a couple yet (`dating`) |
-| Anniversaries | For a couple (`annicouple`), For my partner (`annipartner`) |
+| Anniversaries | For a couple (`annicouple`), For my partner (`annipartner`), 1st Paper (`anni1`), 2nd Cotton (`anni2`), 3rd Leather (`anni3`), 5th Wood (`anni5`), 10th Tin (`anni10`), 15th Crystal (`anni15`) |
 | Celebrate | Congratulations (`congrats`), Thank you (`thankyou`), New chapter (`newchapter`) |
 | Care | Thinking of you (`thinking`), Get well soon (`getwell`), With sympathy (`sympathy`) |
 | Inspire | Empowerment (`empowerment`), DWC Women (`dwcwomen`), Small business thoughts (`smallbiz`) |
@@ -146,6 +146,7 @@ Every animation stops for visitors who turn on reduced motion.
 - Browse groups are set in `GROUPS` near the top of the script. A new category not listed there appears under More. Hero sample cards are set in `HERO`.
 - Group tabs and category buttons each sit in one row that scrolls sideways on every screen, so the sticky browse bar stays short. Never let them wrap onto several lines: a tall sticky bar hides the cards. The selected tab and button scroll into view automatically.
 - Inside the Christmas for Family and Friends & More groups, category names are short (Mum, Dad, Book lover). The group name already says Christmas.
+- `MILESTONES` adds a gift note under each anniversary milestone heading ("The 1st anniversary is paper. Gift ideas: ..."), in both the category view and the All cards rows. Entries for milestones not yet built stay hidden until the category has designs.
 - `SEE_ALSO` adds a cross-link line under a category heading. Small business thoughts points to both Small business owner categories (Christmas and Birthday), and each of them points back. A second link uses `occ2` and `text2`.
 - All cards view: a row of 5 per category with "See all". Each row heading starts with its group in small grey type ("Christmas for Family &rsaquo; Mum", "Birthdays for Family &rsaquo; Mum"), so categories with the same short name stay distinct. Inside a group tab the headings stay short. Category view: the full grid.
 - Step 2 (write) and step 3 (send) are unchanged from the original build: one-liners, gifts, codes, free card, drafts saved while she pays in another tab, link to a design with `index.html?card=DESIGN-ID`.
@@ -269,6 +270,13 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 - Redrawn after the first check: the swans, the bouquet (the flowers read as faces), the love lock (read as a cage), the dance shoes and the breakfast tray. The slippers were replaced by two mugs (`wcanmugs`, id `anc-mugs`).
 - Group tabs now sit on one line that scrolls sideways on every screen (they had wrapped onto three lines on a wide screen). They stay centred when they all fit, and the selected tab scrolls into view. A white fade marks whichever end has more tabs off screen; on desktop the fade carries an arrow button that scrolls the row (`groupArrows()` in `index.html`). Phones show the fade only, since they swipe.
 
+## Session log: 10 December 2026 (Anniversary milestones, batch 1)
+
+- Built 1st Paper (`anni1`, ids `am1-`), 2nd Cotton (`anni2`, `am2-`), 3rd Leather (`anni3`, `am3-`), 5th Wood (`anni5`, `am5-`), 10th Tin (`anni10`, `am10-`) and 15th Crystal (`anni15`, `am15-`): 18 designs (12 watercolour, 6 flat) and 18 new drawings, each based on the traditional gift. Keys added to `anniversaries` in `GROUPS`.
+- Milestone one-liners: Classic and Inspiring lines work from either sender (a partner or a friend). Funny and Snarky may address the couple ("you two"). Keep this rule for every milestone.
+- Gift notes under each milestone heading (`MILESTONES` in `index.html`), because not everyone knows which year is which material.
+- Redrawn after the first check: the tin lantern (darker body, brighter holes) and the tin can phone (larger).
+
 ## Adding things
 
 - **A card:** add one line to DESIGNS.
@@ -294,7 +302,7 @@ Only `cards-core.js` changes for this job.
 
 ## Still to do
 
-0. Anniversaries, agreed: 16 milestone categories of 3 designs each, built six at a time: 1st Paper, 2nd Cotton, 3rd Leather, 5th Wood, 10th Tin, 15th Crystal, 20th China, 25th Silver, 30th Pearl, 35th Coral, 40th Ruby, 45th Sapphire, 50th Gold, 55th Emerald, 60th Diamond, 70th Platinum. Then Anniversary after a loss (10 designs, sad: Heartfelt, Comforting, Remembering, Inspiring; headlines never say "Happy"; end of the Anniversaries row).
+0. Anniversaries, still to build, six at a time: 20th China, 25th Silver, 30th Pearl, 35th Coral, 40th Ruby, 45th Sapphire, 50th Gold, 55th Emerald, 60th Diamond, 70th Platinum. Then Anniversary after a loss (10 designs, sad: Heartfelt, Comforting, Remembering, Inspiring; headlines never say "Happy"; end of the Anniversaries row).
 1. Christmas categories agreed, not yet built: Our first Christmas together, Colleague, Boss, Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), From the pet.
 2. Other categories not yet built: Support small business (fun, quirky), and year-round Husband, Wife, Cat lovers and Dog lovers (the Christmas versions are built).
 3. Birthday categories still to match Christmas: Birthday for someone facing cancer (the Christmas version exists). Birthdays for Family, Birthdays for Friends & More, Birthday after a loss and Birthday after divorce are complete.

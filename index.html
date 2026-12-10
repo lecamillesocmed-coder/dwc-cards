@@ -105,6 +105,8 @@
   .see-all{font:inherit;font-size:14px;font-weight:700;color:#6b2760;background:none;border:0;cursor:pointer;padding:4px 0;white-space:nowrap;}
   .see-all:hover{text-decoration:underline;}
   .see-also{margin:0 0 14px;font-size:14px;color:#5c2d4e;}
+  .ms-note{margin:0 0 14px;font-size:14px;line-height:1.5;color:#5c2d4e;}
+  .ms-note b{color:#320f2c;font-weight:700;}
   .row-cards{display:grid;grid-template-columns:repeat(5,150px);justify-content:space-between;gap:18px;}
   .chip{font:inherit;font-size:14px;padding:7px 15px;border-radius:999px;border:1px solid #d9c3d2;background:#fff;color:#320f2c;cursor:pointer;}
   .chip.on{background:#6b2760;border-color:#6b2760;color:#fff;}
@@ -446,7 +448,7 @@
     { id: 'bdayfamily', name: 'Birthdays for Family', keys: ['bdaypartner', 'bdayhusband', 'bdaywife', 'bdaymum', 'bdaydad', 'bdaystepmum', 'bdaystepdad', 'bdaymil', 'bdayfil', 'bdaybro', 'bdaysis', 'bdayson', 'bdaydau', 'bdaygrandma', 'bdaygrandad', 'bdayuncle', 'bdayauntie', 'bdayniece', 'bdaynephew', 'bdaygodmother', 'bdaygodfather', 'bdaygodson', 'bdaygoddau', 'bdaybaby'] },
     { id: 'bdayfriends', name: 'Birthdays for Friends & More', keys: ['bdaybizowner', 'bdaybooks', 'bdaycats', 'bdaydogs', 'bdaynewfriend', 'bdayclosefriend'] },
     { id: 'love', name: 'Love', keys: ['loveyou', 'dating'] },
-    { id: 'anniversaries', name: 'Anniversaries', keys: ['annicouple', 'annipartner'] },
+    { id: 'anniversaries', name: 'Anniversaries', keys: ['annicouple', 'annipartner', 'anni1', 'anni2', 'anni3', 'anni5', 'anni10', 'anni15'] },
     { id: 'celebrate', name: 'Celebrate', keys: ['congrats', 'thankyou', 'newchapter'] },
     { id: 'care', name: 'Care', keys: ['thinking', 'getwell', 'sympathy'] },
     { id: 'inspire', name: 'Inspire', keys: ['empowerment', 'dwcwomen', 'smallbiz'] },
@@ -464,6 +466,29 @@
     var h = '<p class="see-also">' + D.esc(x.text) + ' <button type="button" class="see-all" data-occ="' + x.occ + '">' + D.esc(D.occasions[x.occ]) + ' &rarr;</button>';
     if (x.occ2 && D.occasions[x.occ2] && count(x.occ2)) h += '<br>' + D.esc(x.text2) + ' <button type="button" class="see-all" data-occ="' + x.occ2 + '">Birthday ' + D.esc(D.occasions[x.occ2].toLowerCase()) + ' &rarr;</button>';
     return h + '</p>';
+  }
+  // Anniversary milestones: the traditional material and gift ideas, shown under each milestone heading.
+  var MILESTONES = {
+    anni1: ['1st', 'paper', 'love letters, framed prints, books or event tickets'],
+    anni2: ['2nd', 'cotton', 'bedding, robes, towels or matching outfits'],
+    anni3: ['3rd', 'leather', 'wallets, bags, belts or journals'],
+    anni5: ['5th', 'wood', 'keepsake boxes, chopping boards, furniture or planting a tree'],
+    anni10: ['10th', 'tin or aluminium', 'keepsake tins, metal decor or a vow renewal'],
+    anni15: ['15th', 'crystal', 'glassware, vases or crystal decor'],
+    anni20: ['20th', 'china', 'dinnerware, tea sets or porcelain pieces'],
+    anni25: ['25th', 'silver', 'sterling silver jewellery, frames or tableware'],
+    anni30: ['30th', 'pearl', 'pearl jewellery or a coastal getaway'],
+    anni35: ['35th', 'coral', 'coral or jade pieces'],
+    anni40: ['40th', 'ruby', 'ruby jewellery or ruby-toned accents'],
+    anni45: ['45th', 'sapphire', 'sapphire jewellery or keepsakes'],
+    anni50: ['50th', 'gold', 'gold jewellery, heirlooms or a family celebration'],
+    anni55: ['55th', 'emerald', 'emerald jewellery or keepsakes'],
+    anni60: ['60th', 'diamond', 'diamond jewellery or a milestone gathering'],
+    anni70: ['70th', 'platinum', 'platinum keepsakes or a family celebration']
+  };
+  function milestone(k) {
+    var m = MILESTONES[k];
+    return m ? '<p class="ms-note"><b>The ' + m[0] + ' anniversary is ' + D.esc(m[1]) + '.</b> Gift ideas: ' + D.esc(m[2]) + '.</p>' : '';
   }
   var HERO = ['xmas-star', 'ly-roses', 'bd-cat'];
 
@@ -532,7 +557,7 @@
   function renderGrid() {
     if (state.occ !== 'all') {
       var list = D.designs.filter(function (d) { return d.occasion === state.occ; });
-      $('grid').innerHTML = '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' + seeAlso(state.occ) +
+      $('grid').innerHTML = '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' + milestone(state.occ) + seeAlso(state.occ) +
         (list.length ? '<div class="grid">' + list.map(thumb).join('') + '</div>' : '<p class="empty">More greeting cards for this occasion are on the way.</p>');
       return;
     }
@@ -543,7 +568,7 @@
       var k = r.k, list = D.designs.filter(function (d) { return d.occasion === k; });
       var grp = state.grp === 'all' ? '<span class="row-grp">' + D.esc(r.g) + ' &rsaquo;</span> ' : '';
       return '<div class="row"><div class="row-head"><h3>' + grp + D.esc(D.occasions[k]) + '</h3>' +
-        '<button type="button" class="see-all chip-link" data-occ="' + k + '">See all ' + list.length + ' &rarr;</button></div>' + seeAlso(k) +
+        '<button type="button" class="see-all chip-link" data-occ="' + k + '">See all ' + list.length + ' &rarr;</button></div>' + milestone(k) + seeAlso(k) +
         '<div class="row-cards">' + list.slice(0, 5).map(thumb).join('') + '</div></div>';
     }).join('');
   }
