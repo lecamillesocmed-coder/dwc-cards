@@ -90,6 +90,7 @@
   .row{margin:34px 0 0;}
   .row-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 0 8px;border-bottom:1px solid #eadbe5;}
   .row-head h3{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:24px;}
+  .row-head h3 .row-grp{font-family:"DM Sans",Arial,sans-serif;font-size:14px;font-weight:500;letter-spacing:0.6px;color:#8a6b80;}
   .see-all{font:inherit;font-size:14px;font-weight:700;color:#6b2760;background:none;border:0;cursor:pointer;padding:4px 0;white-space:nowrap;}
   .see-all:hover{text-decoration:underline;}
   .see-also{margin:0 0 14px;font-size:14px;color:#5c2d4e;}
@@ -428,6 +429,7 @@
     { id: 'xmasfamily', name: 'Christmas for Family', keys: ['xmaspartner', 'xmashusband', 'xmaswife', 'xmasmum', 'xmasdad', 'xmasstepmum', 'xmasstepdad', 'xmasmil', 'xmasfil', 'xmasbro', 'xmassis', 'xmasson', 'xmasdau', 'xmasgrandma', 'xmasgrandad', 'xmasuncle', 'xmasauntie', 'xmasniece', 'xmasnephew', 'xmasgodmother', 'xmasgodfather', 'xmasgodson', 'xmasgoddau', 'xmasbaby'] },
     { id: 'xmasfriends', name: 'Christmas for Friends & More', keys: ['xmasbizowner', 'xmasbooks', 'xmascats', 'xmasdogs', 'xmasnewfriend', 'xmasclosefriend'] },
     { id: 'birthdays', name: 'Birthdays', keys: ['birthday', 'birthdayhim', 'birthdayher'] },
+    { id: 'bdayfamily', name: 'Birthdays for Family', keys: ['bdayhusband', 'bdaywife', 'bdaymum', 'bdaydad', 'bdaymil', 'bdayfil', 'bdaybro', 'bdaysis', 'bdayson', 'bdaydau', 'bdaygrandma', 'bdaygrandad', 'bdayuncle', 'bdayauntie', 'bdayniece', 'bdaynephew'] },
     { id: 'love', name: 'Love', keys: ['loveyou', 'dating'] },
     { id: 'celebrate', name: 'Celebrate', keys: ['congrats', 'thankyou', 'newchapter'] },
     { id: 'care', name: 'Care', keys: ['thinking', 'getwell', 'sympathy'] },
@@ -504,11 +506,13 @@
         (list.length ? '<div class="grid">' + list.map(thumb).join('') + '</div>' : '<p class="empty">More greeting cards for this occasion are on the way.</p>');
       return;
     }
-    var gs = groupsLive(), keys = [];
-    gs.forEach(function (g) { if (state.grp === 'all' || state.grp === g.id) keys = keys.concat(g.keys); });
-    $('grid').innerHTML = keys.map(function (k) {
-      var list = D.designs.filter(function (d) { return d.occasion === k; });
-      return '<div class="row"><div class="row-head"><h3>' + D.esc(D.occasions[k]) + '</h3>' +
+    // All cards view: each row heading starts with its group, so two rows called Mum stay distinct.
+    var gs = groupsLive(), rows = [];
+    gs.forEach(function (g) { if (state.grp === 'all' || state.grp === g.id) g.keys.forEach(function (k) { rows.push({ k: k, g: g.name }); }); });
+    $('grid').innerHTML = rows.map(function (r) {
+      var k = r.k, list = D.designs.filter(function (d) { return d.occasion === k; });
+      var grp = state.grp === 'all' ? '<span class="row-grp">' + D.esc(r.g) + ' &rsaquo;</span> ' : '';
+      return '<div class="row"><div class="row-head"><h3>' + grp + D.esc(D.occasions[k]) + '</h3>' +
         '<button type="button" class="see-all chip-link" data-occ="' + k + '">See all ' + list.length + ' &rarr;</button></div>' + seeAlso(k) +
         '<div class="row-cards">' + list.slice(0, 5).map(thumb).join('') + '</div></div>';
     }).join('');

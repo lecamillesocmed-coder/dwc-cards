@@ -35,7 +35,7 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 
 ## What is built (December 2026)
 
-53 categories, 524 designs (183 of them watercolour). Every category has 10 designs except DWC Women (4).
+69 categories, 684 designs (263 of them watercolour). Every category has 10 designs except DWC Women (4).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
@@ -43,6 +43,7 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 | Christmas for Family | Partner (`xmaspartner`), Husband (`xmashusband`), Wife (`xmaswife`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Mother-in-law (`xmasmil`), Father-in-law (`xmasfil`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`), Baby's first Christmas (`xmasbaby`) |
 | Christmas for Friends & More | Small business owner (`xmasbizowner`), Book lover (`xmasbooks`), Cat lover (`xmascats`), Dog lover (`xmasdogs`), New friend (`xmasnewfriend`), Close friend (`xmasclosefriend`) |
 | Birthdays | Birthdays (`birthday`), Birthdays for him (`birthdayhim`), Birthdays for her (`birthdayher`) |
+| Birthdays for Family | Husband (`bdayhusband`), Wife (`bdaywife`), Mum (`bdaymum`), Dad (`bdaydad`), Mother-in-law (`bdaymil`), Father-in-law (`bdayfil`), Brother (`bdaybro`), Sister (`bdaysis`), Son (`bdayson`), Daughter (`bdaydau`), Grandma (`bdaygrandma`), Grandad (`bdaygrandad`), Uncle (`bdayuncle`), Auntie (`bdayauntie`), Niece (`bdayniece`), Nephew (`bdaynephew`) |
 | Love | I love you (`loveyou`), Not quite a couple yet (`dating`) |
 | Celebrate | Congratulations (`congrats`), Thank you (`thankyou`), New chapter (`newchapter`) |
 | Care | Thinking of you (`thinking`), Get well soon (`getwell`), With sympathy (`sympathy`) |
@@ -59,6 +60,11 @@ Standing design decisions:
 - DWC Women shares the Empowerment one-liners.
 - Sorry cards are about apologies only. Condolence wording stays in With sympathy. Pets are optional in Sorry categories.
 - Build new categories two at a time: build, check, send, then the next pair.
+- Keep every page straightforward for newcomers. Before building, flag anything a first-time visitor could find confusing (for example two rows both called Mum) and let Cami decide.
+- Birthdays for Family categories have 5 watercolour and 5 flat designs each. Mum has no cat or dog (reading glasses and a ringing phone instead); every other category has its own cat and dog.
+- Sibling lines never assume who is older.
+- In-law lines are warm and never mock the in-law. They refer to "my other half" or "the person I married", so they work for any couple.
+- Niece and Nephew lines and designs work for a child or a grown-up.
 
 ## cards-core.js, section by section
 
@@ -132,7 +138,7 @@ Every animation stops for visitors who turn on reduced motion.
 - Category buttons sit in one row that scrolls sideways, so the sticky browse bar stays short on phones. Never let them wrap onto several lines: a tall sticky bar hides the cards. The selected tab and button scroll into view automatically.
 - Inside the Christmas for Family and Friends & More groups, category names are short (Mum, Dad, Book lover). The group name already says Christmas.
 - `SEE_ALSO` adds a cross-link line under a category heading (Small business thoughts and Christmas for a small business owner point to each other).
-- All cards view: a row of 5 per category with "See all". Category view: the full grid.
+- All cards view: a row of 5 per category with "See all". Each row heading starts with its group in small grey type ("Christmas for Family &rsaquo; Mum", "Birthdays for Family &rsaquo; Mum"), so categories with the same short name stay distinct. Inside a group tab the headings stay short. Category view: the full grid.
 - Step 2 (write) and step 3 (send) are unchanged from the original build: one-liners, gifts, codes, free card, drafts saved while she pays in another tab, link to a design with `index.html?card=DESIGN-ID`.
 - The footer newsletter sign-up is a link to dwcmagazine.com, because the PushOwl form only works on Shopify pages.
 
@@ -215,6 +221,21 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 - Headlines and lines avoid echoing song titles and lyrics ("Rocking Around the Tree" became "Giddy Up, Little One").
 - An xl word must fit the card: "Meow" was too wide at full size, so the cat card uses "Purr".
 
+## Session log: 10 December 2026 (Birthdays for Family)
+
+- New group "Birthdays for Family" in `GROUPS` (`index.html`), after Birthdays, with all eight keys.
+- Built in four pairs, 80 designs (40 watercolour) and 72 new drawings: Mum (`bdaymum`, ids `bmu-`) and Dad (`bdaydad`, `bdd-`); Husband (`bdayhusband`, `bhu-`) and Wife (`bdaywife`, `bwi-`); Brother (`bdaybro`, `bbr-`) and Sister (`bdaysis`, `bsi-`); Son (`bdayson`, `bso-`) and Daughter (`bdaydau`, `bda-`).
+- Mum's cat and dog were swapped for reading glasses (`mumspecs`) and a ringing phone (`mumcalling`). The sun hat (`wcsunhat`) now rests on a beach towel.
+- `index.html`: group names added to the All cards row headings (`.row-grp`).
+
+## Session log: 10 December 2026 (Birthdays for Family, part 2)
+
+- Built in four pairs, 80 designs (40 watercolour) and 72 new drawings, all added to Birthdays for Family in `GROUPS` (`index.html`): Grandma (`bdaygrandma`, ids `bgm-`) and Grandad (`bdaygrandad`, `bgd-`); Auntie (`bdayauntie`, `bau-`) and Uncle (`bdayuncle`, `bun-`); Mother-in-law (`bdaymil`, `bml-`) and Father-in-law (`bdayfil`, `bfl-`); Niece (`bdayniece`, `bni-`) and Nephew (`bdaynephew`, `bne-`).
+- Order in the Birthdays for Family row: Husband, Wife, Mum, Dad, Mother-in-law, Father-in-law, Brother, Sister, Son, Daughter, Grandma, Grandad, Uncle, Auntie, Niece, Nephew (the same order as Christmas for Family).
+- Each category has 5 watercolour and 5 flat designs, its own cat and its own dog, and one xl word (Gran, Legend, Icon, Hero, Joy, Ace, Star, Epic).
+- Fixed the reduced-motion rule in `cards-core.js`: a missing `}` after `.dwcc-wcsprout .gr{transform:none;` had swallowed every Birthdays for Family rule after it.
+- The Mother-in-law silk scarf read as trousers on screen, so that card is a folding fan (`wcfoldingfan`, id `bml-fan`).
+
 ## Adding things
 
 - **A card:** add one line to DESIGNS.
@@ -223,17 +244,35 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 - **A free gift:** add it to `CONFIG.gifts` with `free: true`, and add its id to the free gift list in `database.rules.json`, then publish the rules in Firebase.
 - **A DWC woman:** add her to WOMEN only once her written permission is on file.
 
+## Next session: DWC Women
+
+Where it stands: 4 designs (Julie: `jh-empower-1` "Keep Going", `jh-empower-2` "Your Voice Matters"; Michelle: `mw-empower-1` "Back Yourself", `mw-empower-2` "Rise"), all on the plum theme. The `WOMEN` settings near the top of `cards-core.js` still hold placeholder quotes, empty `photo` values and placeholder author page URLs.
+
+What each woman needs:
+
+- `photo`: a bare Shopify CDN link ending in `.jpg` or `.png`, with no `?v=` or `&width=`. It shows in a 116px circle, so a square head-and-shoulders crop works best. Bio photos already on the CDN:
+  - Julie: `https://cdn.shopify.com/s/files/1/0703/3022/0765/files/rn-image_picker_lib_temp_98a7c061-3303-46b2-a65e-82a3aa45af6c.png`
+  - Michelle: `https://cdn.shopify.com/s/files/1/0703/3022/0765/files/IMG_8795.jpg`
+- `quote`: her approved wording, about 120 characters or fewer.
+- `url`: her author page. Newer author pages use `/pages/author-<name>`; the old `/a/blog/author/` route is retired. Confirm both links.
+- Optional: more DWC Women designs (headlines, colour themes beyond plum) to bring the category nearer 10.
+
+Only `cards-core.js` changes for this job.
+
 ## Still to do
 
 1. Christmas categories agreed, not yet built: Our first Christmas together, Colleague, Boss, Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), From the pet.
 2. Other categories not yet built: Support small business (fun, quirky), and year-round Husband, Wife, Cat lovers and Dog lovers (the Christmas versions are built).
-3. Julie and Michelle: photos (bare CDN URL, no `?v=` or `&width=`), approved quotes, author page links.
-4. Newsletter sign-up URL for the footer link in `index.html`.
-5. Optional: give `card.html` the same DWC header and footer as `index.html`.
-6. Optional: `makeWebhook` in CONFIG, to email cards to recipients through Make.
-7. Check the watercolour cards on an older phone.
-8. Make Gmail step: change "card code" to "code" in the order email, to match the wording standard.
-9. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
+3. Birthday categories still to build, to match Christmas: Partner, Stepmum, Stepdad, Godmother, Godfather, Godson, Goddaughter, Baby's first birthday, and a Birthdays for Friends & More group (Small business owner, Book lover, Cat lover, Dog lover, New friend, Close friend). Cami chose to build these as they are, like the Christmas groups. A Friends group adds an 11th tab to the browse bar.
+4. DWC Women: next job. See "Next session: DWC Women" below.
+5. Newsletter sign-up URL for the footer link in `index.html`.
+6. Optional: give `card.html` the same DWC header and footer as `index.html`.
+7. Optional: `makeWebhook` in CONFIG, to email cards to recipients through Make.
+8. Check the watercolour cards on an older phone.
+9. Make Gmail step: change "card code" to "code" in the order email, to match the wording standard.
+10. Decide: cross-link lines between Birthdays for her and Wife / Sister, and Birthdays for him and Husband / Brother (uses `SEE_ALSO` in `index.html`).
+11. Decide: the Brother walkie-talkie card (`bbr-radio`) headline "Come In, Brother" may be unclear to newcomers. Options: "Calling My Brother" or "Brother, Can You Hear Me?".
+12. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
 
 ## Known limits
 
