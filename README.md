@@ -27,34 +27,37 @@ SEO in `index.html`: title "Send a Greeting Card | DWC Magazine", meta descripti
 | `card.html` | What the recipient opens: envelope, animated front, message inside, gift panel. | Rarely |
 | `admin.html` | Your page for creating card codes and downloading free-card sign-ups. | Rarely |
 | `share.jpg` | 1200 x 630 link preview image for Facebook, WhatsApp and Meta ads (the `og:image` in `index.html` and `card.html`). | Rarely |
+| `share-square.jpg` | 1080 x 1080 version of the same image, for feed posts and square ad slots. Not used by the pages. | Rarely |
 | `database.rules.json` | Firebase security rules. | Only for a new free gift |
-| `promo/` | Ad image template and the five Christmas and New Year 9:16 images. Not uploaded to GitHub. | When making new ads |
+| `promo/` | Ad image templates (`tpl.html` 9:16, `share.html` 1200 x 630, `square.html` 1080 x 1080), `render.py`, and the five Christmas and New Year 9:16 images. Not uploaded to GitHub. | When making new ads |
 
 Upload changed files in the GitHub web editor (Add file > Upload files, or open the file > pencil > paste). When `index.html` and `cards-core.js` both change, upload both together.
 
 ## What is built (December 2026)
 
-43 categories, 424 designs (134 of them watercolour). Every category has 10 designs except DWC Women (4).
+53 categories, 524 designs (183 of them watercolour). Every category has 10 designs except DWC Women (4).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
 | Seasonal | Christmas (`christmas`), Christmas after a loss (`xmasgrief`), Christmas for someone facing cancer (`xmascancer`), Christmas after divorce (`xmasdivorce`), New Year 2027 (`newyear`) |
-| Christmas for Family | Partner (`xmaspartner`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Mother-in-law (`xmasmil`), Father-in-law (`xmasfil`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`) |
-| Christmas for Friends & More | Small business owner (`xmasbizowner`), Book lover (`xmasbooks`), New friend (`xmasnewfriend`), Close friend (`xmasclosefriend`) |
+| Christmas for Family | Partner (`xmaspartner`), Husband (`xmashusband`), Wife (`xmaswife`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Mother-in-law (`xmasmil`), Father-in-law (`xmasfil`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`), Baby's first Christmas (`xmasbaby`) |
+| Christmas for Friends & More | Small business owner (`xmasbizowner`), Book lover (`xmasbooks`), Cat lover (`xmascats`), Dog lover (`xmasdogs`), New friend (`xmasnewfriend`), Close friend (`xmasclosefriend`) |
 | Birthdays | Birthdays (`birthday`), Birthdays for him (`birthdayhim`), Birthdays for her (`birthdayher`) |
 | Love | I love you (`loveyou`), Not quite a couple yet (`dating`) |
-| Celebrate | Congratulations (`congrats`), Thank you (`thankyou`) |
+| Celebrate | Congratulations (`congrats`), Thank you (`thankyou`), New chapter (`newchapter`) |
 | Care | Thinking of you (`thinking`), Get well soon (`getwell`), With sympathy (`sympathy`) |
 | Inspire | Empowerment (`empowerment`), DWC Women (`dwcwomen`), Small business thoughts (`smallbiz`) |
+| Sorry | I'm sorry (`sorry`), Sorry I said something stupid (`sorrysaid`), Sorry I forgot your birthday (`sorrybday`), Sorry I've been a bad friend (`sorryfriend`) |
 
 Standing design decisions:
 
 - Christmas categories need not be plum. Each Christmas-for category has 5 watercolour and 5 flat cards (Mum: all flat; Dad: 4 watercolour).
 - Never reuse a drawing in another category. Each category has its own cat and its own dog.
 - Sad categories (With sympathy, Christmas after a loss, Christmas for someone facing cancer) use muted colours and no confetti, and replace Funny and Snarky with heartfelt tones.
-- Tones: With sympathy and Christmas after a loss use Heartfelt, Comforting, Remembering, Inspiring. Cancer uses Heartfelt, Comforting, Hopeful, Inspiring (no recovery promises, no fight or battle words). Every other category uses Classic, Funny, Snarky, Inspiring.
+- Tones: With sympathy and Christmas after a loss use Heartfelt, Comforting, Remembering, Inspiring. Cancer uses Heartfelt, Comforting, Hopeful, Inspiring (no recovery promises, no fight or battle words). Sorry categories use Classic, Heartfelt, Funny, Inspiring (no Snarky: snark undercuts an apology). Every other category uses Classic, Funny, Snarky, Inspiring.
 - Funny lines about divorce are about freedom and fresh starts, never about the ex. Stepmum and Stepdad lines are about thanks and choosing each other, never replacement.
 - DWC Women shares the Empowerment one-liners.
+- Sorry cards are about apologies only. Condolence wording stays in With sympathy. Pets are optional in Sorry categories.
 - Build new categories two at a time: build, check, send, then the next pair.
 
 ## cards-core.js, section by section
@@ -112,6 +115,8 @@ Changing a design's theme or art changes how cards already sent with it look. Th
 
 Class names inside art must be unique to that art (prefix them with the art's own class, for example `.dwcc-lanterns .lrise`). `.dwcc-art .rise` is a shared rising-heart style.
 
+
+Art names must be unique: if two `case` lines share a name, the first one wins and the second drawing never shows. Search the file for `case 'name':` before adding one.
 
 Every art piece is a `case` in `artHtml()`, with its styles in the `CSS` list. Reusable helpers:
 
@@ -176,12 +181,39 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 
 - **Decision:** no Meta pixel on the cards pages. One straightforward goal instead.
 - **Campaign:** Traffic objective, conversion location Website, performance goal Maximise number of link clicks (Landing page views needs a pixel).
-- **Placements:** Facebook and Instagram Feeds, Stories and Reels. Leave out Audience Network.
+- **Placements:** choose Manual placements, devices All, then tick only these:
+  - Feeds: Facebook Feed, Instagram feed, Instagram Explore.
+  - Stories and Reels: Facebook Stories, Instagram Stories, Facebook Reels, Instagram Reels.
+  - Untick everything else: Audience Network, Messenger (inbox and Stories), Facebook right column, Marketplace, Facebook business Explore, video feeds, in-stream, search results, Threads.
+  - The 9:16 images suit Stories and Reels as they are. Feeds crop them to 4:5, which is why all text sits in the centre 4:5 area.
+- **Ad set:** RM40 a day for the first three days, judged on cost per extra free greeting (target under RM8, pause above RM15). Then raise about 20% every two days, up to RM80 to RM100 a day, until 23 December. Switch to the two New Year images from 26 to 31 December. Targeting: women only, same excluded countries as the podcast guide.
 - **Link:** `https://cards.dwcmagazine.com/?utm_source=meta&utm_campaign=xmas`
 - **Measuring:** compare daily free-card sign-ups (admin.html CSV) before and during the ads. Paid passes still show as Shopify orders.
 - **Domain verification:** verifying dwcmagazine.com covers cards.dwcmagazine.com.
 - **Rejection (December 2026):** the first ads were rejected as financial services because of the "card" wording. Fixed with the wording standard above. Never tick the Financial products and services special ad category.
 - **Sharing Debugger:** after changing titles, descriptions or `share.jpg`, paste the URL into developers.facebook.com/tools/debug and press Scrape Again. Response code 206 and the fb:app_id warning are both fine.
+
+## Session log: 10 December 2026
+
+- Built Mother-in-law (`xmasmil`) and Father-in-law (`xmasfil`): 20 designs (10 watercolour), one-liners and 16 new drawings, added to Christmas for Family.
+- `admin.html`: Recent free cards list. `database.rules.json`: admin read on `cards` and `cardAccess`, index on `access`. Publish the rules in Firebase before uploading admin.html.
+- Meta ads rejected as financial services because of the "card" wording; the review request was refused. Fix: the wording standard (greeting card, greeting) on every page, the five ad images re-rendered with "Your first greeting is free", and greeting captions.
+- `share.jpg` (1200 x 630) made and set as `og:image` in `index.html` and `card.html`. `share-square.jpg` (1080 x 1080) for posts.
+- SEO on `index.html`: title "Send a Greeting Card | DWC Magazine", description, canonical, Open Graph, X card and JSON-LD. `card.html` set to noindex.
+- Hero buttons fixed: "Browse greeting cards" white, "Unlimited greetings from 7 GBP" outlined (a later `.btn` rule was overriding them).
+- Sharing Debugger: the image reads; response 206 and the fb:app_id warning are both fine.
+
+## Session log: 10 December 2026 (Sorry)
+
+- New Sorry group in `GROUPS` (`index.html`).
+- Built I'm sorry (`sorry`, ids `sr-`) and Sorry I said something stupid (`sorrysaid`, ids `ss-`): 20 designs (9 watercolour), one-liners and 18 new drawings.
+- Built Sorry I forgot your birthday (`sorrybday`, ids `sbd-`) and Sorry I've been a bad friend (`sorryfriend`, ids `sf-`): 20 designs (10 watercolour), one-liners and 18 new drawings. The Sorry group is complete.
+- A new park bench was first named `wcbench`, which a Christmas card already uses. Renamed to `wcparkbench`.
+- Built Christmas Husband (`xmashusband`, ids `xhu-`) and Wife (`xmaswife`, ids `xwi-`) in Christmas for Family, after Partner: 20 designs (10 watercolour), each with its own cat and dog, one-liners and 18 new drawings.
+- Built Christmas Cat lover (`xmascats`, ids `xcl-`) and Dog lover (`xmasdogs`, ids `xdl-`) in Christmas for Friends & More: 20 designs (10 watercolour), every one featuring a cat or a dog, and 18 new drawings. Chosen over the year-round versions because Christmas traffic comes first; year-round Cat lovers and Dog lovers stay on the to-do list.
+- Built New chapter (`newchapter`, ids `nc-`) in Celebrate, and Baby's first Christmas (`xmasbaby`, ids `xbb-`) at the end of Christmas for Family: 20 designs (10 watercolour) and 18 new drawings. Baby's first Christmas has its own cat and dog.
+- Headlines and lines avoid echoing song titles and lyrics ("Rocking Around the Tree" became "Giddy Up, Little One").
+- An xl word must fit the card: "Meow" was too wide at full size, so the cat card uses "Purr".
 
 ## Adding things
 
@@ -193,13 +225,15 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 
 ## Still to do
 
-1. Christmas categories agreed, not yet built: Our first Christmas together, Colleague, Boss, Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), New baby's first Christmas, From the pet.
-2. Other categories not yet built: New chapter, Support small business (fun, quirky), Husband, Wife, Cat lovers, Dog lovers.
+1. Christmas categories agreed, not yet built: Our first Christmas together, Colleague, Boss, Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), From the pet.
+2. Other categories not yet built: Support small business (fun, quirky), and year-round Husband, Wife, Cat lovers and Dog lovers (the Christmas versions are built).
 3. Julie and Michelle: photos (bare CDN URL, no `?v=` or `&width=`), approved quotes, author page links.
 4. Newsletter sign-up URL for the footer link in `index.html`.
 5. Optional: give `card.html` the same DWC header and footer as `index.html`.
 6. Optional: `makeWebhook` in CONFIG, to email cards to recipients through Make.
 7. Check the watercolour cards on an older phone.
+8. Make Gmail step: change "card code" to "code" in the order email, to match the wording standard.
+9. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
 
 ## Known limits
 
