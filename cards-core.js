@@ -102,6 +102,8 @@
     xmasclosefriend: 'Close friend',
     xmascancer: 'Christmas for someone facing cancer',
     xmaspartner: 'My partner',
+    xmasmil: 'Mother-in-law',
+    xmasfil: 'Father-in-law',
     newyear: 'New Year 2027',
     birthday: 'Birthdays',
     birthdayhim: 'Birthdays for him',
@@ -214,6 +216,8 @@
   //        wcpeas, wctwinstars, wcotters, wcphotostrip, wcmagpies, bffcat, boston, matchjumpers, bffbracelet
   //        wcsunbreak, wcblanketmug, wcribbon, wcumbrellasnow, wcpenguinhug, blanketcat, blacklab, carebox, starjar, gentlestar,
   //        wcwindowheart, wcmittenheart, wcdinner, wcroseinsnow, wchometwo, mistlecat, samoyed, mugsmeyou, cosytoes
+  //        wcgravyboat, wcrecipecard, wcplacecard, wcxmascactus, wcperfume, tortiebow, yorkie, cakestand, chocbox,
+  //        wcfireplace, wctiebox, wcwhisky, wctractor, wcbinoculars, bowtiecat, beagle, santagnome, snowshovel
   // theme: any key in THEMES       size: 'xl' for a one-word headline
   var DESIGNS = [
     // Christmas
@@ -513,6 +517,28 @@
     { id: 'xpt-rose', occasion: 'xmaspartner', art: 'wcroseinsnow', headline: 'You Make Winter Bloom', sub: 'Merry Christmas, my love.', decor: 'snow', theme: 'snowpaper' },
     { id: 'xpt-toes', occasion: 'xmaspartner', art: 'cosytoes', headline: 'Cosy Toes, Warm Hearts', sub: 'Merry Christmas. Your feet are freezing, by the way.', decor: 'snow', theme: 'midnight' },
     { id: 'xpt-home', occasion: 'xmaspartner', art: 'wchometwo', headline: 'Home Is You', sub: 'Merry Christmas, my love.', decor: 'snow', theme: 'paper' },
+    // Christmas for my mother-in-law (wc = watercolour)
+    { id: 'xml-gravy', occasion: 'xmasmil', art: 'wcgravyboat', headline: 'Queen of Christmas Dinner', sub: 'Thank you for every delicious year.', decor: 'sparkle', theme: 'paper' },
+    { id: 'xml-cat', occasion: 'xmasmil', art: 'tortiebow', headline: 'Purrfectly Festive', sub: 'Merry Christmas from your favourite in-law.', decor: 'snow', theme: 'lilac' },
+    { id: 'xml-dog', occasion: 'xmasmil', art: 'yorkie', headline: 'All Dressed Up for Christmas', sub: 'Wishing you the merriest one yet.', decor: 'sparkle', theme: 'scarlet' },
+    { id: 'xml-recipe', occasion: 'xmasmil', art: 'wcrecipecard', headline: 'Made With Love', sub: 'Merry Christmas to the heart of the family.', decor: 'snow', theme: 'rosepaper' },
+    { id: 'xml-stand', occasion: 'xmasmil', art: 'cakestand', headline: 'Mince Pies at Yours?', sub: 'Merry Christmas. I\'ll bring the cream.', decor: 'glow', theme: 'caramel' },
+    { id: 'xml-place', occasion: 'xmasmil', art: 'wcplacecard', headline: 'A Place at Your Table', sub: 'Thank you for making me family. Merry Christmas.', decor: 'glow', theme: 'paper' },
+    { id: 'xml-family', occasion: 'xmasmil', headline: 'Family', size: 'xl', sub: 'Thank you for making me part of yours.', decor: 'snow', theme: 'plum' },
+    { id: 'xml-cactus', occasion: 'xmasmil', art: 'wcxmascactus', headline: 'Blooming Lovely', sub: 'Merry Christmas to a wonderful mother-in-law.', decor: 'snow', theme: 'snowpaper' },
+    { id: 'xml-choc', occasion: 'xmasmil', art: 'chocbox', headline: 'You Deserve the Good Ones', sub: 'Merry Christmas. The caramels are all yours.', decor: 'sparkle', theme: 'berry' },
+    { id: 'xml-perfume', occasion: 'xmasmil', art: 'wcperfume', headline: 'A Little Christmas Sparkle', sub: 'For someone who deserves it all.', decor: 'sparkle', theme: 'rosepaper' },
+    // Christmas for my father-in-law (wc = watercolour)
+    { id: 'xfl-fire', occasion: 'xmasfil', art: 'wcfireplace', headline: 'Feet Up by the Fire', sub: 'You\'ve earned it. Merry Christmas.', decor: 'glow', theme: 'paper' },
+    { id: 'xfl-cat', occasion: 'xmasfil', art: 'bowtiecat', headline: 'Dapper for Christmas', sub: 'Merry Christmas to a true gentleman.', decor: 'sparkle', theme: 'midnight' },
+    { id: 'xfl-dog', occasion: 'xmasfil', art: 'beagle', headline: 'On the Scent of Mince Pies', sub: 'Merry Christmas. Save one for me.', decor: 'snow', theme: 'forest' },
+    { id: 'xfl-tie', occasion: 'xmasfil', art: 'wctiebox', headline: 'Yes, It\'s a Tie', sub: 'Merry Christmas. Wear it with pride.', decor: 'sparkle', theme: 'snowpaper' },
+    { id: 'xfl-gnome', occasion: 'xmasfil', art: 'santagnome', headline: 'Gnome for Christmas', sub: 'Merry Christmas to a brilliant father-in-law.', decor: 'snow', theme: 'sage' },
+    { id: 'xfl-whisky', occasion: 'xmasfil', art: 'wcwhisky', headline: 'A Christmas Toast to You', sub: 'Cheers to a wonderful father-in-law.', decor: 'glow', theme: 'paper' },
+    { id: 'xfl-cheers', occasion: 'xmasfil', headline: 'Cheers', size: 'xl', sub: 'To a brilliant father-in-law. Merry Christmas.', decor: 'sparkle', theme: 'noir' },
+    { id: 'xfl-tractor', occasion: 'xmasfil', art: 'wctractor', headline: 'Bringing Home the Tree', sub: 'Merry Christmas to the man with the plan.', decor: 'snow', theme: 'snowpaper' },
+    { id: 'xfl-shovel', occasion: 'xmasfil', art: 'snowshovel', headline: 'Clearing the Way', sub: 'Thank you for always making room for me. Merry Christmas.', decor: 'snow', theme: 'frost' },
+    { id: 'xfl-binos', occasion: 'xmasfil', art: 'wcbinoculars', headline: 'On Santa Watch', sub: 'Merry Christmas. Shout when you spot him.', decor: 'snow', theme: 'snowpaper' },
     // New Year 2027
     { id: 'ny-fireworks', occasion: 'newyear', art: 'numerals', year: '2027', headline: 'Happy New Year', sub: 'Here is to your best year yet.', decor: 'fireworks', theme: 'plum' },
     { id: 'ny-clock', occasion: 'newyear', art: 'clock', headline: 'Here\'s to 2027', sub: 'May it bring you everything you are working for.', decor: 'sparkle', theme: 'blush' },
@@ -832,6 +858,18 @@
       funny: ["Merry Christmas. I love you more than the last roast potato. Nearly.", "Merry Christmas. You can have the remote. Today only.", "Merry Christmas to the person who steals the duvet. I love you anyway."],
       snarky: ["Merry Christmas. Yes, I saw you shake your presents.", "Merry Christmas. Your cold feet are still unacceptable.", "Merry Christmas. I'm keeping the good chocolates. Love you."],
       inspiring: ["Here's to us, and every Christmas still to come.", "With you, home is a person.", "My favourite place to be is next to you."]
+    },
+    xmasmil: {
+      classic: ["Merry Christmas to the best mother-in-law I could ask for.", "Thank you for welcoming me into your family. Merry Christmas.", "Wishing you a warm and wonderful Christmas."],
+      funny: ["Merry Christmas. Thank you for raising someone worth marrying.", "Merry Christmas. Your recipes are safe with me. Mostly.", "Merry Christmas. I'm washing up this year. Probably."],
+      snarky: ["Merry Christmas. Yes, your gravy is still better than mine.", "Merry Christmas. You're my favourite in-law. Keep it quiet.", "Merry Christmas. The cracker jokes are on me this year. Sorry in advance."],
+      inspiring: ["You showed me what family can be. Merry Christmas.", "Thank you for the love you give so freely.", "Here's to many more Christmases together."]
+    },
+    xmasfil: {
+      classic: ["Merry Christmas to a wonderful father-in-law.", "Thank you for making me feel part of the family. Merry Christmas.", "Wishing you a relaxing Christmas and a great new year."],
+      funny: ["Merry Christmas. I've been practising my carving. Stand well back.", "Merry Christmas. Thanks for raising someone almost as great as you.", "Merry Christmas. I'll help with the washing up. After a nap."],
+      snarky: ["Merry Christmas. Yes, I've heard that joke. Tell it again anyway.", "Merry Christmas. I'll pretend I understand the offside rule.", "Merry Christmas. You get the big chair. Just for today."],
+      inspiring: ["Thank you for the quiet ways you look after us all.", "You lead by example, and we're grateful. Merry Christmas.", "Here's to many more Christmases around your table."]
     },
     newyear: {
       classic: ["Happy New Year. Wishing you health and happiness in 2027.", "Here's to a year full of good things.", "Cheers to new beginnings and old friends."],
@@ -4292,6 +4330,177 @@
           '<g class="wig l"><path class="s0" d="M18 50 H34 V80 Q34 92 22 92 H14 Q8 92 10 86 L18 80 Z"/><path class="s0" d="M38 52 H54 V82 Q54 94 42 94 H34 Q28 94 30 88 L38 82 Z"/><path class="band" d="M18 50 H34 V56 H18 Z M38 52 H54 V58 H38 Z"/></g>' +
           '<g class="wig r"><path class="s1" d="M66 52 H82 V82 Q82 94 94 94 H102 Q108 94 106 88 L98 82 V52 Z" transform="translate(-16 0)"/><path class="s1" d="M86 50 H102 V80 Q102 92 114 92 H122 Q128 92 126 86 L118 80 V50 Z" transform="translate(-16 0)"/>' +
           '<path class="band" d="M66 52 H82 V58 H66 Z M86 50 H102 V56 H86 Z" transform="translate(-16 0)"/></g></svg>';
+      case 'wcgravyboat':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcgravy" viewBox="8 18 104 84" width="146" height="118" aria-hidden="true">' +
+          '<path class="steam" d="M48 52 Q44 45 48 39 Q52 33 48 27"/><path class="steam" d="M60 50 Q56 43 60 37 Q64 31 60 25" style="animation-delay:1s"/><path class="steam" d="M72 52 Q68 45 72 39 Q76 33 72 27" style="animation-delay:2s"/>' +
+          wc('<ellipse cx="60" cy="92" rx="46" ry="7" fill="#efe4d3" opacity="0.95"/>' +
+            '<path d="M32 62 Q14 62 18 74 Q22 84 34 78" stroke="#9cb6cc" stroke-width="4" fill="none" opacity="0.9"/>' +
+            '<path d="M28 60 H90 L106 52 Q102 62 92 66 Q86 88 60 88 Q34 88 28 60 Z" fill="#dfe9f2" opacity="0.95"/>' +
+            '<ellipse cx="60" cy="61" rx="31" ry="3.6" fill="#8a5a3b" opacity="0.85"/>' +
+            '<ellipse cx="52" cy="74" rx="6" ry="2.6" fill="#2f7d4f" opacity="0.85" transform="rotate(-20 52 74)"/><ellipse cx="66" cy="74" rx="6" ry="2.6" fill="#2f7d4f" opacity="0.85" transform="rotate(20 66 74)"/>' +
+            '<circle cx="59" cy="72" r="2.2" fill="#c8102e"/><circle cx="62" cy="75" r="2" fill="#c8102e"/>') +
+          ink('<path d="M28 60 H90 L106 52 Q102 62 92 66 Q86 88 60 88 Q34 88 28 60 Z"/><path d="M32 62 Q14 62 18 74 Q22 84 34 78"/><ellipse cx="60" cy="92" rx="46" ry="7"/>') + '</svg>';
+      case 'wcrecipecard':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcrecipe" viewBox="8 14 104 92" width="146" height="129" aria-hidden="true"><g transform="rotate(-6 60 56)">' +
+          wc('<rect x="20" y="26" width="80" height="60" fill="#fffaf0" opacity="0.98"/><rect x="20" y="26" width="80" height="12" fill="#c8102e" opacity="0.8"/>' +
+            '<ellipse cx="90" cy="46" rx="7" ry="3" fill="#2f7d4f" opacity="0.85" transform="rotate(-35 90 46)"/><ellipse cx="94" cy="52" rx="7" ry="3" fill="#2f7d4f" opacity="0.85" transform="rotate(25 94 52)"/><circle cx="89" cy="51" r="2" fill="#c8102e"/>') +
+          ink('<rect x="20" y="26" width="80" height="60"/>') +
+          '<text class="rt" x="60" y="35">Family Recipe</text>' +
+          '<path class="wl" d="M28 50 H78"/><path class="wl" d="M28 59 H72" style="animation-delay:0.5s"/><path class="wl" d="M28 68 H80" style="animation-delay:1s"/><path class="wl" d="M28 77 H62" style="animation-delay:1.5s"/>' +
+          '<path class="rise" d="' + heartPath(72, 76, 4) + '"/></g>' +
+          wc('<rect x="30" y="92" width="58" height="4" rx="2" fill="#c8955f" opacity="0.9"/><ellipse cx="96" cy="94" rx="9" ry="5" fill="#c8955f" opacity="0.9"/>') + '</svg>';
+      case 'wcplacecard':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcplace" viewBox="6 16 108 90" width="150" height="125" aria-hidden="true"><circle class="halo" cx="60" cy="58" r="22"/>' +
+          wc('<path d="M6 96 H114 V106 H6 Z" fill="#c8102e" opacity="0.45"/>' +
+            '<ellipse cx="60" cy="86" rx="42" ry="10" fill="#f4efe6" opacity="0.98"/><ellipse cx="60" cy="86" rx="34" ry="8" fill="none" stroke="#c8102e" stroke-width="1.4" opacity="0.7"/>' +
+            '<polygon points="36,84 84,84 80,56 40,56" fill="#fffaf0" opacity="0.98"/>' +
+            '<ellipse cx="44" cy="58" rx="6" ry="2.6" fill="#2f7d4f" opacity="0.85" transform="rotate(-30 44 58)"/><ellipse cx="50" cy="56" rx="6" ry="2.6" fill="#2f7d4f" opacity="0.85" transform="rotate(20 50 56)"/><circle cx="47" cy="59" r="1.8" fill="#c8102e"/>') +
+          ink('<ellipse cx="60" cy="86" rx="42" ry="10"/><polygon points="36,84 84,84 80,56 40,56"/>') +
+          '<text class="pt" x="61" y="74">Family</text><path class="rise" d="' + heartPath(60, 44, 5) + '"/>' +
+          '<polygon class="twk" points="' + starPts(94, 40, 4, 1.4, 4, 0) + '"/><polygon class="twk" points="' + starPts(24, 50, 3, 1.1, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'wcxmascactus':
+        h = '<svg class="dwcc-art dwcc-wc dwcc-wccactus" viewBox="14 18 92 94" width="122" height="125" aria-hidden="true">' +
+          wc('<ellipse cx="50" cy="70" rx="5" ry="7" fill="#3d8a55" opacity="0.9" transform="rotate(-30 50 70)"/><ellipse cx="42" cy="60" rx="5" ry="7" fill="#3d8a55" opacity="0.9" transform="rotate(-45 42 60)"/><ellipse cx="35" cy="50" rx="5" ry="7" fill="#3d8a55" opacity="0.9" transform="rotate(-30 35 50)"/>' +
+            '<ellipse cx="60" cy="66" rx="5" ry="7" fill="#2f7d4f" opacity="0.9"/><ellipse cx="60" cy="54" rx="5" ry="7" fill="#2f7d4f" opacity="0.9"/><ellipse cx="60" cy="42" rx="5" ry="7" fill="#2f7d4f" opacity="0.9"/>' +
+            '<ellipse cx="70" cy="70" rx="5" ry="7" fill="#3d8a55" opacity="0.9" transform="rotate(30 70 70)"/><ellipse cx="78" cy="60" rx="5" ry="7" fill="#3d8a55" opacity="0.9" transform="rotate(45 78 60)"/><ellipse cx="85" cy="50" rx="5" ry="7" fill="#3d8a55" opacity="0.9" transform="rotate(30 85 50)"/>' +
+            '<path d="M40 80 H80 L76 108 H44 Z" fill="#b5603f" opacity="0.9"/><rect x="36" y="76" width="48" height="8" fill="#c46d49" opacity="0.95"/>') +
+          ink('<path d="M40 84 L44 108 H76 L80 84"/><rect x="36" y="76" width="48" height="8"/>');
+        [[31, 42, 0], [60, 33, 0.8], [89, 42, 1.6]].forEach(function (f) {
+          var x = f[0], y = f[1];
+          h += '<g class="bl" style="transform-origin:' + x + 'px ' + (y + 4) + 'px;animation-delay:' + f[2] + 's">' +
+            wc('<ellipse cx="' + (x - 3) + '" cy="' + (y - 1) + '" rx="3" ry="6.5" fill="#e7537a" opacity="0.92" transform="rotate(-30 ' + (x - 3) + ' ' + (y - 1) + ')"/>' +
+              '<ellipse cx="' + (x + 3) + '" cy="' + (y - 1) + '" rx="3" ry="6.5" fill="#e7537a" opacity="0.92" transform="rotate(30 ' + (x + 3) + ' ' + (y - 1) + ')"/>' +
+              '<ellipse cx="' + x + '" cy="' + (y - 3) + '" rx="3" ry="6.5" fill="#d6336c" opacity="0.92"/>') +
+            ink('<path d="M' + x + ' ' + (y + 3) + ' V' + (y + 9) + '"/>') + '</g>';
+        });
+        return h + '</svg>';
+      case 'wcperfume':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcperfume" viewBox="10 8 100 104" width="132" height="138" aria-hidden="true">' +
+          '<circle class="ms" cx="44" cy="36" r="2.2"/><circle class="ms" cx="37" cy="30" r="1.8" style="animation-delay:0.4s"/><circle class="ms" cx="32" cy="38" r="1.6" style="animation-delay:0.8s"/><circle class="ms" cx="38" cy="22" r="1.4" style="animation-delay:1.2s"/>' +
+          wc('<path d="M64 44 Q74 42 84 36" stroke="#d4af55" stroke-width="2" fill="none"/><ellipse cx="90" cy="34" rx="7" ry="9" fill="#c8102e" opacity="0.85"/>' +
+            '<rect x="52" y="38" width="12" height="14" fill="#d4af55" opacity="0.95"/>' +
+            '<rect x="34" y="50" width="48" height="54" rx="10" fill="#e7a9bf" opacity="0.85"/><rect x="38" y="68" width="40" height="32" rx="7" fill="#f6e1e6" opacity="0.7"/>' +
+            '<ellipse cx="50" cy="52" rx="7" ry="4" fill="#c8102e" opacity="0.9" transform="rotate(-20 50 52)"/><ellipse cx="66" cy="52" rx="7" ry="4" fill="#c8102e" opacity="0.9" transform="rotate(20 66 52)"/>') +
+          ink('<rect x="34" y="50" width="48" height="54" rx="10"/><rect x="52" y="38" width="12" height="14"/><path d="M90 43 V52"/>') +
+          '<path class="shine" d="M42 60 V94"/><polygon class="twk" points="' + starPts(94, 70, 5, 1.6, 4, 0) + '"/><polygon class="twk" points="' + starPts(24, 74, 3.6, 1.2, 4, 0) + '" style="animation-delay:1.1s"/></svg>';
+      case 'tortiebow':
+        return '<svg class="dwcc-art dwcc-pet" viewBox="14 12 92 114" width="118" height="146" aria-hidden="true">' +
+          catFront({ fur: '#3b2a22', dark: '#2a1d16', cream: '#f0d9bf', eye: '#e3b341', ear: '#d6a6a0', earc: '#3b2a22', whisker: '#e6d7c6', paw: '#f0d9bf', tail: '#d9822b',
+            under: '<path d="M39 56 Q42 41 55 37 Q52 50 47 60 Z" fill="#d9822b"/><path d="M70 72 Q78 66 80 56 Q74 62 68 64 Z" fill="#d9822b" opacity="0.9"/>',
+            top: '<g class="tbow"><path d="M60 37 L49 31 Q45 37 49 43 Z" fill="#c8102e"/><path d="M60 37 L71 31 Q75 37 71 43 Z" fill="#c8102e"/><circle cx="60" cy="37" r="3.4" fill="#9e0c24"/></g>',
+            front: '<ellipse cx="78" cy="94" rx="6" ry="9" fill="#d9822b" opacity="0.9"/>' }) +
+          '<path class="rise" d="' + heartPath(92, 52, 5) + '"/></svg>';
+      case 'yorkie':
+        return '<svg class="dwcc-art dwcc-pet" viewBox="14 12 92 114" width="118" height="146" aria-hidden="true">' +
+          dogFront({ fur: '#c98a4b', ear: '#b07438', ears: 'up', muzzle: '#e2b27a', chest: '#e2b27a', paw: '#c98a4b', tongue: true, tail: '#4a5060',
+            patch: '<path d="M42 50 Q46 36 60 35 Q74 36 78 50 Q70 42 60 42 Q50 42 42 50 Z" fill="#4a5060"/>',
+            top: '<g class="ybow"><path d="M60 34 L52 29 Q49 34 52 38 Z" fill="#c8102e"/><path d="M60 34 L68 29 Q71 34 68 38 Z" fill="#c8102e"/><circle cx="60" cy="34" r="2.4" fill="#9e0c24"/></g>',
+            front: '<path d="M38 94 Q40 80 60 80 Q80 80 82 94 L80 108 Q60 113 40 108 Z" fill="#c8102e"/><path d="M40 86 Q60 79 80 86" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+              '<circle cx="50" cy="96" r="1.6" fill="#ffffff"/><circle cx="60" cy="100" r="1.6" fill="#ffffff"/><circle cx="70" cy="96" r="1.6" fill="#ffffff"/><circle cx="55" cy="105" r="1.4" fill="#ffffff"/><circle cx="66" cy="105" r="1.4" fill="#ffffff"/>' }) +
+          '<polygon class="tw" points="' + starPts(26, 34, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(96, 60, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'cakestand':
+        h = '<svg class="dwcc-art dwcc-cakestand" viewBox="10 20 100 84" width="166" height="139" aria-hidden="true">' +
+          '<rect class="st" x="58" y="40" width="4" height="52"/><circle class="fin" cx="60" cy="38" r="4.4"/>' +
+          '<ellipse class="pl" cx="60" cy="92" rx="46" ry="6"/><ellipse class="pl" cx="60" cy="59" rx="31" ry="4.5"/>';
+        [[30, 91], [50, 91], [70, 91], [90, 91], [46, 58], [74, 58]].forEach(function (p, i) {
+          var x = p[0], y = p[1];
+          h += '<path class="crust" d="M' + (x - 9) + ' ' + y + ' H' + (x + 9) + ' L' + (x + 7) + ' ' + (y - 7) + ' H' + (x - 7) + ' Z"/>' +
+            '<ellipse class="top" cx="' + x + '" cy="' + (y - 7) + '" rx="8" ry="2.4"/><polygon class="sug" points="' + starPts(x, y - 7.6, 3.6, 1.5, 5, 0) + '"/>';
+        });
+        return h + '<path class="steam" d="M46 46 Q43 40 46 35 Q49 30 46 25"/><path class="steam" d="M74 46 Q71 40 74 35 Q77 30 74 25" style="animation-delay:1.4s"/>' +
+          '<polygon class="tw2" points="' + starPts(20, 66, 4, 1.3, 4, 0) + '"/><polygon class="tw2" points="' + starPts(100, 70, 3.4, 1.1, 4, 0) + '" style="animation-delay:1s"/></svg>';
+      case 'chocbox':
+        h = '<svg class="dwcc-art dwcc-chocbox" viewBox="6 14 108 92" width="150" height="128" aria-hidden="true">' +
+          '<g class="lidg"><rect class="lid" x="14" y="24" width="92" height="20" rx="4"/><rect class="rib" x="56" y="24" width="8" height="20"/>' +
+          '<path class="rib" d="M60 24 Q48 14 46 22 Q48 28 60 24 Q72 14 74 22 Q72 28 60 24 Z"/></g>' +
+          '<rect class="bx" x="18" y="54" width="84" height="46" rx="4"/><rect class="tray" x="22" y="58" width="76" height="38" rx="3"/>';
+        [[32, 68, 'c0'], [50, 68, 'c2'], [86, 68, 'c1'], [32, 86, 'c1'], [50, 86, 'c0'], [68, 86, 'c2'], [86, 86, 'c0']].forEach(function (c) {
+          h += '<circle class="' + c[2] + '" cx="' + c[0] + '" cy="' + c[1] + '" r="7"/><path class="sw" d="M' + (c[0] - 4) + ' ' + c[1] + ' Q' + (c[0] - 2) + ' ' + (c[1] - 3) + ' ' + c[0] + ' ' + c[1] + ' Q' + (c[0] + 2) + ' ' + (c[1] + 3) + ' ' + (c[0] + 4) + ' ' + c[1] + '"/>';
+        });
+        return h + '<path class="pop" d="' + heartPath(68, 68, 7.5) + '"/><polygon class="tw" points="' + starPts(104, 56, 4, 1.3, 4, 0) + '"/><polygon class="tw" points="' + starPts(14, 64, 3.4, 1.1, 4, 0) + '" style="animation-delay:1.3s"/></svg>';
+      case 'wcfireplace':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcfire" viewBox="6 16 108 94" width="146" height="127" aria-hidden="true">' +
+          wc('<rect x="16" y="36" width="88" height="66" fill="#b5603f" opacity="0.85"/><rect x="10" y="30" width="100" height="8" fill="#6b4a33" opacity="0.92"/>' +
+            '<path d="M36 102 V66 Q60 48 84 66 V102 Z" fill="#2a1d16" opacity="0.95"/><rect x="10" y="100" width="100" height="7" fill="#8a7a6e" opacity="0.9"/>' +
+            '<ellipse cx="52" cy="97" rx="12" ry="3.6" fill="#7a4a2a"/><ellipse cx="68" cy="97" rx="12" ry="3.6" fill="#6b3f22"/>' +
+            '<ellipse cx="22" cy="28" rx="7" ry="3" fill="#2f7d4f" opacity="0.85"/><ellipse cx="36" cy="28" rx="7" ry="3" fill="#3d8a55" opacity="0.85"/><ellipse cx="50" cy="28" rx="7" ry="3" fill="#2f7d4f" opacity="0.85"/>' +
+            '<ellipse cx="70" cy="28" rx="7" ry="3" fill="#2f7d4f" opacity="0.85"/><ellipse cx="84" cy="28" rx="7" ry="3" fill="#3d8a55" opacity="0.85"/><ellipse cx="98" cy="28" rx="7" ry="3" fill="#2f7d4f" opacity="0.85"/>' +
+            '<circle cx="29" cy="29" r="2" fill="#c8102e"/><circle cx="60" cy="27" r="3" fill="#c8102e"/><circle cx="91" cy="29" r="2" fill="#c8102e"/>') +
+          ink('<rect x="16" y="36" width="88" height="66"/><path d="M36 102 V66 Q60 48 84 66 V102"/><rect x="10" y="30" width="100" height="8"/>' +
+            '<path d="M16 52 H36 M84 52 H104 M16 68 H36 M84 68 H104 M16 84 H36 M84 84 H104 M26 38 V52 M94 38 V52 M22 52 V68 M98 52 V68 M26 68 V84 M94 68 V84"/>') +
+          '<circle class="halo" cx="60" cy="86" r="18"/>' + flameSvg(52, 95, 0) + flameSvg(60, 93, 1) + flameSvg(68, 95, 2) + '</svg>';
+      case 'wctiebox':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wctie" viewBox="12 14 96 98" width="128" height="131" aria-hidden="true">' +
+          '<g class="tie">' + wc('<polygon points="54,22 66,22 64,32 56,32" fill="#9e0c24" opacity="0.95"/><path d="M56 32 H64 L70 72 L60 82 L50 72 Z" fill="#c8102e" opacity="0.9"/>' +
+            '<polygon points="60,40 56,48 64,48" fill="#2f7d4f"/><polygon points="57,54 53,62 61,62" fill="#2f7d4f"/><polygon points="63,62 59,70 67,70" fill="#2f7d4f"/>') +
+            ink('<polygon points="54,22 66,22 64,32 56,32"/><path d="M56 32 H64 L70 72 L60 82 L50 72 Z"/>') + '</g>' +
+          wc('<path d="M24 72 L34 62 L46 72 L58 60 L70 72 L82 62 L96 72 Z" fill="#e7d3dc" opacity="0.95"/>' +
+            '<rect x="24" y="72" width="72" height="34" fill="#2f6b8a" opacity="0.88"/><rect x="56" y="72" width="8" height="34" fill="#d4af55" opacity="0.95"/>') +
+          ink('<rect x="24" y="72" width="72" height="34"/>') +
+          '<polygon class="twk" points="' + starPts(92, 40, 5, 1.6, 4, 0) + '"/><polygon class="twk" points="' + starPts(28, 46, 3.8, 1.2, 4, 0) + '" style="animation-delay:1.1s"/></svg>';
+      case 'wcwhisky':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcwhisky" viewBox="14 24 96 84" width="128" height="112" aria-hidden="true">' +
+          wc('<path d="M34 40 L38 100 H82 L86 40 Z" fill="#dde7ef" opacity="0.55"/><path d="M36.3 70 L38 100 H82 L83.7 70 Z" fill="#c57a2b" opacity="0.85"/>' +
+            '<rect x="38" y="96" width="44" height="7" fill="#c9d6e2" opacity="0.8"/>' +
+            '<ellipse cx="96" cy="96" rx="8" ry="3.4" fill="#2f7d4f" opacity="0.85" transform="rotate(-25 96 96)"/><ellipse cx="102" cy="100" rx="8" ry="3.4" fill="#3d8a55" opacity="0.85" transform="rotate(20 102 100)"/><circle cx="95" cy="101" r="2.4" fill="#c8102e"/><circle cx="99" cy="103" r="2" fill="#c8102e"/>') +
+          '<g class="ice">' + wc('<rect x="44" y="58" width="15" height="15" fill="#ffffff" opacity="0.75" transform="rotate(-12 51 65)"/><rect x="62" y="60" width="13" height="13" fill="#ffffff" opacity="0.75" transform="rotate(14 68 66)"/>') +
+            ink('<rect x="44" y="58" width="15" height="15" transform="rotate(-12 51 65)"/><rect x="62" y="60" width="13" height="13" transform="rotate(14 68 66)"/>') + '</g>' +
+          ink('<path d="M34 40 L38 100 H82 L86 40"/><rect x="38" y="96" width="44" height="7"/>') +
+          '<path class="shine" d="M41 46 L44 92"/><polygon class="twk" points="' + starPts(26, 50, 4, 1.3, 4, 0) + '"/></svg>';
+      case 'wctractor':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wctractor" viewBox="2 14 118 90" width="160" height="122" aria-hidden="true">' +
+          '<circle class="puff" cx="64" cy="42" r="3.4"/><circle class="puff" cx="61" cy="36" r="4" style="animation-delay:0.9s"/><circle class="puff" cx="57" cy="30" r="4.6" style="animation-delay:1.8s"/>' +
+          wc('<path d="M2 96 Q60 90 120 96 V104 H2 Z" fill="#dde7ef" opacity="0.95"/>') +
+          '<g class="chug">' +
+          wc(pine(26, 74, 40, 30) + '<rect x="8" y="74" width="36" height="12" fill="#8a5a3b" opacity="0.9"/><path d="M44 82 H56" stroke="#3a3a3a" stroke-width="2.4"/>' +
+            '<rect x="62" y="46" width="3" height="18" fill="#3a3a3a"/>' +
+            '<rect x="76" y="42" width="22" height="4" fill="#9e0c24" opacity="0.9"/><rect x="78" y="46" width="18" height="22" fill="#c8102e" opacity="0.35"/>' +
+            '<rect x="52" y="62" width="44" height="18" fill="#c8102e" opacity="0.9"/>' +
+            '<circle cx="53" cy="70" r="4" fill="none" stroke="#2f7d4f" stroke-width="2.4"/><circle cx="53" cy="66" r="1.4" fill="#c8102e"/>') +
+          ink('<rect x="52" y="62" width="44" height="18"/><path d="M78 46 V62 M96 46 V62"/><rect x="8" y="74" width="36" height="12"/>') + '</g>' +
+          wc('<circle cx="88" cy="84" r="14" fill="#2a2a2a" opacity="0.92"/><circle cx="88" cy="84" r="5" fill="#d4af55"/>' +
+            '<circle cx="60" cy="90" r="8" fill="#2a2a2a" opacity="0.92"/><circle cx="60" cy="90" r="3" fill="#d4af55"/><circle cx="26" cy="90" r="6" fill="#2a2a2a" opacity="0.92"/>') +
+          ink('<circle cx="88" cy="84" r="14"/><circle cx="60" cy="90" r="8"/><circle cx="26" cy="90" r="6"/>') + '</svg>';
+      case 'wcbinoculars':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcbinos" viewBox="8 10 104 98" width="138" height="130" aria-hidden="true">' +
+          '<circle class="trail" cx="40" cy="34" r="1.2"/><circle class="trail" cx="52" cy="28" r="1.2" style="animation-delay:0.3s"/><circle class="trail" cx="64" cy="24" r="1.2" style="animation-delay:0.6s"/><circle class="trail" cx="76" cy="22" r="1.2" style="animation-delay:0.9s"/>' +
+          '<circle class="nose" cx="90" cy="22" r="3.4"/>' +
+          wc('<path d="M28 80 Q12 92 26 106" stroke="#8a5a3b" stroke-width="3" fill="none" opacity="0.9"/>' +
+            '<rect x="28" y="56" width="28" height="36" rx="9" fill="#3d3a36" opacity="0.92"/><rect x="64" y="56" width="28" height="36" rx="9" fill="#3d3a36" opacity="0.92"/>' +
+            '<rect x="52" y="64" width="16" height="14" fill="#2a2725"/><circle cx="60" cy="62" r="5" fill="#6b5a4e"/>' +
+            '<circle cx="42" cy="80" r="10" fill="#9cc5e0" opacity="0.9"/><circle cx="78" cy="80" r="10" fill="#9cc5e0" opacity="0.9"/>') +
+          ink('<rect x="28" y="56" width="28" height="36" rx="9"/><rect x="64" y="56" width="28" height="36" rx="9"/><circle cx="42" cy="80" r="10"/><circle cx="78" cy="80" r="10"/><path d="M56 62 H64"/>') +
+          '<path class="gl" d="M37 76 Q39 72 43 71"/><path class="gl" d="M73 76 Q75 72 79 71" style="animation-delay:0.6s"/></svg>';
+      case 'bowtiecat':
+        return '<svg class="dwcc-art dwcc-pet" viewBox="14 12 92 114" width="118" height="146" aria-hidden="true">' +
+          catFront({ fur: '#8e9aa6', dark: '#6d7883', cream: '#a9b4be', eye: '#e8a33d', ear: '#d7a6a8', whisker: '#e3e8ec', paw: '#a9b4be', tail: '#7d8994',
+            front: '<g class="btie"><path d="M60 81 L47 74 V88 Z" fill="#c8102e"/><path d="M60 81 L73 74 V88 Z" fill="#c8102e"/><circle cx="60" cy="81" r="3.4" fill="#9e0c24"/>' +
+              '<circle cx="52" cy="78" r="1" fill="#ffffff"/><circle cx="51" cy="84" r="1" fill="#ffffff"/><circle cx="68" cy="78" r="1" fill="#ffffff"/><circle cx="69" cy="84" r="1" fill="#ffffff"/></g>' }) +
+          '<polygon class="tw" points="' + starPts(26, 34, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(96, 62, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'beagle':
+        return '<svg class="dwcc-art dwcc-pet" viewBox="14 12 92 114" width="118" height="146" aria-hidden="true">' +
+          dogFront({ fur: '#c98a4b', ear: '#6b3f22', muzzle: '#ffffff', chest: '#ffffff', paw: '#ffffff', tongue: true, tail: '#ffffff',
+            back: '<path d="M38 92 Q40 78 60 78 Q80 78 82 92 Z" fill="#2a1d16"/>',
+            blaze: '<path d="M57 35 Q60 34 63 35 L63 58 H57 Z" fill="#ffffff"/>',
+            front: '<path d="M50 100 H70 L68 92 H52 Z" fill="#d9a45f"/><ellipse cx="60" cy="92" rx="8" ry="2.4" fill="#e8b877"/><polygon points="' + starPts(60, 91.4, 3.6, 1.5, 5, 0) + '" fill="#ffffff"/>' }) +
+          '<path class="sniff" d="M80 50 Q86 46 92 50"/><path class="sniff" d="M82 42 Q88 38 94 42" style="animation-delay:0.5s"/></svg>';
+      case 'santagnome':
+        return '<svg class="dwcc-art dwcc-gnome" viewBox="20 2 84 112" width="104" height="139" aria-hidden="true">' +
+          '<ellipse class="snowg" cx="62" cy="108" rx="40" ry="5"/>' +
+          '<path class="coat" d="M40 106 Q38 78 60 74 Q82 78 80 106 Z"/><rect class="belt" x="40" y="92" width="40" height="5"/><rect class="buckle" x="56" y="91" width="8" height="7" rx="1"/>' +
+          '<ellipse class="boot" cx="48" cy="107" rx="9" ry="4"/><ellipse class="boot" cx="72" cy="107" rx="9" ry="4"/>' +
+          '<path class="beard" d="M42 60 Q44 92 60 96 Q76 92 78 60 Z"/>' +
+          '<path class="tache" d="M48 67 Q54 62 60 66 Q66 62 72 67 Q66 71 60 68 Q54 71 48 67 Z"/><circle class="nose" cx="60" cy="62" r="6"/>' +
+          '<g class="hat"><path class="red" d="M38 58 Q46 22 84 8 Q72 30 82 58 Z"/><rect class="brim" x="36" y="52" width="48" height="9" rx="4.5"/><circle class="pom" cx="84" cy="8" r="5"/></g>' +
+          '<rect class="gb" x="84" y="96" width="14" height="12"/><rect class="gr" x="89.5" y="96" width="3" height="12"/></svg>';
+      case 'snowshovel':
+        return '<svg class="dwcc-art dwcc-shovel" viewBox="6 30 110 76" width="150" height="104" aria-hidden="true">' +
+          '<rect class="frame" x="70" y="40" width="24" height="42"/><rect class="door" x="73" y="44" width="18" height="38"/><circle class="wr" cx="82" cy="56" r="5"/><circle class="knob" cx="87.5" cy="66" r="1.2"/>' +
+          '<circle class="lamp" cx="99" cy="48" r="3"/><path class="way" d="M64 102 L72 82 H92 L112 102 Z"/>' +
+          '<path class="pile" d="M8 102 Q14 82 30 86 Q42 74 56 86 Q62 90 62 102 Z"/>' +
+          '<circle class="chunk" cx="40" cy="84" r="3"/><circle class="chunk" cx="44" cy="82" r="2.2" style="animation-delay:0.3s"/><circle class="chunk" cx="37" cy="80" r="2" style="animation-delay:0.6s"/>' +
+          '<g class="shov"><path class="handle" d="M30 38 L46 84"/><rect class="grip" x="22" y="34" width="16" height="5" rx="2.5" transform="rotate(-19 30 36)"/>' +
+          '<polygon class="blade" points="36,86 54,80 58,94 42,100"/><ellipse class="bsnow" cx="47" cy="85" rx="8" ry="3" transform="rotate(-19 47 85)"/></g></svg>';
       case 'trophy':
         h = '<svg class="dwcc-art dwcc-trophy" viewBox="0 0 120 108" width="118" height="106" aria-hidden="true"><g class="float">' +
           '<path class="ear" d="M38 32 H28 Q22 32 22 40 Q22 54 40 58"/><path class="ear" d="M82 32 H92 Q98 32 98 40 Q98 54 80 58"/>' +
@@ -5720,7 +5929,46 @@
     '.dwcc-meyou .lean.l{animation:dwcc-cupl 3s ease-in-out infinite;}.dwcc-meyou .lean.r{animation:dwcc-cupr 3s ease-in-out infinite;}',
     '.dwcc-toes .glow{fill:#f4b860;opacity:0.22;}.dwcc-toes .s0{fill:#c8102e;}.dwcc-toes .s1{fill:#2f7d4f;}.dwcc-toes .band{fill:#ffffff;}',
     '.dwcc-toes .wig.l{transform-origin:34px 92px;animation:dwcc-wobble 1s ease-in-out infinite alternate;}.dwcc-toes .wig.r{transform-origin:86px 92px;animation:dwcc-wobble 1s ease-in-out infinite alternate-reverse;}',
-    '@media (prefers-reduced-motion: reduce){.dwcc-decor span,.dwcc-ray,.dwcc-art *,.dwcc-burst i,.dwcc-headline-xl,.dwcc-numerals{animation:none !important;}.dwcc-confetti span,.dwcc-petals span,.dwcc-snow span{top:auto;bottom:8px;}.dwcc-burst i{opacity:0.8;}.dwcc-cocoa .steam,.dwcc-globe .flake{opacity:0.7;}.dwcc-countdown .yr{opacity:1;}.dwcc-calendar .old{opacity:0;}.dwcc-glasses .fizz{opacity:0.6;}.dwcc-hourglass .bottom,.dwcc-hourglass .stream{opacity:0;}.dwcc-popper .streamer{opacity:1;}.dwcc-vinyl .note{opacity:0.8;}.dwcc-chart .tip,.dwcc-plant .bud{opacity:1;}.dwcc-lapcat .zz,.dwcc-bed .zz,.dwcc-soup .steam{opacity:0.8;}.dwcc-paws .print{opacity:0.7;}.dwcc-kiss .stamp{opacity:1;}.dwcc-phone .sent{opacity:1;}.dwcc-phone .typing{opacity:0;}.dwcc-mega .wave{opacity:0.8;}.dwcc-pudding .steam{opacity:0.7;}.dwcc-cracker .crown{opacity:1;}.dwcc-turkey .steam{opacity:0.7;}.dwcc-lightscat .bulb{opacity:1;}.dwcc-mulled .steam{opacity:0.7;}.dwcc-snowballs .throw{opacity:0;}.dwcc-snowballs .splat circle{opacity:0;}.dwcc-ghouse .smoke{opacity:0.5;}.dwcc-sprouts .roll{transform:translate(100px,96px);}.dwcc-wcblanket .steam{opacity:0.7;}.dwcc-wcwheart .draw{stroke-dasharray:none;}.dwcc-wccocoa .steam{opacity:0.7;}.dwcc-gmug .steam{opacity:0.7;}.dwcc-bake .steam{opacity:0.7;}.dwcc-wcpot .steam{opacity:0.7;}.dwcc-basset .zz{opacity:0.8;}.dwcc-quill .ink{stroke-dashoffset:0;}.dwcc-wcobook .rs{opacity:0.8;}.dwcc-wcnote .steam,.dwcc-wcspecs .steam{opacity:0.7;}.dwcc-wcnook .steam{opacity:0.7;}.dwcc-wish .shoot{opacity:1;}}',
+    '.dwcc-wcgravy .steam{fill:none;stroke:var(--a2);stroke-width:2;stroke-linecap:round;opacity:0;animation:dwcc-steam 3s ease-out infinite;}',
+    '.dwcc-wcrecipe .rt{fill:#ffffff;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:7.5px;text-anchor:middle;}',
+    '.dwcc-wcrecipe .wl{fill:none;stroke:#8a5a3b;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:90;animation:dwcc-unroll 3s ease-in-out infinite alternate;}',
+    '.dwcc-wcplace .halo{fill:#ffd166;transform-origin:60px 58px;animation:dwcc-halo 2.8s ease-in-out infinite;}',
+    '.dwcc-wcplace .pt{fill:#4a2235;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:11px;text-anchor:middle;}',
+    '.dwcc-wcplace .twk,.dwcc-wcperfume .twk,.dwcc-wctie .twk,.dwcc-wcwhisky .twk{fill:#d4af55;opacity:0.6;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-wccactus .bl{animation:dwcc-breathe 2.6s ease-in-out infinite alternate;}',
+    '.dwcc-wcperfume .ms{fill:#e7a9bf;opacity:0;animation:dwcc-gleam 2s ease-in-out infinite;}.dwcc-wcperfume .shine{fill:none;stroke:#ffffff;stroke-width:3;stroke-linecap:round;opacity:0.5;}',
+    '.dwcc-pet .tbow,.dwcc-pet .ybow{transform-origin:60px 36px;animation:dwcc-wobble 1.2s ease-in-out infinite alternate;}',
+    '.dwcc-cakestand .pl{fill:#ffffff;stroke:var(--a2);stroke-width:1.4;}.dwcc-cakestand .st{fill:#d4af55;}.dwcc-cakestand .fin{fill:#c8102e;}',
+    '.dwcc-cakestand .crust{fill:#d9a45f;}.dwcc-cakestand .top{fill:#e8b877;}.dwcc-cakestand .sug{fill:#ffffff;}',
+    '.dwcc-cakestand .steam{fill:none;stroke:var(--a2);stroke-width:1.6;stroke-linecap:round;opacity:0;animation:dwcc-steam 3s ease-out infinite;}',
+    '.dwcc-cakestand .tw2{fill:var(--a3);opacity:0.6;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-chocbox .lid{fill:#c8102e;}.dwcc-chocbox .rib{fill:#d4af55;}.dwcc-chocbox .bx{fill:#d4af55;}.dwcc-chocbox .tray{fill:#3a1a10;}',
+    '.dwcc-chocbox .c0{fill:#6b3a22;}.dwcc-chocbox .c1{fill:#2a140c;}.dwcc-chocbox .c2{fill:#f1e4c2;}.dwcc-chocbox .sw{fill:none;stroke:#d4af55;stroke-width:1;stroke-linecap:round;}',
+    '.dwcc-chocbox .lidg{transform-origin:60px 44px;animation:dwcc-lid 4s ease-in-out infinite;}',
+    '.dwcc-chocbox .pop{fill:#c8102e;transform-origin:68px 68px;animation:dwcc-beat 2.2s ease-in-out infinite;}',
+    '.dwcc-chocbox .tw{fill:#ffffff;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-wcfire .halo{fill:#ffd166;transform-origin:60px 86px;animation:dwcc-halo 2.2s ease-in-out infinite;}',
+    '.dwcc-wctie .tie{animation:dwcc-tiepop 3.6s ease-in-out infinite;}',
+    '@keyframes dwcc-tiepop{0%,100%{transform:translateY(8px);}40%,70%{transform:translateY(-4px);}}',
+    '.dwcc-wcwhisky .ice{animation:dwcc-bob 3s ease-in-out infinite alternate;}.dwcc-wcwhisky .shine{fill:none;stroke:#ffffff;stroke-width:3;stroke-linecap:round;animation:dwcc-gleam 2.8s ease-in-out infinite;}',
+    '.dwcc-wctractor .chug{animation:dwcc-chug 0.35s ease-in-out infinite alternate;}',
+    '@keyframes dwcc-chug{from{transform:translateY(0);}to{transform:translateY(-1.6px);}}',
+    '.dwcc-wctractor .puff{fill:#c9d6e2;opacity:0;animation:dwcc-steam 2.7s ease-out infinite;}',
+    '.dwcc-wcbinos .nose{fill:#e5414f;animation:dwcc-gleam 1.6s ease-in-out infinite;}.dwcc-wcbinos .trail{fill:#d4af55;animation:dwcc-gleam 1.6s ease-in-out infinite;}',
+    '.dwcc-wcbinos .gl{fill:none;stroke:#ffffff;stroke-width:2;stroke-linecap:round;animation:dwcc-gleam 2.6s ease-in-out infinite;}',
+    '.dwcc-pet .btie{transform-origin:60px 81px;animation:dwcc-beat 2.6s ease-in-out infinite;}',
+    '.dwcc-pet .sniff{fill:none;stroke:#ffffff;stroke-width:1.6;stroke-linecap:round;animation:dwcc-gleam 1.4s ease-in-out infinite;}.dwcc-light .dwcc-pet .sniff{stroke:var(--a2);}',
+    '.dwcc-gnome .snowg{fill:var(--a4);}.dwcc-gnome .coat{fill:#2f6b4f;}.dwcc-gnome .belt{fill:#3a2a20;}.dwcc-gnome .buckle{fill:none;stroke:#d4af55;stroke-width:1.6;}',
+    '.dwcc-gnome .boot{fill:#3a2a20;}.dwcc-gnome .beard,.dwcc-gnome .tache{fill:#ffffff;stroke:#d9d2c8;stroke-width:0.8;}.dwcc-gnome .nose{fill:#f4b7a0;}',
+    '.dwcc-gnome .red{fill:#c8102e;}.dwcc-gnome .brim,.dwcc-gnome .pom{fill:#ffffff;stroke:#d9d2c8;stroke-width:0.8;}.dwcc-gnome .gb{fill:#d4af55;}.dwcc-gnome .gr{fill:#c8102e;}',
+    '.dwcc-gnome .hat{transform-origin:60px 56px;animation:dwcc-sway 1.8s ease-in-out infinite alternate;}',
+    '.dwcc-shovel .frame{fill:#ffffff;stroke:var(--a2);stroke-width:1.2;}.dwcc-shovel .door{fill:#c8102e;}.dwcc-shovel .wr{fill:none;stroke:#2f7d4f;stroke-width:2.6;}.dwcc-shovel .knob{fill:#d4af55;}',
+    '.dwcc-shovel .lamp{fill:#ffd166;animation:dwcc-gleam 2.4s ease-in-out infinite;}.dwcc-shovel .way{fill:var(--a4);}',
+    '.dwcc-shovel .pile,.dwcc-shovel .bsnow{fill:#ffffff;stroke:var(--a3);stroke-width:1;}.dwcc-shovel .chunk{fill:#ffffff;stroke:var(--a3);stroke-width:0.6;opacity:0;animation:dwcc-snowtoss 1.8s ease-out infinite;}',
+    '@keyframes dwcc-snowtoss{0%{transform:translate(0,0);opacity:0;}15%{opacity:1;}100%{transform:translate(-22px,-30px);opacity:0;}}',
+    '.dwcc-shovel .handle{fill:none;stroke:#8a5a3b;stroke-width:3.4;stroke-linecap:round;}.dwcc-shovel .grip{fill:#3a2a20;}.dwcc-shovel .blade{fill:var(--a2);}',
+    '.dwcc-shovel .shov{transform-origin:30px 38px;animation:dwcc-wobble 1.8s ease-in-out infinite alternate;}',
+    '@media (prefers-reduced-motion: reduce){.dwcc-decor span,.dwcc-ray,.dwcc-art *,.dwcc-burst i,.dwcc-headline-xl,.dwcc-numerals{animation:none !important;}.dwcc-confetti span,.dwcc-petals span,.dwcc-snow span{top:auto;bottom:8px;}.dwcc-burst i{opacity:0.8;}.dwcc-cocoa .steam,.dwcc-globe .flake{opacity:0.7;}.dwcc-countdown .yr{opacity:1;}.dwcc-calendar .old{opacity:0;}.dwcc-glasses .fizz{opacity:0.6;}.dwcc-hourglass .bottom,.dwcc-hourglass .stream{opacity:0;}.dwcc-popper .streamer{opacity:1;}.dwcc-vinyl .note{opacity:0.8;}.dwcc-chart .tip,.dwcc-plant .bud{opacity:1;}.dwcc-lapcat .zz,.dwcc-bed .zz,.dwcc-soup .steam{opacity:0.8;}.dwcc-paws .print{opacity:0.7;}.dwcc-kiss .stamp{opacity:1;}.dwcc-phone .sent{opacity:1;}.dwcc-phone .typing{opacity:0;}.dwcc-mega .wave{opacity:0.8;}.dwcc-pudding .steam{opacity:0.7;}.dwcc-cracker .crown{opacity:1;}.dwcc-turkey .steam{opacity:0.7;}.dwcc-lightscat .bulb{opacity:1;}.dwcc-mulled .steam{opacity:0.7;}.dwcc-snowballs .throw{opacity:0;}.dwcc-snowballs .splat circle{opacity:0;}.dwcc-ghouse .smoke{opacity:0.5;}.dwcc-sprouts .roll{transform:translate(100px,96px);}.dwcc-wcblanket .steam{opacity:0.7;}.dwcc-wcwheart .draw{stroke-dasharray:none;}.dwcc-wccocoa .steam{opacity:0.7;}.dwcc-gmug .steam{opacity:0.7;}.dwcc-bake .steam{opacity:0.7;}.dwcc-wcpot .steam{opacity:0.7;}.dwcc-basset .zz{opacity:0.8;}.dwcc-quill .ink{stroke-dashoffset:0;}.dwcc-wcobook .rs{opacity:0.8;}.dwcc-wcnote .steam,.dwcc-wcspecs .steam{opacity:0.7;}.dwcc-wcnook .steam{opacity:0.7;}.dwcc-wish .shoot{opacity:1;}.dwcc-wcgravy .steam,.dwcc-cakestand .steam{opacity:0.7;}.dwcc-wcperfume .ms,.dwcc-wctractor .puff{opacity:0.6;}.dwcc-wcrecipe .wl{stroke-dashoffset:0;}.dwcc-wctie .tie{transform:translateY(-4px);}}',
     /* inside */
     '.dwcc-inside{background:#fff;color:#320f2c;border:1px solid #eadbe5;display:flex;flex-direction:column;}',
     '.dwcc-inside-mark{margin:0;padding:16px 0 0;text-align:center;font-family:"Libre Bodoni",Georgia,serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#6b2760;}',

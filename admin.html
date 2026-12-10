@@ -22,6 +22,14 @@
   .msg{font-size:14px;background:#f5ecf2;border-radius:8px;padding:10px 14px;margin:0 0 14px;}
   .small{font-size:13px;color:#8a6b80;}
   code{background:#f5ecf2;padding:2px 6px;border-radius:4px;}
+  .fc{border-top:1px solid #eadbe5;padding:14px 0;font-size:14px;}
+  .fc:first-child{border-top:0;}
+  .fc-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 4px;}
+  .fc-head b{font-weight:700;}
+  .fc-meta{color:#8a6b80;font-size:13px;margin:0 0 6px;}
+  .fc-line{font-style:italic;color:#6b2760;margin:0 0 6px;}
+  .fc-msg{white-space:pre-wrap;background:#f9f4ee;border-radius:8px;padding:10px 12px;margin:0 0 6px;}
+  .fc a{font-size:13px;font-weight:500;color:#6b2760;}
   [hidden]{display:none !important;}
   @media (max-width:600px){ .row{grid-template-columns:1fr;} }
 </style>
@@ -76,6 +84,15 @@
       <p class="small">Everyone who sent a free card, with whether they opted in to news and offers.</p>
       <button class="btn" id="leadsBtn" type="button">Download sign-ups (CSV)</button>
       <p class="msg" id="leadsMsg" hidden></p>
+    </section>
+
+    <section class="panel">
+      <h2>Recent free cards</h2>
+      <p class="small">Every free card, newest first: who sent it, who it was for, the design and the message.</p>
+      <button class="btn" id="freeBtn" type="button">Show free cards</button>
+      <p class="msg" id="freeMsg" hidden></p>
+      <div id="freeList"></div>
+      <button class="btn btn-ghost" id="freeMore" type="button" hidden>Show 25 more</button>
     </section>
   </div>
 </main>
@@ -173,6 +190,52 @@
       show('leadsMsg', rows.length + ' sign-up' + (rows.length === 1 ? '' : 's') + ' downloaded.');
     }).catch(function (e) { show('leadsMsg', 'Download failed: ' + e.message); });
   };
+
+  // Recent free cards: newest first, 25 at a time, with the sender's email.
+  var freeCards = [], freeShown = 0, PAGE = 25;
+  function freeRow(c) {
+    var d = D.getDesign(c.design);
+    var design = d ? d.headline + ' (' + (D.occasions[d.occasion] || d.occasion) + ')' : c.design;
+    var gift = c.gift ? ' &middot; Gift: ' + D.esc((D.getGift(c.gift) || {}).name || c.gift) : '';
+    return '<div class="fc" id="fc-' + D.esc(c.id) + '"><div class="fc-head"><span>To <b>' + D.esc(c.to) + '</b> from <b>' + D.esc(c.from) + '</b></span>' +
+      '<span class="small">' + (c.created ? D.fmtDate(c.created) : '') + '</span></div>' +
+      '<p class="fc-meta">Sender: <span class="fc-email">loading...</span> &middot; Design: ' + D.esc(design) + gift + '</p>' +
+      (c.line ? '<p class="fc-line">' + D.esc(c.line) + '</p>' : '') +
+      '<p class="fc-msg">' + D.esc(c.message) + '</p>' +
+      '<a href="' + D.siteBase() + 'card.html?id=' + encodeURIComponent(c.id) + '" target="_blank" rel="noopener">Open card</a></div>';
+  }
+  function senderEmail(id) {
+    fb.database().ref('cardAccess/' + id + '/emailKey').once('value').then(function (s) {
+      var k = s.val();
+      return k ? fb.database().ref('leads/' + k + '/email').once('value') : null;
+    }).then(function (s) {
+      var el = document.querySelector('#fc-' + CSS.escape(id) + ' .fc-email');
+      if (el) el.textContent = (s && s.val()) || 'not found';
+    }).catch(function () {
+      var el = document.querySelector('#fc-' + CSS.escape(id) + ' .fc-email');
+      if (el) el.textContent = 'no access (check the database rules)';
+    });
+  }
+  function showMoreFree() {
+    var next = freeCards.slice(freeShown, freeShown + PAGE);
+    $('freeList').insertAdjacentHTML('beforeend', next.map(freeRow).join(''));
+    next.forEach(function (c) { senderEmail(c.id); });
+    freeShown += next.length;
+    $('freeMore').hidden = freeShown >= freeCards.length;
+    show('freeMsg', 'Showing ' + freeShown + ' of ' + freeCards.length + ' free card' + (freeCards.length === 1 ? '' : 's') + '.');
+  }
+  $('freeBtn').onclick = function () {
+    show('freeMsg', 'Loading...');
+    $('freeList').innerHTML = ''; $('freeMore').hidden = true; freeShown = 0;
+    fb.database().ref('cards').orderByChild('access').equalTo('free').once('value').then(function (s) {
+      freeCards = [];
+      s.forEach(function (ch) { var v = ch.val(); v.id = ch.key; freeCards.push(v); });
+      freeCards.sort(function (a, b) { return (b.created || 0) - (a.created || 0); });
+      if (!freeCards.length) return show('freeMsg', 'No free cards yet.');
+      showMoreFree();
+    }).catch(function (e) { show('freeMsg', 'Could not load cards: ' + e.message + ' (publish the updated database rules first)'); });
+  };
+  $('freeMore').onclick = showMoreFree;
 })();
 </script>
 </body>

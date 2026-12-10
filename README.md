@@ -13,6 +13,7 @@ House rules for every file: px only (no rem), ASCII-only files (use HTML entitie
 | `index.html` | The card maker: DWC header, hero, browse by group, write, send, passes, DWC footer. | Sometimes |
 | `card.html` | What the recipient opens: envelope, animated front, message inside, gift panel. | Rarely |
 | `admin.html` | Your page for creating card codes and downloading free-card sign-ups. | Rarely |
+| `share.jpg` | 1200 x 630 link preview image for Facebook, WhatsApp and Meta ads (the `og:image` in `index.html` and `card.html`). | Rarely |
 | `database.rules.json` | Firebase security rules. | Only for a new free gift |
 | `promo/` | Ad image template and the five Christmas and New Year 9:16 images. Not uploaded to GitHub. | When making new ads |
 
@@ -20,12 +21,12 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 
 ## What is built (December 2026)
 
-41 categories, 404 designs (124 of them watercolour). Every category has 10 designs except DWC Women (4).
+43 categories, 424 designs (134 of them watercolour). Every category has 10 designs except DWC Women (4).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
 | Seasonal | Christmas (`christmas`), Christmas after a loss (`xmasgrief`), Christmas for someone facing cancer (`xmascancer`), Christmas after divorce (`xmasdivorce`), New Year 2027 (`newyear`) |
-| Christmas for Family | Partner (`xmaspartner`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`) |
+| Christmas for Family | Partner (`xmaspartner`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Mother-in-law (`xmasmil`), Father-in-law (`xmasfil`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`) |
 | Christmas for Friends & More | Small business owner (`xmasbizowner`), Book lover (`xmasbooks`), New friend (`xmasnewfriend`), Close friend (`xmasclosefriend`) |
 | Birthdays | Birthdays (`birthday`), Birthdays for him (`birthdayhim`), Birthdays for her (`birthdayher`) |
 | Love | I love you (`loveyou`), Not quite a couple yet (`dating`) |
@@ -134,8 +135,9 @@ To top up codes: create a batch in `admin.html`, download the CSV, File > Import
 - **The cards themselves:** Firebase console > dwc-cards > Realtime Database > Data.
   - `leads`: the same sender list as the CSV.
   - `cards`: every card sent, with design, To, From, message, line, gift and time. Free cards show `access: free`; paid ones show `code` or `gift`.
-- The CSV has no recipient or message. To read what was sent, use `cards` in the console. The console cannot filter to free cards only.
-- Optional build: a "Recent free cards" list in `admin.html` showing recipient, message and design.
+- The CSV has no recipient or message. To count free cards, the CSV is quicker.
+- **Recent free cards** (admin.html > Show free cards): every free card, newest first, 25 at a time, with sender email, To, From, design, one-liner, message, gift and an Open card link. It needs the admin read rules on `cards` and `cardAccess` and the `.indexOn` on `access` in `database.rules.json` (published December 2026).
+- The console has no filter for free cards only, so use the Recent free cards list instead.
 
 ## Marketing
 
@@ -176,15 +178,13 @@ Five variants, straightforward and conversion-focused. Lead with the problem, ex
 
 ## Still to do
 
-1. Christmas categories agreed, not yet built: Our first Christmas together, Mother-in-law, Father-in-law, Colleague, Boss, Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), New baby's first Christmas, From the pet.
+1. Christmas categories agreed, not yet built: Our first Christmas together, Colleague, Boss, Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), New baby's first Christmas, From the pet.
 2. Other categories not yet built: New chapter, Support small business (fun, quirky), Husband, Wife, Cat lovers, Dog lovers.
 3. Julie and Michelle: photos (bare CDN URL, no `?v=` or `&width=`), approved quotes, author page links.
-4. Share preview image (1200 x 630) for `YOUR_SHARE_IMAGE_URL` in `index.html` and `card.html`.
-5. Newsletter sign-up URL for the footer link in `index.html`.
-6. Optional: give `card.html` the same DWC header and footer as `index.html`.
-7. Optional: `makeWebhook` in CONFIG, to email cards to recipients through Make.
-8. Optional: "Recent free cards" list in `admin.html`.
-9. Check the watercolour cards on an older phone.
+4. Newsletter sign-up URL for the footer link in `index.html`.
+5. Optional: give `card.html` the same DWC header and footer as `index.html`.
+6. Optional: `makeWebhook` in CONFIG, to email cards to recipients through Make.
+7. Check the watercolour cards on an older phone.
 
 ## Known limits
 
