@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Three animated greeting cards from DWC Magazine: I love you, Christmas and birthday designs">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DWC Cards: Animated Greeting Cards","url":"https://cards.dwcmagazine.com/","description":"Animated greeting cards for Christmas, New Year, birthdays, love, thank you, sympathy and every occasion. Your first greeting is free.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"DWC Magazine","url":"https://dwcmagazine.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DWC Cards: Animated Greeting Cards","url":"https://cards.dwcmagazine.com/","description":"Animated greeting cards for Christmas, New Year, birthdays, anniversaries, love, thank you, sympathy and every occasion. Your first greeting is free.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"DWC Magazine","url":"https://dwcmagazine.com/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Libre+Bodoni:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -490,7 +490,37 @@
     var m = MILESTONES[k];
     return m ? '<p class="ms-note"><b>The ' + m[0] + ' anniversary is ' + D.esc(m[1]) + '.</b> Gift ideas: ' + D.esc(m[2]) + '.</p>' : '';
   }
-  var HERO = ['xmas-star', 'ly-roses', 'bd-cat'];
+  // Seasons. The page picks one by the visitor's date. Preview another with ?season=christmas, newyear or love.
+  // Repeats every year:
+  //   christmas: 1 to 25 December, the page as built.
+  //   newyear:   26 December to 7 January. New Year leads the Seasonal tab and the hero.
+  //   love:      8 January to 30 November. Love is the first tab, Love cards fill the hero, New Year is hidden
+  //              and the three Christmas tabs move to the end of the row.
+  var SEASONS = {
+    christmas: { hero: ['xmas-star', 'ly-roses', 'bd-cat'] },
+    newyear: { hero: ['ny-countdown', 'ny-champagne', 'ny-sparkler'], firstKey: { seasonal: 'newyear' } },
+    love: { hero: ['ly-cat', 'ly-roses', 'dt-butterflies'], firstGroup: 'love', lastGroups: ['seasonal', 'xmasfamily', 'xmasfriends'], hide: ['newyear'] }
+  };
+  var SEASON = (function () {
+    var q = new URLSearchParams(location.search).get('season');
+    if (q && SEASONS[q]) return q;
+    var now = new Date(), md = (now.getMonth() + 1) * 100 + now.getDate();
+    if (md >= 1226 || md <= 107) return 'newyear';
+    if (md >= 1201) return 'christmas';
+    return 'love';
+  })();
+  (function (s) {
+    (s.hide || []).forEach(function (k) { GROUPS.forEach(function (g) { g.keys = g.keys.filter(function (x) { return x !== k; }); }); });
+    if (s.firstKey) GROUPS.forEach(function (g) {
+      var k = s.firstKey[g.id];
+      if (k && g.keys.indexOf(k) > -1) g.keys = [k].concat(g.keys.filter(function (x) { return x !== k; }));
+    });
+    var rank = function (g) { return g.id === s.firstGroup ? -1 : (s.lastGroups || []).indexOf(g.id) > -1 ? 1 : 0; };
+    GROUPS.sort(function (a, b) { return rank(a) - rank(b); });
+  })(SEASONS[SEASON]);
+  var HIDDEN = {};
+  (SEASONS[SEASON].hide || []).forEach(function (k) { HIDDEN[k] = 1; });
+  var HERO = SEASONS[SEASON].hero;
 
   D.injectStyles();
   $('privacyLink').href = D.config.privacyUrl;
@@ -517,7 +547,7 @@
   function groupsLive() {
     var listed = {}, out = [];
     GROUPS.forEach(function (g) { g.keys.forEach(function (k) { listed[k] = 1; }); var ks = liveKeys(g.keys); if (ks.length) out.push({ id: g.id, name: g.name, keys: ks }); });
-    var more = liveKeys(Object.keys(D.occasions).filter(function (k) { return !listed[k]; }));
+    var more = liveKeys(Object.keys(D.occasions).filter(function (k) { return !listed[k] && !HIDDEN[k]; }));
     if (more.length) out.push({ id: 'more', name: 'More', keys: more });
     return out;
   }

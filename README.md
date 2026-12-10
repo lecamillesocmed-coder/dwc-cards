@@ -150,6 +150,7 @@ Every animation stops for visitors who turn on reduced motion.
 - `SEE_ALSO` adds a cross-link line under a category heading. Small business thoughts points to both Small business owner categories (Christmas and Birthday), and each of them points back. A second link uses `occ2` and `text2`.
 - All cards view: a row of 5 per category with "See all". Each row heading starts with its group in small grey type ("Christmas for Family &rsaquo; Mum", "Birthdays for Family &rsaquo; Mum"), so categories with the same short name stay distinct. Inside a group tab the headings stay short. Category view: the full grid.
 - Step 2 (write) and step 3 (send) are unchanged from the original build: one-liners, gifts, codes, free card, drafts saved while she pays in another tab, link to a design with `index.html?card=DESIGN-ID`.
+- Seasons (`SEASONS` in `index.html`) switch by the visitor's date every year, with no upload needed: 1 to 25 December the page as built; 26 December to 7 January New Year leads the Seasonal tab and the hero; 8 January to 30 November Love is the first tab, Love greeting cards fill the hero, the three Christmas tabs move to the end of the row and New Year is hidden (its designs stay in `cards-core.js` for next year: relabel to 2028 and change the `year` values). Preview any season with `?season=christmas`, `?season=newyear` or `?season=love`.
 - The footer newsletter sign-up is a link to dwcmagazine.com, because the PushOwl form only works on Shopify pages.
 
 ## Make: emailing codes after payment
@@ -276,6 +277,10 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 - Milestone one-liners: Classic and Inspiring lines work from either sender (a partner or a friend). Funny and Snarky may address the couple ("you two"). Keep this rule for every milestone.
 - Gift notes under each milestone heading (`MILESTONES` in `index.html`), because not everyone knows which year is which material.
 - Redrawn after the first check: the tin lantern (darker body, brighter holes) and the tin can phone (larger).
+
+## Session log: 10 December 2026 (seasons, SEO)
+
+- `index.html`: date-based seasons (see the index.html section). JSON-LD description now lists anniversaries.
 
 ## Adding things
 
