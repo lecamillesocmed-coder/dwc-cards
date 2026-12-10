@@ -25,13 +25,13 @@
     // tier: single (one card) or a pass. Pass length in days lives in PASS_DAYS below.
     // A pass starts on the day its first card is sent, not on the day of purchase.
     bundles: [
-      { tier: 'single', name: 'One Card', detail: 'One card, sent whenever you are ready', price: '\u00A33',
+      { tier: 'single', name: 'One Greeting Card', detail: 'One greeting card, sent whenever you are ready', price: '\u00A33',
         url: 'https://dwcmagazine.com/cart/68940695437533:1' },
-      { tier: 'month', name: '1 Month', detail: 'Unlimited cards for one month', price: '\u00A37',
+      { tier: 'month', name: '1 Month', detail: 'Unlimited greeting cards for one month', price: '\u00A37',
         url: 'https://dwcmagazine.com/cart/68940695470301:1' },
-      { tier: 'quarter', name: '3 Months', detail: 'Unlimited cards for three months', price: '\u00A315',
+      { tier: 'quarter', name: '3 Months', detail: 'Unlimited greeting cards for three months', price: '\u00A315',
         url: 'https://dwcmagazine.com/cart/68940695503069:1' },
-      { tier: 'year', name: '1 Year', detail: 'Unlimited cards for a whole year', price: '\u00A329',
+      { tier: 'year', name: '1 Year', detail: 'Unlimited greeting cards for a whole year', price: '\u00A329',
         url: 'https://dwcmagazine.com/cart/68940695535837:1' }
     ]
     ,

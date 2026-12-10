@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Send a Card | DWC Magazine</title>
+<title>Send a Greeting Card | DWC Magazine</title>
 <meta name="description" content="Send an animated greeting card from DWC Magazine. Choose a design, write your message and share it in minutes. Your first greeting is free.">
-<meta property="og:title" content="Send a Card | DWC Magazine">
+<link rel="canonical" href="https://cards.dwcmagazine.com/">
+<meta property="og:site_name" content="DWC Magazine">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Send a Greeting Card | DWC Magazine">
 <meta property="og:description" content="Animated greeting cards for every occasion. Your first greeting is free.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cards.dwcmagazine.com/">
 <meta property="og:image" content="https://cards.dwcmagazine.com/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three animated greeting cards from DWC Magazine: I love you, Christmas and birthday designs">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DWC Cards: Animated Greeting Cards","url":"https://cards.dwcmagazine.com/","description":"Animated greeting cards for Christmas, New Year, birthdays, love, thank you, sympathy and every occasion. Your first greeting is free.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"DWC Magazine","url":"https://dwcmagazine.com/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Libre+Bodoni:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -46,10 +52,10 @@
   .hero h1 em{color:#e8d3e2;}
   .hero p.lede{margin:0 0 24px;font-size:17px;line-height:1.6;color:#f3e6ef;max-width:460px;}
   .hero-actions{display:flex;flex-wrap:wrap;gap:10px;}
-  .btn-light{background:#fff;color:#320f2c;border-color:#fff;}
-  .btn-light:hover{background:#f5ecf2;border-color:#f5ecf2;color:#320f2c;}
-  .btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,0.6);}
-  .btn-outline-light:hover{background:rgba(255,255,255,0.12);border-color:#fff;}
+  .hero-actions .btn-light{background:#fff;color:#320f2c;border-color:#fff;}
+  .hero-actions .btn-light:hover{background:#f5ecf2;border-color:#f5ecf2;color:#320f2c;}
+  .hero-actions .btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,0.6);}
+  .hero-actions .btn-outline-light:hover{background:rgba(255,255,255,0.12);border-color:#fff;}
   .hero-cards{position:relative;height:300px;}
   .hero-card{position:absolute;top:20px;width:150px;height:200px;border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,0.35);}
   .hero-card > .dwcc-card{transform:scale(0.5);transform-origin:0 0;}
@@ -230,9 +236,9 @@
   <div class="cards-bar-inner">
     <a class="cards-brand" href="#browse" id="brandLink"><b>DWC</b><span>Cards</span></a>
     <div class="cards-links">
-      <a href="#browse" id="browseLink" class="hide-sm">Browse cards</a>
+      <a href="#browse" id="browseLink" class="hide-sm">Browse greeting cards</a>
       <a href="#pricing" class="hide-sm">Passes</a>
-      <span class="free-pill">First card free</span>
+      <span class="free-pill">First greeting free</span>
     </div>
   </div>
 </div>
@@ -245,12 +251,12 @@
 <section class="hero" id="hero">
   <div class="hero-inner">
     <div>
-      <p class="hero-eyebrow">DWC Magazine &middot; Animated Cards</p>
+      <p class="hero-eyebrow">DWC Magazine &middot; Animated Greeting Cards</p>
       <h1>Say it <em>beautifully.</em></h1>
-      <p class="lede">Animated cards for every occasion, from Christmas to &ldquo;not quite a couple yet&rdquo;. Choose a card, write from the heart and share it in minutes. Your first card is free.</p>
+      <p class="lede">Animated greeting cards for every occasion, from Christmas to &ldquo;not quite a couple yet&rdquo;. Choose a design, write from the heart and share it in minutes. Your first greeting is free.</p>
       <div class="hero-actions">
-        <a class="btn btn-light" href="#browse">Browse cards</a>
-        <a class="btn btn-outline-light" href="#pricing">Unlimited from &pound;7</a>
+        <a class="btn btn-light" href="#browse">Browse greeting cards</a>
+        <a class="btn btn-outline-light" href="#pricing">Unlimited greetings from &pound;7</a>
       </div>
     </div>
     <div class="hero-cards" id="heroCards" aria-hidden="true"></div>
@@ -259,7 +265,7 @@
 
 <div class="promise">
   <ul>
-    <li><b>Animated</b> cards that open with an envelope</li>
+    <li><b>Animated</b> greeting cards that open with an envelope</li>
     <li><b>Free gifts</b> to attach, from cookbooks to guides</li>
     <li><b>Share</b> by WhatsApp, email or link</li>
   </ul>
@@ -291,12 +297,12 @@
           <button type="button" data-side="inside">Inside</button>
         </div>
         <div id="preview"></div>
-        <button type="button" class="link-btn" id="changeCard">Choose a different card</button>
+        <button type="button" class="link-btn" id="changeCard">Choose a different design</button>
       </div>
 
       <form id="form" novalidate>
-        <p class="free-note" id="draftNote" hidden>Your card is just as you left it. Enter your code below to send it.</p>
-        <p class="free-note" id="freeNote">Your first card is free. After that, send one card for &pound;3 or choose a pass for unlimited cards.</p>
+        <p class="free-note" id="draftNote" hidden>Your greeting card is just as you left it. Enter your code below to send it.</p>
+        <p class="free-note" id="freeNote">Your first greeting is free. After that, send one greeting card for &pound;3 or choose a pass for unlimited greeting cards.</p>
         <div class="field">
           <label for="to">To</label>
           <input type="text" id="to" maxlength="60" autocomplete="off" placeholder="Their first name">
@@ -318,17 +324,17 @@
         <div class="field">
           <label for="email">Your email</label>
           <input type="email" id="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
-          <span class="hint">Your email unlocks your free card.</span>
+          <span class="hint">Your email unlocks your free greeting.</span>
         </div>
         <div class="field" id="toEmailWrap" hidden>
           <label for="toEmail">Their email</label>
           <input type="email" id="toEmail" maxlength="120" autocomplete="off" placeholder="them@example.com">
-          <span class="hint">We email the card to them for you.</span>
+          <span class="hint">We email the greeting card to them for you.</span>
         </div>
         <div class="field" id="codeField">
-          <label for="code">Card code <span class="small">(if you have one)</span></label>
+          <label for="code">Code <span class="small">(if you have one)</span></label>
           <input type="text" id="code" maxlength="30" autocomplete="off" placeholder="DWC-XXXX-XXXX">
-          <span class="hint">Leave this blank to use your free card.</span>
+          <span class="hint">Leave this blank to use your free greeting.</span>
         </div>
         <div class="field">
           <label>Add a gift <span class="small">(optional)</span></label>
@@ -340,9 +346,9 @@
           </div>
         </div>
         <label class="check"><input type="checkbox" id="marketing"> <span>Send me DWC Weekly news and offers</span></label>
-        <p class="small">By creating a card you agree to our <a id="privacyLink" href="#" target="_blank" rel="noopener">privacy policy</a>.</p>
+        <p class="small">By creating a greeting card you agree to our <a id="privacyLink" href="#" target="_blank" rel="noopener">privacy policy</a>.</p>
         <div class="error" id="formError" role="alert"></div>
-        <button type="submit" class="btn" id="sendBtn">Create my card</button>
+        <button type="submit" class="btn" id="sendBtn">Create my greeting card</button>
       </form>
     </div>
   </section>
@@ -350,28 +356,28 @@
   <!-- STEP 3: send -->
   <section id="step3" hidden>
     <div class="sent">
-      <h2>Your card is ready</h2>
-      <p id="sentNote">Share the link below. Your card opens with its animation and message.</p>
+      <h2>Your greeting card is ready</h2>
+      <p id="sentNote">Share the link below. Your greeting card opens with its animation and message.</p>
       <div class="copy-row">
-        <input type="text" id="link" readonly aria-label="Your card link">
+        <input type="text" id="link" readonly aria-label="Your greeting card link">
         <button type="button" class="btn" id="copyBtn">Copy</button>
       </div>
       <div class="share-row">
         <button type="button" class="btn btn-ghost" id="shareBtn" hidden>Share</button>
         <a class="btn btn-ghost" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn btn-ghost" id="mailBtn">Email</a>
-        <a class="btn btn-ghost" id="openBtn" target="_blank" rel="noopener">View card</a>
+        <a class="btn btn-ghost" id="openBtn" target="_blank" rel="noopener">View greeting card</a>
       </div>
       <p class="credit" id="creditNote"></p>
-      <button type="button" class="btn" id="againBtn">Send another card</button>
+      <button type="button" class="btn" id="againBtn">Send another greeting card</button>
     </div>
   </section>
 
   <!-- BUNDLES -->
   <section class="pricing" id="pricing">
-    <p class="eyebrow">Passes</p>
+    <p class="eyebrow">Greeting card passes</p>
     <h2>Keep sending</h2>
-    <p>Your code arrives by email straight after checkout. Enter it when you create your next card.</p>
+    <p>Your code arrives by email straight after checkout. Enter it when you create your next greeting card.</p>
     <div class="tiers" id="tiers"></div>
   </section>
 </main>
@@ -430,7 +436,7 @@
   // Cross-links between related categories, shown under the category's heading.
   var SEE_ALSO = {
     smallbiz: { occ: 'xmasbizowner', text: 'Sending Christmas wishes to a business owner?' },
-    xmasbizowner: { occ: 'smallbiz', text: 'Need a small business card for the rest of the year?' }
+    xmasbizowner: { occ: 'smallbiz', text: 'Need a small business greeting for the rest of the year?' }
   };
   function seeAlso(k) {
     var x = SEE_ALSO[k];
@@ -453,7 +459,7 @@
   if (saved.email) $('email').value = saved.email;
   if (saved.code) $('code').value = saved.code;
   if (saved.marketing) $('marketing').checked = true;
-  if (saved.freeUsed) $('freeNote').textContent = 'You have used your free card. Enter your card code below, or choose an option.';
+  if (saved.freeUsed) $('freeNote').textContent = 'You have used your free greeting. Enter your code below, or choose a pass.';
 
   /* ---- Step 1 ---- */
   function chip(label, value, current, group) {
@@ -494,7 +500,7 @@
     if (state.occ !== 'all') {
       var list = D.designs.filter(function (d) { return d.occasion === state.occ; });
       $('grid').innerHTML = '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' + seeAlso(state.occ) +
-        (list.length ? '<div class="grid">' + list.map(thumb).join('') + '</div>' : '<p class="empty">More cards for this occasion are on the way.</p>');
+        (list.length ? '<div class="grid">' + list.map(thumb).join('') + '</div>' : '<p class="empty">More greeting cards for this occasion are on the way.</p>');
       return;
     }
     var gs = groupsLive(), keys = [];
@@ -610,13 +616,13 @@
         : '<span class="price">' + D.esc(g.price) + '</span><a href="' + D.esc(g.buyUrl) + '" target="_blank" rel="noopener">Buy gift</a>';
       return '<div class="gift' + (state.gift === g.id ? ' on' : '') + '" role="button" tabindex="0" data-gift="' + g.id + '">' +
         '<strong>' + D.esc(g.name) + '</strong><span>by ' + D.esc(g.by) + '</span>' +
-        (g.free ? '' : '<em>Your card is included</em>') + '<div class="row">' + row + '</div></div>';
+        (g.free ? '' : '<em>Greeting card included</em>') + '<div class="row">' + row + '</div></div>';
     }).join('');
     var sel = state.gift && D.getGift(state.gift);
     var paid = !!(sel && !sel.free);
     $('giftCodeWrap').hidden = !paid;
     $('codeField').hidden = paid;
-    if (paid) $('giftHint').textContent = 'Buy the ' + sel.name + ' first (' + sel.price + ', your card included). Your gift code arrives by email: enter it here.';
+    if (paid) $('giftHint').textContent = 'Buy the ' + sel.name + ' first (' + sel.price + ', your greeting card included). Your gift code arrives by email: enter it here.';
     $('freeNote').hidden = paid;
   }
   function pickGift(el) {
@@ -659,7 +665,7 @@
     if (!validEmail(email)) return alertBox('Add a valid email address.');
     if (D.config.makeWebhook && toEmail && !validEmail(toEmail)) return alertBox('Check their email address.');
 
-    state.busy = true; $('sendBtn').disabled = true; $('sendBtn').textContent = 'Creating your card...';
+    state.busy = true; $('sendBtn').disabled = true; $('sendBtn').textContent = 'Creating your greeting card...';
     try {
       var key = await D.emailKey(email);
       var opts = { key: key, email: email, marketing: marketing };
@@ -687,8 +693,8 @@
       } else {
         if (await D.store.isFreeUsed(key)) {
           saveSender({ freeUsed: true });
-          flashMsg('You have used your free card. Enter your card code below, or choose an option.');
-          alertBox('You have already sent your free card with this email. Choose an option below, then enter your code here.');
+          flashMsg('You have used your free greeting. Enter your code below, or choose a pass.');
+          alertBox('You have already sent your free greeting with this email. Choose a pass below, then enter your code here.');
           showBundles();
           return;
         }
@@ -701,9 +707,9 @@
       showSent(res, c, opts, status, toEmail);
     } catch (err) {
       console.error(err);
-      alertBox('Something went wrong while saving your card. Check your connection and try again.');
+      alertBox('Something went wrong while saving your greeting card. Check your connection and try again.');
     } finally {
-      state.busy = false; $('sendBtn').disabled = false; $('sendBtn').textContent = 'Create my card';
+      state.busy = false; $('sendBtn').disabled = false; $('sendBtn').textContent = 'Create my greeting card';
     }
   });
 
@@ -721,21 +727,21 @@
   /* ---- Step 3 ---- */
   function showSent(res, c, opts, status, toEmail) {
     var link = res.link;
-    var text = c.from + ' sent you a card from DWC Magazine. Open it here: ' + link;
+    var text = c.from + ' sent you an animated greeting card from DWC Magazine. Open it here: ' + link;
     $('link').value = link;
     $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(text);
-    $('mailBtn').href = 'mailto:?subject=' + encodeURIComponent('A card for you, ' + c.to) + '&body=' + encodeURIComponent('Hi ' + c.to + ',\n\n' + text + '\n\n' + c.from);
+    $('mailBtn').href = 'mailto:?subject=' + encodeURIComponent('A greeting card for you, ' + c.to) + '&body=' + encodeURIComponent('Hi ' + c.to + ',\n\n' + text + '\n\n' + c.from);
     $('openBtn').href = link;
     $('shareBtn').hidden = !navigator.share;
-    $('shareBtn').onclick = function () { navigator.share({ title: 'A card for you', text: c.from + ' sent you a card from DWC Magazine.', url: link }).catch(function () {}); };
+    $('shareBtn').onclick = function () { navigator.share({ title: 'A greeting card for you', text: c.from + ' sent you an animated greeting card from DWC Magazine.', url: link }).catch(function () {}); };
     $('sentNote').textContent = toEmail
-      ? 'We are emailing your card to ' + c.to + '. You can also share the link yourself.'
-      : 'Share the link below with ' + c.to + '. Your card opens with its animation and message.';
+      ? 'We are emailing your greeting card to ' + c.to + '. You can also share the link yourself.'
+      : 'Share the link below with ' + c.to + '. Your greeting card opens with its animation and message.';
     var credit;
-    if (opts.access === 'gift') credit = 'Your card came free with your gift.';
-    else if (opts.access === 'free') credit = 'This was your free card. Your next card is \u00A33, or choose a pass below.';
+    if (opts.access === 'gift') credit = 'Your greeting card came free with your gift.';
+    else if (opts.access === 'free') credit = 'This was your free greeting. Your next greeting card is \u00A33, or choose a pass below.';
     else if (status && status.pass) credit = (status.firstUse ? 'Your pass starts today and' : 'Your pass') + ' runs until ' + D.fmtDate(status.expires) + '. Send as many cards as you like.';
-    else credit = 'Your one-card code is now used. For your next card, choose an option below.';
+    else credit = 'Your single greeting card code is now used. For your next greeting card, choose a pass below.';
     var gid = opts.gift ? opts.gift.item : opts.freeGift;
     if (gid) credit += ' Your gift, ' + D.getGift(gid).name + ', is attached to this card.';
     $('creditNote').textContent = credit;
@@ -751,7 +757,7 @@
     $('to').value = ''; $('message').value = ''; $('toEmail').value = ''; $('giftCode').value = ''; state.gift = ''; renderGifts();
     $('counter').textContent = '0 / 600';
     var s = D.lsGet('dwcc_sender') || {};
-    if (s.freeUsed) flashMsg(s.code ? 'Your card code is filled in below, ready for your next card.' : 'You have used your free card. Enter your card code below, or choose an option.');
+    if (s.freeUsed) flashMsg(s.code ? 'Your code is filled in below, ready for your next greeting card.' : 'You have used your free greeting. Enter your code below, or choose a pass.');
     goStep(1);
   };
 

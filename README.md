@@ -5,6 +5,19 @@ Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes ar
 
 House rules for every file: px only (no rem), ASCII-only files (use HTML entities or \u escapes), brand plum #320f2c / #5c2d4e / #6b2760 on white, fonts Libre Bodoni, Playfair Display and DM Sans.
 
+## Wording standard (greeting cards)
+
+Meta's ad review read "card" next to "free", prices, codes and passes as a credit-card offer and rejected the ads as financial services. Every page and ad now uses this wording:
+
+- **Animated greeting cards**: the main phrase for headings, page titles, descriptions and SEO.
+- **Greeting card**: the product, singular, everywhere a visitor sees it (buttons, notes, messages, share text).
+- **Greeting**: the free offer and ad headlines. "Your first greeting is free", "Send a Christmas greeting".
+- **Design**: what she picks in step 1 ("Choose a different design").
+- **Code**: the field label is "Code", never "card code".
+- Never put a bare "card" next to free, a price, a code or a pass. "DWC Cards" stays as the brand name.
+
+SEO in `index.html`: title "Send a Greeting Card | DWC Magazine", meta description, canonical URL, Open Graph tags with `share.jpg`, and WebSite structured data (JSON-LD). `card.html` is `noindex`, so personal cards stay out of search results.
+
 ## Files
 
 | File | What it does | Edit often? |
@@ -144,20 +157,20 @@ To top up codes: create a batch in `admin.html`, download the CSV, File > Import
 ### Ad images (promo/)
 
 - Five 1080 x 1920 (9:16) images: `xmas-tree`, `xmas-gift`, `xmas-globe`, `ny-countdown`, `ny-champagne`.
-- Same text on every image: eyebrow "DWC Cards", caption "Forgot the Christmas cards? / We've got you." (second line italic plum), a "Your first card is free" button and cards.dwcmagazine.com.
+- Same text on every image: eyebrow "DWC Cards", caption "Forgot the Christmas cards? / We've got you." (second line italic plum), a "Your first greeting is free" button and cards.dwcmagazine.com. Files end in `greeting.png` (re-rendered December 2026 after the financial-services rejection).
 - Layout rule: all text and the card sit inside the centre 4:5 area (1080 x 1350, from 285px to 1635px down), so nothing is cut when Meta crops to 4:5. Measured positions: eyebrow 372px, caption 414-557px, card 596-1356px, button 1392-1467px, URL 1485-1522px.
 - Background: soft cream radial (#ffffff to #f9f4ee to #efe3ea). Card scaled 1.9x with a 24px radius and a soft shadow.
 - Made by rendering the real card designs from `cards-core.js` with `promo/tpl.html` (`?d=DESIGN-ID`) and `promo/render.py` in a headless browser with the brand fonts. To make images for another card, change the design ids and the caption in the template. A Claude session can re-run this; it does not run on a Chromebook.
 
 ### Post captions (Christmas and New Year)
 
-Five variants, straightforward and conversion-focused. Lead with the problem, explain DWC Cards, end on "first card free" and the URL.
+Five variants, written to the wording standard. Lead with the problem, explain the greeting, end on "Your first greeting is free" and the URL. Ad headline: "Send a Christmas greeting". Button: Learn More or Send Message.
 
-1. Forgot the Christmas cards? We've got you. DWC Cards are animated cards you send by link. Pick a design, write your message and it lands on their phone in minutes, by WhatsApp or email. Your first card is free. cards.dwcmagazine.com
-2. No stamps. No queue at the post office. No "it'll arrive after Boxing Day." DWC Cards are animated Christmas and New Year cards that open on their phone. Choose a card, add a message, share the link. Your first one is on us. cards.dwcmagazine.com
-3. Still owe someone a Christmas card? There's time. Choose from 20 animated Christmas and New Year 2027 designs, write your message and send it in minutes. Your first card is free. Unlimited cards from 7 GBP a month. cards.dwcmagazine.com
-4. A card that moves. Snow falls, gifts open, glasses clink. DWC Cards are animated cards from DWC Magazine for Christmas, New Year and every occasion after. Send by link, WhatsApp or email. First card free. cards.dwcmagazine.com
-5. Christmas is in [X] days. Your cards don't need to be in the post. Send an animated DWC Card in under five minutes, with your own message and a free gift attached if you like. Try it now. Your first card is free. cards.dwcmagazine.com (update the day count daily)
+1. Forgot the Christmas cards? We've got you. Send an animated Christmas greeting by link. Pick a design, write your message and it lands on their phone in minutes, by WhatsApp or email. Your first greeting is free. cards.dwcmagazine.com
+2. No stamps. No queue at the post office. No "it'll arrive after Boxing Day." Send an animated Christmas or New Year greeting that opens on their phone. Choose a design, add a message, share the link. Your first greeting is on us. cards.dwcmagazine.com
+3. Still owe someone a Christmas greeting? There's time. Choose from over 300 animated Christmas and New Year 2027 designs, write your message and send it in minutes. Your first greeting is free. cards.dwcmagazine.com
+4. A greeting that moves. Snow falls, gifts open, glasses clink. Animated greeting cards from DWC Magazine for Christmas, New Year and every occasion after. Send by link, WhatsApp or email. Your first greeting is free. cards.dwcmagazine.com
+5. Christmas is in [X] days. Your greetings don't need to be in the post. Send an animated greeting in under five minutes, with your own message and a free gift attached if you like. Your first greeting is free. cards.dwcmagazine.com (update the day count daily)
 
 ### Meta ads on the subdomain
 
@@ -167,6 +180,8 @@ Five variants, straightforward and conversion-focused. Lead with the problem, ex
 - **Link:** `https://cards.dwcmagazine.com/?utm_source=meta&utm_campaign=xmas`
 - **Measuring:** compare daily free-card sign-ups (admin.html CSV) before and during the ads. Paid passes still show as Shopify orders.
 - **Domain verification:** verifying dwcmagazine.com covers cards.dwcmagazine.com.
+- **Rejection (December 2026):** the first ads were rejected as financial services because of the "card" wording. Fixed with the wording standard above. Never tick the Financial products and services special ad category.
+- **Sharing Debugger:** after changing titles, descriptions or `share.jpg`, paste the URL into developers.facebook.com/tools/debug and press Scrape Again. Response code 206 and the fb:app_id warning are both fine.
 
 ## Adding things
 
