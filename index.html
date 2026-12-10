@@ -202,6 +202,14 @@
   .gift .price{font-weight:700;color:#320f2c;font-size:15px;}
   .gift a{font-size:13px;font-weight:500;}
   @media (max-width:420px){ .gift-list{grid-template-columns:1fr;} }
+  .hero-peek{display:inline-block;margin-top:16px;font-size:15px;color:#e8d3e2;}
+  .hero-peek:hover{color:#ffffff;}
+  /* Cookie consent: the Meta pixel loads only after Accept */
+  .consent{position:fixed;left:0;right:0;bottom:0;z-index:400;background:#320f2c;color:#ffffff;padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;font-size:14px;box-shadow:0 -4px 16px rgba(50,15,44,0.2);}
+  .consent p{margin:0;}
+  .consent button{font:inherit;font-size:14px;font-weight:500;padding:8px 18px;border-radius:999px;border:1px solid #ffffff;cursor:pointer;}
+  .consent .yes{background:#ffffff;color:#320f2c;}
+  .consent .no{background:transparent;color:#ffffff;}
   [hidden]{display:none !important;}
   @media (max-width:960px){
     .hero-inner{grid-template-columns:1fr;}
@@ -271,6 +279,7 @@
         <a class="btn btn-light" href="#browse">Browse greeting cards</a>
         <a class="btn btn-outline-light" href="#pricing">Unlimited greetings from &pound;7</a>
       </div>
+      <a class="hero-peek" id="heroPeek" href="card.html" target="_blank" rel="noopener">See how a greeting card opens &rarr;</a>
     </div>
     <div class="hero-cards" id="heroCards" aria-hidden="true"></div>
   </div>
@@ -351,7 +360,7 @@
         <div class="field" id="codeField">
           <label for="code">Code <span class="small">(if you have one)</span></label>
           <input type="text" id="code" maxlength="30" autocomplete="off" placeholder="DWC-XXXX-XXXX">
-          <span class="hint">Leave this blank to use your free greeting.</span>
+          <span class="hint">Bought a pass or a single greeting? Enter the code from your email here. Leave it blank to use your free greeting.</span>
         </div>
         <div class="field">
           <label>Add a gift <span class="small">(optional)</span></label>
@@ -431,6 +440,12 @@
     </div>
   </div>
 </footer>
+
+<div class="consent" id="consentBar" role="region" aria-label="Cookies" hidden>
+  <p>We use cookies to measure our ads.</p>
+  <button type="button" class="yes" id="consentYes">Accept</button>
+  <button type="button" class="no" id="consentNo">Decline</button>
+</div>
 
 <script src="cards-core.js"></script>
 <script>
@@ -521,6 +536,42 @@
   var HIDDEN = {};
   (SEASONS[SEASON].hide || []).forEach(function (k) { HIDDEN[k] = 1; });
   var HERO = SEASONS[SEASON].hero;
+
+  /* ---- Meta pixel: loads only after the visitor accepts cookies ---- */
+  var PIXEL_ID = '839068327507839';
+  function loadPixel() {
+    (function (f, b, e, v) {
+      if (f.fbq) return;
+      var n = f.fbq = function () { if (n.callMethod) n.callMethod.apply(n, arguments); else n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n;
+      n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+      var t = b.createElement(e); t.async = true; t.src = v;
+      var s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+  function track(ev, data) { if (window.fbq && D.lsGet('dwcc_consent') === 'yes') window.fbq('track', ev, data || {}); }
+  (function () {
+    var c = D.lsGet('dwcc_consent');
+    if (c === 'yes') loadPixel(); else if (c !== 'no') $('consentBar').hidden = false;
+    $('consentYes').onclick = function () { D.lsSet('dwcc_consent', 'yes'); $('consentBar').hidden = true; loadPixel(); };
+    $('consentNo').onclick = function () { D.lsSet('dwcc_consent', 'no'); $('consentBar').hidden = true; };
+  })();
+  // Pass and paid gift buttons carry data-checkout and data-value; a click counts as InitiateCheckout.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-checkout]');
+    if (a) track('InitiateCheckout', { value: +a.dataset.value, currency: 'GBP', content_name: a.dataset.checkout });
+  });
+  function priceNum(p) { return parseFloat(String(p).replace(/[^0-9.]/g, '')) || 0; }
+
+  // "See how a greeting card opens": a sample greeting card carried in the link, so nothing is saved.
+  (function () {
+    var sample = { design: HERO[1], to: 'Friend', from: 'DWC Cards', line: '', sample: 1,
+      message: 'This is how your greeting card arrives: in an envelope that opens with a tap. Choose a design, write your message and share it by WhatsApp, email or link. Your first greeting is free.' };
+    var enc = btoa(unescape(encodeURIComponent(JSON.stringify(sample)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    $('heroPeek').href = 'card.html#d=' + enc;
+  })();
 
   D.injectStyles();
   $('privacyLink').href = D.config.privacyUrl;
@@ -703,7 +754,7 @@
     $('giftList').innerHTML = (D.config.gifts || []).map(function (g) {
       var row = g.free
         ? '<span class="price">Free</span>'
-        : '<span class="price">' + D.esc(g.price) + '</span><a href="' + D.esc(g.buyUrl) + '" target="_blank" rel="noopener">Buy gift</a>';
+        : '<span class="price">' + D.esc(g.price) + '</span><a href="' + D.esc(g.buyUrl) + '" target="_blank" rel="noopener" data-checkout="gift-' + g.id + '" data-value="' + priceNum(g.price) + '">Buy gift</a>';
       return '<div class="gift' + (state.gift === g.id ? ' on' : '') + '" role="button" tabindex="0" data-gift="' + g.id + '">' +
         '<strong>' + D.esc(g.name) + '</strong><span>by ' + D.esc(g.by) + '</span>' +
         (g.free ? '' : '<em>Greeting card included</em>') + '<div class="row">' + row + '</div></div>';
@@ -793,6 +844,7 @@
       var res = await D.store.createCard({ design: state.design.id, to: c.to, from: c.from, message: c.message, line: c.line }, opts);
       saveSender({ from: c.from, email: email, code: code, marketing: marketing, freeUsed: true });
       clearDraft();
+      if (opts.access === 'free') track('Lead', { content_name: state.design.id, content_category: state.design.occasion });
       if (D.config.makeWebhook && toEmail) emailCard(res.link, c, toEmail);
       showSent(res, c, opts, status, toEmail);
     } catch (err) {
@@ -862,7 +914,7 @@
   }
   $('tiers').innerHTML = D.config.bundles.map(function (b) {
     var best = b.tier === 'year';
-    return '<div class="tier' + (best ? ' best' : '') + '">' + (best ? '<span class="badge">Best value</span>' : '') + '<h3>' + D.esc(b.name) + '</h3><div class="price">' + D.esc(b.price) + '</div><p>' + D.esc(b.detail) + '</p><a class="btn" href="' + D.esc(b.url) + '" target="_blank" rel="noopener">Buy</a></div>';
+    return '<div class="tier' + (best ? ' best' : '') + '">' + (best ? '<span class="badge">Best value</span>' : '') + '<h3>' + D.esc(b.name) + '</h3><div class="price">' + D.esc(b.price) + '</div><p>' + D.esc(b.detail) + '</p><a class="btn" href="' + D.esc(b.url) + '" target="_blank" rel="noopener" data-checkout="' + b.tier + '" data-value="' + priceNum(b.price) + '">Buy</a></div>';
   }).join('');
 
   renderChips();

@@ -67,7 +67,7 @@
   <div class="status" id="status"><p>Opening your greeting card...</p></div>
 </div>
 
-<footer><a href="https://dwcmagazine.com">DWC Magazine</a> &middot; Strong Women, Strong Voices</footer>
+<footer>Sent with DWC Cards &middot; <a href="index.html?utm_source=dwc-card&amp;utm_medium=referral&amp;utm_campaign=footer">Send your own animated greeting, free &rarr;</a><br><a href="https://dwcmagazine.com">DWC Magazine</a> &middot; Strong Women, Strong Voices</footer>
 
 <script src="cards-core.js"></script>
 <script>
@@ -115,7 +115,9 @@
       '</div></div>' +
       '<div class="controls"><button type="button" class="btn" id="turn">Read your message</button></div>' +
       '<div id="gift" hidden>' + D.giftPanelHtml(card) + '</div>' +
-      '<div class="cta" id="cta" hidden><h2>Send a greeting card back</h2><p>Your first DWC greeting is free.</p><a class="btn" href="index.html">Choose a greeting card</a></div>';
+      (card.sample
+        ? '<div class="cta" id="cta" hidden><h2>Ready to send your own?</h2><p>Your first DWC greeting is free.</p><a class="btn" href="index.html?utm_source=dwc-card&amp;utm_medium=referral&amp;utm_campaign=sample#browse">Choose a greeting card</a></div>'
+        : '<div class="cta" id="cta" hidden><h2>Send a greeting card back</h2><p>Your first DWC greeting is free.</p><a class="btn" href="index.html?utm_source=dwc-card&amp;utm_medium=referral&amp;utm_campaign=send-back">Choose a greeting card</a></div>');
     var flip = document.getElementById('flip');
     var turn = document.getElementById('turn');
     turn.onclick = function () {

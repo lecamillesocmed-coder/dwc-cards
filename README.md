@@ -196,7 +196,8 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 
 ### Meta ads on the subdomain
 
-- **Decision:** no Meta pixel on the cards pages. One straightforward goal instead.
+- **Decision (11 December 2026, replaces "no pixel"):** Meta pixel `839068327507839` (DWC Magazine Pixel, the same one the Shopify Facebook & Instagram app uses) on `index.html`. It loads only after the visitor presses Accept on the cookie bar ("We use cookies to measure our ads."); the choice is remembered in `dwcc_consent`. Events: PageView; Lead when a free greeting is sent; InitiateCheckout (value and GBP) when a pass Buy button or the paid gift Buy button is clicked. Purchase comes from Shopify's app (data sharing at Maximum). `card.html` has no pixel.
+- **Campaign plan:** Sales objective, conversion event Purchase. Checkpoint: after 3 days, if purchases are in single figures, switch the ad set to Lead.
 - **Campaign:** Traffic objective, conversion location Website, performance goal Maximise number of link clicks (Landing page views needs a pixel).
 - **Placements:** choose Manual placements, devices All, then tick only these:
   - Feeds: Facebook Feed, Instagram feed, Instagram Explore.
@@ -281,6 +282,12 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 ## Session log: 10 December 2026 (seasons, SEO)
 
 - `index.html`: date-based seasons (see the index.html section). JSON-LD description now lists anniversaries.
+
+## Session log: 11 December 2026 (pixel, consent, sample greeting card)
+
+- `index.html`: cookie consent bar, Meta pixel after Accept, Lead and InitiateCheckout events, and a "See how a greeting card opens" link in the hero. The link opens `card.html` with a sample greeting card carried in the link itself (`#d=`), so nothing is saved; its design is the centre hero card of the current season.
+- `card.html`: footer "Sent with DWC Cards &middot; Send your own animated greeting, free", and UTM tags on every link back to the maker (`utm_source=dwc-card`, campaigns `send-back`, `footer`, `sample`). The sample greeting card shows "Ready to send your own?" instead of "Send a greeting card back".
+- Still to do: the privacy policy needs a line about the pixel and the greeting card data; the Make code email should link back to cards.dwcmagazine.com.
 
 ## Adding things
 
