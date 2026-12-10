@@ -35,16 +35,18 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 
 ## What is built (December 2026)
 
-69 categories, 684 designs (263 of them watercolour). Every category has 10 designs except DWC Women (4).
+87 categories, 864 designs (358 of them watercolour). Every category has 10 designs except DWC Women (4).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
 | Seasonal | Christmas (`christmas`), Christmas after a loss (`xmasgrief`), Christmas for someone facing cancer (`xmascancer`), Christmas after divorce (`xmasdivorce`), New Year 2027 (`newyear`) |
 | Christmas for Family | Partner (`xmaspartner`), Husband (`xmashusband`), Wife (`xmaswife`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Mother-in-law (`xmasmil`), Father-in-law (`xmasfil`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`), Baby's first Christmas (`xmasbaby`) |
 | Christmas for Friends & More | Small business owner (`xmasbizowner`), Book lover (`xmasbooks`), Cat lover (`xmascats`), Dog lover (`xmasdogs`), New friend (`xmasnewfriend`), Close friend (`xmasclosefriend`) |
-| Birthdays | Birthdays (`birthday`), Birthdays for him (`birthdayhim`), Birthdays for her (`birthdayher`) |
-| Birthdays for Family | Husband (`bdayhusband`), Wife (`bdaywife`), Mum (`bdaymum`), Dad (`bdaydad`), Mother-in-law (`bdaymil`), Father-in-law (`bdayfil`), Brother (`bdaybro`), Sister (`bdaysis`), Son (`bdayson`), Daughter (`bdaydau`), Grandma (`bdaygrandma`), Grandad (`bdaygrandad`), Uncle (`bdayuncle`), Auntie (`bdayauntie`), Niece (`bdayniece`), Nephew (`bdaynephew`) |
+| Birthdays | Birthdays (`birthday`), Birthdays for him (`birthdayhim`), Birthdays for her (`birthdayher`), Birthday after a loss (`bdaygrief`), Birthday after divorce (`bdaydivorce`) |
+| Birthdays for Family | My partner (`bdaypartner`), Husband (`bdayhusband`), Wife (`bdaywife`), Mum (`bdaymum`), Dad (`bdaydad`), Stepmum (`bdaystepmum`), Stepdad (`bdaystepdad`), Mother-in-law (`bdaymil`), Father-in-law (`bdayfil`), Brother (`bdaybro`), Sister (`bdaysis`), Son (`bdayson`), Daughter (`bdaydau`), Grandma (`bdaygrandma`), Grandad (`bdaygrandad`), Uncle (`bdayuncle`), Auntie (`bdayauntie`), Niece (`bdayniece`), Nephew (`bdaynephew`), Godmother (`bdaygodmother`), Godfather (`bdaygodfather`), Godson (`bdaygodson`), Goddaughter (`bdaygoddau`), Baby's first birthday (`bdaybaby`) |
+| Birthdays for Friends & More | Small business owner (`bdaybizowner`), Book lover (`bdaybooks`), Cat lover (`bdaycats`), Dog lover (`bdaydogs`), New friend (`bdaynewfriend`), Close friend (`bdayclosefriend`) |
 | Love | I love you (`loveyou`), Not quite a couple yet (`dating`) |
+| Anniversaries | For a couple (`annicouple`), For my partner (`annipartner`) |
 | Celebrate | Congratulations (`congrats`), Thank you (`thankyou`), New chapter (`newchapter`) |
 | Care | Thinking of you (`thinking`), Get well soon (`getwell`), With sympathy (`sympathy`) |
 | Inspire | Empowerment (`empowerment`), DWC Women (`dwcwomen`), Small business thoughts (`smallbiz`) |
@@ -54,8 +56,8 @@ Standing design decisions:
 
 - Christmas categories need not be plum. Each Christmas-for category has 5 watercolour and 5 flat cards (Mum: all flat; Dad: 4 watercolour).
 - Never reuse a drawing in another category. Each category has its own cat and its own dog.
-- Sad categories (With sympathy, Christmas after a loss, Christmas for someone facing cancer) use muted colours and no confetti, and replace Funny and Snarky with heartfelt tones.
-- Tones: With sympathy and Christmas after a loss use Heartfelt, Comforting, Remembering, Inspiring. Cancer uses Heartfelt, Comforting, Hopeful, Inspiring (no recovery promises, no fight or battle words). Sorry categories use Classic, Heartfelt, Funny, Inspiring (no Snarky: snark undercuts an apology). Every other category uses Classic, Funny, Snarky, Inspiring.
+- Sad categories (With sympathy, Christmas after a loss, Christmas for someone facing cancer, Birthday after a loss) use muted colours and no confetti, and replace Funny and Snarky with heartfelt tones.
+- Tones: With sympathy, Christmas after a loss and Birthday after a loss use Heartfelt, Comforting, Remembering, Inspiring. Cancer uses Heartfelt, Comforting, Hopeful, Inspiring (no recovery promises, no fight or battle words). Sorry categories use Classic, Heartfelt, Funny, Inspiring (no Snarky: snark undercuts an apology). Every other category uses Classic, Funny, Snarky, Inspiring.
 - Funny lines about divorce are about freedom and fresh starts, never about the ex. Stepmum and Stepdad lines are about thanks and choosing each other, never replacement.
 - DWC Women shares the Empowerment one-liners.
 - Sorry cards are about apologies only. Condolence wording stays in With sympathy. Pets are optional in Sorry categories.
@@ -64,7 +66,14 @@ Standing design decisions:
 - Birthdays for Family categories have 5 watercolour and 5 flat designs each. Mum has no cat or dog (reading glasses and a ringing phone instead); every other category has its own cat and dog.
 - Sibling lines never assume who is older.
 - In-law lines are warm and never mock the in-law. They refer to "my other half" or "the person I married", so they work for any couple.
-- Niece and Nephew lines and designs work for a child or a grown-up.
+- Niece and Nephew lines and designs work for a child or a grown-up. So do Godson and Goddaughter.
+- Godfather wording carries no film references.
+- Birthdays for Friends & More categories have 5 watercolour and 5 flat designs each, with their own cat and dog. Every Cat lover and Dog lover design features a cat or a dog.
+- Birthday after a loss is for the grieving person's own birthday, the first since their loss. Its headlines never say "Happy".
+- The sad birthday categories sit at the end of the Birthdays tab, the same way the sad Christmas categories follow Christmas in Seasonal.
+- Anniversaries: For a couple (to a couple you know) and For my partner (your own anniversary). For my partner wording suits married and unmarried couples, so it says "partner", never husband or wife.
+- Anniversary milestones each get their own category, so their one-liners can name the year: 3 designs each, art from the traditional gift. 1st to 35th use Classic, Funny, Snarky, Inspiring; 40th to 70th use Classic, Heartfelt, Funny, Inspiring (no Snarky on cards to grandparents).
+- Milestones are built six categories at a time (18 designs per batch), an agreed exception to the two-at-a-time rule.
 
 ## cards-core.js, section by section
 
@@ -135,9 +144,9 @@ Every animation stops for visitors who turn on reduced motion.
 
 - DWC site header and DWC footer are the house standard (from DWC Weekly Issue 116), converted to px.
 - Browse groups are set in `GROUPS` near the top of the script. A new category not listed there appears under More. Hero sample cards are set in `HERO`.
-- Category buttons sit in one row that scrolls sideways, so the sticky browse bar stays short on phones. Never let them wrap onto several lines: a tall sticky bar hides the cards. The selected tab and button scroll into view automatically.
+- Group tabs and category buttons each sit in one row that scrolls sideways on every screen, so the sticky browse bar stays short. Never let them wrap onto several lines: a tall sticky bar hides the cards. The selected tab and button scroll into view automatically.
 - Inside the Christmas for Family and Friends & More groups, category names are short (Mum, Dad, Book lover). The group name already says Christmas.
-- `SEE_ALSO` adds a cross-link line under a category heading (Small business thoughts and Christmas for a small business owner point to each other).
+- `SEE_ALSO` adds a cross-link line under a category heading. Small business thoughts points to both Small business owner categories (Christmas and Birthday), and each of them points back. A second link uses `occ2` and `text2`.
 - All cards view: a row of 5 per category with "See all". Each row heading starts with its group in small grey type ("Christmas for Family &rsaquo; Mum", "Birthdays for Family &rsaquo; Mum"), so categories with the same short name stay distinct. Inside a group tab the headings stay short. Category view: the full grid.
 - Step 2 (write) and step 3 (send) are unchanged from the original build: one-liners, gifts, codes, free card, drafts saved while she pays in another tab, link to a design with `index.html?card=DESIGN-ID`.
 - The footer newsletter sign-up is a link to dwcmagazine.com, because the PushOwl form only works on Shopify pages.
@@ -236,6 +245,30 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 - Fixed the reduced-motion rule in `cards-core.js`: a missing `}` after `.dwcc-wcsprout .gr{transform:none;` had swallowed every Birthdays for Family rule after it.
 - The Mother-in-law silk scarf read as trousers on screen, so that card is a folding fan (`wcfoldingfan`, id `bml-fan`).
 
+## Session log: 10 December 2026 (Birthdays for Family, part 3)
+
+- Built in four pairs, 80 designs (40 watercolour) and 72 new drawings, so Birthdays for Family now matches Christmas for Family: My partner (`bdaypartner`, ids `bpt-`) and Baby's first birthday (`bdaybaby`, `bbb-`); Stepmum (`bdaystepmum`, `bsm-`) and Stepdad (`bdaystepdad`, `bsd-`); Godmother (`bdaygodmother`, `bgo-`) and Godfather (`bdaygodfather`, `bgf-`); Godson (`bdaygodson`, `bgs-`) and Goddaughter (`bdaygoddau`, `bgdau-`).
+- Order in the Birthdays for Family row: My partner, Husband, Wife, Mum, Dad, Stepmum, Stepdad, Mother-in-law, Father-in-law, Brother, Sister, Son, Daughter, Grandma, Grandad, Uncle, Auntie, Niece, Nephew, Godmother, Godfather, Godson, Goddaughter, Baby's first birthday (the same order as Christmas for Family).
+- Each category has 5 watercolour and 5 flat designs, its own cat and its own dog, and one xl word (Love, One, Gem, Champ, Fab, Rock, Cool, Wow).
+- `index.html`: the eight keys added to `bdayfamily` in `GROUPS`. Nothing else on the page changed.
+- Redrawn after the first check: the lemonade jug, the canoe, the keys on the keyring, the jewellery box lid, the baby socks and the balloon dog.
+
+## Session log: 10 December 2026 (Birthdays for Friends & More, sad birthdays)
+
+- New group "Birthdays for Friends & More" in `GROUPS` (`index.html`), after Birthdays for Family, with six keys. The browse bar now has 11 group tabs plus All cards.
+- Built in four pairs, 80 designs (40 watercolour) and 72 new drawings: Small business owner (`bdaybizowner`, ids `bbz-`) and Book lover (`bdaybooks`, `bbk-`); Cat lover (`bdaycats`, `bcl-`) and Dog lover (`bdaydogs`, `bdl-`); New friend (`bdaynewfriend`, `bnf-`) and Close friend (`bdayclosefriend`, `bcf-`); Birthday after a loss (`bdaygrief`, `bgr-`) and Birthday after divorce (`bdaydivorce`, `bdv-`).
+- Birthday after a loss and Birthday after divorce added to the end of the Birthdays group in `GROUPS`.
+- xl words: Boss, Read, Paws, Wag, Yay, Fave, Hugs, Free.
+- `index.html`: `SEE_ALSO` now links Small business thoughts and Birthday Small business owner both ways; `seeAlso()` shows an optional second link (`occ2`, `text2`).
+- Redrawn after the first check: the till receipt, the pop-up book, the bone cake, the treats jar, the twin party hats, the daisies and the front door (the first version read as a headstone).
+
+## Session log: 10 December 2026 (Anniversaries)
+
+- New group "Anniversaries" in `GROUPS` (`index.html`), after Love.
+- Built For a couple (`annicouple`, ids `anc-`, all 10 watercolour) and For my partner (`annipartner`, ids `anp-`, 5 watercolour and 5 flat, with its own cat and dog and the xl word Us): 20 designs and 19 new drawings.
+- Redrawn after the first check: the swans, the bouquet (the flowers read as faces), the love lock (read as a cage), the dance shoes and the breakfast tray. The slippers were replaced by two mugs (`wcanmugs`, id `anc-mugs`).
+- Group tabs now sit on one line that scrolls sideways on every screen (they had wrapped onto three lines on a wide screen). They stay centred when they all fit, and the selected tab scrolls into view. A white fade marks whichever end has more tabs off screen; on desktop the fade carries an arrow button that scrolls the row (`groupArrows()` in `index.html`). Phones show the fade only, since they swipe.
+
 ## Adding things
 
 - **A card:** add one line to DESIGNS.
@@ -261,9 +294,10 @@ Only `cards-core.js` changes for this job.
 
 ## Still to do
 
+0. Anniversaries, agreed: 16 milestone categories of 3 designs each, built six at a time: 1st Paper, 2nd Cotton, 3rd Leather, 5th Wood, 10th Tin, 15th Crystal, 20th China, 25th Silver, 30th Pearl, 35th Coral, 40th Ruby, 45th Sapphire, 50th Gold, 55th Emerald, 60th Diamond, 70th Platinum. Then Anniversary after a loss (10 designs, sad: Heartfelt, Comforting, Remembering, Inspiring; headlines never say "Happy"; end of the Anniversaries row).
 1. Christmas categories agreed, not yet built: Our first Christmas together, Colleague, Boss, Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), From the pet.
 2. Other categories not yet built: Support small business (fun, quirky), and year-round Husband, Wife, Cat lovers and Dog lovers (the Christmas versions are built).
-3. Birthday categories still to build, to match Christmas: Partner, Stepmum, Stepdad, Godmother, Godfather, Godson, Goddaughter, Baby's first birthday, and a Birthdays for Friends & More group (Small business owner, Book lover, Cat lover, Dog lover, New friend, Close friend). Cami chose to build these as they are, like the Christmas groups. A Friends group adds an 11th tab to the browse bar.
+3. Birthday categories still to match Christmas: Birthday for someone facing cancer (the Christmas version exists). Birthdays for Family, Birthdays for Friends & More, Birthday after a loss and Birthday after divorce are complete.
 4. DWC Women: next job. See "Next session: DWC Women" below.
 5. Newsletter sign-up URL for the footer link in `index.html`.
 6. Optional: give `card.html` the same DWC header and footer as `index.html`.
@@ -272,7 +306,8 @@ Only `cards-core.js` changes for this job.
 9. Make Gmail step: change "card code" to "code" in the order email, to match the wording standard.
 10. Decide: cross-link lines between Birthdays for her and Wife / Sister, and Birthdays for him and Husband / Brother (uses `SEE_ALSO` in `index.html`).
 11. Decide: the Brother walkie-talkie card (`bbr-radio`) headline "Come In, Brother" may be unclear to newcomers. Options: "Calling My Brother" or "Brother, Can You Hear Me?".
-12. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
+12. Decide: a category for the birthday of someone who has died ("Thinking of you on their birthday"). Birthday after a loss covers the grieving person's own birthday only.
+13. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
 
 ## Known limits
 

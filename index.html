@@ -73,7 +73,18 @@
   .steps li{font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:7px 16px;border-radius:999px;border:1px solid #eadbe5;color:#9b7f92;}
   .steps li.on{background:#320f2c;border-color:#320f2c;color:#fff;}
   .browse-nav{position:sticky;top:64px;z-index:100;background:#fff;padding:12px 0 10px;border-bottom:1px solid #eadbe5;margin:0 0 8px;}
-  .groups{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;justify-content:center;flex-wrap:wrap;}
+  .groups{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;}
+  .groups > .grp{flex:0 0 auto;}
+  .groups > .grp:first-child{margin-left:auto;}
+  .groups > .grp:last-child{margin-right:auto;}
+  /* Fade and arrows at the ends of the group row, shown only when more tabs sit off screen */
+  .groups-wrap{position:relative;}
+  .grp-arrow{position:absolute;top:0;bottom:3px;z-index:2;width:64px;display:flex;align-items:center;padding:0 4px;border:0;font:inherit;font-size:28px;line-height:1;color:#320f2c;cursor:pointer;}
+  .grp-arrow.r{right:0;justify-content:flex-end;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,#ffffff 60%);}
+  .grp-arrow.l{left:0;justify-content:flex-start;background:linear-gradient(270deg,rgba(255,255,255,0) 0%,#ffffff 60%);}
+  .grp-arrow:hover{color:#6b2760;}
+  .grp-arrow:focus-visible{outline:2px solid #6b2760;outline-offset:-2px;}
+  @media (hover:none){ .grp-arrow{width:40px;font-size:0;pointer-events:none;} }
   .groups::-webkit-scrollbar{display:none;}
   .grp{font:inherit;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;padding:10px 16px;border:0;border-bottom:3px solid transparent;background:none;color:#5a3a55;cursor:pointer;white-space:nowrap;}
   .grp:hover{color:#6b2760;}
@@ -205,7 +216,6 @@
     .hero-card.c0{left:0;}.hero-card.c1{left:96px;}.hero-card.c2{left:192px;}
     main{padding:0 16px 50px;}
     .browse-nav{top:64px;}
-    .groups{justify-content:flex-start;flex-wrap:nowrap;}
     .pricing{padding:36px 16px 30px;}
     .dwc-footer{padding:40px 20px 24px;}
     .dwc-footer-bottom{flex-direction:column;align-items:flex-start;}
@@ -283,7 +293,11 @@
   <!-- STEP 1: choose -->
   <section id="step1">
     <div class="browse-nav" id="browse">
-      <div class="groups" id="groupTabs"></div>
+      <div class="groups-wrap">
+        <button type="button" class="grp-arrow l" id="grpPrev" aria-label="Show earlier groups" hidden>&lsaquo;</button>
+        <div class="groups" id="groupTabs"></div>
+        <button type="button" class="grp-arrow r" id="grpNext" aria-label="Show more groups" hidden>&rsaquo;</button>
+      </div>
       <div class="chips" id="occChips"></div>
     </div>
     <div id="grid"></div>
@@ -428,9 +442,11 @@
     { id: 'seasonal', name: 'Seasonal', keys: ['christmas', 'xmasgrief', 'xmascancer', 'xmasdivorce', 'newyear'] },
     { id: 'xmasfamily', name: 'Christmas for Family', keys: ['xmaspartner', 'xmashusband', 'xmaswife', 'xmasmum', 'xmasdad', 'xmasstepmum', 'xmasstepdad', 'xmasmil', 'xmasfil', 'xmasbro', 'xmassis', 'xmasson', 'xmasdau', 'xmasgrandma', 'xmasgrandad', 'xmasuncle', 'xmasauntie', 'xmasniece', 'xmasnephew', 'xmasgodmother', 'xmasgodfather', 'xmasgodson', 'xmasgoddau', 'xmasbaby'] },
     { id: 'xmasfriends', name: 'Christmas for Friends & More', keys: ['xmasbizowner', 'xmasbooks', 'xmascats', 'xmasdogs', 'xmasnewfriend', 'xmasclosefriend'] },
-    { id: 'birthdays', name: 'Birthdays', keys: ['birthday', 'birthdayhim', 'birthdayher'] },
-    { id: 'bdayfamily', name: 'Birthdays for Family', keys: ['bdayhusband', 'bdaywife', 'bdaymum', 'bdaydad', 'bdaymil', 'bdayfil', 'bdaybro', 'bdaysis', 'bdayson', 'bdaydau', 'bdaygrandma', 'bdaygrandad', 'bdayuncle', 'bdayauntie', 'bdayniece', 'bdaynephew'] },
+    { id: 'birthdays', name: 'Birthdays', keys: ['birthday', 'birthdayhim', 'birthdayher', 'bdaygrief', 'bdaydivorce'] },
+    { id: 'bdayfamily', name: 'Birthdays for Family', keys: ['bdaypartner', 'bdayhusband', 'bdaywife', 'bdaymum', 'bdaydad', 'bdaystepmum', 'bdaystepdad', 'bdaymil', 'bdayfil', 'bdaybro', 'bdaysis', 'bdayson', 'bdaydau', 'bdaygrandma', 'bdaygrandad', 'bdayuncle', 'bdayauntie', 'bdayniece', 'bdaynephew', 'bdaygodmother', 'bdaygodfather', 'bdaygodson', 'bdaygoddau', 'bdaybaby'] },
+    { id: 'bdayfriends', name: 'Birthdays for Friends & More', keys: ['bdaybizowner', 'bdaybooks', 'bdaycats', 'bdaydogs', 'bdaynewfriend', 'bdayclosefriend'] },
     { id: 'love', name: 'Love', keys: ['loveyou', 'dating'] },
+    { id: 'anniversaries', name: 'Anniversaries', keys: ['annicouple', 'annipartner'] },
     { id: 'celebrate', name: 'Celebrate', keys: ['congrats', 'thankyou', 'newchapter'] },
     { id: 'care', name: 'Care', keys: ['thinking', 'getwell', 'sympathy'] },
     { id: 'inspire', name: 'Inspire', keys: ['empowerment', 'dwcwomen', 'smallbiz'] },
@@ -438,13 +454,16 @@
   ];
   // Cross-links between related categories, shown under the category's heading.
   var SEE_ALSO = {
-    smallbiz: { occ: 'xmasbizowner', text: 'Sending Christmas wishes to a business owner?' },
-    xmasbizowner: { occ: 'smallbiz', text: 'Need a small business greeting for the rest of the year?' }
+    smallbiz: { occ: 'xmasbizowner', text: 'Sending Christmas wishes to a business owner?', occ2: 'bdaybizowner', text2: 'Is it their birthday?' },
+    xmasbizowner: { occ: 'smallbiz', text: 'Need a small business greeting for the rest of the year?' },
+    bdaybizowner: { occ: 'smallbiz', text: 'Need a small business greeting for any day of the year?' }
   };
   function seeAlso(k) {
     var x = SEE_ALSO[k];
     if (!x || !D.occasions[x.occ] || !count(x.occ)) return '';
-    return '<p class="see-also">' + D.esc(x.text) + ' <button type="button" class="see-all" data-occ="' + x.occ + '">' + D.esc(D.occasions[x.occ]) + ' &rarr;</button></p>';
+    var h = '<p class="see-also">' + D.esc(x.text) + ' <button type="button" class="see-all" data-occ="' + x.occ + '">' + D.esc(D.occasions[x.occ]) + ' &rarr;</button>';
+    if (x.occ2 && D.occasions[x.occ2] && count(x.occ2)) h += '<br>' + D.esc(x.text2) + ' <button type="button" class="see-all" data-occ="' + x.occ2 + '">Birthday ' + D.esc(D.occasions[x.occ2].toLowerCase()) + ' &rarr;</button>';
+    return h + '</p>';
   }
   var HERO = ['xmas-star', 'ly-roses', 'bd-cat'];
 
@@ -488,7 +507,18 @@
       : '';
     keepInView($('groupTabs'), '.grp.on');
     keepInView($('occChips'), '.chip.on');
+    groupArrows();
   }
+  // Shows the fade and arrow at whichever end of the group row has more tabs off screen.
+  function groupArrows() {
+    var r = $('groupTabs');
+    $('grpPrev').hidden = r.scrollLeft <= 2;
+    $('grpNext').hidden = r.scrollLeft + r.clientWidth >= r.scrollWidth - 2;
+  }
+  $('groupTabs').addEventListener('scroll', groupArrows, { passive: true });
+  window.addEventListener('resize', groupArrows);
+  $('grpPrev').onclick = function () { var r = $('groupTabs'); r.scrollBy({ left: -r.clientWidth * 0.6, behavior: 'smooth' }); };
+  $('grpNext').onclick = function () { var r = $('groupTabs'); r.scrollBy({ left: r.clientWidth * 0.6, behavior: 'smooth' }); };
   // Scrolls a sideways row so its selected button is visible, without moving the page.
   function keepInView(row, sel) {
     var b = row && row.querySelector(sel);
