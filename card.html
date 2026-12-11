@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Libre+Bodoni:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Libre+Bodoni:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;}
   body{margin:0;min-height:100vh;background:linear-gradient(180deg,#f5ecf2 0%,#ffffff 60%);color:#320f2c;font-family:"DM Sans",Arial,sans-serif;font-size:16px;line-height:1.55;display:flex;flex-direction:column;}
@@ -35,7 +35,16 @@
   /* Letters from Santa: a red envelope with a gold North Pole seal */
   .envelope.santa .env-body{background:linear-gradient(160deg,#c8102e,#8a0d20);}
   .envelope.santa .env-flap{background:#a50d26;}
-  .envelope.santa .seal{background:#d4af55;color:#5a1010;}
+  .envelope.santa .seal{background:none;width:46px;height:46px;margin-left:-23px;top:74px;}
+  /* Letters from Santa: print the letter on A4 */
+  #printArea{display:none;}
+  @media print{
+    @page{size:A4;margin:10mm;}
+    body{background:#fff !important;display:block !important;min-height:0 !important;}
+    body > *{display:none !important;}
+    body > #printArea{display:block !important;}
+  }
+
   .envelope.opening .seal{opacity:0;}
   .envelope.gone{animation:drop 0.5s ease-in forwards;}
   @keyframes drop{to{transform:translateY(60px);opacity:0;}}
@@ -97,8 +106,8 @@
     var sn = D.isSanta(design);
     stage.innerHTML =
       '<button type="button" class="envelope' + (sn ? ' santa' : '') + '" id="env" aria-label="' + (sn ? 'Open your letter from Santa' : 'Open your greeting card') + '">' +
-        '<span class="env-body"></span><span class="env-flap"></span><span class="seal">' + (sn ? 'NP' : 'DWC') + '</span>' +
-        '<span class="env-label"><span class="for">For ' + D.esc(card.to) + '</span><span class="by">' + (sn ? 'From Santa &middot; The North Pole' : 'From ' + D.esc(card.from)) + '</span></span>' +
+        '<span class="env-body"></span><span class="env-flap"></span><span class="seal">' + (sn ? D.santaSeal(46) : 'DWC') + '</span>' +
+        '<span class="env-label"><span class="for">For ' + D.esc(card.to) + '</span><span class="by">' + (sn ? 'From Santa Claus &middot; The North Pole' : 'From ' + D.esc(card.from)) + '</span></span>' +
       '</button>' +
       '<button type="button" class="btn tap" id="tap">' + (sn ? 'Open your letter from Santa' : 'Open your greeting card') + '</button>';
     function open() {
@@ -120,13 +129,18 @@
         '<div class="face front">' + D.frontHtml(design, card) + '</div>' +
         '<div class="face back">' + D.insideHtml(design, card) + '</div>' +
       '</div></div>' +
-      '<div class="controls"><button type="button" class="btn" id="turn">' + readTxt + '</button></div>' +
+      '<div class="controls"><button type="button" class="btn" id="turn">' + readTxt + '</button>' +
+        (sn ? '<button type="button" class="btn btn-ghost" id="printBtn">Print the letter</button>' : '') + '</div>' +
       '<div id="gift" hidden>' + D.giftPanelHtml(card) + '</div>' +
       (sn
         ? '<div class="cta" id="cta" hidden><h2>Grown-ups: send a letter from Santa</h2><p>Personalised letters and greetings, signed by Santa.</p><a class="btn" href="index.html?utm_source=dwc-card&amp;utm_medium=referral&amp;utm_campaign=santa#browse">See Letters from Santa</a></div>'
         : card.sample
         ? '<div class="cta" id="cta" hidden><h2>Ready to send your own?</h2><p>Your first DWC greeting is free.</p><a class="btn" href="index.html?utm_source=dwc-card&amp;utm_medium=referral&amp;utm_campaign=sample#browse">Choose a greeting card</a></div>'
         : '<div class="cta" id="cta" hidden><h2>Send a greeting card back</h2><p>Your first DWC greeting is free.</p><a class="btn" href="index.html?utm_source=dwc-card&amp;utm_medium=referral&amp;utm_campaign=send-back">Choose a greeting card</a></div>');
+    if (sn) document.getElementById('printBtn').onclick = function () {
+      document.getElementById('printArea').innerHTML = D.santaPrintHtml(design, card);
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { window.print(); });
+    };
     var flip = document.getElementById('flip');
     var turn = document.getElementById('turn');
     turn.onclick = function () {
@@ -152,5 +166,6 @@
   });
 })();
 </script>
+<div id="printArea"></div>
 </body>
 </html>

@@ -35,7 +35,7 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 
 ## What is built (December 2026)
 
-109 categories, 969 designs (427 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
+109 categories, 975 designs (433 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
@@ -316,13 +316,16 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 
 ## Session log: 11 December 2026 (Letters from Santa)
 
-- New tab, Letters from Santa, after Christmas for Friends & More. From 8 January it moves to the end of the row with the Christmas tabs.
-- Personalised letter (`santaletter`, ids `npl-`): 4 designs. The parent fills in the child's first name, something good they did ("I heard that you...") and what they wished for. Santa's letter writes itself in the message box from the design's `letter` template (`LETTERS` in `cards-core.js`: `nice`, `workshop`, `sleigh`, `reindeer`), and she can change any of it. The inside is cream letter paper headed "From the desk of Santa", signed "With love, Santa" with a red NP seal.
+- New tab, Letters from Santa: the first tab after All cards, so its rows lead the All cards page. From 26 December it moves to the end of the row (and stays there through the Love season).
+- Personalised letter (`santaletter`, ids `npl-`): 10 designs. The parent fills in the child's first name, something good they did ("I heard that you...") and what they wished for. Santa's letter writes itself in the message box from the design's `letter` template (`LETTERS` in `cards-core.js`: `nice`, `workshop`, `sleigh`, `reindeer`, `post`, `key`, `cocoa`), and she can change any of it. The inside is cream letter paper in a vintage red frame with corner flourishes, headed "From the desk of" (IM Fell English SC) and "Santa Claus" (Pinyon Script), and signed "With love, Santa Claus" in script beside a red wax seal with gold trim (SANTA CLAUS, THE NORTH POLE around an SC monogram, `santaSeal()` in `cards-core.js`). Greetings from Santa use the same signature and seal, headed "The North Pole". The fonts are loaded in the Google Fonts link of `index.html` and `card.html`.
 - Greetings from Santa (`santa`, ids `snt-`): 10 designs with Classic, Funny and Inspiring one-liners. The parent writes the message as Santa.
 - Signed by Santa only: the From box is hidden and every Santa greeting is saved with from "Santa". The child's first name is the only detail about the child that is saved.
 - Paid, never free: Santa designs hide the free greeting and the gift list, and need a code: a single greeting code (&pound;3) or any pass. Pass holders send as many as they like. No new Shopify product, Make route or Firebase rule.
 - `card.html`: Santa greetings arrive in a red envelope with a gold NP seal ("From Santa, The North Pole"). The button reads "Read your letter" or "Read Santa's message", and the closing box speaks to grown-ups ("Grown-ups: send a letter from Santa").
 - Demo mode: test with `DEMO1` (single) or `DEMOMONTH` (pass).
+- Print: every Santa greeting has a "Print the letter" button, on `card.html` beside "Read your letter" and on the sent screen in `index.html`. It prints an A4 page of the letter (`santaPrintHtml()`), with nothing else from the page.
+- Redrawn: Ho Ho Ho! (`wcnpsanta`, beard outlined and shaded, now on the scarlet theme) and Don't Forget the Cookies (`wcnpcookies`: stacked cookies, milk with a straw, a FOR SANTA note).
+- Santa ad images (`promo/`, 1080 x 1920, text inside the centre 4:5): `santa-letter` (the inside of a personalised letter), `santa-sleigh`, `santa-chimney`, `santa-cookies`, `santa-key`. Button: "Send a letter from Santa", never "free". `tpl.html` takes `btn`, and `side=inside` with `to`, `deed` and `wish` to show a letter.
 
 ## Adding things
 

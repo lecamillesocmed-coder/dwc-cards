@@ -20,7 +20,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DWC Cards: Animated Greeting Cards","url":"https://cards.dwcmagazine.com/","description":"Animated greeting cards for Christmas, New Year, birthdays, anniversaries, love, thank you, sympathy and every occasion. Your first greeting is free.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"DWC Magazine","url":"https://dwcmagazine.com/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Libre+Bodoni:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Libre+Bodoni:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;}
   body{margin:0;background:#fff;color:#320f2c;font-family:"DM Sans",Arial,sans-serif;font-size:16px;line-height:1.55;}
@@ -238,6 +238,14 @@
     .tiers{grid-template-columns:1fr 1fr;}
     .grid{grid-template-columns:repeat(2,150px);justify-content:center;gap:22px 16px;}
   }
+  /* Letters from Santa: print the letter on A4 */
+  #printArea{display:none;}
+  @media print{
+    @page{size:A4;margin:10mm;}
+    body{background:#fff !important;display:block !important;min-height:0 !important;}
+    body > *{display:none !important;}
+    body > #printArea{display:block !important;}
+  }
 </style>
 </head>
 <body>
@@ -408,6 +416,7 @@
         <a class="btn btn-ghost" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn btn-ghost" id="mailBtn">Email</a>
         <a class="btn btn-ghost" id="openBtn" target="_blank" rel="noopener">View greeting card</a>
+        <button type="button" class="btn btn-ghost" id="printBtn" hidden>Print the letter</button>
       </div>
       <p class="credit" id="creditNote"></p>
       <button type="button" class="btn" id="againBtn">Send another greeting card</button>
@@ -471,10 +480,10 @@
   var state = { gift: '', tone: 'classic', line: '', grp: 'all', occ: 'all', design: null, side: 'front', busy: false, lastLetter: '', letterEdited: false };
   // Browse groups. A category not listed here appears under More.
   var GROUPS = [
+    { id: 'santa', name: 'Letters from Santa', keys: ['santaletter', 'santa'] },
     { id: 'seasonal', name: 'Seasonal', keys: ['christmas', 'xmasgrief', 'xmascancer', 'xmasdivorce', 'newyear'] },
     { id: 'xmasfamily', name: 'Christmas for Family', keys: ['xmaspartner', 'xmasfirst', 'xmashusband', 'xmaswife', 'xmasmum', 'xmasdad', 'xmasstepmum', 'xmasstepdad', 'xmasmil', 'xmasfil', 'xmasbro', 'xmassis', 'xmasson', 'xmasdau', 'xmasgrandma', 'xmasgrandad', 'xmasuncle', 'xmasauntie', 'xmasniece', 'xmasnephew', 'xmasgodmother', 'xmasgodfather', 'xmasgodson', 'xmasgoddau', 'xmasbaby'] },
     { id: 'xmasfriends', name: 'Christmas for Friends & More', keys: ['xmasbizowner', 'xmasbooks', 'xmascats', 'xmasdogs', 'xmasnewfriend', 'xmasclosefriend', 'xmascolleague', 'xmasboss'] },
-    { id: 'santa', name: 'Letters from Santa', keys: ['santaletter', 'santa'] },
     { id: 'birthdays', name: 'Birthdays', keys: ['birthday', 'birthdayhim', 'birthdayher', 'bdaygrief', 'bdaydivorce'] },
     { id: 'bdayfamily', name: 'Birthdays for Family', keys: ['bdaypartner', 'bdayhusband', 'bdaywife', 'bdaymum', 'bdaydad', 'bdaystepmum', 'bdaystepdad', 'bdaymil', 'bdayfil', 'bdaybro', 'bdaysis', 'bdayson', 'bdaydau', 'bdaygrandma', 'bdaygrandad', 'bdayuncle', 'bdayauntie', 'bdayniece', 'bdaynephew', 'bdaygodmother', 'bdaygodfather', 'bdaygodson', 'bdaygoddau', 'bdaybaby'] },
     { id: 'bdayfriends', name: 'Birthdays for Friends & More', keys: ['bdaybizowner', 'bdaybooks', 'bdaycats', 'bdaydogs', 'bdaynewfriend', 'bdayclosefriend'] },
@@ -533,9 +542,10 @@
   //   newyear:   26 December to 7 January. New Year leads the Seasonal tab and the hero.
   //   love:      8 January to 30 November. Love is the first tab, Love cards fill the hero, New Year is hidden
   //              and the three Christmas tabs and Letters from Santa move to the end of the row.
+  //   Letters from Santa is the first tab (after All cards) until 25 December, then moves to the end.
   var SEASONS = {
     christmas: { hero: ['xmas-star', 'ly-roses', 'bd-cat'] },
-    newyear: { hero: ['ny-countdown', 'ny-champagne', 'ny-sparkler'], firstKey: { seasonal: 'newyear' } },
+    newyear: { hero: ['ny-countdown', 'ny-champagne', 'ny-sparkler'], firstKey: { seasonal: 'newyear' }, lastGroups: ['santa'] },
     love: { hero: ['ly-cat', 'ly-roses', 'dt-butterflies'], firstGroup: 'love', lastGroups: ['seasonal', 'xmasfamily', 'xmasfriends', 'santa'], hide: ['newyear'] }
   };
   var SEASON = (function () {
@@ -974,6 +984,12 @@
     var gid = opts.gift ? opts.gift.item : opts.freeGift;
     if (gid) credit += ' Your gift, ' + D.getGift(gid).name + ', is attached to this card.';
     $('creditNote').textContent = credit;
+    $('printBtn').hidden = !sn;
+    $('openBtn').textContent = sn ? 'View the letter' : 'View greeting card';
+    if (sn) $('printBtn').onclick = function () {
+      $('printArea').innerHTML = D.santaPrintHtml(state.design, c);
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { window.print(); });
+    };
     goStep(3);
   }
   $('copyBtn').onclick = function () {
@@ -1013,5 +1029,6 @@
   else restoreDraft();
 })();
 </script>
+<div id="printArea"></div>
 </body>
 </html>
