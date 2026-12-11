@@ -170,6 +170,7 @@ To top up codes: create a batch in `admin.html`, download the CSV, File > Import
 - **The cards themselves:** Firebase console > dwc-cards > Realtime Database > Data.
   - `leads`: the same sender list as the CSV.
   - `cards`: every card sent, with design, To, From, message, line, gift and time. Free cards show `access: free`; paid ones show `code` or `gift`.
+- **Where free senders came from:** each free greeting's sign-up saves `source` from the visit's link (`utm_source/utm_campaign/utm_content`, for example `meta/xmas/Xmas tree`, `dwc-card/send-back`, `code-email`). It shows in the CSV's `source` column and as "Came from" in Recent free cards. Visits with no tag save nothing. Read from the link of the current visit only; nothing is stored on the visitor's device. Paid passes are not tagged.
 - The CSV has no recipient or message. To count free cards, the CSV is quicker.
 - **Recent free cards** (admin.html > Show free cards): every free card, newest first, 25 at a time, with sender email, To, From, design, one-liner, message, gift and an Open card link. It needs the admin read rules on `cards` and `cardAccess` and the `.indexOn` on `access` in `database.rules.json` (published December 2026).
 - The console has no filter for free cards only, so use the Recent free cards list instead.
@@ -288,6 +289,10 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 - `index.html`: cookie consent bar, Meta pixel after Accept, Lead and InitiateCheckout events, and a "See how a greeting card opens" link in the hero. The link opens `card.html` with a sample greeting card carried in the link itself (`#d=`), so nothing is saved; its design is the centre hero card of the current season.
 - `card.html`: footer "Sent with DWC Cards &middot; Send your own animated greeting, free", and UTM tags on every link back to the maker (`utm_source=dwc-card`, campaigns `send-back`, `footer`, `sample`). The sample greeting card shows "Ready to send your own?" instead of "Send a greeting card back".
 - Still to do: the privacy policy needs a line about the pixel and the greeting card data; the Make code email should link back to cards.dwcmagazine.com.
+
+## Session log: 11 December 2026 (free greeting source)
+
+- `cards-core.js`, `index.html`, `admin.html` and `database.rules.json`: free greetings record where the sender came from. Publish the rules before uploading the other three files.
 
 ## Adding things
 

@@ -11585,6 +11585,7 @@
       if (opts.access === 'free') {
         u['freeUsed/' + opts.key] = true;
         u['leads/' + opts.key] = { email: opts.email, marketing: !!opts.marketing, created: TS };
+        if (opts.source) u['leads/' + opts.key].source = opts.source;
       }
       if (opts.access === 'code') {
         if (opts.codeData.days) {

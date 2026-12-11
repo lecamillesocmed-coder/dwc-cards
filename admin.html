@@ -185,8 +185,8 @@
   $('leadsBtn').onclick = function () {
     fb.database().ref('leads').once('value').then(function (s) {
       var rows = [];
-      s.forEach(function (ch) { var v = ch.val(); rows.push([v.email, v.marketing ? 'yes' : 'no', v.created ? new Date(v.created).toISOString().slice(0, 10) : ''].map(csvCell).join(',')); });
-      download('dwc-card-signups.csv', 'email,marketing_opt_in,date\n' + rows.join('\n'));
+      s.forEach(function (ch) { var v = ch.val(); rows.push([v.email, v.marketing ? 'yes' : 'no', v.created ? new Date(v.created).toISOString().slice(0, 10) : '', v.source || ''].map(csvCell).join(',')); });
+      download('dwc-card-signups.csv', 'email,marketing_opt_in,date,source\n' + rows.join('\n'));
       show('leadsMsg', rows.length + ' sign-up' + (rows.length === 1 ? '' : 's') + ' downloaded.');
     }).catch(function (e) { show('leadsMsg', 'Download failed: ' + e.message); });
   };
@@ -199,7 +199,7 @@
     var gift = c.gift ? ' &middot; Gift: ' + D.esc((D.getGift(c.gift) || {}).name || c.gift) : '';
     return '<div class="fc" id="fc-' + D.esc(c.id) + '"><div class="fc-head"><span>To <b>' + D.esc(c.to) + '</b> from <b>' + D.esc(c.from) + '</b></span>' +
       '<span class="small">' + (c.created ? D.fmtDate(c.created) : '') + '</span></div>' +
-      '<p class="fc-meta">Sender: <span class="fc-email">loading...</span> &middot; Design: ' + D.esc(design) + gift + '</p>' +
+      '<p class="fc-meta">Sender: <span class="fc-email">loading...</span> &middot; Came from: <span class="fc-src">loading...</span> &middot; Design: ' + D.esc(design) + gift + '</p>' +
       (c.line ? '<p class="fc-line">' + D.esc(c.line) + '</p>' : '') +
       '<p class="fc-msg">' + D.esc(c.message) + '</p>' +
       '<a href="' + D.siteBase() + 'card.html?id=' + encodeURIComponent(c.id) + '" target="_blank" rel="noopener">Open card</a></div>';
@@ -207,13 +207,16 @@
   function senderEmail(id) {
     fb.database().ref('cardAccess/' + id + '/emailKey').once('value').then(function (s) {
       var k = s.val();
-      return k ? fb.database().ref('leads/' + k + '/email').once('value') : null;
+      return k ? fb.database().ref('leads/' + k).once('value') : null;
     }).then(function (s) {
-      var el = document.querySelector('#fc-' + CSS.escape(id) + ' .fc-email');
-      if (el) el.textContent = (s && s.val()) || 'not found';
+      var v = (s && s.val()) || {};
+      var row = document.querySelector('#fc-' + CSS.escape(id));
+      if (!row) return;
+      row.querySelector('.fc-email').textContent = v.email || 'not found';
+      row.querySelector('.fc-src').textContent = v.source || 'no tag (direct, or before tracking began)';
     }).catch(function () {
-      var el = document.querySelector('#fc-' + CSS.escape(id) + ' .fc-email');
-      if (el) el.textContent = 'no access (check the database rules)';
+      var row = document.querySelector('#fc-' + CSS.escape(id));
+      if (row) { row.querySelector('.fc-email').textContent = 'no access (check the database rules)'; row.querySelector('.fc-src').textContent = '-'; }
     });
   }
   function showMoreFree() {

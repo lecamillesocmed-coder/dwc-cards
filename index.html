@@ -537,6 +537,15 @@
   (SEASONS[SEASON].hide || []).forEach(function (k) { HIDDEN[k] = 1; });
   var HERO = SEASONS[SEASON].hero;
 
+  // Where this visitor came from, read from the link (utm_source / utm_campaign / utm_content).
+  // Kept for this visit only, nothing stored on the device. Saved with a free greeting's sign-up.
+  var SOURCE = (function () {
+    var q = new URLSearchParams(location.search);
+    var parts = ['utm_source', 'utm_campaign', 'utm_content'].map(function (k) { return (q.get(k) || '').trim(); });
+    if (!parts[0]) return '';
+    return parts.filter(Boolean).join('/').replace(/[^A-Za-z0-9 _.\/-]/g, '').slice(0, 80);
+  })();
+
   /* ---- Meta pixel: loads only after the visitor accepts cookies ---- */
   var PIXEL_ID = '839068327507839';
   function loadPixel() {
@@ -810,6 +819,7 @@
     try {
       var key = await D.emailKey(email);
       var opts = { key: key, email: email, marketing: marketing };
+      if (SOURCE) opts.source = SOURCE;
       var status = null;
       var gsel = state.gift ? D.getGift(state.gift) : null;
       if (gsel && !gsel.free) {
