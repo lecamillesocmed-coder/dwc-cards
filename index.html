@@ -937,7 +937,8 @@
       var res = await D.store.createCard({ design: state.design.id, to: c.to, from: c.from, message: c.message, line: c.line }, opts);
       saveSender(sn ? { email: email, code: code, marketing: marketing } : { from: c.from, email: email, code: code, marketing: marketing, freeUsed: true });
       clearDraft();
-      if (opts.access === 'free') track('Lead', { content_name: state.design.id, content_category: state.design.occasion });
+      // Every greeting sent counts as a Lead for Meta: free, code, pass, gift and Letters from Santa.
+      track('Lead', { content_name: state.design.id, content_category: state.design.occasion, access: opts.access });
       if (D.config.makeWebhook && toEmail) emailCard(res.link, c, toEmail);
       showSent(res, c, opts, status, toEmail);
     } catch (err) {
@@ -1021,6 +1022,9 @@
     return '<div class="tier' + (best ? ' best' : '') + '">' + (best ? '<span class="badge">Best value</span>' : '') + '<h3>' + D.esc(b.name) + '</h3><div class="price">' + D.esc(b.price) + '</div><p>' + D.esc(b.detail) + '</p><a class="btn" href="' + D.esc(b.url) + '" target="_blank" rel="noopener" data-checkout="' + b.tier + '" data-value="' + priceNum(b.price) + '">Buy</a></div>';
   }).join('');
 
+  // Open on a tab: index.html?tab=santa (any tab id in GROUPS, e.g. xmasfamily, seasonal)
+  var preTab = new URLSearchParams(location.search).get('tab');
+  if (preTab && GROUPS.some(function (g) { return g.id === preTab; })) state.grp = preTab;
   renderChips();
   renderGrid();
   // Link straight to a design: index.html?card=jh-birthday

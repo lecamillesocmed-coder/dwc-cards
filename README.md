@@ -3,6 +3,13 @@
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
 
+## Start here (state at the end of 11 December 2026)
+
+- Live build: 109 categories, 975 designs. The latest upload is four files: `index.html`, `cards-core.js`, `card.html`, `README.md`. Always work from the newest of these, not from older copies.
+- Built on 11 December: DWC Women (Michelle, 5 designs, advertising note), Christmas for Our first Christmas together, Colleague and Boss, and the Letters from Santa tab (10 personalised letters, 10 greetings, vintage letter with red and gold seal, print button). Details are in the session logs below.
+- Meta: every greeting sent fires Lead (Santa included). Santa ads link to `cards.dwcmagazine.com/?tab=santa`. The five Santa ad images (`santa-letter`, `santa-sleigh`, `santa-chimney`, `santa-cookies`, `santa-key`) and their captions say the letter can be printed and never say "free".
+- Next: see "Still to do". Check first with Cami before changing anything outside `cards-core.js`.
+
 House rules for every file: px only (no rem), ASCII-only files (use HTML entities or \u escapes), brand plum #320f2c / #5c2d4e / #6b2760 on white, fonts Libre Bodoni, Playfair Display and DM Sans.
 
 ## Wording standard (greeting cards)
@@ -202,7 +209,8 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 
 ### Meta ads on the subdomain
 
-- **Decision (11 December 2026, replaces "no pixel"):** Meta pixel `839068327507839` (DWC Magazine Pixel, the same one the Shopify Facebook & Instagram app uses) on `index.html`. It loads only after the visitor presses Accept on the cookie bar ("We use cookies to measure our ads."); the choice is remembered in `dwcc_consent`. Events: PageView; Lead when a free greeting is sent; InitiateCheckout (value and GBP) when a pass Buy button or the paid gift Buy button is clicked. Purchase comes from Shopify's app (data sharing at Maximum). `card.html` has no pixel.
+- **Decision (11 December 2026, replaces "no pixel"):** Meta pixel `839068327507839` (DWC Magazine Pixel, the same one the Shopify Facebook & Instagram app uses) on `index.html`. It loads only after the visitor presses Accept on the cookie bar ("We use cookies to measure our ads."); the choice is remembered in `dwcc_consent`. Events: PageView; Lead whenever any greeting is sent (free, code, pass, gift or Letters from Santa; changed 11 December 2026, previously free greetings only), with `content_name` (design id), `content_category` (category) and `access` (free, code or gift); InitiateCheckout (value and GBP) when a pass Buy button or the paid gift Buy button is clicked. Purchase comes from Shopify's app (data sharing at Maximum). `card.html` has no pixel.
+- **Ad links:** `cards.dwcmagazine.com/?tab=santa` opens on the Letters from Santa tab. Any tab id in GROUPS works (`xmasfamily`, `xmasfriends`, `seasonal`).
 - **Campaign plan:** Sales objective, conversion event Purchase. Checkpoint: after 3 days, if purchases are in single figures, switch the ad set to Lead.
 - **Campaign:** Traffic objective, conversion location Website, performance goal Maximise number of link clicks (Landing page views needs a pixel).
 - **Placements:** choose Manual placements, devices All, then tick only these:
@@ -367,7 +375,9 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 10. Decide: cross-link lines between Birthdays for her and Wife / Sister, and Birthdays for him and Husband / Brother (uses `SEE_ALSO` in `index.html`).
 11. Decide: the Brother walkie-talkie card (`bbr-radio`) headline "Come In, Brother" may be unclear to newcomers. Options: "Calling My Brother" or "Brother, Can You Hear Me?".
 12. Decide: a category for the birthday of someone who has died ("Thinking of you on their birthday"). Birthday after a loss covers the grieving person's own birthday only.
-13. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
+13. Letters from Santa: test a print from a phone and a home printer (A4), and a real single code and pass on the live site.
+14. Michelle's cards as individual images: needs her 5 photos attached in the chat (the sandbox cannot reach cdn.shopify.com), or cdn.shopify.com allowed in Claude's settings.
+15. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
 
 ## Known limits
 
