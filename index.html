@@ -105,6 +105,9 @@
   .see-all{font:inherit;font-size:14px;font-weight:700;color:#6b2760;background:none;border:0;cursor:pointer;padding:4px 0;white-space:nowrap;}
   .see-all:hover{text-decoration:underline;}
   .see-also{margin:0 0 14px;font-size:14px;color:#5c2d4e;}
+  .brand-note{margin:0 0 14px;padding:10px 14px;border:1px solid #eadbe5;border-radius:8px;background:#faf5f8;font-size:14px;color:#5c2d4e;}
+  .brand-note a{color:#6b2760;font-weight:600;text-decoration:none;}
+  .brand-note a:hover{text-decoration:underline;}
   .ms-note{margin:0 0 14px;font-size:14px;line-height:1.5;color:#5c2d4e;}
   .ms-note b{color:#320f2c;font-weight:700;}
   .row-cards{display:grid;grid-template-columns:repeat(5,150px);justify-content:space-between;gap:18px;}
@@ -463,7 +466,7 @@
     { id: 'bdayfamily', name: 'Birthdays for Family', keys: ['bdaypartner', 'bdayhusband', 'bdaywife', 'bdaymum', 'bdaydad', 'bdaystepmum', 'bdaystepdad', 'bdaymil', 'bdayfil', 'bdaybro', 'bdaysis', 'bdayson', 'bdaydau', 'bdaygrandma', 'bdaygrandad', 'bdayuncle', 'bdayauntie', 'bdayniece', 'bdaynephew', 'bdaygodmother', 'bdaygodfather', 'bdaygodson', 'bdaygoddau', 'bdaybaby'] },
     { id: 'bdayfriends', name: 'Birthdays for Friends & More', keys: ['bdaybizowner', 'bdaybooks', 'bdaycats', 'bdaydogs', 'bdaynewfriend', 'bdayclosefriend'] },
     { id: 'love', name: 'Love', keys: ['loveyou', 'dating'] },
-    { id: 'anniversaries', name: 'Anniversaries', keys: ['annicouple', 'annipartner', 'anni1', 'anni2', 'anni3', 'anni5', 'anni10', 'anni15'] },
+    { id: 'anniversaries', name: 'Anniversaries', keys: ['annicouple', 'annipartner', 'anni1', 'anni2', 'anni3', 'anni5', 'anni10', 'anni15', 'anni20', 'anni25', 'anni30', 'anni35', 'anni40', 'anni45', 'anni50', 'anni55', 'anni60', 'anni70', 'annigrief'] },
     { id: 'celebrate', name: 'Celebrate', keys: ['congrats', 'thankyou', 'newchapter'] },
     { id: 'care', name: 'Care', keys: ['thinking', 'getwell', 'sympathy'] },
     { id: 'inspire', name: 'Inspire', keys: ['empowerment', 'dwcwomen', 'smallbiz'] },
@@ -481,6 +484,12 @@
     var h = '<p class="see-also">' + D.esc(x.text) + ' <button type="button" class="see-all" data-occ="' + x.occ + '">' + D.esc(D.occasions[x.occ]) + ' &rarr;</button>';
     if (x.occ2 && D.occasions[x.occ2] && count(x.occ2)) h += '<br>' + D.esc(x.text2) + ' <button type="button" class="see-all" data-occ="' + x.occ2 + '">Birthday ' + D.esc(D.occasions[x.occ2].toLowerCase()) + ' &rarr;</button>';
     return h + '</p>';
+  }
+  // DWC Women: advertising note under the category heading. Stays hidden until ADVERTISE_URL holds the sign-up page link.
+  var ADVERTISE_URL = '';
+  function brandNote(k) {
+    if (k !== 'dwcwomen' || !ADVERTISE_URL) return '';
+    return '<p class="brand-note">Want your brand included here? <a href="' + D.esc(ADVERTISE_URL) + '" target="_blank" rel="noopener">Sign up for website advertising &rarr;</a></p>';
   }
   // Anniversary milestones: the traditional material and gift ideas, shown under each milestone heading.
   var MILESTONES = {
@@ -647,7 +656,7 @@
   function renderGrid() {
     if (state.occ !== 'all') {
       var list = D.designs.filter(function (d) { return d.occasion === state.occ; });
-      $('grid').innerHTML = '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' + milestone(state.occ) + seeAlso(state.occ) +
+      $('grid').innerHTML = '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' + milestone(state.occ) + seeAlso(state.occ) + brandNote(state.occ) +
         (list.length ? '<div class="grid">' + list.map(thumb).join('') + '</div>' : '<p class="empty">More greeting cards for this occasion are on the way.</p>');
       return;
     }
@@ -658,7 +667,7 @@
       var k = r.k, list = D.designs.filter(function (d) { return d.occasion === k; });
       var grp = state.grp === 'all' ? '<span class="row-grp">' + D.esc(r.g) + ' &rsaquo;</span> ' : '';
       return '<div class="row"><div class="row-head"><h3>' + grp + D.esc(D.occasions[k]) + '</h3>' +
-        '<button type="button" class="see-all chip-link" data-occ="' + k + '">See all ' + list.length + ' &rarr;</button></div>' + milestone(k) + seeAlso(k) +
+        '<button type="button" class="see-all chip-link" data-occ="' + k + '">See all ' + list.length + ' &rarr;</button></div>' + milestone(k) + seeAlso(k) + brandNote(k) +
         '<div class="row-cards">' + list.slice(0, 5).map(thumb).join('') + '</div></div>';
     }).join('');
   }

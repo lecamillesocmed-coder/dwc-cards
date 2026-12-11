@@ -35,7 +35,7 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 
 ## What is built (December 2026)
 
-93 categories, 882 designs (370 of them watercolour). Every category has 10 designs except DWC Women (4) and the anniversary milestones (3 each).
+104 categories, 925 designs (395 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
@@ -46,7 +46,7 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 | Birthdays for Family | My partner (`bdaypartner`), Husband (`bdayhusband`), Wife (`bdaywife`), Mum (`bdaymum`), Dad (`bdaydad`), Stepmum (`bdaystepmum`), Stepdad (`bdaystepdad`), Mother-in-law (`bdaymil`), Father-in-law (`bdayfil`), Brother (`bdaybro`), Sister (`bdaysis`), Son (`bdayson`), Daughter (`bdaydau`), Grandma (`bdaygrandma`), Grandad (`bdaygrandad`), Uncle (`bdayuncle`), Auntie (`bdayauntie`), Niece (`bdayniece`), Nephew (`bdaynephew`), Godmother (`bdaygodmother`), Godfather (`bdaygodfather`), Godson (`bdaygodson`), Goddaughter (`bdaygoddau`), Baby's first birthday (`bdaybaby`) |
 | Birthdays for Friends & More | Small business owner (`bdaybizowner`), Book lover (`bdaybooks`), Cat lover (`bdaycats`), Dog lover (`bdaydogs`), New friend (`bdaynewfriend`), Close friend (`bdayclosefriend`) |
 | Love | I love you (`loveyou`), Not quite a couple yet (`dating`) |
-| Anniversaries | For a couple (`annicouple`), For my partner (`annipartner`), 1st Paper (`anni1`), 2nd Cotton (`anni2`), 3rd Leather (`anni3`), 5th Wood (`anni5`), 10th Tin (`anni10`), 15th Crystal (`anni15`) |
+| Anniversaries | For a couple (`annicouple`), For my partner (`annipartner`), 1st Paper (`anni1`), 2nd Cotton (`anni2`), 3rd Leather (`anni3`), 5th Wood (`anni5`), 10th Tin (`anni10`), 15th Crystal (`anni15`), 20th China (`anni20`), 25th Silver (`anni25`), 30th Pearl (`anni30`), 35th Coral (`anni35`), 40th Ruby (`anni40`), 45th Sapphire (`anni45`), 50th Gold (`anni50`), 55th Emerald (`anni55`), 60th Diamond (`anni60`), 70th Platinum (`anni70`), Anniversary after a loss (`annigrief`) |
 | Celebrate | Congratulations (`congrats`), Thank you (`thankyou`), New chapter (`newchapter`) |
 | Care | Thinking of you (`thinking`), Get well soon (`getwell`), With sympathy (`sympathy`) |
 | Inspire | Empowerment (`empowerment`), DWC Women (`dwcwomen`), Small business thoughts (`smallbiz`) |
@@ -74,6 +74,7 @@ Standing design decisions:
 - Anniversaries: For a couple (to a couple you know) and For my partner (your own anniversary). For my partner wording suits married and unmarried couples, so it says "partner", never husband or wife.
 - Anniversary milestones each get their own category, so their one-liners can name the year: 3 designs each, art from the traditional gift. 1st to 35th use Classic, Funny, Snarky, Inspiring; 40th to 70th use Classic, Heartfelt, Funny, Inspiring (no Snarky on cards to grandparents).
 - Milestones are built six categories at a time (18 designs per batch), an agreed exception to the two-at-a-time rule.
+- Anniversary after a loss is for someone whose partner has died, on their anniversary. It follows the sad-category rules: muted colours, no confetti, headlines never say "Happy", tones Heartfelt, Comforting, Remembering, Inspiring. Lines say "them", so they suit married and unmarried couples. It sits at the end of the Anniversaries row.
 
 ## cards-core.js, section by section
 
@@ -104,7 +105,7 @@ Colour: `midnight`, `forest`, `noir`, `slate`, `ocean`, `berry` (dark); `scarlet
 
 To add a theme, copy one of the same kind (dark or light) and change the colours. The art picks them up automatically.
 
-**WOMEN.** Julie Hayes and Michelle Wollaston. Photos, quotes and author page links are still placeholders.
+**WOMEN.** Julie Hayes and Michelle Wollaston. Each holds a name, initials, a fallback `photo` and `quote`, and an author page `url`. Michelle is complete (author page: `https://dwcmagazine.com/blogs/dwc-voices/tagged/michelle-wollaston`). Julie's photo, quote and author page link are still placeholders.
 
 **OCCASIONS.** The categories and their order. A category with no designs stays hidden.
 
@@ -119,6 +120,9 @@ To add a theme, copy one of the same kind (dark or light) and change the colours
 - `year`: the year used by `numerals`, `countdown`, `balloons` and `calendar`.
 - `decor`: confetti, petals, bubbles, glow, rays, snow, sparkle, fireworks.
 - `woman`: a key from WOMEN, for DWC Women cards only.
+- `photo`, `quote`: DWC Women only. Override the woman's WOMEN photo and quote for this one card. Photo is a bare Shopify CDN link with no `?v=`. Quotes over 120 characters get a smaller portrait (84px) and smaller type automatically so the front fits.
+- `photoPos`: DWC Women only, optional. Moves the crop inside the photo circle, as a CSS object-position (for example `'50% 20%'` to show higher up the image). Blank crops to the centre.
+- `article`: DWC Women only. The source article title for the quote. For reference; it does not show on the card.
 
 Changing a design's theme or art changes how cards already sent with it look. Their words stay the same.
 
@@ -294,6 +298,14 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 
 - `cards-core.js`, `index.html`, `admin.html` and `database.rules.json`: free greetings record where the sender came from. Publish the rules before uploading the other three files.
 
+## Session log: 11 December 2026 (Anniversaries complete)
+
+- Built the remaining milestones in two batches, 30 designs (20 watercolour, 10 flat) and 30 new drawings, each based on the traditional gift: 20th China (`anni20`, ids `am20-`), 25th Silver (`anni25`, `am25-`), 30th Pearl (`anni30`, `am30-`), 35th Coral (`anni35`, `am35-`), 40th Ruby (`anni40`, `am40-`), 45th Sapphire (`anni45`, `am45-`), 50th Gold (`anni50`, `am50-`), 55th Emerald (`anni55`, `am55-`), 60th Diamond (`anni60`, `am60-`) and 70th Platinum (`anni70`, `am70-`). 40th to 70th use Classic, Heartfelt, Funny, Inspiring.
+- Built Anniversary after a loss (`annigrief`, ids `agr-`): 10 designs (5 watercolour), its own cat and dog, the xl word Always, and 9 new drawings.
+- `index.html`: the 11 keys added to `anniversaries` in `GROUPS`. The gift notes in `MILESTONES` were already there and now show. Nothing else on the page changed.
+- A new teacup drawing was first named `teacupstack`, which another card already uses. Renamed to `twoteacups`.
+- The Anniversaries group is complete.
+
 ## Adding things
 
 - **A card:** add one line to DESIGNS.
@@ -302,28 +314,30 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 - **A free gift:** add it to `CONFIG.gifts` with `free: true`, and add its id to the free gift list in `database.rules.json`, then publish the rules in Firebase.
 - **A DWC woman:** add her to WOMEN only once her written permission is on file.
 
-## Next session: DWC Women
+## DWC Women
 
-Where it stands: 4 designs (Julie: `jh-empower-1` "Keep Going", `jh-empower-2` "Your Voice Matters"; Michelle: `mw-empower-1` "Back Yourself", `mw-empower-2` "Rise"), all on the plum theme. The `WOMEN` settings near the top of `cards-core.js` still hold placeholder quotes, empty `photo` values and placeholder author page URLs.
+**Michelle Wollaston (done, December 2026).** 5 designs, each with its own photo (Jan-Mar 2026 cover images 69 to 73) and a quote from one of her DWC Voices articles:
 
-What each woman needs:
+| id | Headline | Theme | Photo | Article |
+|---|---|---|---|---|
+| `mw-empower-1` | You Already Have Permission | plum | _69 | The Body Keeps the Receipts |
+| `mw-empower-3` | Close the Door | midnight | _73 | The Signals That Tell You It's Time to Go |
+| `mw-empower-4` | Trust Your Own Knowing | champagne | _71 | The Cost of Looking Away: Why Silence Is Never Neutral |
+| `mw-empower-5` | Learn to Receive | berry | _72 | Why Women Stay Too Long in Toxic Dynamics |
+| `mw-empower-2` | Rise | dawn | _70 | 'Let Them' Went Viral, But Here's Why 'Let Me' Changes Everything |
 
-- `photo`: a bare Shopify CDN link ending in `.jpg` or `.png`, with no `?v=` or `&width=`. It shows in a 116px circle, so a square head-and-shoulders crop works best. Bio photos already on the CDN:
-  - Julie: `https://cdn.shopify.com/s/files/1/0703/3022/0765/files/rn-image_picker_lib_temp_98a7c061-3303-46b2-a65e-82a3aa45af6c.png`
-  - Michelle: `https://cdn.shopify.com/s/files/1/0703/3022/0765/files/IMG_8795.jpg`
-- `quote`: her approved wording, about 120 characters or fewer.
-- `url`: her author page. Newer author pages use `/pages/author-<name>`; the old `/a/blog/author/` route is retired. Confirm both links.
-- Optional: more DWC Women designs (headlines, colour themes beyond plum) to bring the category nearer 10.
+`mw-empower-1` and `mw-empower-2` kept their ids (previously "Back Yourself" and "Rise" on plum), so cards already sent still open. Themes were chosen without seeing the photos; check them against the photos and the crop in the circle (use `photoPos` if a face is cut off).
 
-Only `cards-core.js` changes for this job.
+**Advertising note.** The DWC Women category shows "Want your brand included here? Sign up for website advertising" under its heading. It lives in `index.html` (`ADVERTISE_URL` and `brandNote()`, next to `SEE_ALSO`) and stays hidden until `ADVERTISE_URL` holds the sign-up page link.
+
+**Julie Hayes (to do).** 2 designs (`jh-empower-1` "Keep Going", `jh-empower-2` "Your Voice Matters"), plum, with placeholder quote and author page link. Same pattern as Michelle: per-design `photo` and `quote`. Bio photo on the CDN: `https://cdn.shopify.com/s/files/1/0703/3022/0765/files/rn-image_picker_lib_temp_98a7c061-3303-46b2-a65e-82a3aa45af6c.png`.
 
 ## Still to do
 
-0. Anniversaries, still to build, six at a time: 20th China, 25th Silver, 30th Pearl, 35th Coral, 40th Ruby, 45th Sapphire, 50th Gold, 55th Emerald, 60th Diamond, 70th Platinum. Then Anniversary after a loss (10 designs, sad: Heartfelt, Comforting, Remembering, Inspiring; headlines never say "Happy"; end of the Anniversaries row).
 1. Christmas categories agreed, not yet built: Our first Christmas together, Colleague, Boss, Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), From the pet.
 2. Other categories not yet built: Support small business (fun, quirky), and year-round Husband, Wife, Cat lovers and Dog lovers (the Christmas versions are built).
 3. Birthday categories still to match Christmas: Birthday for someone facing cancer (the Christmas version exists). Birthdays for Family, Birthdays for Friends & More, Birthday after a loss and Birthday after divorce are complete.
-4. DWC Women: next job. See "Next session: DWC Women" below.
+4. DWC Women: Michelle done (5 designs). Julie still to do, and the advertising link (see "DWC Women" below).
 5. Newsletter sign-up URL for the footer link in `index.html`.
 6. Optional: give `card.html` the same DWC header and footer as `index.html`.
 7. Optional: `makeWebhook` in CONFIG, to email cards to recipients through Make.
