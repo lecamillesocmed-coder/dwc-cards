@@ -332,28 +332,40 @@
       <form id="form" novalidate>
         <p class="free-note" id="draftNote" hidden>Your greeting card is just as you left it. Enter your code below to send it.</p>
         <p class="free-note" id="freeNote">Your first greeting is free. After that, send one greeting card for &pound;3 or choose a pass for unlimited greeting cards.</p>
+        <p class="free-note" id="santaNote" hidden></p>
         <div class="field">
-          <label for="to">To</label>
+          <label for="to" id="toLabel">To</label>
           <input type="text" id="to" maxlength="60" autocomplete="off" placeholder="Their first name">
         </div>
-        <div class="field">
+        <div id="santaFields" hidden>
+          <div class="field">
+            <label for="deed">Something good they did this year</label>
+            <input type="text" id="deed" maxlength="80" autocomplete="off" placeholder="helped Grandma in the garden">
+            <span class="hint">Santa writes: &ldquo;I heard that you&hellip;&rdquo;</span>
+          </div>
+          <div class="field">
+            <label for="wish">What they wished for</label>
+            <input type="text" id="wish" maxlength="50" autocomplete="off" placeholder="a red bike">
+          </div>
+        </div>
+        <div class="field" id="lineField">
           <label>Add a line <span class="small">(optional)</span></label>
           <div class="tone-chips" id="toneChips"></div>
           <div class="lines" id="lines"></div>
           <span class="hint" id="lineHint"></span>
         </div>
         <div class="field">
-          <label for="message">Your message <span class="counter" id="counter">0 / 600</span></label>
+          <label for="message"><span id="msgLabel">Your message</span> <span class="counter" id="counter">0 / 600</span></label>
           <textarea id="message" maxlength="600" placeholder="Write something from the heart"></textarea>
         </div>
-        <div class="field">
+        <div class="field" id="fromField">
           <label for="from">From</label>
           <input type="text" id="from" maxlength="60" autocomplete="name" placeholder="Your name">
         </div>
         <div class="field">
           <label for="email">Your email</label>
           <input type="email" id="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
-          <span class="hint">Your email unlocks your free greeting.</span>
+          <span class="hint" id="emailHint">Your email unlocks your free greeting.</span>
         </div>
         <div class="field" id="toEmailWrap" hidden>
           <label for="toEmail">Their email</label>
@@ -361,12 +373,12 @@
           <span class="hint">We email the greeting card to them for you.</span>
         </div>
         <div class="field" id="codeField">
-          <label for="code">Code <span class="small">(if you have one)</span></label>
+          <label for="code">Code <span class="small" id="codeOpt">(if you have one)</span></label>
           <input type="text" id="code" maxlength="30" autocomplete="off" placeholder="DWC-XXXX-XXXX">
-          <span class="hint">Bought a pass or a single greeting? Enter the code from your email here. Leave it blank to use your free greeting.</span>
+          <span class="hint" id="codeHint">Bought a pass or a single greeting? Enter the code from your email here. Leave it blank to use your free greeting.</span>
         </div>
-        <div class="field">
-          <label>Add a gift <span class="small">(optional)</span></label>
+        <div class="field" id="giftField">
+          <label id="giftLabel">Add a gift <span class="small">(optional)</span></label>
           <div class="gift-list" id="giftList"></div>
           <div id="giftCodeWrap" hidden>
             <label for="giftCode">Gift code</label>
@@ -456,12 +468,13 @@
   'use strict';
   var D = window.DWCCards;
   var $ = function (id) { return document.getElementById(id); };
-  var state = { gift: '', tone: 'classic', line: '', grp: 'all', occ: 'all', design: null, side: 'front', busy: false };
+  var state = { gift: '', tone: 'classic', line: '', grp: 'all', occ: 'all', design: null, side: 'front', busy: false, lastLetter: '', letterEdited: false };
   // Browse groups. A category not listed here appears under More.
   var GROUPS = [
     { id: 'seasonal', name: 'Seasonal', keys: ['christmas', 'xmasgrief', 'xmascancer', 'xmasdivorce', 'newyear'] },
-    { id: 'xmasfamily', name: 'Christmas for Family', keys: ['xmaspartner', 'xmashusband', 'xmaswife', 'xmasmum', 'xmasdad', 'xmasstepmum', 'xmasstepdad', 'xmasmil', 'xmasfil', 'xmasbro', 'xmassis', 'xmasson', 'xmasdau', 'xmasgrandma', 'xmasgrandad', 'xmasuncle', 'xmasauntie', 'xmasniece', 'xmasnephew', 'xmasgodmother', 'xmasgodfather', 'xmasgodson', 'xmasgoddau', 'xmasbaby'] },
-    { id: 'xmasfriends', name: 'Christmas for Friends & More', keys: ['xmasbizowner', 'xmasbooks', 'xmascats', 'xmasdogs', 'xmasnewfriend', 'xmasclosefriend'] },
+    { id: 'xmasfamily', name: 'Christmas for Family', keys: ['xmaspartner', 'xmasfirst', 'xmashusband', 'xmaswife', 'xmasmum', 'xmasdad', 'xmasstepmum', 'xmasstepdad', 'xmasmil', 'xmasfil', 'xmasbro', 'xmassis', 'xmasson', 'xmasdau', 'xmasgrandma', 'xmasgrandad', 'xmasuncle', 'xmasauntie', 'xmasniece', 'xmasnephew', 'xmasgodmother', 'xmasgodfather', 'xmasgodson', 'xmasgoddau', 'xmasbaby'] },
+    { id: 'xmasfriends', name: 'Christmas for Friends & More', keys: ['xmasbizowner', 'xmasbooks', 'xmascats', 'xmasdogs', 'xmasnewfriend', 'xmasclosefriend', 'xmascolleague', 'xmasboss'] },
+    { id: 'santa', name: 'Letters from Santa', keys: ['santaletter', 'santa'] },
     { id: 'birthdays', name: 'Birthdays', keys: ['birthday', 'birthdayhim', 'birthdayher', 'bdaygrief', 'bdaydivorce'] },
     { id: 'bdayfamily', name: 'Birthdays for Family', keys: ['bdaypartner', 'bdayhusband', 'bdaywife', 'bdaymum', 'bdaydad', 'bdaystepmum', 'bdaystepdad', 'bdaymil', 'bdayfil', 'bdaybro', 'bdaysis', 'bdayson', 'bdaydau', 'bdaygrandma', 'bdaygrandad', 'bdayuncle', 'bdayauntie', 'bdayniece', 'bdaynephew', 'bdaygodmother', 'bdaygodfather', 'bdaygodson', 'bdaygoddau', 'bdaybaby'] },
     { id: 'bdayfriends', name: 'Birthdays for Friends & More', keys: ['bdaybizowner', 'bdaybooks', 'bdaycats', 'bdaydogs', 'bdaynewfriend', 'bdayclosefriend'] },
@@ -519,11 +532,11 @@
   //   christmas: 1 to 25 December, the page as built.
   //   newyear:   26 December to 7 January. New Year leads the Seasonal tab and the hero.
   //   love:      8 January to 30 November. Love is the first tab, Love cards fill the hero, New Year is hidden
-  //              and the three Christmas tabs move to the end of the row.
+  //              and the three Christmas tabs and Letters from Santa move to the end of the row.
   var SEASONS = {
     christmas: { hero: ['xmas-star', 'ly-roses', 'bd-cat'] },
     newyear: { hero: ['ny-countdown', 'ny-champagne', 'ny-sparkler'], firstKey: { seasonal: 'newyear' } },
-    love: { hero: ['ly-cat', 'ly-roses', 'dt-butterflies'], firstGroup: 'love', lastGroups: ['seasonal', 'xmasfamily', 'xmasfriends'], hide: ['newyear'] }
+    love: { hero: ['ly-cat', 'ly-roses', 'dt-butterflies'], firstGroup: 'love', lastGroups: ['seasonal', 'xmasfamily', 'xmasfriends', 'santa'], hide: ['newyear'] }
   };
   var SEASON = (function () {
     var q = new URLSearchParams(location.search).get('season');
@@ -692,6 +705,10 @@
     state.design = D.getDesign(id);
     if (!state.design) return;
     state.line = '';
+    if (state.lastLetter && $('message').value === state.lastLetter) $('message').value = '';
+    state.lastLetter = ''; state.letterEdited = false;
+    santaMode();
+    writeLetter();
     renderLines();
     setSide('front');
     goStep(2);
@@ -700,7 +717,8 @@
 
   /* ---- Step 2 ---- */
   function cardData() {
-    return { to: $('to').value.trim(), from: $('from').value.trim(), message: $('message').value.trim(), line: state.line };
+    var sn = D.isSanta(state.design);
+    return { to: $('to').value.trim(), from: sn ? 'Santa' : $('from').value.trim(), message: $('message').value.trim(), line: sn && state.design.letter ? '' : state.line };
   }
   function renderPreview() {
     if (!state.design) return;
@@ -718,10 +736,48 @@
   });
 
   /* ---- Draft: keeps the card safe while she pays in another tab ---- */
+  /* ---- Letters from Santa ---- */
+  function btnLabel() { return D.isSanta(state.design) ? 'Create the letter from Santa' : 'Create my greeting card'; }
+  function santaMode() {
+    var d = state.design, sn = D.isSanta(d), lt = sn && !!d.letter;
+    $('santaFields').hidden = !lt;
+    $('fromField').hidden = sn;
+    $('lineField').hidden = lt;
+    $('giftLabel').hidden = sn;
+    $('giftList').hidden = sn;
+    $('toLabel').textContent = sn ? 'Child\'s first name' : 'To';
+    $('msgLabel').textContent = lt ? 'Santa\'s letter' : sn ? 'Santa\'s message' : 'Your message';
+    $('message').placeholder = lt ? 'Fill in the two boxes above and Santa writes the letter here. You can change any of it.'
+      : sn ? 'Write as Santa. Mention something only they would know.' : 'Write something from the heart';
+    $('santaNote').hidden = !sn;
+    if (sn) $('santaNote').innerHTML = 'Letters from Santa are not included in the free greeting. Send one with a single greeting code (' + D.esc(D.config.bundles[0].price) + '), or as many as you like with any pass. <a href="#pricing">See prices</a>';
+    $('codeOpt').hidden = sn;
+    $('codeHint').textContent = sn ? 'Enter the code from your email: a single greeting code or any pass.' : 'Bought a pass or a single greeting? Enter the code from your email here. Leave it blank to use your free greeting.';
+    $('emailHint').textContent = sn ? 'We use your email to check your code, and for news only if you tick the box below.' : 'Your email unlocks your free greeting.';
+    $('sendBtn').textContent = btnLabel();
+    if (sn) state.gift = '';
+    renderGifts();
+  }
+  function writeLetter() {
+    var d = state.design;
+    if (!D.isSanta(d) || !d.letter || state.letterEdited) return;
+    var t = D.santaLetter(d.letter, $('deed').value, $('wish').value);
+    $('message').value = t; state.lastLetter = t;
+    $('counter').textContent = t.length + ' / 600';
+    if (state.side === 'inside') renderPreview();
+  }
+  ['deed', 'wish'].forEach(function (id) {
+    $(id).addEventListener('focus', function () { if (state.side !== 'inside') setSide('inside'); });
+    $(id).addEventListener('input', function () { writeLetter(); saveDraft(); });
+  });
+  $('message').addEventListener('input', function () {
+    if (D.isSanta(state.design) && state.design.letter && $('message').value !== state.lastLetter) state.letterEdited = true;
+  });
+
   function saveDraft() {
     if (!state.design) return;
     D.lsSet('dwcc_draft', { design: state.design.id, to: $('to').value, message: $('message').value,
-      line: state.line, tone: state.tone, gift: state.gift, ts: Date.now() });
+      line: state.line, tone: state.tone, gift: state.gift, deed: $('deed').value, wish: $('wish').value, edited: state.letterEdited, ts: Date.now() });
   }
   function clearDraft() { D.lsSet('dwcc_draft', null); $('draftNote').hidden = true; }
   function restoreDraft() {
@@ -729,6 +785,8 @@
     if (!d || !d.design || !D.getDesign(d.design) || Date.now() - d.ts > 14 * 86400000) return false;
     choose(d.design);
     $('to').value = d.to || ''; $('message').value = d.message || '';
+    $('deed').value = d.deed || ''; $('wish').value = d.wish || '';
+    state.letterEdited = !!d.edited; state.lastLetter = state.letterEdited ? '' : $('message').value;
     $('counter').textContent = $('message').value.length + ' / 600';
     state.tone = d.tone || 'classic'; state.line = d.line || ''; state.gift = d.gift || '';
     renderLines(); renderGifts(); setSide('inside');
@@ -769,7 +827,7 @@
 
   /* ---- Gifts ---- */
   function renderGifts() {
-    $('giftList').innerHTML = (D.config.gifts || []).map(function (g) {
+    $('giftList').innerHTML = (D.config.gifts || []).filter(function (g) { return !g.santa; }).map(function (g) {
       var row = g.free
         ? '<span class="price">Free</span>'
         : '<span class="price">' + D.esc(g.price) + '</span><a href="' + D.esc(g.buyUrl) + '" target="_blank" rel="noopener" data-checkout="gift-' + g.id + '" data-value="' + priceNum(g.price) + '">Buy gift</a>';
@@ -778,11 +836,12 @@
         (g.free ? '' : '<em>Greeting card included</em>') + '<div class="row">' + row + '</div></div>';
     }).join('');
     var sel = state.gift && D.getGift(state.gift);
-    var paid = !!(sel && !sel.free);
+    var sn = D.isSanta(state.design);
+    var paid = !sn && !!(sel && !sel.free);
     $('giftCodeWrap').hidden = !paid;
     $('codeField').hidden = paid;
     if (paid) $('giftHint').textContent = 'Buy the ' + sel.name + ' first (' + sel.price + ', your greeting card included). Your gift code arrives by email: enter it here.';
-    $('freeNote').hidden = paid;
+    $('freeNote').hidden = paid || sn;
   }
   function pickGift(el) {
     var id = el.dataset.gift;
@@ -818,20 +877,25 @@
     var code = D.normCode($('code').value);
     var marketing = $('marketing').checked;
     var giftCode = D.normCode($('giftCode').value);
-    if (!c.to) return alertBox('Add the name of the person receiving the card.');
-    if (!c.message) return alertBox('Write your message.');
+    var sn = D.isSanta(state.design);
+    if (!c.to) return alertBox(sn ? 'Add the child\'s first name.' : 'Add the name of the person receiving the card.');
+    if (sn && state.design.letter && !state.letterEdited && (!$('deed').value.trim() || !$('wish').value.trim())) return alertBox('Add something good they did and what they wished for, so Santa can write the letter.');
+    if (!c.message) return alertBox(sn ? 'Write Santa\'s message.' : 'Write your message.');
     if (!c.from) return alertBox('Add your name so they know who the card is from.');
     if (!validEmail(email)) return alertBox('Add a valid email address.');
     if (D.config.makeWebhook && toEmail && !validEmail(toEmail)) return alertBox('Check their email address.');
 
-    state.busy = true; $('sendBtn').disabled = true; $('sendBtn').textContent = 'Creating your greeting card...';
+    state.busy = true; $('sendBtn').disabled = true; $('sendBtn').textContent = sn ? 'Writing to the North Pole...' : 'Creating your greeting card...';
     try {
       var key = await D.emailKey(email);
       var opts = { key: key, email: email, marketing: marketing };
       if (SOURCE) opts.source = SOURCE;
       var status = null;
       var gsel = state.gift ? D.getGift(state.gift) : null;
-      if (gsel && !gsel.free) {
+      if (sn) {
+        // Letters from Santa: a single greeting code or any pass. Never the free greeting or a gift.
+        if (!code) { alertBox('Letters from Santa need a code: a single greeting code or any pass. Your free greeting cannot be used for Santa.'); showBundles(); return; }
+      } else if (gsel && !gsel.free) {
         if (!giftCode) { alertBox('Enter the gift code from your email. It arrives straight after you buy the ' + gsel.name + '.'); return; }
         var g = await D.store.getCode(giftCode);
         if (!g || g.tier !== 'gift' || g.item !== gsel.id) {
@@ -861,7 +925,7 @@
         opts.access = 'free';
       }
       var res = await D.store.createCard({ design: state.design.id, to: c.to, from: c.from, message: c.message, line: c.line }, opts);
-      saveSender({ from: c.from, email: email, code: code, marketing: marketing, freeUsed: true });
+      saveSender(sn ? { email: email, code: code, marketing: marketing } : { from: c.from, email: email, code: code, marketing: marketing, freeUsed: true });
       clearDraft();
       if (opts.access === 'free') track('Lead', { content_name: state.design.id, content_category: state.design.occasion });
       if (D.config.makeWebhook && toEmail) emailCard(res.link, c, toEmail);
@@ -870,7 +934,7 @@
       console.error(err);
       alertBox('Something went wrong while saving your greeting card. Check your connection and try again.');
     } finally {
-      state.busy = false; $('sendBtn').disabled = false; $('sendBtn').textContent = 'Create my greeting card';
+      state.busy = false; $('sendBtn').disabled = false; $('sendBtn').textContent = btnLabel();
     }
   });
 
@@ -888,14 +952,18 @@
   /* ---- Step 3 ---- */
   function showSent(res, c, opts, status, toEmail) {
     var link = res.link;
-    var text = c.from + ' sent you an animated greeting card from DWC Magazine. Open it here: ' + link;
+    var sn = D.isSanta(state.design);
+    var text = sn ? c.to + ', Santa has sent you a letter from the North Pole. Open it here: ' + link
+      : c.from + ' sent you an animated greeting card from DWC Magazine. Open it here: ' + link;
     $('link').value = link;
     $('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(text);
-    $('mailBtn').href = 'mailto:?subject=' + encodeURIComponent('A greeting card for you, ' + c.to) + '&body=' + encodeURIComponent('Hi ' + c.to + ',\n\n' + text + '\n\n' + c.from);
+    $('mailBtn').href = sn
+      ? 'mailto:?subject=' + encodeURIComponent('A letter from Santa for ' + c.to) + '&body=' + encodeURIComponent('Hi ' + c.to + ',\n\n' + text)
+      : 'mailto:?subject=' + encodeURIComponent('A greeting card for you, ' + c.to) + '&body=' + encodeURIComponent('Hi ' + c.to + ',\n\n' + text + '\n\n' + c.from);
     $('openBtn').href = link;
     $('shareBtn').hidden = !navigator.share;
-    $('shareBtn').onclick = function () { navigator.share({ title: 'A greeting card for you', text: c.from + ' sent you an animated greeting card from DWC Magazine.', url: link }).catch(function () {}); };
-    $('sentNote').textContent = toEmail
+    $('shareBtn').onclick = function () { navigator.share(sn ? { title: 'A letter from Santa', text: c.to + ', Santa has sent you a letter from the North Pole.', url: link } : { title: 'A greeting card for you', text: c.from + ' sent you an animated greeting card from DWC Magazine.', url: link }).catch(function () {}); };
+    $('sentNote').textContent = sn ? 'Share the link with ' + c.to + ', or open it together. It arrives in an envelope from the North Pole.' : toEmail
       ? 'We are emailing your greeting card to ' + c.to + '. You can also share the link yourself.'
       : 'Share the link below with ' + c.to + '. Your greeting card opens with its animation and message.';
     var credit;
@@ -916,6 +984,7 @@
   };
   $('againBtn').onclick = function () {
     $('to').value = ''; $('message').value = ''; $('toEmail').value = ''; $('giftCode').value = ''; state.gift = ''; renderGifts();
+    $('deed').value = ''; $('wish').value = ''; state.lastLetter = ''; state.letterEdited = false;
     $('counter').textContent = '0 / 600';
     var s = D.lsGet('dwcc_sender') || {};
     if (s.freeUsed) flashMsg(s.code ? 'Your code is filled in below, ready for your next greeting card.' : 'You have used your free greeting. Enter your code below, or choose a pass.');

@@ -32,6 +32,10 @@
   .env-label .by{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:0.8;}
   .seal{position:absolute;left:50%;top:78px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:#fff;color:#320f2c;font-family:"Libre Bodoni",Georgia,serif;font-size:11px;letter-spacing:1px;display:flex;align-items:center;justify-content:center;z-index:4;transition:opacity 0.3s;}
   .envelope.opening .env-flap{transform:rotateX(180deg);}
+  /* Letters from Santa: a red envelope with a gold North Pole seal */
+  .envelope.santa .env-body{background:linear-gradient(160deg,#c8102e,#8a0d20);}
+  .envelope.santa .env-flap{background:#a50d26;}
+  .envelope.santa .seal{background:#d4af55;color:#5a1010;}
   .envelope.opening .seal{opacity:0;}
   .envelope.gone{animation:drop 0.5s ease-in forwards;}
   @keyframes drop{to{transform:translateY(60px);opacity:0;}}
@@ -90,12 +94,13 @@
   }
 
   function showEnvelope(card, design) {
+    var sn = D.isSanta(design);
     stage.innerHTML =
-      '<button type="button" class="envelope" id="env" aria-label="Open your greeting card">' +
-        '<span class="env-body"></span><span class="env-flap"></span><span class="seal">DWC</span>' +
-        '<span class="env-label"><span class="for">For ' + D.esc(card.to) + '</span><span class="by">From ' + D.esc(card.from) + '</span></span>' +
+      '<button type="button" class="envelope' + (sn ? ' santa' : '') + '" id="env" aria-label="' + (sn ? 'Open your letter from Santa' : 'Open your greeting card') + '">' +
+        '<span class="env-body"></span><span class="env-flap"></span><span class="seal">' + (sn ? 'NP' : 'DWC') + '</span>' +
+        '<span class="env-label"><span class="for">For ' + D.esc(card.to) + '</span><span class="by">' + (sn ? 'From Santa &middot; The North Pole' : 'From ' + D.esc(card.from)) + '</span></span>' +
       '</button>' +
-      '<button type="button" class="btn tap" id="tap">Open your greeting card</button>';
+      '<button type="button" class="btn tap" id="tap">' + (sn ? 'Open your letter from Santa' : 'Open your greeting card') + '</button>';
     function open() {
       var env = document.getElementById('env');
       env.classList.add('opening');
@@ -108,21 +113,25 @@
   }
 
   function showCard(card, design) {
+    var sn = D.isSanta(design);
+    var readTxt = sn ? (design.letter ? 'Read your letter' : 'Read Santa\'s message') : 'Read your message';
     stage.innerHTML =
       '<div class="flip" id="flip"><div class="flip-inner">' +
         '<div class="face front">' + D.frontHtml(design, card) + '</div>' +
         '<div class="face back">' + D.insideHtml(design, card) + '</div>' +
       '</div></div>' +
-      '<div class="controls"><button type="button" class="btn" id="turn">Read your message</button></div>' +
+      '<div class="controls"><button type="button" class="btn" id="turn">' + readTxt + '</button></div>' +
       '<div id="gift" hidden>' + D.giftPanelHtml(card) + '</div>' +
-      (card.sample
+      (sn
+        ? '<div class="cta" id="cta" hidden><h2>Grown-ups: send a letter from Santa</h2><p>Personalised letters and greetings, signed by Santa.</p><a class="btn" href="index.html?utm_source=dwc-card&amp;utm_medium=referral&amp;utm_campaign=santa#browse">See Letters from Santa</a></div>'
+        : card.sample
         ? '<div class="cta" id="cta" hidden><h2>Ready to send your own?</h2><p>Your first DWC greeting is free.</p><a class="btn" href="index.html?utm_source=dwc-card&amp;utm_medium=referral&amp;utm_campaign=sample#browse">Choose a greeting card</a></div>'
         : '<div class="cta" id="cta" hidden><h2>Send a greeting card back</h2><p>Your first DWC greeting is free.</p><a class="btn" href="index.html?utm_source=dwc-card&amp;utm_medium=referral&amp;utm_campaign=send-back">Choose a greeting card</a></div>');
     var flip = document.getElementById('flip');
     var turn = document.getElementById('turn');
     turn.onclick = function () {
       var open = flip.classList.toggle('open');
-      turn.textContent = open ? 'See the front' : 'Read your message';
+      turn.textContent = open ? 'See the front' : readTxt;
       turn.className = open ? 'btn btn-ghost' : 'btn';
       document.getElementById('cta').hidden = false;
       document.getElementById('gift').hidden = false;
@@ -135,7 +144,7 @@
       showStatus('This greeting card link needs checking', 'Part of the link may be missing. Ask the sender to share it again.');
       return;
     }
-    document.title = 'A greeting card for ' + card.to + ' | DWC Magazine';
+    document.title = (D.isSanta(design) ? 'A letter from Santa for ' : 'A greeting card for ') + card.to + ' | DWC Magazine';
     showEnvelope(card, design);
   }).catch(function (err) {
     console.error(err);

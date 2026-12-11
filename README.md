@@ -35,13 +35,14 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 
 ## What is built (December 2026)
 
-104 categories, 925 designs (395 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
+109 categories, 969 designs (427 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
 | Seasonal | Christmas (`christmas`), Christmas after a loss (`xmasgrief`), Christmas for someone facing cancer (`xmascancer`), Christmas after divorce (`xmasdivorce`), New Year 2027 (`newyear`) |
-| Christmas for Family | Partner (`xmaspartner`), Husband (`xmashusband`), Wife (`xmaswife`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Mother-in-law (`xmasmil`), Father-in-law (`xmasfil`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`), Baby's first Christmas (`xmasbaby`) |
-| Christmas for Friends & More | Small business owner (`xmasbizowner`), Book lover (`xmasbooks`), Cat lover (`xmascats`), Dog lover (`xmasdogs`), New friend (`xmasnewfriend`), Close friend (`xmasclosefriend`) |
+| Christmas for Family | Partner (`xmaspartner`), Our first Christmas together (`xmasfirst`), Husband (`xmashusband`), Wife (`xmaswife`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Mother-in-law (`xmasmil`), Father-in-law (`xmasfil`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`), Baby's first Christmas (`xmasbaby`) |
+| Christmas for Friends & More | Small business owner (`xmasbizowner`), Book lover (`xmasbooks`), Cat lover (`xmascats`), Dog lover (`xmasdogs`), New friend (`xmasnewfriend`), Close friend (`xmasclosefriend`), Colleague (`xmascolleague`), Boss (`xmasboss`) |
+| Letters from Santa | Personalised letter (`santaletter`), Greetings from Santa (`santa`). Paid: a single greeting code or any pass, never the free greeting. |
 | Birthdays | Birthdays (`birthday`), Birthdays for him (`birthdayhim`), Birthdays for her (`birthdayher`), Birthday after a loss (`bdaygrief`), Birthday after divorce (`bdaydivorce`) |
 | Birthdays for Family | My partner (`bdaypartner`), Husband (`bdayhusband`), Wife (`bdaywife`), Mum (`bdaymum`), Dad (`bdaydad`), Stepmum (`bdaystepmum`), Stepdad (`bdaystepdad`), Mother-in-law (`bdaymil`), Father-in-law (`bdayfil`), Brother (`bdaybro`), Sister (`bdaysis`), Son (`bdayson`), Daughter (`bdaydau`), Grandma (`bdaygrandma`), Grandad (`bdaygrandad`), Uncle (`bdayuncle`), Auntie (`bdayauntie`), Niece (`bdayniece`), Nephew (`bdaynephew`), Godmother (`bdaygodmother`), Godfather (`bdaygodfather`), Godson (`bdaygodson`), Goddaughter (`bdaygoddau`), Baby's first birthday (`bdaybaby`) |
 | Birthdays for Friends & More | Small business owner (`bdaybizowner`), Book lover (`bdaybooks`), Cat lover (`bdaycats`), Dog lover (`bdaydogs`), New friend (`bdaynewfriend`), Close friend (`bdayclosefriend`) |
@@ -120,7 +121,7 @@ To add a theme, copy one of the same kind (dark or light) and change the colours
 - `year`: the year used by `numerals`, `countdown`, `balloons` and `calendar`.
 - `decor`: confetti, petals, bubbles, glow, rays, snow, sparkle, fireworks.
 - `woman`: a key from WOMEN, for DWC Women cards only.
-- `photo`, `quote`: DWC Women only. Override the woman's WOMEN photo and quote for this one card. Photo is a bare Shopify CDN link with no `?v=`. Quotes over 120 characters get a smaller portrait (84px) and smaller type automatically so the front fits.
+- `photo`, `quote`: DWC Women only. Override the woman's WOMEN photo and quote for this one card. Photo is a bare Shopify CDN link with no `?v=`. The portrait is 116px on every card. Quotes over 120 characters get a smaller headline (22px) and quote (11px) automatically so the front fits.
 - `photoPos`: DWC Women only, optional. Moves the crop inside the photo circle, as a CSS object-position (for example `'50% 20%'` to show higher up the image). Blank crops to the centre.
 - `article`: DWC Women only. The source article title for the quote. For reference; it does not show on the card.
 
@@ -306,6 +307,23 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 - A new teacup drawing was first named `teacupstack`, which another card already uses. Renamed to `twoteacups`.
 - The Anniversaries group is complete.
 
+## Session log: 11 December 2026 (Christmas: first together, colleague, boss)
+
+- Built Our first Christmas together (`xmasfirst`, ids `xft-`) in Christmas for Family after My partner, and Colleague (`xmascolleague`, ids `xco-`) and Boss (`xmasboss`, ids `xbs-`) at the end of Christmas for Friends & More: 30 designs (21 watercolour), one-liners in Classic, Funny, Snarky and Inspiring, and 27 new drawings.
+- Colleague and Boss allow for online workplaces: video call, mute button, team chat, wifi, logging off and a host tile, alongside office designs.
+- The first-together bauble (`wcftbauble`) carries a heart on its band, with no year, so it works every Christmas.
+- Colleague ids use `xco-` because `xcl-` already belongs to Christmas Cat lover.
+
+## Session log: 11 December 2026 (Letters from Santa)
+
+- New tab, Letters from Santa, after Christmas for Friends & More. From 8 January it moves to the end of the row with the Christmas tabs.
+- Personalised letter (`santaletter`, ids `npl-`): 4 designs. The parent fills in the child's first name, something good they did ("I heard that you...") and what they wished for. Santa's letter writes itself in the message box from the design's `letter` template (`LETTERS` in `cards-core.js`: `nice`, `workshop`, `sleigh`, `reindeer`), and she can change any of it. The inside is cream letter paper headed "From the desk of Santa", signed "With love, Santa" with a red NP seal.
+- Greetings from Santa (`santa`, ids `snt-`): 10 designs with Classic, Funny and Inspiring one-liners. The parent writes the message as Santa.
+- Signed by Santa only: the From box is hidden and every Santa greeting is saved with from "Santa". The child's first name is the only detail about the child that is saved.
+- Paid, never free: Santa designs hide the free greeting and the gift list, and need a code: a single greeting code (&pound;3) or any pass. Pass holders send as many as they like. No new Shopify product, Make route or Firebase rule.
+- `card.html`: Santa greetings arrive in a red envelope with a gold NP seal ("From Santa, The North Pole"). The button reads "Read your letter" or "Read Santa's message", and the closing box speaks to grown-ups ("Grown-ups: send a letter from Santa").
+- Demo mode: test with `DEMO1` (single) or `DEMOMONTH` (pass).
+
 ## Adding things
 
 - **A card:** add one line to DESIGNS.
@@ -334,10 +352,10 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 
 ## Still to do
 
-1. Christmas categories agreed, not yet built: Our first Christmas together, Colleague, Boss, Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), From the pet.
+1. Christmas categories agreed, not yet built: Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), From the pet.
 2. Other categories not yet built: Support small business (fun, quirky), and year-round Husband, Wife, Cat lovers and Dog lovers (the Christmas versions are built).
 3. Birthday categories still to match Christmas: Birthday for someone facing cancer (the Christmas version exists). Birthdays for Family, Birthdays for Friends & More, Birthday after a loss and Birthday after divorce are complete.
-4. DWC Women: Michelle done (5 designs). advertising note live. Julie still to do (see "DWC Women" below).
+4. DWC Women: Michelle done (5 designs), advertising note live. Julie still to do (see "DWC Women" below).
 5. Newsletter sign-up URL for the footer link in `index.html`.
 6. Optional: give `card.html` the same DWC header and footer as `index.html`.
 7. Optional: `makeWebhook` in CONFIG, to email cards to recipients through Make.
