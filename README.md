@@ -328,7 +328,7 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 
 `mw-empower-1` and `mw-empower-2` kept their ids (previously "Back Yourself" and "Rise" on plum), so cards already sent still open. Themes were chosen without seeing the photos; check them against the photos and the crop in the circle (use `photoPos` if a face is cut off).
 
-**Advertising note.** The DWC Women category shows "Want your brand included here? Sign up for website advertising" under its heading. It lives in `index.html` (`ADVERTISE_URL` and `brandNote()`, next to `SEE_ALSO`) and stays hidden until `ADVERTISE_URL` holds the sign-up page link.
+**Advertising note.** The DWC Women category shows "Want your brand included here? Sign up for website advertising" under its heading. It lives in `index.html` (`ADVERTISE_URL` and `brandNote()`, next to `SEE_ALSO`) and links to `https://dwcmagazine.com/products/dwc-advertising-promotions` (`ADVERTISE_URL`). Clearing `ADVERTISE_URL` hides the note.
 
 **Julie Hayes (to do).** 2 designs (`jh-empower-1` "Keep Going", `jh-empower-2` "Your Voice Matters"), plum, with placeholder quote and author page link. Same pattern as Michelle: per-design `photo` and `quote`. Bio photo on the CDN: `https://cdn.shopify.com/s/files/1/0703/3022/0765/files/rn-image_picker_lib_temp_98a7c061-3303-46b2-a65e-82a3aa45af6c.png`.
 
@@ -337,7 +337,7 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 1. Christmas categories agreed, not yet built: Our first Christmas together, Colleague, Boss, Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), From the pet.
 2. Other categories not yet built: Support small business (fun, quirky), and year-round Husband, Wife, Cat lovers and Dog lovers (the Christmas versions are built).
 3. Birthday categories still to match Christmas: Birthday for someone facing cancer (the Christmas version exists). Birthdays for Family, Birthdays for Friends & More, Birthday after a loss and Birthday after divorce are complete.
-4. DWC Women: Michelle done (5 designs). Julie still to do, and the advertising link (see "DWC Women" below).
+4. DWC Women: Michelle done (5 designs). advertising note live. Julie still to do (see "DWC Women" below).
 5. Newsletter sign-up URL for the footer link in `index.html`.
 6. Optional: give `card.html` the same DWC header and footer as `index.html`.
 7. Optional: `makeWebhook` in CONFIG, to email cards to recipients through Make.
