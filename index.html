@@ -72,38 +72,44 @@
   .steps{display:flex;justify-content:center;gap:10px;list-style:none;margin:24px 0 28px;padding:0;}
   .steps li{font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:7px 16px;border-radius:999px;border:1px solid #eadbe5;color:#9b7f92;}
   .steps li.on{background:#320f2c;border-color:#320f2c;color:#fff;}
-  .browse-nav{position:sticky;top:64px;z-index:100;background:#fff;padding:12px 0 10px;border-bottom:1px solid #eadbe5;margin:0 0 8px;}
-  .groups{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;}
-  .groups > .grp{flex:0 0 auto;}
-  .groups > .grp:first-child{margin-left:auto;}
-  .groups > .grp:last-child{margin-right:auto;}
-  /* Fade and arrows at the ends of the group row, shown only when more tabs sit off screen */
-  .groups-wrap{position:relative;}
-  .grp-arrow{position:absolute;top:0;bottom:3px;z-index:2;width:64px;display:flex;align-items:center;padding:0 4px;border:0;font:inherit;font-size:28px;line-height:1;color:#320f2c;cursor:pointer;}
-  .grp-arrow.r{right:0;justify-content:flex-end;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,#ffffff 60%);}
-  .grp-arrow.l{left:0;justify-content:flex-start;background:linear-gradient(270deg,rgba(255,255,255,0) 0%,#ffffff 60%);}
-  .grp-arrow:hover{color:#6b2760;}
-  .grp-arrow:focus-visible{outline:2px solid #6b2760;outline-offset:-2px;}
-  /* Phones and tablets: a round plum arrow on the fade, so it is clear the row scrolls. Tapping it scrolls too. */
-  @media (hover:none){
-    .grp-arrow{width:60px;font-size:22px;}
-    .grp-arrow span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#320f2c;color:#ffffff;line-height:1;padding-bottom:3px;box-sizing:border-box;box-shadow:0 2px 6px rgba(50,15,44,0.25);}
-    .grp-arrow:hover{color:#320f2c;}
-  }
-  /* Category buttons get the same arrows; they sit 10px below the group tabs */
-  .chips-wrap .grp-arrow{top:10px;bottom:4px;}
-  /* Cards scrolled out of view stop animating, so the page scrolls smoothly on phones */
-  .thumb.still .dwcc-card, .thumb.still .dwcc-card *{animation-play-state:paused !important;}
-  .groups::-webkit-scrollbar{display:none;}
-  .grp{font:inherit;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;padding:10px 16px;border:0;border-bottom:3px solid transparent;background:none;color:#5a3a55;cursor:pointer;white-space:nowrap;}
-  .grp:hover{color:#6b2760;}
-  .grp.on{color:#320f2c;border-bottom-color:#6b2760;}
-  .chips{display:flex;flex-wrap:nowrap;gap:8px;margin:10px 0 0;overflow-x:auto;scrollbar-width:none;padding:0 4px 4px;-webkit-overflow-scrolling:touch;}
-  .chips::-webkit-scrollbar{display:none;}
-  .chips > .chip{flex:0 0 auto;white-space:nowrap;}
-  .chips > .chip:first-child{margin-left:auto;}
-  .chips > .chip:last-child{margin-right:auto;}
-  .chips:empty{display:none;}
+  /* Menu: round picture tiles, one per group, with arrows either side (Blue Mountain style) */
+  #browse{scroll-margin-top:80px;}
+  .menu{background:#faf5f8;border:1px solid #eadbe5;border-radius:12px;padding:22px 0 16px;margin:28px 0 0;}
+  .menu-title{margin:0 0 12px;text-align:center;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#8a6b80;}
+  .tile{flex:0 0 16.6667%;font:inherit;background:none;border:0;padding:6px 6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;color:#320f2c;}
+  .tile .disc{width:116px;height:116px;border-radius:50%;overflow:hidden;position:relative;border:3px solid #ffffff;box-shadow:0 4px 12px rgba(50,15,44,0.15);transition:transform 0.2s,border-color 0.2s;}
+  .tile .disc > .dwcc-card{position:absolute;left:50%;top:50%;margin:-200px 0 0 -150px;transform:translateY(14px) scale(0.62);}
+  .tile .dwcc-headline,.tile .dwcc-sub,.tile .dwcc-rule,.tile .dwcc-mark,.tile .dwcc-eyebrow{display:none !important;}
+  .tile .name{font-size:14px;font-weight:600;line-height:1.3;max-width:150px;text-align:center;}
+  .tile:hover .disc,.tile:focus-visible .disc{transform:translateY(-3px);}
+  .tile.on .disc{border-color:#6b2760;}
+  .tile.on .name{color:#6b2760;}
+  /* Rails: one row of items with round arrows either side. Swiping works too, and each swipe stops on a whole card. */
+  .rail-wrap{position:relative;padding:0 52px;}
+  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;}
+  .rail::-webkit-scrollbar{display:none;}
+  .rail > *{scroll-snap-align:start;}
+  .rail-arrow{position:absolute;top:50%;z-index:3;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:2px solid #320f2c;background:#ffffff;color:#320f2c;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 3px 10px rgba(50,15,44,0.18);transition:opacity 0.2s;}
+  .rail-arrow.l{left:0;}
+  .rail-arrow.r{right:0;background:#320f2c;color:#ffffff;}
+  .rail-arrow svg{width:16px;height:16px;fill:currentColor;}
+  .rail-arrow:disabled{opacity:0.25;cursor:default;}
+  .tiles-wrap .rail-arrow{top:66px;}
+  .cards-rail > .thumb{flex:0 0 25%;display:flex;flex-direction:column;align-items:center;padding:8px 0 4px;}
+  .cards-rail .thumb .scale{width:200px;height:267px;}
+  .cards-rail .thumb .scale > .dwcc-card{transform:scale(0.6667);}
+  .cards-rail .thumb .cap{max-width:200px;}
+  .cards .rail-arrow{top:142px;}
+  .crumbs{margin:24px 0 0;font-size:14px;color:#8a6b80;}
+  .crumbs button{font:inherit;color:#6b2760;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;}
+  .more-occ{margin:48px 0 0;padding:28px 0 0;border-top:1px solid #eadbe5;text-align:center;}
+  .more-occ h3{margin:0 0 16px;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:24px;}
+  .occ-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  /* Small Menu button: appears once the menu tiles have scrolled out of view */
+  .menu-jump{position:fixed;right:16px;bottom:16px;z-index:300;display:flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:#320f2c;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(50,15,44,0.3);}
+  .menu-jump svg{width:12px;height:12px;fill:currentColor;}
+  /* Cards and tiles out of view stop animating, so the page scrolls smoothly on phones */
+  .thumb.still .dwcc-card, .thumb.still .dwcc-card *, .tile.still .dwcc-card, .tile.still .dwcc-card *{animation-play-state:paused !important;}
   .browse-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:30px 0 4px;}
   .browse-head h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:30px;}
   .browse-head .count{font-size:14px;color:#8a6b80;}
@@ -119,7 +125,6 @@
   .brand-note a:hover{text-decoration:underline;}
   .ms-note{margin:0 0 14px;font-size:14px;line-height:1.5;color:#5c2d4e;}
   .ms-note b{color:#320f2c;font-weight:700;}
-  .row-cards{display:grid;grid-template-columns:repeat(5,150px);justify-content:space-between;gap:18px;}
   .chip{font:inherit;font-size:14px;padding:7px 15px;border-radius:999px;border:1px solid #d9c3d2;background:#fff;color:#320f2c;cursor:pointer;}
   .chip.on{background:#6b2760;border-color:#6b2760;color:#fff;}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 18px;margin-top:22px;justify-items:center;}
@@ -131,6 +136,17 @@
   .thumb:hover .send-tag,.thumb:focus-visible .send-tag{opacity:1;}
   .thumb .cap{display:block;margin-top:10px;font-size:13px;line-height:1.35;}
   .thumb .cap strong{display:block;font-weight:500;}
+  .faq{max-width:760px;margin:0 auto;padding:56px 0 10px;}
+  .faq h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:32px;text-align:center;margin:0 0 18px;}
+  .faq details{border-bottom:1px solid #eadbe5;}
+  .faq details:first-child{border-top:1px solid #eadbe5;}
+  .faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:600;font-size:16px;line-height:1.4;color:#320f2c;position:relative;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";position:absolute;right:6px;top:13px;font-size:26px;font-weight:400;color:#6b2760;}
+  .faq details[open] summary::after{content:"\2212";}
+  .faq .ans{padding:0 0 18px;font-size:15px;line-height:1.65;color:#5a3a55;}
+  .faq .ans p{margin:0 0 10px;}
+  .faq .ans a{color:#6b2760;font-weight:600;}
   .empty{grid-column:1/-1;text-align:center;color:#9b7f92;}
   .write{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start;}
   .preview-col{position:sticky;top:20px;display:flex;flex-direction:column;align-items:center;}
@@ -226,7 +242,8 @@
   @media (max-width:960px){
     .hero-inner{grid-template-columns:1fr;}
     .hero-cards{height:250px;max-width:420px;margin:0 auto;width:100%;}
-    .row-cards{grid-template-columns:repeat(5,150px);overflow-x:auto;justify-content:start;padding-bottom:10px;}
+    .tile{flex:0 0 25%;}
+    .cards-rail > .thumb{flex:0 0 33.3333%;}
   }
   @media (max-width:760px){
     .site-nav{padding:0 16px;}
@@ -237,7 +254,21 @@
     .hero h1{font-size:34px;}
     .hero-card.c0{left:0;}.hero-card.c1{left:96px;}.hero-card.c2{left:192px;}
     main{padding:0 16px 50px;}
-    .browse-nav{top:64px;}
+    .menu{padding:18px 0 12px;margin-top:20px;}
+    .tiles-wrap{padding:0 40px;}
+    .tile{flex:0 0 50%;}
+    .tile .disc{width:104px;height:104px;}
+    .tile .disc > .dwcc-card{transform:translateY(12px) scale(0.55);}
+    .tiles-wrap .rail-arrow{top:60px;width:38px;height:38px;margin-top:-19px;}
+    .cards{padding:0;}
+    .row-head h3{font-size:22px;}
+    .cards-rail > .thumb{flex:0 0 100%;scroll-snap-align:center;}
+    .cards-rail .thumb .scale{width:270px;height:360px;}
+    .cards-rail .thumb .scale > .dwcc-card{transform:scale(0.9);}
+    .cards-rail .thumb .cap{max-width:270px;font-size:15px;}
+    .cards .rail-arrow{top:188px;}
+    .cards .rail-arrow.l{left:-6px;}
+    .cards .rail-arrow.r{right:-6px;}
     .pricing{padding:36px 16px 30px;}
     .dwc-footer{padding:40px 20px 24px;}
     .dwc-footer-bottom{flex-direction:column;align-items:flex-start;}
@@ -323,17 +354,9 @@
 
   <!-- STEP 1: choose -->
   <section id="step1">
-    <div class="browse-nav" id="browse">
-      <div class="groups-wrap">
-        <button type="button" class="grp-arrow l" id="grpPrev" aria-label="Show earlier groups" hidden><span>&lsaquo;</span></button>
-        <div class="groups" id="groupTabs"></div>
-        <button type="button" class="grp-arrow r" id="grpNext" aria-label="Show more groups" hidden><span>&rsaquo;</span></button>
-      </div>
-      <div class="groups-wrap chips-wrap">
-        <button type="button" class="grp-arrow l" id="chipPrev" aria-label="Show earlier categories" hidden><span>&lsaquo;</span></button>
-        <div class="chips" id="occChips"></div>
-        <button type="button" class="grp-arrow r" id="chipNext" aria-label="Show more categories" hidden><span>&rsaquo;</span></button>
-      </div>
+    <div class="menu" id="browse">
+      <p class="menu-title">Browse by occasion</p>
+      <div id="menuTiles"></div>
     </div>
     <div id="grid"></div>
   </section>
@@ -443,7 +466,14 @@
     <p>Your code arrives by email straight after checkout. Enter it when you create your next greeting card.</p>
     <div class="tiers" id="tiers"></div>
   </section>
+
+  <section class="faq" id="faq">
+    <h2>Frequently asked questions</h2>
+    <div id="faqList"></div>
+  </section>
 </main>
+
+<a class="menu-jump" href="#browse" id="menuJump" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l5 6H1z"/></svg>Menu</a>
 
 <footer class="dwc-footer">
   <div class="dwc-footer-inner">
@@ -556,10 +586,14 @@
   //   love:      8 January to 30 November. Love is the first tab, Love cards fill the hero, New Year is hidden
   //              and the three Christmas tabs and Letters from Santa move to the end of the row.
   //   Letters from Santa is the first tab (after All cards) until 25 December, then moves to the end.
+  //   featured: the 10 categories on the main page, in order, with the full name each row shows.
   var SEASONS = {
-    christmas: { hero: ['xmas-star', 'ly-roses', 'bd-cat'] },
-    newyear: { hero: ['ny-countdown', 'ny-champagne', 'ny-sparkler'], firstKey: { seasonal: 'newyear' }, lastGroups: ['santa'] },
-    love: { hero: ['ly-cat', 'ly-roses', 'dt-butterflies'], firstGroup: 'love', lastGroups: ['seasonal', 'xmasfamily', 'xmasfriends', 'santa'], hide: ['newyear'] }
+    christmas: { hero: ['xmas-star', 'ly-roses', 'bd-cat'],
+      featured: [['santaletter', 'Personalised letter from Santa'], ['christmas', 'Christmas'], ['xmaspartner', 'Christmas for my partner'], ['xmasmum', 'Christmas for Mum'], ['xmasdad', 'Christmas for Dad'], ['xmasclosefriend', 'Christmas for a close friend'], ['xmascolleague', 'Christmas for a colleague'], ['xmasgrief', 'Christmas after a loss'], ['newyear', 'New Year 2027'], ['birthday', 'Birthdays']] },
+    newyear: { hero: ['ny-countdown', 'ny-champagne', 'ny-sparkler'], firstKey: { seasonal: 'newyear' }, lastGroups: ['santa'],
+      featured: [['newyear', 'New Year 2027'], ['birthday', 'Birthdays'], ['birthdayher', 'Birthdays for her'], ['birthdayhim', 'Birthdays for him'], ['thankyou', 'Thank you'], ['thinking', 'Thinking of you'], ['loveyou', 'I love you'], ['congrats', 'Congratulations'], ['newchapter', 'New chapter'], ['sympathy', 'With sympathy']] },
+    love: { hero: ['ly-cat', 'ly-roses', 'dt-butterflies'], firstGroup: 'love', lastGroups: ['seasonal', 'xmasfamily', 'xmasfriends', 'santa'], hide: ['newyear'],
+      featured: [['loveyou', 'I love you'], ['dating', 'Not quite a couple yet'], ['annipartner', 'Anniversary for my partner'], ['birthday', 'Birthdays'], ['birthdayher', 'Birthdays for her'], ['birthdayhim', 'Birthdays for him'], ['thankyou', 'Thank you'], ['thinking', 'Thinking of you'], ['congrats', 'Congratulations'], ['dwcwomen', 'DWC Women']] }
   };
   var SEASON = (function () {
     var q = new URLSearchParams(location.search).get('season');
@@ -644,9 +678,6 @@
   if (saved.freeUsed) $('freeNote').textContent = 'You have used your free greeting. Enter your code below, or choose a pass.';
 
   /* ---- Step 1 ---- */
-  function chip(label, value, current, group) {
-    return '<button type="button" class="chip' + (value === current ? ' on' : '') + '" data-group="' + group + '" data-value="' + value + '">' + D.esc(label) + '</button>';
-  }
   function count(k) { return D.designs.filter(function (d) { return d.occasion === k; }).length; }
   function liveKeys(keys) { return keys.filter(function (k) { return D.occasions[k] && count(k); }); }
   function groupsLive() {
@@ -656,89 +687,135 @@
     if (more.length) out.push({ id: 'more', name: 'More', keys: more });
     return out;
   }
+  function groupById(id) { return groupsLive().filter(function (g) { return g.id === id; })[0]; }
   function groupOf(k) { var g = groupsLive().filter(function (x) { return x.keys.indexOf(k) > -1; })[0]; return g ? g.id : 'all'; }
-  function renderChips() {
-    var gs = groupsLive();
-    $('groupTabs').innerHTML = '<button type="button" class="grp' + (state.grp === 'all' ? ' on' : '') + '" data-grp="all">All cards</button>' +
-      gs.map(function (g) { return '<button type="button" class="grp' + (state.grp === g.id ? ' on' : '') + '" data-grp="' + g.id + '">' + D.esc(g.name) + '</button>'; }).join('');
-    var cur = gs.filter(function (g) { return g.id === state.grp; })[0];
-    $('occChips').innerHTML = cur && cur.keys.length > 1
-      ? chip('All', 'all', state.occ, 'occ') + cur.keys.map(function (k) { return chip(D.occasions[k], k, state.occ, 'occ'); }).join('')
-      : '';
-    keepInView($('groupTabs'), '.grp.on');
-    keepInView($('occChips'), '.chip.on');
-    groupArrows();
+
+  // Menu tile pictures: a watercolour design from each group (its words are hidden on the tile).
+  // Love, Care and Inspire have no watercolour designs yet, so they use a flat one.
+  // A group not listed here uses its first watercolour design, or its first design with a drawing.
+  var TILE_ART = { santa: 'npl-shop', seasonal: 'xdv-door', xmasfamily: 'xsis-gifts', xmasfriends: 'xcl-bauble',
+    birthdays: 'bdv-slice', bdayfamily: 'bmu-cake', bdayfriends: 'bdl-balloons', love: 'ly-roses', anniversaries: 'anc-rings',
+    celebrate: 'nc-case', care: 'ty-tulip', inspire: 'em-rocket', sorry: 'sr-tulips' };
+  function tileArt(g) {
+    var d = TILE_ART[g.id] && D.getDesign(TILE_ART[g.id]);
+    var mine = D.designs.filter(function (x) { return g.keys.indexOf(x.occasion) > -1 && x.art; });
+    if (!d) d = mine.filter(function (x) { return x.art.indexOf('wc') === 0; })[0] || mine[0];
+    return d ? D.frontHtml(d) : '';
   }
-  // Shows the fade and arrow at whichever end of the group row and the category row has more buttons off screen.
-  var ARROW_ROWS = [['groupTabs', 'grpPrev', 'grpNext'], ['occChips', 'chipPrev', 'chipNext']];
-  function groupArrows() {
-    ARROW_ROWS.forEach(function (a) {
-      var r = $(a[0]);
-      $(a[1]).hidden = r.scrollLeft <= 2;
-      $(a[2]).hidden = r.scrollLeft + r.clientWidth >= r.scrollWidth - 2;
-    });
+
+  // Rails: one row with round arrows either side. Used for the menu tiles and every row of greeting cards.
+  var ARROW_L = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 1.5 3.5 8l7.5 6.5z"/></svg>';
+  var ARROW_R = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1.5 12.5 8 5 14.5z"/></svg>';
+  function rail(cls, inner, label) {
+    return '<div class="rail-wrap ' + cls + '"><button type="button" class="rail-arrow l" aria-label="Previous ' + label + '" disabled>' + ARROW_L + '</button>' +
+      '<div class="rail ' + cls + '-rail">' + inner + '</div>' +
+      '<button type="button" class="rail-arrow r" aria-label="Next ' + label + '">' + ARROW_R + '</button></div>';
   }
-  ARROW_ROWS.forEach(function (a) {
-    $(a[0]).addEventListener('scroll', groupArrows, { passive: true });
-    $(a[1]).onclick = function () { var r = $(a[0]); r.scrollBy({ left: -r.clientWidth * 0.6, behavior: 'smooth' }); };
-    $(a[2]).onclick = function () { var r = $(a[0]); r.scrollBy({ left: r.clientWidth * 0.6, behavior: 'smooth' }); };
-  });
-  window.addEventListener('resize', groupArrows);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(groupArrows);
-  // Scrolls a sideways row so its selected button is visible, without moving the page.
-  function keepInView(row, sel) {
-    var b = row && row.querySelector(sel);
-    if (!b || row.scrollWidth <= row.clientWidth) return;
-    row.scrollLeft = Math.max(0, b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2);
+  // Dims the arrow at whichever end the rail has reached, and hides both when everything fits.
+  function railArrows(w) {
+    var r = w.querySelector('.rail'), l = w.querySelector('.rail-arrow.l'), rt = w.querySelector('.rail-arrow.r');
+    var over = r.scrollWidth > r.clientWidth + 2;
+    l.hidden = rt.hidden = !over;
+    l.disabled = r.scrollLeft <= 2;
+    rt.disabled = r.scrollLeft + r.clientWidth >= r.scrollWidth - 2;
   }
+  function allArrows() { Array.prototype.forEach.call(document.querySelectorAll('.rail-wrap'), railArrows); }
+  var arrowWait = null;
+  document.addEventListener('scroll', function (e) {
+    var w = e.target && e.target.classList && e.target.classList.contains('rail') ? e.target.parentNode : null;
+    if (!w || arrowWait === w) return;
+    arrowWait = w;
+    requestAnimationFrame(function () { arrowWait = null; railArrows(w); });
+  }, true);
+  window.addEventListener('resize', allArrows);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(allArrows);
+
+  function renderMenu() {
+    $('menuTiles').innerHTML = rail('tiles-wrap', groupsLive().map(function (g) {
+      return '<button type="button" class="tile" data-grp="' + g.id + '"><span class="disc">' + tileArt(g) + '</span><span class="name">' + D.esc(g.name) + '</span></button>';
+    }).join(''), 'occasions');
+  }
+  // Marks the selected tile and slides the tile row so it shows, without moving the page.
+  function markTiles() {
+    var on = null;
+    Array.prototype.forEach.call(document.querySelectorAll('.tile'), function (t) { var y = t.dataset.grp === state.grp; t.classList.toggle('on', y); if (y) on = t; });
+    if (on) {
+      var r = on.parentNode, x = on.getBoundingClientRect().left - r.getBoundingClientRect().left;
+      if (x < 0 || x + on.offsetWidth > r.clientWidth) r.scrollLeft += x;
+    }
+  }
+
   function thumb(d) {
     var who = d.woman ? '<strong>' + D.esc(D.women[d.woman].name) + '</strong>' : '<strong>' + D.esc(d.headline) + '</strong>';
     return '<button type="button" class="thumb" data-id="' + d.id + '"><div class="scale">' + D.frontHtml(d) + '</div><span class="cap">' + who + D.esc(D.occasions[d.occasion]) + '</span><span class="send-tag">Send this card</span></button>';
   }
-  // Only cards on screen animate. Cards above, below or scrolled sideways out of view stay still until they come back.
+  // Only cards and tiles on screen animate. Those above, below or slid sideways out of view stay still until they come back.
   var thumbWatch = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { e.target.classList.toggle('still', !e.isIntersecting); });
   }, { rootMargin: '150px 0px' }) : null;
   function watchThumbs() {
     if (!thumbWatch) return;
     thumbWatch.disconnect();
-    Array.prototype.forEach.call($('grid').querySelectorAll('.thumb'), function (t) { t.classList.add('still'); thumbWatch.observe(t); });
+    Array.prototype.forEach.call(document.querySelectorAll('#grid .thumb, #menuTiles .tile'), function (t) { t.classList.add('still'); thumbWatch.observe(t); });
   }
-  function renderGrid() { drawGrid(); watchThumbs(); }
+
+  // Home > group > category, above every view except the main page.
+  function crumbs() {
+    if (state.grp === 'all' && state.occ === 'all') return '';
+    var g = groupById(state.grp);
+    var h = '<nav class="crumbs" aria-label="You are here"><button type="button" data-grp="all">Home</button>';
+    if (g) h += ' &rsaquo; ' + (state.occ === 'all' ? D.esc(g.name) : '<button type="button" data-grp="' + g.id + '">' + D.esc(g.name) + '</button>');
+    if (state.occ !== 'all') h += ' &rsaquo; ' + D.esc(D.occasions[state.occ]);
+    return h + '</nav>';
+  }
+  function row(k, label) {
+    var list = D.designs.filter(function (d) { return d.occasion === k; });
+    return '<div class="row"><div class="row-head"><h3>' + D.esc(label) + '</h3>' +
+      '<button type="button" class="see-all" data-occ="' + k + '">View all ' + list.length + ' &rarr;</button></div>' + milestone(k) + seeAlso(k) + brandNote(k) +
+      rail('cards', list.map(thumb).join(''), 'greeting cards') + '</div>';
+  }
+  function renderGrid() { drawGrid(); markTiles(); watchThumbs(); allArrows(); }
   function drawGrid() {
+    var h = crumbs();
     if (state.occ !== 'all') {
+      // View all: every design in one category
       var list = D.designs.filter(function (d) { return d.occasion === state.occ; });
-      $('grid').innerHTML = '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' + milestone(state.occ) + seeAlso(state.occ) + brandNote(state.occ) +
+      h += '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' + milestone(state.occ) + seeAlso(state.occ) + brandNote(state.occ) +
         (list.length ? '<div class="grid">' + list.map(thumb).join('') + '</div>' : '<p class="empty">More greeting cards for this occasion are on the way.</p>');
-      return;
+    } else if (state.grp === 'all') {
+      // Main page: this season's 10 categories, then every group as a button
+      var feat = (SEASONS[SEASON].featured || []).filter(function (f) { return D.occasions[f[0]] && count(f[0]) && !HIDDEN[f[0]]; });
+      h += feat.map(function (f) { return row(f[0], f[1]); }).join('') +
+        '<div class="more-occ"><h3>More occasions</h3><div class="occ-list">' +
+        groupsLive().map(function (g) { return '<button type="button" class="chip" data-grp="' + g.id + '">' + D.esc(g.name) + '</button>'; }).join('') + '</div></div>';
+    } else {
+      // A group: one row per category, with short names (the heading already names the group)
+      var g = groupById(state.grp);
+      h += '<div class="browse-head"><h2>' + D.esc(g ? g.name : '') + '</h2></div>' + (g ? g.keys.map(function (k) { return row(k, D.occasions[k]); }).join('') : '');
     }
-    // All cards view: each row heading starts with its group, so two rows called Mum stay distinct.
-    var gs = groupsLive(), rows = [];
-    gs.forEach(function (g) { if (state.grp === 'all' || state.grp === g.id) g.keys.forEach(function (k) { rows.push({ k: k, g: g.name }); }); });
-    $('grid').innerHTML = rows.map(function (r) {
-      var k = r.k, list = D.designs.filter(function (d) { return d.occasion === k; });
-      var grp = state.grp === 'all' ? '<span class="row-grp">' + D.esc(r.g) + ' &rsaquo;</span> ' : '';
-      return '<div class="row"><div class="row-head"><h3>' + grp + D.esc(D.occasions[k]) + '</h3>' +
-        '<button type="button" class="see-all chip-link" data-occ="' + k + '">See all ' + list.length + ' &rarr;</button></div>' + milestone(k) + seeAlso(k) + brandNote(k) +
-        '<div class="row-cards">' + list.slice(0, 5).map(thumb).join('') + '</div></div>';
-    }).join('');
+    $('grid').innerHTML = h;
   }
   function showBrowse() { var top = $('step1').getBoundingClientRect().top + window.pageYOffset - 70; window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' }); }
+  function showGrid() { var top = $('grid').getBoundingClientRect().top + window.pageYOffset - 76; window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' }); }
   $('heroCards').innerHTML = HERO.map(function (id, i) {
     var d = D.getDesign(id); return d ? '<div class="hero-card c' + i + '">' + D.frontHtml(d) + '</div>' : '';
   }).join('');
   document.addEventListener('click', function (e) {
-    var g = e.target.closest('.grp[data-grp]');
-    if (g) { state.grp = g.dataset.grp; state.occ = 'all'; renderChips(); renderGrid(); return; }
+    var ra = e.target.closest('.rail-arrow');
+    if (ra) { var r = ra.parentNode.querySelector('.rail'); r.scrollBy({ left: (ra.classList.contains('r') ? 1 : -1) * r.clientWidth, behavior: 'smooth' }); return; }
+    var g = e.target.closest('[data-grp]');
+    if (g) { state.grp = g.dataset.grp; state.occ = 'all'; renderGrid(); showGrid(); return; }
     var sa = e.target.closest('.see-all[data-occ]');
-    if (sa) { state.occ = sa.dataset.occ; state.grp = groupOf(state.occ); renderChips(); renderGrid(); showBrowse(); return; }
-    var c = e.target.closest('.chip[data-group]');
-    if (c) { state[c.dataset.group] = c.dataset.value; renderChips(); renderGrid(); return; }
+    if (sa) { state.occ = sa.dataset.occ; state.grp = groupOf(state.occ); renderGrid(); showGrid(); return; }
     var a = e.target.closest('a[href="#browse"]');
     if (a && $('step1').hidden) { e.preventDefault(); goStep(1); }
     var t = e.target.closest('.thumb');
     if (t) choose(t.dataset.id);
   });
+  // The Menu button shows while the menu tiles are out of view on the choose step.
+  var menuSeen = true;
+  function menuJump() { $('menuJump').hidden = menuSeen || $('step1').hidden; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { menuSeen = es[0].isIntersecting; menuJump(); }).observe($('browse'));
 
   function choose(id) {
     state.design = D.getDesign(id);
@@ -1045,17 +1122,63 @@
     Array.prototype.forEach.call($('steps').children, function (li) { li.classList.toggle('on', +li.dataset.step === n); });
     if (n === 2) { alertBox(''); renderPreview(); }
     if (n === 1) showBrowse(); else window.scrollTo({ top: 0, behavior: 'smooth' });
+    menuJump();
   }
   $('tiers').innerHTML = D.config.bundles.map(function (b) {
     var best = b.tier === 'year';
     return '<div class="tier' + (best ? ' best' : '') + '">' + (best ? '<span class="badge">Best value</span>' : '') + '<h3>' + D.esc(b.name) + '</h3><div class="price">' + D.esc(b.price) + '</div><p>' + D.esc(b.detail) + '</p><a class="btn" href="' + D.esc(b.url) + '" target="_blank" rel="noopener" data-checkout="' + b.tier + '" data-value="' + priceNum(b.price) + '">Buy</a></div>';
   }).join('');
 
+  /* ---- FAQ: prices and gifts come from cards-core.js, so the answers stay up to date ---- */
+  function renderFaq() {
+    var P = {}; D.config.bundles.forEach(function (b) { P[b.tier] = D.esc(b.price); });
+    var gifts = D.config.gifts || [];
+    var free = gifts.filter(function (g) { return g.free; }).map(function (g) { return D.esc(g.name) + (g.by ? ' by ' + D.esc(g.by) : ''); });
+    var paid = gifts.filter(function (g) { return !g.free; });
+    var freeList = free.length > 1 ? free.slice(0, -1).join(', ') + ' and ' + free[free.length - 1] : free.join('');
+    var REFUND_URL = 'https://dwcmagazine.com/policies/refund-policy';
+    var FAQ = [
+      ['How does a DWC greeting card work?',
+       '<p>Choose a design, write your message and add a one-liner if you like. You get a link to share by WhatsApp, email or any app. Your greeting card opens in an envelope, with its animation and your message inside.</p>'],
+      ['Is my first greeting free?',
+       '<p>Yes. Every email address gets one free greeting, and you can attach a free gift to it. Letters from Santa are the exception: they need a code or a pass.</p>'],
+      ['How much is it after that?',
+       '<p>A single greeting is ' + P.single + '. For more, a pass gives you unlimited greetings: ' + P.month + ' for 1 month, ' + P.quarter + ' for 3 months or ' + P.year + ' for a year. <a href="#pricing">See the passes</a></p>'],
+      ['When does my pass start?',
+       '<p>On the day you send your first greeting with it, so you can buy it now and start whenever you are ready.</p>'],
+      ['How do I get my code?',
+       '<p>Your code is emailed to you straight after checkout. Enter it in the Code box when you create your greeting card. If it takes longer than a few minutes, check your spam folder, then email <a href="mailto:camille@dwcmagazine.com">camille@dwcmagazine.com</a>.</p>'],
+      ['What does the person receiving it need?',
+       '<p>Just the link. Greeting cards open in the web browser on any phone, tablet or computer, with no app or sign-up needed.</p>'],
+      ['How do Letters from Santa work?',
+       '<p>Choose a design, add the child&rsquo;s first name, something good they did and what they wished for, and Santa&rsquo;s letter writes itself. You can change any of it. The letter arrives in a red envelope from the North Pole, signed by Santa, and you can print it on A4. A single greeting code or any pass covers it.</p>'],
+      ['Can I attach a gift?',
+       '<p>Yes. ' + (freeList ? 'The free gifts are ' + freeList + '. ' : '') + paid.map(function (g) { return 'The ' + D.esc(g.name) + (g.by ? ' by ' + D.esc(g.by) : '') + ' (' + D.esc(g.price) + ') is a paid gift, with your greeting included.'; }).join(' ') + '</p>'],
+      ['How long can they open it?',
+       '<p>Each greeting card can be opened for 6 months after it is sent.</p>'],
+      ['Can I get a refund?',
+       '<p>Codes and passes are delivered instantly, so they are non-refundable once sent. If your code doesn&rsquo;t work or never arrives, email <a href="mailto:camille@dwcmagazine.com">camille@dwcmagazine.com</a> and we will send a working code or refund you. <a href="' + REFUND_URL + '" target="_blank" rel="noopener">Refund policy</a></p>'],
+      ['Who is behind DWC Cards?',
+       '<p>DWC Magazine, the weekly magazine for women: Strong Women, Strong Voices. DWC Cards is run by Defiant Women&rsquo;s Resources Ltd in London. Questions: <a href="mailto:camille@dwcmagazine.com">camille@dwcmagazine.com</a>.</p>']
+    ];
+    $('faqList').innerHTML = FAQ.map(function (q) { return '<details><summary>' + q[0] + '</summary><div class="ans">' + q[1] + '</div></details>'; }).join('');
+    // Structured data, so search engines can show the questions
+    var tmp = document.createElement('div');
+    var plain = function (html) { tmp.innerHTML = html; return tmp.textContent.replace(/\s*See the passes$/, '').replace(/\s*Refund policy$/, '').trim(); };
+    var ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(function (q) {
+      return { '@type': 'Question', name: plain(q[0]), acceptedAnswer: { '@type': 'Answer', text: plain(q[1]) } };
+    }) });
+    document.head.appendChild(ld);
+  }
+
   // Open on a tab: index.html?tab=santa (any tab id in GROUPS, e.g. xmasfamily, seasonal)
   var preTab = new URLSearchParams(location.search).get('tab');
   if (preTab && GROUPS.some(function (g) { return g.id === preTab; })) state.grp = preTab;
-  renderChips();
+  renderMenu();
   renderGrid();
+  renderFaq();
   // Link straight to a design: index.html?card=jh-birthday
   var pre = new URLSearchParams(location.search).get('card');
   if (pre && D.getDesign(pre)) choose(pre);
