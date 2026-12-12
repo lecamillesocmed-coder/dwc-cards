@@ -65,6 +65,7 @@
   /* Promise strip */
   .promise{background:#f9f4ee;border-bottom:1px solid #ede5d8;}
   .promise ul{max-width:1100px;margin:0 auto;padding:14px 32px;list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 36px;font-size:14px;color:#5a3a55;}
+  .promise li{text-align:center;}
   .promise li b{color:#320f2c;font-weight:700;}
   .demo-bar{background:#f5ecf2;color:#320f2c;font-size:14px;text-align:center;padding:10px 16px;}
   .demo-bar button{margin-left:8px;}
@@ -164,6 +165,14 @@
   .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:0 0 14px;}
   .check input{margin-top:4px;width:16px;height:16px;accent-color:#6b2760;}
   .small{font-size:13px;color:#8a6b80;}
+  /* Buy consent: Buy buttons stay inactive until this is ticked (UK and EU digital content rules) */
+  .buy-ok{max-width:560px;margin:0 auto 26px;text-align:left;color:#320f2c;background:#fff;border:1px solid #eadbe5;border-radius:10px;padding:12px 14px;}
+  .buy-ok.flash{animation:flash 1.6s ease-out;border-color:#6b2760;}
+  .gift-ok{margin:12px 0 0;}
+  .field label.buy-ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:#320f2c;}
+  a[data-checkout].locked{opacity:0.45;}
+  .legal-links{margin:10px 0 0;font-size:11px;letter-spacing:0.7px;text-align:right;}
+  .legal-links a,.legal-links button{font:inherit;color:#5a3a55;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;}
   .free-note{background:#f5ecf2;border-radius:8px;padding:12px 16px;font-size:14px;margin:0 0 20px;}
   .error{display:none;background:#fff;border:1px solid #6b2760;border-left-width:4px;border-radius:8px;padding:12px 16px;margin:0 0 16px;font-size:14px;}
   .error.show{display:block;}
@@ -273,6 +282,7 @@
     .dwc-footer{padding:40px 20px 24px;}
     .dwc-footer-bottom{flex-direction:column;align-items:flex-start;}
     .dwc-footer-copy{text-align:left;}
+    .legal-links{text-align:left;}
     .write{grid-template-columns:1fr;gap:28px;}
     .preview-col{position:static;}
     .tiers{grid-template-columns:1fr 1fr;}
@@ -327,7 +337,7 @@
       <h1>Say it <em>beautifully.</em></h1>
       <p class="lede">Animated greeting cards for every occasion, from Christmas to &ldquo;not quite a couple yet&rdquo;. Choose a design, write from the heart and share it in minutes. Your first greeting is free.</p>
       <div class="hero-actions">
-        <a class="btn btn-light" href="#browse">Browse greeting cards</a>
+        <a class="btn btn-light" href="#browse">Your first greeting is free</a>
         <a class="btn btn-outline-light" href="#pricing">Unlimited greetings from &pound;7</a>
       </div>
       <a class="hero-peek" id="heroPeek" href="card.html" target="_blank" rel="noopener">See how a greeting card opens &rarr;</a>
@@ -424,6 +434,7 @@
         <div class="field" id="giftField">
           <label id="giftLabel">Add a gift <span class="small">(optional)</span></label>
           <div class="gift-list" id="giftList"></div>
+          <label class="check buy-ok gift-ok" id="giftOkWrap" hidden><input type="checkbox" class="buyOk"> <span>Email my gift code straight away. I understand my 14-day right to cancel ends once the code is sent.</span></label>
           <div id="giftCodeWrap" hidden>
             <label for="giftCode">Gift code</label>
             <input type="text" id="giftCode" maxlength="30" autocomplete="off" placeholder="DWC-XXXX-XXXX">
@@ -431,7 +442,7 @@
           </div>
         </div>
         <label class="check"><input type="checkbox" id="marketing"> <span>Send me DWC Weekly news and offers</span></label>
-        <p class="small">By creating a greeting card you agree to our <a id="privacyLink" href="#" target="_blank" rel="noopener">privacy policy</a>.</p>
+        <p class="small">By creating a greeting card you agree to our <a id="termsLink" href="#" target="_blank" rel="noopener">terms</a> and <a id="privacyLink" href="#" target="_blank" rel="noopener">privacy policy</a>.</p>
         <div class="error" id="formError" role="alert"></div>
         <button type="submit" class="btn" id="sendBtn">Create my greeting card</button>
       </form>
@@ -464,6 +475,7 @@
     <p class="eyebrow">Greeting card passes</p>
     <h2>Keep sending</h2>
     <p>Your code arrives by email straight after checkout. Enter it when you create your next greeting card.</p>
+    <label class="check buy-ok" id="buyOkWrap"><input type="checkbox" class="buyOk"> <span>Email my code straight away. I understand my 14-day right to cancel ends once the code is sent.</span></label>
     <div class="tiers" id="tiers"></div>
   </section>
 
@@ -503,7 +515,10 @@
         Powered by Defiant Women's Resources &middot; England &amp; Wales 16925908<br>
         128 City Road, London EC1V 2NX, United Kingdom
       </address>
-      <p class="dwc-footer-copy">&copy; 2026 DWC Magazine. All rights reserved.</p>
+      <div>
+        <p class="dwc-footer-copy">&copy; 2026 DWC Magazine. All rights reserved.</p>
+        <p class="legal-links"><a id="footTerms" href="#" target="_blank" rel="noopener">Terms</a> &middot; <a id="footPrivacy" href="#" target="_blank" rel="noopener">Privacy</a> &middot; <a id="footRefund" href="#" target="_blank" rel="noopener">Refunds</a> &middot; <button type="button" id="cookieSettings">Cookie settings</button></p>
+      </div>
     </div>
   </div>
 </footer>
@@ -644,8 +659,33 @@
     var c = D.lsGet('dwcc_consent');
     if (c === 'yes') loadPixel(); else if (c !== 'no') $('consentBar').hidden = false;
     $('consentYes').onclick = function () { D.lsSet('dwcc_consent', 'yes'); $('consentBar').hidden = true; loadPixel(); };
-    $('consentNo').onclick = function () { D.lsSet('dwcc_consent', 'no'); $('consentBar').hidden = true; };
+    $('consentNo').onclick = function () {
+      D.lsSet('dwcc_consent', 'no'); $('consentBar').hidden = true;
+      ['', '; domain=.dwcmagazine.com'].forEach(function (dm) { document.cookie = '_fbp=; Max-Age=0; path=/' + dm; });
+    };
+    // Footer "Cookie settings": shows the bar again so the visitor can change their choice
+    $('cookieSettings').onclick = function () { $('consentBar').hidden = false; };
   })();
+  // Buy consent: Buy buttons stay inactive until the visitor ticks the box (express consent and
+  // acknowledgement that the 14-day right to cancel ends once the code is sent). Both tick boxes stay in step.
+  var buyOk = false;
+  function lockBuy() { Array.prototype.forEach.call(document.querySelectorAll('a[data-checkout]'), function (a) { a.classList.toggle('locked', !buyOk); a.setAttribute('aria-disabled', buyOk ? 'false' : 'true'); }); }
+  document.addEventListener('change', function (e) {
+    if (!e.target.classList.contains('buyOk')) return;
+    buyOk = e.target.checked;
+    Array.prototype.forEach.call(document.querySelectorAll('.buyOk'), function (c) { c.checked = buyOk; });
+    lockBuy();
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-checkout]');
+    if (!a || buyOk) return;
+    e.preventDefault(); e.stopPropagation();
+    var gid = a.dataset.checkout.indexOf('gift-') === 0 ? a.dataset.checkout.slice(5) : '';
+    if (gid && state.gift !== gid) { state.gift = gid; renderGifts(); saveDraft(); }
+    var w = gid ? $('giftOkWrap') : $('buyOkWrap');
+    w.classList.remove('flash'); void w.offsetWidth; w.classList.add('flash');
+    w.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, true);
   // Pass and paid gift buttons carry data-checkout and data-value; a click counts as InitiateCheckout.
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[data-checkout]');
@@ -662,7 +702,12 @@
   })();
 
   D.injectStyles();
-  $('privacyLink').href = D.config.privacyUrl;
+  // Policy pages on the DWC Shopify store
+  var TERMS_URL = 'https://dwcmagazine.com/policies/terms-of-service';
+  var REFUND_URL = 'https://dwcmagazine.com/policies/refund-policy';
+  $('privacyLink').href = $('footPrivacy').href = D.config.privacyUrl;
+  $('termsLink').href = $('footTerms').href = TERMS_URL;
+  $('footRefund').href = REFUND_URL;
   if (D.demo) {
     $('demoBar').hidden = false;
     $('demoReset').onclick = function () { D.store.reset(); alertBox(''); flashMsg('Demo reset. Your free card is available again.'); };
@@ -812,10 +857,13 @@
     var t = e.target.closest('.thumb');
     if (t) choose(t.dataset.id);
   });
-  // The Menu button shows while the menu tiles are out of view on the choose step.
+  // The Menu button shows once the menu tiles have scrolled up out of view on the choose step.
   var menuSeen = true;
   function menuJump() { $('menuJump').hidden = menuSeen || $('step1').hidden; }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { menuSeen = es[0].isIntersecting; menuJump(); }).observe($('browse'));
+  // Checked on scroll (once per frame): shown only when the tiles sit above the top of the screen.
+  var jumpWait = false;
+  function checkMenu() { jumpWait = false; menuSeen = $('browse').getBoundingClientRect().bottom > 0; menuJump(); }
+  window.addEventListener('scroll', function () { if (!jumpWait) { jumpWait = true; requestAnimationFrame(checkMenu); } }, { passive: true });
 
   function choose(id) {
     state.design = D.getDesign(id);
@@ -955,6 +1003,8 @@
     var sn = D.isSanta(state.design);
     var paid = !sn && !!(sel && !sel.free);
     $('giftCodeWrap').hidden = !paid;
+    $('giftOkWrap').hidden = !paid;
+    lockBuy();
     $('codeField').hidden = paid;
     if (paid) $('giftHint').textContent = 'Buy the ' + sel.name + ' first (' + sel.price + ', your greeting card included). Your gift code arrives by email: enter it here.';
     $('freeNote').hidden = paid || sn;
@@ -1128,6 +1178,7 @@
     var best = b.tier === 'year';
     return '<div class="tier' + (best ? ' best' : '') + '">' + (best ? '<span class="badge">Best value</span>' : '') + '<h3>' + D.esc(b.name) + '</h3><div class="price">' + D.esc(b.price) + '</div><p>' + D.esc(b.detail) + '</p><a class="btn" href="' + D.esc(b.url) + '" target="_blank" rel="noopener" data-checkout="' + b.tier + '" data-value="' + priceNum(b.price) + '">Buy</a></div>';
   }).join('');
+  lockBuy();
 
   /* ---- FAQ: prices and gifts come from cards-core.js, so the answers stay up to date ---- */
   function renderFaq() {
@@ -1136,7 +1187,6 @@
     var free = gifts.filter(function (g) { return g.free; }).map(function (g) { return D.esc(g.name) + (g.by ? ' by ' + D.esc(g.by) : ''); });
     var paid = gifts.filter(function (g) { return !g.free; });
     var freeList = free.length > 1 ? free.slice(0, -1).join(', ') + ' and ' + free[free.length - 1] : free.join('');
-    var REFUND_URL = 'https://dwcmagazine.com/policies/refund-policy';
     var FAQ = [
       ['How does a DWC greeting card work?',
        '<p>Choose a design, write your message and add a one-liner if you like. You get a link to share by WhatsApp, email or any app. Your greeting card opens in an envelope, with its animation and your message inside.</p>'],
