@@ -155,7 +155,7 @@
   load().then(function (card) {
     var design = card && D.getDesign(card.design);
     if (!card || !design) {
-      showStatus('This greeting card link needs checking', 'Part of the link may be missing. Ask the sender to share it again.');
+      showStatus('This greeting card can no longer be opened', 'Greeting cards can be opened for 6 months after they are sent, so this one may have expired. If it was sent more recently, ask the sender to share the link again.');
       return;
     }
     document.title = (D.isSanta(design) ? 'A letter from Santa for ' : 'A greeting card for ') + card.to + ' | DWC Magazine';

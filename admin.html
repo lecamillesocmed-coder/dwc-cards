@@ -94,6 +94,14 @@
       <div id="freeList"></div>
       <button class="btn btn-ghost" id="freeMore" type="button" hidden>Show 25 more</button>
     </section>
+
+    <section class="panel">
+      <h2>Delete greeting cards older than 6 months</h2>
+      <p class="small">The privacy policy and terms promise that each greeting card is deleted 6 months after it is sent. Press this once a month. Sign-ups, codes and the one-free-greeting record are kept.</p>
+      <button class="btn" id="oldBtn" type="button">Find old greeting cards</button>
+      <button class="btn btn-ghost" id="oldDel" type="button" hidden>Delete them</button>
+      <p class="msg" id="oldMsg" hidden></p>
+    </section>
   </div>
 </main>
 
@@ -239,6 +247,35 @@
     }).catch(function (e) { show('freeMsg', 'Could not load cards: ' + e.message + ' (publish the updated database rules first)'); });
   };
   $('freeMore').onclick = showMoreFree;
+
+  // 6-month clean-up: deletes each greeting card and its access record once it is more than 6 months old.
+  var oldIds = [];
+  function sixMonthsAgo() { var d = new Date(); d.setMonth(d.getMonth() - 6); return d.getTime(); }
+  $('oldBtn').onclick = function () {
+    var cutoff = sixMonthsAgo();
+    $('oldDel').hidden = true; oldIds = [];
+    show('oldMsg', 'Checking...');
+    fb.database().ref('cards').orderByChild('created').endAt(cutoff).once('value').then(function (s) {
+      s.forEach(function (ch) { if (ch.val().created) oldIds.push(ch.key); });
+      if (!oldIds.length) return show('oldMsg', 'Nothing to delete: no greeting cards were sent before ' + D.fmtDate(cutoff) + '.');
+      show('oldMsg', oldIds.length + ' greeting card' + (oldIds.length === 1 ? ' was' : 's were') + ' sent before ' + D.fmtDate(cutoff) + '. Press Delete them to remove ' + (oldIds.length === 1 ? 'it' : 'them') + '. This cannot be undone.');
+      $('oldDel').textContent = 'Delete ' + oldIds.length + ' greeting card' + (oldIds.length === 1 ? '' : 's');
+      $('oldDel').hidden = false;
+    }).catch(function (e) { show('oldMsg', 'Could not check: ' + e.message + ' (publish the updated database rules first)'); });
+  };
+  $('oldDel').onclick = function () {
+    var ids = oldIds.slice(), done = 0;
+    $('oldDel').hidden = true;
+    function next() {
+      var batch = ids.splice(0, 100);
+      if (!batch.length) { oldIds = []; return show('oldMsg', done + ' greeting card' + (done === 1 ? '' : 's') + ' deleted.'); }
+      var u = {};
+      batch.forEach(function (id) { u['cards/' + id] = null; u['cardAccess/' + id] = null; });
+      return fb.database().ref().update(u).then(function () { done += batch.length; show('oldMsg', 'Deleting... ' + done + ' so far.'); return next(); });
+    }
+    show('oldMsg', 'Deleting...');
+    next().catch(function (e) { show('oldMsg', 'Stopped after ' + done + ': ' + e.message + ' (publish the updated database rules first)'); });
+  };
 })();
 </script>
 </body>
