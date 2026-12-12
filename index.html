@@ -84,7 +84,16 @@
   .grp-arrow.l{left:0;justify-content:flex-start;background:linear-gradient(270deg,rgba(255,255,255,0) 0%,#ffffff 60%);}
   .grp-arrow:hover{color:#6b2760;}
   .grp-arrow:focus-visible{outline:2px solid #6b2760;outline-offset:-2px;}
-  @media (hover:none){ .grp-arrow{width:40px;font-size:0;pointer-events:none;} }
+  /* Phones and tablets: a round plum arrow on the fade, so it is clear the row scrolls. Tapping it scrolls too. */
+  @media (hover:none){
+    .grp-arrow{width:60px;font-size:22px;}
+    .grp-arrow span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#320f2c;color:#ffffff;line-height:1;padding-bottom:3px;box-sizing:border-box;box-shadow:0 2px 6px rgba(50,15,44,0.25);}
+    .grp-arrow:hover{color:#320f2c;}
+  }
+  /* Category buttons get the same arrows; they sit 10px below the group tabs */
+  .chips-wrap .grp-arrow{top:10px;bottom:4px;}
+  /* Cards scrolled out of view stop animating, so the page scrolls smoothly on phones */
+  .thumb.still .dwcc-card, .thumb.still .dwcc-card *{animation-play-state:paused !important;}
   .groups::-webkit-scrollbar{display:none;}
   .grp{font:inherit;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;padding:10px 16px;border:0;border-bottom:3px solid transparent;background:none;color:#5a3a55;cursor:pointer;white-space:nowrap;}
   .grp:hover{color:#6b2760;}
@@ -316,11 +325,15 @@
   <section id="step1">
     <div class="browse-nav" id="browse">
       <div class="groups-wrap">
-        <button type="button" class="grp-arrow l" id="grpPrev" aria-label="Show earlier groups" hidden>&lsaquo;</button>
+        <button type="button" class="grp-arrow l" id="grpPrev" aria-label="Show earlier groups" hidden><span>&lsaquo;</span></button>
         <div class="groups" id="groupTabs"></div>
-        <button type="button" class="grp-arrow r" id="grpNext" aria-label="Show more groups" hidden>&rsaquo;</button>
+        <button type="button" class="grp-arrow r" id="grpNext" aria-label="Show more groups" hidden><span>&rsaquo;</span></button>
       </div>
-      <div class="chips" id="occChips"></div>
+      <div class="groups-wrap chips-wrap">
+        <button type="button" class="grp-arrow l" id="chipPrev" aria-label="Show earlier categories" hidden><span>&lsaquo;</span></button>
+        <div class="chips" id="occChips"></div>
+        <button type="button" class="grp-arrow r" id="chipNext" aria-label="Show more categories" hidden><span>&rsaquo;</span></button>
+      </div>
     </div>
     <div id="grid"></div>
   </section>
@@ -656,16 +669,22 @@
     keepInView($('occChips'), '.chip.on');
     groupArrows();
   }
-  // Shows the fade and arrow at whichever end of the group row has more tabs off screen.
+  // Shows the fade and arrow at whichever end of the group row and the category row has more buttons off screen.
+  var ARROW_ROWS = [['groupTabs', 'grpPrev', 'grpNext'], ['occChips', 'chipPrev', 'chipNext']];
   function groupArrows() {
-    var r = $('groupTabs');
-    $('grpPrev').hidden = r.scrollLeft <= 2;
-    $('grpNext').hidden = r.scrollLeft + r.clientWidth >= r.scrollWidth - 2;
+    ARROW_ROWS.forEach(function (a) {
+      var r = $(a[0]);
+      $(a[1]).hidden = r.scrollLeft <= 2;
+      $(a[2]).hidden = r.scrollLeft + r.clientWidth >= r.scrollWidth - 2;
+    });
   }
-  $('groupTabs').addEventListener('scroll', groupArrows, { passive: true });
+  ARROW_ROWS.forEach(function (a) {
+    $(a[0]).addEventListener('scroll', groupArrows, { passive: true });
+    $(a[1]).onclick = function () { var r = $(a[0]); r.scrollBy({ left: -r.clientWidth * 0.6, behavior: 'smooth' }); };
+    $(a[2]).onclick = function () { var r = $(a[0]); r.scrollBy({ left: r.clientWidth * 0.6, behavior: 'smooth' }); };
+  });
   window.addEventListener('resize', groupArrows);
-  $('grpPrev').onclick = function () { var r = $('groupTabs'); r.scrollBy({ left: -r.clientWidth * 0.6, behavior: 'smooth' }); };
-  $('grpNext').onclick = function () { var r = $('groupTabs'); r.scrollBy({ left: r.clientWidth * 0.6, behavior: 'smooth' }); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(groupArrows);
   // Scrolls a sideways row so its selected button is visible, without moving the page.
   function keepInView(row, sel) {
     var b = row && row.querySelector(sel);
@@ -676,7 +695,17 @@
     var who = d.woman ? '<strong>' + D.esc(D.women[d.woman].name) + '</strong>' : '<strong>' + D.esc(d.headline) + '</strong>';
     return '<button type="button" class="thumb" data-id="' + d.id + '"><div class="scale">' + D.frontHtml(d) + '</div><span class="cap">' + who + D.esc(D.occasions[d.occasion]) + '</span><span class="send-tag">Send this card</span></button>';
   }
-  function renderGrid() {
+  // Only cards on screen animate. Cards above, below or scrolled sideways out of view stay still until they come back.
+  var thumbWatch = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('still', !e.isIntersecting); });
+  }, { rootMargin: '150px 0px' }) : null;
+  function watchThumbs() {
+    if (!thumbWatch) return;
+    thumbWatch.disconnect();
+    Array.prototype.forEach.call($('grid').querySelectorAll('.thumb'), function (t) { t.classList.add('still'); thumbWatch.observe(t); });
+  }
+  function renderGrid() { drawGrid(); watchThumbs(); }
+  function drawGrid() {
     if (state.occ !== 'all') {
       var list = D.designs.filter(function (d) { return d.occasion === state.occ; });
       $('grid').innerHTML = '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' + milestone(state.occ) + seeAlso(state.occ) + brandNote(state.occ) +
