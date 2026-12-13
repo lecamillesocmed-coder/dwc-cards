@@ -69,6 +69,13 @@
   .cta p{margin:0 0 16px;color:#5c2d4e;}
   footer{text-align:center;font-size:13px;color:#8a6b80;padding:18px 20px;}
   footer a{color:#6b2760;}
+  /* Gift prompt: tells the recipient a gift is waiting, so nobody misses it */
+  .gift-flag{margin:0 0 18px;padding:8px 18px;border-radius:999px;background:#ffffff;color:#6b2760;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(50,15,44,0.15);animation:gpulse 2s ease-in-out infinite;}
+  .gift-alert{font:inherit;display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 24px;padding:10px 20px;border-radius:999px;border:0;background:#6b2760;color:#ffffff;font-size:15px;line-height:1.4;cursor:pointer;box-shadow:0 6px 18px rgba(107,39,96,0.35);animation:gpulse 2s ease-in-out infinite;max-width:100%;}
+  .gift-alert .ga-go{text-decoration:underline;font-weight:700;}
+  @keyframes gpulse{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+  @media (min-width:700px){ .gift-alert{margin-bottom:34px;} }
+  @media (prefers-reduced-motion:reduce){ .gift-flag,.gift-alert{animation:none;} }
   [hidden]{display:none !important;}
   @media (min-width:700px){ .flip{transform:scale(1.15);margin:30px 0;} .flip{animation:none;} }
 </style>
@@ -104,7 +111,8 @@
 
   function showEnvelope(card, design) {
     var sn = D.isSanta(design);
-    stage.innerHTML =
+    var g = card.gift && D.getGift(card.gift);
+    stage.innerHTML = (g ? '<p class="gift-flag"><span aria-hidden="true">&#127873;</span> There&rsquo;s a gift inside</p>' : '') +
       '<button type="button" class="envelope' + (sn ? ' santa' : '') + '" id="env" aria-label="' + (sn ? 'Open your letter from Santa' : 'Open your greeting card') + '">' +
         '<span class="env-body"></span><span class="env-flap"></span><span class="seal">' + (sn ? D.santaSeal(46) : 'DWC') + '</span>' +
         '<span class="env-label"><span class="for">For ' + D.esc(card.to) + '</span><span class="by">' + (sn ? 'From Santa Claus &middot; The North Pole' : 'From ' + D.esc(card.from)) + '</span></span>' +
@@ -124,7 +132,8 @@
   function showCard(card, design) {
     var sn = D.isSanta(design);
     var readTxt = sn ? (design.letter ? 'Read your letter' : 'Read Santa\'s message') : 'Read your message';
-    stage.innerHTML =
+    var g = card.gift && D.getGift(card.gift);
+    stage.innerHTML = (g ? '<button type="button" class="gift-alert" id="giftAlert"><span aria-hidden="true">&#127873;</span> <span>You have a gift: <b>' + D.esc(g.name) + '</b></span> <span class="ga-go">See it &darr;</span></button>' : '') +
       '<div class="flip" id="flip"><div class="flip-inner">' +
         '<div class="face front">' + D.frontHtml(design, card) + '</div>' +
         '<div class="face back">' + D.insideHtml(design, card) + '</div>' +
@@ -140,6 +149,12 @@
     if (sn) document.getElementById('printBtn').onclick = function () {
       document.getElementById('printArea').innerHTML = D.santaPrintHtml(design, card);
       (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { window.print(); });
+    };
+    // Gift prompt: shows the gift panel and scrolls to it
+    if (g) document.getElementById('giftAlert').onclick = function () {
+      document.getElementById('gift').hidden = false;
+      document.getElementById('cta').hidden = false;
+      document.getElementById('gift').scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
     var flip = document.getElementById('flip');
     var turn = document.getElementById('turn');
