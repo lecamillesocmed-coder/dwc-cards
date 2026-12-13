@@ -25,13 +25,13 @@
     // tier: single (one card) or a pass. Pass length in days lives in PASS_DAYS below.
     // A pass starts on the day its first card is sent, not on the day of purchase.
     bundles: [
-      { tier: 'single', name: 'One Greeting Card', detail: 'One greeting card, sent whenever you are ready', price: '\u00A33',
+      { tier: 'single', name: 'One Greeting Card', detail: 'One greeting card, sent whenever you are ready', price: '\u00A31',
         url: 'https://dwcmagazine.com/cart/68940695437533:1' },
-      { tier: 'month', name: '1 Month', detail: 'Unlimited greeting cards for one month', price: '\u00A37',
+      { tier: 'month', name: '1 Month', detail: 'Unlimited greeting cards for one month', price: '\u00A36',
         url: 'https://dwcmagazine.com/cart/68940695470301:1' },
       { tier: 'quarter', name: '3 Months', detail: 'Unlimited greeting cards for three months', price: '\u00A315',
         url: 'https://dwcmagazine.com/cart/68940695503069:1' },
-      { tier: 'year', name: '1 Year', detail: 'Unlimited greeting cards for a whole year', price: '\u00A329',
+      { tier: 'year', name: '1 Year', detail: 'Unlimited greeting cards for a whole year', price: '\u00A327',
         url: 'https://dwcmagazine.com/cart/68940695535837:1' }
     ]
     ,
@@ -41,18 +41,18 @@
     // Adding a new FREE gift? Add its id to the free gift list in database.rules.json too.
     gifts: [
       { id: 'report', name: 'Life Direction Report', by: 'Michelle Wollaston', price: '\u00A315',
-        detail: 'A personalised report written for them by Michelle Wollaston.',
+        detail: 'A personalised report written for them.',
         // Shopify direct-checkout link (variant 68948469579997).
         buyUrl: 'https://dwcmagazine.com/cart/68948469579997:1',
         openUrl: 'https://forms.gle/p21LUYXpCtSoMJ5y5', cta: 'Request your report', claim: true },
       { id: 'potato', name: 'Potato Possibilities', by: 'Mike Devlin', free: true,
-        detail: 'Mike Devlin\'s potato cookbook.',
+        detail: 'A cookbook of potato recipes.',
         openUrl: 'https://dwcmagazine.com/pages/mike-devlins-potato-possibilities-dwc-weekly-issue-84', cta: 'Open your cookbook' },
       { id: 'moon', name: 'Moon Phases', by: 'Michelle Wollaston', free: true,
-        detail: 'A DWC guide by Michelle Wollaston.',
+        detail: 'A guide to the phases of the moon.',
         openUrl: 'https://dwcmagazine.com/pages/conversations-88-michelle-wollaston-moon-phases', cta: 'Open your guide' },
       { id: 'journal', name: '2027 DWC Journal', by: 'DWC Magazine', free: true,
-        detail: 'The DWC journal and calendar for the year ahead.',
+        detail: 'A journal and calendar for 2027.',
         openUrl: 'https://dwcmagazine.com/pages/dwc-2027-calendar', cta: 'Open your journal' }
     ]
   };

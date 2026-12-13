@@ -3,11 +3,11 @@
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
 
-## Start here (state at the end of 11 December 2026)
+## Start here (state at the end of 12 December 2026)
 
-- Live build: 109 categories, 975 designs. The latest upload is four files: `index.html`, `cards-core.js`, `card.html`, `README.md`. Always work from the newest of these, not from older copies.
-- Built on 11 December: DWC Women (Michelle, 5 designs, advertising note), Christmas for Our first Christmas together, Colleague and Boss, and the Letters from Santa tab (10 personalised letters, 10 greetings, vintage letter with red and gold seal, print button). Details are in the session logs below.
-- Meta: every greeting sent fires Lead (Santa included). Santa ads link to `cards.dwcmagazine.com/?tab=santa`. The five Santa ad images (`santa-letter`, `santa-sleigh`, `santa-chimney`, `santa-cookies`, `santa-key`) and their captions say the letter can be printed and never say "free".
+- Live build: 109 categories, 975 designs. The latest upload is six files: `index.html`, `cards-core.js`, `card.html`, `admin.html`, `database.rules.json`, `README.md`. Always work from the newest of these, not from older copies.
+- Built on 12 December: a Blue Mountain-style main page (round watercolour picture tiles as the menu, 10 featured categories per season, one card at a time with arrows, a Menu button, an FAQ), a buy consent tick box before every Buy button, terms and cookie settings links, the 6-month clean-up in `admin.html` (with new database rules), and a new message in `card.html` for expired greeting cards. Combined privacy, terms and refund policies for dwcmagazine.com and DWC Cards are on Shopify (a solicitor will polish them). Details are in the 12 December session log.
+- Meta: every greeting sent fires Lead (Santa included). Santa ads link to `cards.dwcmagazine.com/?tab=santa`. The five Santa ad images (`santa-letter`, `santa-sleigh`, `santa-chimney`, `santa-cookies`, `santa-key`) and their captions say the letter can be printed and never say "free". Pixel checked on 12 December: one Lead per send, none for refused sends.
 - Next: see "Still to do". Check first with Cami before changing anything outside `cards-core.js`.
 
 House rules for every file: px only (no rem), ASCII-only files (use HTML entities or \u escapes), brand plum #320f2c / #5c2d4e / #6b2760 on white, fonts Libre Bodoni, Playfair Display and DM Sans.
@@ -23,7 +23,7 @@ Meta's ad review read "card" next to "free", prices, codes and passes as a credi
 - **Code**: the field label is "Code", never "card code".
 - Never put a bare "card" next to free, a price, a code or a pass. "DWC Cards" stays as the brand name.
 
-SEO in `index.html`: title "Send a Greeting Card | DWC Magazine", meta description, canonical URL, Open Graph tags with `share.jpg`, and WebSite structured data (JSON-LD). `card.html` is `noindex`, so personal cards stay out of search results.
+SEO in `index.html`: main keyword "animated greeting cards". Title and og:title "Animated Greeting Cards | DWC Magazine" (13 December 2026, previously "Send a Greeting Card | DWC Magazine"); the H1 holds the eyebrow "DWC Magazine &middot; Animated Greeting Cards" above "Say it beautifully.", meta description, canonical URL, Open Graph tags with `share.jpg`, and WebSite structured data (JSON-LD). `card.html` is `noindex`, so personal cards stay out of search results.
 
 ## Files
 
@@ -32,13 +32,13 @@ SEO in `index.html`: title "Send a Greeting Card | DWC Magazine", meta descripti
 | `cards-core.js` | Settings, prices, gifts, colour themes, categories, every card design, one-liners, and the drawing code. Used by all three pages. | Yes |
 | `index.html` | The card maker: DWC header, hero, browse by group, write, send, passes, DWC footer. | Sometimes |
 | `card.html` | What the recipient opens: envelope, animated front, message inside, gift panel. | Rarely |
-| `admin.html` | Your page for creating card codes and downloading free-card sign-ups. | Rarely |
+| `admin.html` | Your page for creating card codes, downloading free-card sign-ups, reading free cards and deleting greeting cards older than 6 months. | Rarely |
 | `share.jpg` | 1200 x 630 link preview image for Facebook, WhatsApp and Meta ads (the `og:image` in `index.html` and `card.html`). | Rarely |
 | `share-square.jpg` | 1080 x 1080 version of the same image, for feed posts and square ad slots. Not used by the pages. | Rarely |
-| `database.rules.json` | Firebase security rules. | Only for a new free gift |
+| `database.rules.json` | Firebase security rules. Published in the Firebase console, not on GitHub. | For a new free gift or admin feature |
 | `promo/` | Ad image templates (`tpl.html` 9:16, `share.html` 1200 x 630, `square.html` 1080 x 1080), `render.py`, and the five Christmas and New Year 9:16 images. Not uploaded to GitHub. | When making new ads |
 
-Upload changed files in the GitHub web editor (Add file > Upload files, or open the file > pencil > paste). When `index.html` and `cards-core.js` both change, upload both together.
+Upload changed files in the GitHub web editor (Add file > Upload files, or open the file > pencil > paste). When `index.html` and `cards-core.js` both change, upload both together. When `database.rules.json` changes, publish the rules in Firebase (Realtime Database > Rules > Publish) before uploading the pages that need them.
 
 ## What is built (December 2026)
 
@@ -93,10 +93,10 @@ Standing design decisions:
 | Option | Price | Shopify variant |
 |---|---|---|
 | First card | Free (one per email) | - |
-| One Card | 3 GBP | 68940695437533 |
-| 1 Month | 7 GBP | 68940695470301 |
+| One Card | 1 GBP | 68940695437533 |
+| 1 Month | 6 GBP | 68940695470301 |
 | 3 Months | 15 GBP | 68940695503069 |
-| 1 Year | 29 GBP | 68940695535837 |
+| 1 Year | 27 GBP | 68940695535837 |
 | Life Direction Report (gift, card included) | 15 GBP | 68948469579997 |
 
 Passes start on the day the first card is sent, not on the day of purchase.
@@ -154,16 +154,26 @@ Every animation stops for visitors who turn on reduced motion.
 
 ## index.html (card maker)
 
-- DWC site header and DWC footer are the house standard (from DWC Weekly Issue 116), converted to px.
+- DWC footer is the house standard (from DWC Weekly Issue 116), converted to px, with a DWC Magazine button first in its row of buttons. The DWC site header was removed on 13 December 2026, so the page opens on the DWC Cards bar.
 - Browse groups are set in `GROUPS` near the top of the script. A new category not listed there appears under More. Hero sample cards are set in `HERO`.
-- Group tabs and category buttons each sit in one row that scrolls sideways on every screen, so the sticky browse bar stays short. Never let them wrap onto several lines: a tall sticky bar hides the cards. The selected tab and button scroll into view automatically.
-- Inside the Christmas for Family and Friends & More groups, category names are short (Mum, Dad, Book lover). The group name already says Christmas.
+- **Menu (12 December 2026, replaces the sticky tab bar and category buttons):** "Browse by occasion" is a row of round picture tiles, one per group, with a light left arrow and a plum right arrow (2 tiles at a time on a phone, 4 on a tablet, 6 on desktop). Each tile shows the drawing from one design in that group, with its words hidden (`TILE_ART` in `index.html`). Watercolour designs are used wherever the group has one: Santa's workshop (`npl-shop`), the door wreath (`xdv-door`), stacked gifts (`xsis-gifts`), the cat with a bauble (`xcl-bauble`), the cake slice (`bdv-slice`), Mum's cake (`bmu-cake`), the dog with balloons (`bdl-balloons`), the ring box (`anc-rings`), the suitcase (`nc-case`) and the tulip jar (`sr-tulips`). Love (`ly-roses`), Care (`ty-tulip`) and Inspire (`em-rocket`) use flat designs until they have watercolour ones; a group not in `TILE_ART` uses its first watercolour design automatically. The menu is not sticky; a small plum "Menu" button appears at the bottom right once the tiles scroll up out of view.
+- **Rails:** every row of greeting cards shows one card at a time on a phone, three on a tablet and four on desktop, with arrows either side. Swiping works too and stops on a whole card. The tile row uses the same rail code (`rail()`, `railArrows()`).
+- Inside a group, category names are short (Mum, Dad, Book lover). The group heading already says Christmas or Birthdays. A breadcrumb (Home &rsaquo; group &rsaquo; category) sits above every view except the main page.
 - `MILESTONES` adds a gift note under each anniversary milestone heading ("The 1st anniversary is paper. Gift ideas: ..."), in both the category view and the All cards rows. Entries for milestones not yet built stay hidden until the category has designs.
 - `SEE_ALSO` adds a cross-link line under a category heading. Small business thoughts points to both Small business owner categories (Christmas and Birthday), and each of them points back. A second link uses `occ2` and `text2`.
-- All cards view: a row of 5 per category with "See all". Each row heading starts with its group in small grey type ("Christmas for Family &rsaquo; Mum", "Birthdays for Family &rsaquo; Mum"), so categories with the same short name stay distinct. Inside a group tab the headings stay short. Category view: the full grid.
+- **Main page:** only the 10 categories in the current season's `featured` list (in `SEASONS`), each as a rail with "View all", then a "More occasions" list of every group. Featured rows use full names ("Christmas for Mum"), so two rows called Mum never appear. The old All cards page (all 109 rows) is gone.
+  - Christmas (1 to 25 December), approved by Cami: Personalised letter from Santa, Christmas, Christmas for my partner, Christmas for Mum, Christmas for Dad, Christmas for a close friend, Christmas for a colleague, Christmas after a loss, New Year 2027, Birthdays.
+  - New Year (26 December to 7 January), awaiting approval: New Year 2027, Birthdays, Birthdays for her, Birthdays for him, Thank you, Thinking of you, I love you, Congratulations, New chapter, With sympathy.
+  - Love (8 January to 30 November), awaiting approval: I love you, Not quite a couple yet, Anniversary for my partner, Birthdays, Birthdays for her, Birthdays for him, Thank you, Thinking of you, Congratulations, DWC Women.
+- **Group view:** a tile opens its group: one rail per category. **View all:** the full grid of one category.
+- Only cards and tiles on screen animate; those out of view (above, below or slid sideways) stay still. This keeps scrolling smooth on phones.
 - Step 2 (write) and step 3 (send) are unchanged from the original build: one-liners, gifts, codes, free card, drafts saved while she pays in another tab, link to a design with `index.html?card=DESIGN-ID`.
-- Seasons (`SEASONS` in `index.html`) switch by the visitor's date every year, with no upload needed: 1 to 25 December the page as built; 26 December to 7 January New Year leads the Seasonal tab and the hero; 8 January to 30 November Love is the first tab, Love greeting cards fill the hero, the three Christmas tabs move to the end of the row and New Year is hidden (its designs stay in `cards-core.js` for next year: relabel to 2028 and change the `year` values). Preview any season with `?season=christmas`, `?season=newyear` or `?season=love`.
+- Seasons (`SEASONS` in `index.html`) switch by the visitor's date every year, with no upload needed: 1 to 25 December the page as built; 26 December to 7 January New Year leads the Seasonal tab and the hero; 8 January to 30 November Love is the first tile, Love greeting cards fill the hero, the three Christmas tabs move to the end of the row and New Year is hidden (its designs stay in `cards-core.js` for next year: relabel to 2028 and change the `year` values). Preview any season with `?season=christmas`, `?season=newyear` or `?season=love`.
 - The footer newsletter sign-up is a link to dwcmagazine.com, because the PushOwl form only works on Shopify pages.
+- **Hero:** the white button reads "Your first greeting is free" (matching the ad images) and goes to the menu tiles. The outlined button is "Unlimited greetings from &pound;6".
+- **FAQ** at the bottom of the page: 11 questions (`renderFaq()`), with prices and gifts read from `cards-core.js`, and FAQPage structured data for search. The answers on 6 months and refunds follow the policies: update them if the solicitor changes either. Contact in the FAQ: camille@dwcmagazine.com (Cami's choice).
+- **Buy consent:** removed from the cards page on 13 December 2026 (Cami's decision). Consent to immediate delivery and the end of the 14-day right to cancel moves to the Shopify product pages for DWC Cards codes and the Life Direction Report. Until those pages carry it, buyers keep their 14-day right to cancel. Buy buttons work straight away; InitiateCheckout fires on click.
+- **Policy links:** "By creating a greeting card you agree to our terms and privacy policy" above the Create button, and Terms &middot; Privacy &middot; Refunds &middot; Cookie settings in the footer (`TERMS_URL`, `REFUND_URL` and `CONFIG.privacyUrl`). Cookie settings brings the cookie bar back; Decline also deletes Meta's `_fbp` cookie.
 
 ## Make: emailing codes after payment
 
@@ -186,6 +196,8 @@ To top up codes: create a batch in `admin.html`, download the CSV, File > Import
 - The CSV has no recipient or message. To count free cards, the CSV is quicker.
 - **Recent free cards** (admin.html > Show free cards): every free card, newest first, 25 at a time, with sender email, To, From, design, one-liner, message, gift and an Open card link. It needs the admin read rules on `cards` and `cardAccess` and the `.indexOn` on `access` in `database.rules.json` (published December 2026).
 - The console has no filter for free cards only, so use the Recent free cards list instead.
+- **Delete greeting cards older than 6 months** (admin.html, bottom panel): press once a month. "Find old greeting cards" counts cards sent more than 6 months ago and shows the cut-off date; "Delete them" removes each card and its `cardAccess` record, 100 at a time. Sign-ups (`leads`), codes and `freeUsed` are kept, so nobody gets a second free greeting. Needs the 12 December rules: admin may delete `cards/$cardId` and `cardAccess/$cardId` (nobody else can change or delete), and `cards` is indexed on `created`. The privacy policy and terms promise this deletion, so it must keep happening.
+- A recipient who opens a deleted or broken link sees "This greeting card can no longer be opened" with the 6-month explanation and a "Send a greeting card" button (`card.html`).
 
 ## Marketing
 
@@ -207,10 +219,30 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 4. A greeting that moves. Snow falls, gifts open, glasses clink. Animated greeting cards from DWC Magazine for Christmas, New Year and every occasion after. Send by link, WhatsApp or email. Your first greeting is free. cards.dwcmagazine.com
 5. Christmas is in [X] days. Your greetings don't need to be in the post. Send an animated greeting in under five minutes, with your own message and a free gift attached if you like. Your first greeting is free. cards.dwcmagazine.com (update the day count daily)
 
+### 7-day plan (13 to 19 December 2026)
+
+Awareness and sales run together, because Christmas buying ends on 24 December; the week builds the audience to sell to from 20 to 24 December. Hooks: Royal Mail's last 2nd Class posting day (18 December) and international post already closed for Europe and Australia (11 December).
+
+- Ads: greetings campaign (Sales objective, optimised for Lead, RM40 a day, five greeting images, `utm_campaign=xmas`) and a Santa campaign (optimised for Lead, RM20 a day, five Santa images, `?tab=santa&utm_campaign=santa`). From day 4, retarget visitors who sent nothing with the &pound;6 pass. Pause anything above RM15 per greeting; raise winners about 20%.
+- Threads: one multi-post thread a day, with the link in the last post.
+
+| Day | Theme | Also |
+|---|---|---|
+| Sun 13 | "Forgot the Christmas cards?" | Send greetings to every contributor and Cornerstone Partner |
+| Mon 14 | Too late to post overseas | Short post in Women Helping Women Entrepreneurs ("comment CARD") |
+| Tue 15 | The range (109 categories) | DWC Weekly house ad, push and email |
+| Wed 16 | Letters from Santa (print it) | Stories: screen recording of a letter opening; first ad checkpoint |
+| Thu 17 | Christmas when it's hard (no sales push) | Michelle shares her DWC Women designs |
+| Fri 18 | Last 2nd Class post day | Start pass retargeting |
+| Sat 19 | 6 days to go | Review the week, set the budget for 20 to 24 December |
+
+Each morning: free greetings by source in the admin CSV (send-back shows whether recipients become senders), Meta cost per Lead, Shopify orders. 20 to 24 December: sales only (retargeting, last 1st Class post day on 21 December, Christmas Eve).
+
 ### Meta ads on the subdomain
 
 - **Decision (11 December 2026, replaces "no pixel"):** Meta pixel `839068327507839` (DWC Magazine Pixel, the same one the Shopify Facebook & Instagram app uses) on `index.html`. It loads only after the visitor presses Accept on the cookie bar ("We use cookies to measure our ads."); the choice is remembered in `dwcc_consent`. Events: PageView; Lead whenever any greeting is sent (free, code, pass, gift or Letters from Santa; changed 11 December 2026, previously free greetings only), with `content_name` (design id), `content_category` (category) and `access` (free, code or gift); InitiateCheckout (value and GBP) when a pass Buy button or the paid gift Buy button is clicked. Purchase comes from Shopify's app (data sharing at Maximum). `card.html` has no pixel.
-- **Ad links:** `cards.dwcmagazine.com/?tab=santa` opens on the Letters from Santa tab. Any tab id in GROUPS works (`xmasfamily`, `xmasfriends`, `seasonal`).
+- **Ad links:** `cards.dwcmagazine.com/?tab=santa` opens the Letters from Santa group with its tile selected. Any group id in GROUPS works (`xmasfamily`, `xmasfriends`, `seasonal`). `?card=DESIGN-ID` still opens a design directly.
+- **Pixel check (12 December 2026):** free, single code, pass, Santa and paid gift sends each fire one Lead; refused sends fire none; Buy fires InitiateCheckout only after the buy consent tick. Cami's own test sends count as Leads: press Decline on her own devices, or use Test Events. Meta shows fewer Leads than the admin CSV, because visitors who decline are invisible to Meta.
 - **Campaign plan:** Sales objective, conversion event Purchase. Checkpoint: after 3 days, if purchases are in single figures, switch the ad set to Lead.
 - **Campaign:** Traffic objective, conversion location Website, performance goal Maximise number of link clicks (Landing page views needs a pixel).
 - **Placements:** choose Manual placements, devices All, then tick only these:
@@ -328,12 +360,42 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 - Personalised letter (`santaletter`, ids `npl-`): 10 designs. The parent fills in the child's first name, something good they did ("I heard that you...") and what they wished for. Santa's letter writes itself in the message box from the design's `letter` template (`LETTERS` in `cards-core.js`: `nice`, `workshop`, `sleigh`, `reindeer`, `post`, `key`, `cocoa`), and she can change any of it. The inside is cream letter paper in a vintage red frame with corner flourishes, headed "From the desk of" (IM Fell English SC) and "Santa Claus" (Pinyon Script), and signed "With love, Santa Claus" in script beside a red wax seal with gold trim (SANTA CLAUS, THE NORTH POLE around an SC monogram, `santaSeal()` in `cards-core.js`). Greetings from Santa use the same signature and seal, headed "The North Pole". The fonts are loaded in the Google Fonts link of `index.html` and `card.html`.
 - Greetings from Santa (`santa`, ids `snt-`): 10 designs with Classic, Funny and Inspiring one-liners. The parent writes the message as Santa.
 - Signed by Santa only: the From box is hidden and every Santa greeting is saved with from "Santa". The child's first name is the only detail about the child that is saved.
-- Paid, never free: Santa designs hide the free greeting and the gift list, and need a code: a single greeting code (&pound;3) or any pass. Pass holders send as many as they like. No new Shopify product, Make route or Firebase rule.
+- Paid, never free: Santa designs hide the free greeting and the gift list, and need a code: a single greeting code (&pound;1 since 13 December 2026, previously &pound;3) or any pass. Pass holders send as many as they like. No new Shopify product, Make route or Firebase rule.
 - `card.html`: Santa greetings arrive in a red envelope with a gold NP seal ("From Santa, The North Pole"). The button reads "Read your letter" or "Read Santa's message", and the closing box speaks to grown-ups ("Grown-ups: send a letter from Santa").
 - Demo mode: test with `DEMO1` (single) or `DEMOMONTH` (pass).
 - Print: every Santa greeting has a "Print the letter" button, on `card.html` beside "Read your letter" and on the sent screen in `index.html`. It prints an A4 page of the letter (`santaPrintHtml()`), with nothing else from the page.
 - Redrawn: Ho Ho Ho! (`wcnpsanta`, beard outlined and shaded, now on the scarlet theme) and Don't Forget the Cookies (`wcnpcookies`: stacked cookies, milk with a straw, a FOR SANTA note).
 - Santa ad images (`promo/`, 1080 x 1920, text inside the centre 4:5): `santa-letter` (the inside of a personalised letter), `santa-sleigh`, `santa-chimney`, `santa-cookies`, `santa-key`. Button: "Send a letter from Santa", never "free". `tpl.html` takes `btn`, and `side=inside` with `to`, `deed` and `wish` to show a letter.
+
+## Session log: 12 December 2026 (mobile, main page, policies)
+
+- Mobile: group tab arrows were hidden on touch screens; scrolling was jumpy because all 513 cards on All cards animated at once. Fixed by pausing cards out of view (then replaced by the new main page below).
+- `index.html`: Blue Mountain-style main page: watercolour picture tiles (`TILE_ART`), 10 featured categories per season (`featured` in `SEASONS`), rails with arrows (`rail()`), breadcrumb, More occasions, Menu button (shows only once the tiles scroll up out of view), FAQ (`renderFaq()`), promise lines centred, hero button "Your first greeting is free".
+- `index.html`: buy consent tick boxes (passes and paid gift), terms link, footer Terms, Privacy, Refunds and Cookie settings.
+- `admin.html` and `database.rules.json`: Delete greeting cards older than 6 months. Publish the rules before uploading admin.html. The rules were checked line by line, not in the Firebase emulator (blocked in the workspace): after publishing, send one greeting with a code to confirm sending still works.
+- `card.html`: message for expired or broken links ("This greeting card can no longer be opened").
+- Policies written for Shopify (see "Policies"). Make code email: add the line "You asked for your code to be delivered straight away and confirmed that your 14-day right to cancel ends once it is delivered." with a link to the refund policy.
+- `cards-core.js`: unchanged.
+- 13 December: page title and og:title changed to "Animated Greeting Cards | DWC Magazine"; the eyebrow moved inside the H1 (looks the same) so the H1 carries the keyword.
+
+## Session log: 13 December 2026 (first-time visitor fixes)
+
+- `index.html`: DWC site header removed (Community, Directory, Reading Room, Podcasts and Buy Us a Coffee stay in the footer where listed; Directory, Reading Room and Podcasts are not in the footer). DWC Magazine button added to the footer row. Demo banner and its test codes removed from the page (demo mode stays in `cards-core.js` for local testing only; live codes come from Firebase).
+- `index.html`: buy consent tick boxes removed from the passes and the paid gift (see Buy consent).
+- `index.html`: price note under Letters from Santa headings (main page row, the Letters from Santa group and View all): "Letters from Santa are 1 GBP each, or unlimited with any pass. Your free greeting covers every other design." Santa stays first in Browse by occasion and first on the main page.
+- Prices (Cami's decision, matched to Jacquie Lawson): single greeting 1 GBP (previously 3), 1 month 6 GBP (previously 7), 1 year 27 GBP (previously 29); 3 months unchanged at 15 GBP. Letters from Santa use the same single code, so they are 1 GBP too. The Shopify variant prices must match: change them in Shopify admin before uploading.
+- `index.html` and `cards-core.js`: gift tiles show each gift's `detail` line. Details: Life Direction Report "A personalised report written for them.", Potato Possibilities "A cookbook of potato recipes.", Moon Phases "A guide to the phases of the moon.", 2027 DWC Journal "A journal and calendar for 2027."
+
+## Policies (12 December 2026)
+
+Combined privacy policy, terms of service and refund policy for dwcmagazine.com (DWC Weekly, DWC Voices, the shop, advertising and directory listings) and DWC Cards, published under Shopify > Settings > Policies (`/policies/privacy-policy`, `/policies/terms-of-service`, `/policies/refund-policy`). The company's solicitor will polish them. Contact in the policies: hello@dwcmagazine.com.
+
+Promises the site must keep, because the policies state them:
+
+- Greeting cards are deleted 6 months after they are sent (monthly clean-up in `admin.html`).
+- Digital products are non-refundable once delivered only because buyers tick the buy consent box first. Since 13 December 2026 this sits on the Shopify product pages only (DWC Cards codes, the Life Direction Report, guides and bundles); Cami is adding it.
+- The DWC Cards Meta pixel loads only after Accept, never on `card.html`, and never receives messages, emails or recipients' names.
+- A single greeting code stays valid until used; a pass runs for its period from the first greeting sent with it. There is no separate expiry for unused codes (Cami's decision).
 
 ## Adding things
 
@@ -365,22 +427,28 @@ Five variants, written to the wording standard. Lead with the problem, explain t
 
 1. Christmas categories agreed, not yet built: Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), From the pet.
 2. Other categories not yet built: Support small business (fun, quirky), and year-round Husband, Wife, Cat lovers and Dog lovers (the Christmas versions are built).
-3. Birthday categories still to match Christmas: Birthday for someone facing cancer (the Christmas version exists). Birthdays for Family, Birthdays for Friends & More, Birthday after a loss and Birthday after divorce are complete.
-4. DWC Women: Michelle done (5 designs), advertising note live. Julie still to do (see "DWC Women" below).
+3. Birthday categories still to match Christmas: Birthday for someone facing cancer (the Christmas version exists).
+4. DWC Women: Michelle done (5 designs), advertising note live. Julie still to do (see "DWC Women").
 5. Newsletter sign-up URL for the footer link in `index.html`.
 6. Optional: give `card.html` the same DWC header and footer as `index.html`.
 7. Optional: `makeWebhook` in CONFIG, to email cards to recipients through Make.
-8. Check the watercolour cards on an older phone.
-9. Make Gmail step: change "card code" to "code" in the order email, to match the wording standard.
-10. Decide: cross-link lines between Birthdays for her and Wife / Sister, and Birthdays for him and Husband / Brother (uses `SEE_ALSO` in `index.html`).
-11. Decide: the Brother walkie-talkie card (`bbr-radio`) headline "Come In, Brother" may be unclear to newcomers. Options: "Calling My Brother" or "Brother, Can You Hear Me?".
-12. Decide: a category for the birthday of someone who has died ("Thinking of you on their birthday"). Birthday after a loss covers the grieving person's own birthday only.
-13. Letters from Santa: test a print from a phone and a home printer (A4), and a real single code and pass on the live site.
-14. Michelle's cards as individual images: needs her 5 photos attached in the chat (the sandbox cannot reach cdn.shopify.com), or cdn.shopify.com allowed in Claude's settings.
-15. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
+8. Check the watercolour cards on an older phone. Ask viewers for feedback on mobile scrolling.
+9. Make code email: add the consent confirmation line and refund policy link (see the 12 December session log).
+10. Shopify product pages for digital products (guides, bundles, downloads, DWC Cards codes): add the buy consent sentence or tick box (Cami revising).
+11. Approve or change the featured lists for the New Year and Love seasons (see "index.html").
+12. Tiles: Seasonal uses the door wreath from Christmas after divorce and Birthdays uses the cake slice from Birthday after divorce, because Christmas, New Year and Birthdays have no watercolour designs. Love, Care and Inspire use flat designs. Swap when watercolour designs are built for those groups.
+13. Solicitor to polish the policies; if retention or refund wording changes, update the FAQ in `index.html` to match.
+14. Run the 6-month clean-up in `admin.html` once a month.
+15. Decide: cross-link lines between Birthdays for her and Wife / Sister, and Birthdays for him and Husband / Brother (uses `SEE_ALSO` in `index.html`).
+16. Decide: the Brother walkie-talkie card (`bbr-radio`) headline "Come In, Brother" may be unclear to newcomers. Options: "Calling My Brother" or "Brother, Can You Hear Me?".
+17. Decide: a category for the birthday of someone who has died ("Thinking of you on their birthday"). Birthday after a loss covers the grieving person's own birthday only.
+18. Letters from Santa: test a print from a phone and a home printer (A4), and a real single code and pass on the live site.
+19. Michelle's cards as individual images: needs her 5 photos attached in the chat (the sandbox cannot reach cdn.shopify.com), or cdn.shopify.com allowed in Claude's settings.
+20. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
 
 ## Known limits
 
 - Sender emails are unverified, so someone can claim a second free card with a different email address.
 - Sharing is by link (WhatsApp, email app, copy and paste) until `makeWebhook` is set.
 - No scheduled sending yet.
+- Buyers who go straight to the Shopify product pages skip the buy consent tick box until those pages are updated.
