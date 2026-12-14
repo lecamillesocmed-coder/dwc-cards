@@ -621,12 +621,48 @@
     window.fbq('track', 'PageView');
   }
   function track(ev, data) { if (window.fbq && D.lsGet('dwcc_consent') === 'yes') window.fbq('track', ev, data || {}); }
+
+  /* ---- Shopify consent: passes the visitor's own choice to Shopify, so checkout on dwcmagazine.com
+     respects it. Sent only when the visitor presses Accept or Decline (and re-sent on later visits).
+     A Buy click never grants consent. The token is the PUBLIC Storefront API token (Headless channel). ---- */
+  var SHOP_CONSENT = {
+    headlessStorefront: true,
+    checkoutRootDomain: 'dwcmagazine.com',
+    storefrontRootDomain: 'dwcmagazine.com',
+    storefrontAccessToken: 'f94e194b719a15d0a7500451233f1e8e'
+  };
+  var CONSENT_SRC = [
+    'https://dwcmagazine.com/cdn/shopifycloud/consent-tracking-api/v0.1/consent-tracking-api.js',
+    'https://cdn.shopify.com/shopifycloud/consent-tracking-api/v0.1/consent-tracking-api.js'
+  ];
+  function withShopifyPrivacy(cb) {
+    if (window.Shopify && window.Shopify.customerPrivacy) return cb(window.Shopify.customerPrivacy);
+    (function tryLoad(i) {
+      if (i >= CONSENT_SRC.length) { console.warn('DWC Cards: Shopify consent API did not load'); return; }
+      var s = document.createElement('script'); s.src = CONSENT_SRC[i]; s.async = true;
+      s.onload = function () { if (window.Shopify && window.Shopify.customerPrivacy) cb(window.Shopify.customerPrivacy); else tryLoad(i + 1); };
+      s.onerror = function () { tryLoad(i + 1); };
+      document.head.appendChild(s);
+    })(0);
+  }
+  function shareConsent(yes) {
+    withShopifyPrivacy(function (cp) {
+      var opts = { marketing: yes, analytics: yes, preferences: yes };
+      Object.keys(SHOP_CONSENT).forEach(function (k) { opts[k] = SHOP_CONSENT[k]; });
+      try {
+        cp.setTrackingConsent(opts, function (res) { if (res && res.error) console.warn('DWC Cards: Shopify consent not saved', res.error); });
+      } catch (err) { console.warn('DWC Cards: Shopify consent not saved', err); }
+    });
+  }
+
   (function () {
     var c = D.lsGet('dwcc_consent');
     if (c === 'yes') loadPixel(); else if (c !== 'no') $('consentBar').hidden = false;
-    $('consentYes').onclick = function () { D.lsSet('dwcc_consent', 'yes'); $('consentBar').hidden = true; loadPixel(); };
+    // Returning visitors: send their earlier choice to Shopify too
+    if (c === 'yes' || c === 'no') shareConsent(c === 'yes');
+    $('consentYes').onclick = function () { D.lsSet('dwcc_consent', 'yes'); $('consentBar').hidden = true; loadPixel(); shareConsent(true); };
     $('consentNo').onclick = function () {
-      D.lsSet('dwcc_consent', 'no'); $('consentBar').hidden = true;
+      D.lsSet('dwcc_consent', 'no'); $('consentBar').hidden = true; shareConsent(false);
       ['', '; domain=.dwcmagazine.com'].forEach(function (dm) { document.cookie = '_fbp=; Max-Age=0; path=/' + dm; });
     };
     // Footer "Cookie settings": shows the bar again so the visitor can change their choice
