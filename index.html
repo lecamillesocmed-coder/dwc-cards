@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- VERSION: 15 December 2026, 13:50 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -117,6 +118,15 @@
   .ms-note b{color:#320f2c;font-weight:700;}
   .chip{font:inherit;font-size:14px;padding:7px 15px;border-radius:999px;border:1px solid #d9c3d2;background:#fff;color:#320f2c;cursor:pointer;}
   .chip.on{background:#6b2760;border-color:#6b2760;color:#fff;}
+  /* Category buttons at the top of a group and a category: one tap opens that category */
+  .cat-jump{margin:16px 0 4px;}
+  .cat-jump p{margin:0 0 10px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#8a6b80;}
+  .cat-jump .occ-list{justify-content:flex-start;}
+  /* On a category page the buttons sit in one row that swipes sideways, with arrows */
+  .rail-wrap.catrow{padding:0 46px;}
+  .catrow-rail{gap:8px;padding:2px 0;}
+  .catrow-rail > .chip{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;}
+  .catrow .rail-arrow{width:36px;height:36px;margin-top:-18px;}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 18px;margin-top:22px;justify-items:center;}
   .thumb{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:center;color:#320f2c;}
   .thumb .scale{width:150px;height:200px;border-radius:8px;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 12px rgba(50,15,44,0.12);}
@@ -791,19 +801,35 @@
     if (state.occ !== 'all') h += ' &rsaquo; ' + D.esc(D.occasions[state.occ]);
     return h + '</nav>';
   }
+  // Category buttons for a group, shown above its rows and above each category's designs.
+  // On a group page: every button, wrapped. On a category page (cur set): one swipeable row with arrows.
+  function catJump(g, cur) {
+    if (!g || g.keys.length < 2) return '';
+    var chips = g.keys.map(function (k) {
+      return '<button type="button" class="chip' + (k === cur ? ' on' : '') + '" data-occ="' + k + '">' + D.esc(D.occasions[k]) + '</button>';
+    }).join('');
+    return '<div class="cat-jump"><p>Choose a category</p>' + (cur ? rail('catrow', chips, 'categories') : '<div class="occ-list">' + chips + '</div>') + '</div>';
+  }
+  // Slides the category row so the highlighted button shows.
+  function showCatOn() {
+    var on = document.querySelector('.catrow-rail .chip.on');
+    if (!on) return;
+    var r = on.parentNode;
+    r.scrollLeft += on.getBoundingClientRect().left - r.getBoundingClientRect().left - 8;
+  }
   function row(k, label) {
     var list = D.designs.filter(function (d) { return d.occasion === k; });
     return '<div class="row"><div class="row-head"><h3>' + D.esc(label) + '</h3>' +
       '<button type="button" class="see-all" data-occ="' + k + '">View all ' + list.length + ' &rarr;</button></div>' + (state.grp === 'all' ? santaNote(k) : '') + milestone(k) + seeAlso(k) + brandNote(k) +
       rail('cards', list.map(thumb).join(''), 'greeting cards') + '</div>';
   }
-  function renderGrid() { drawGrid(); markTiles(); watchThumbs(); allArrows(); }
+  function renderGrid() { drawGrid(); markTiles(); watchThumbs(); showCatOn(); allArrows(); }
   function drawGrid() {
     var h = crumbs();
     if (state.occ !== 'all') {
       // View all: every design in one category
       var list = D.designs.filter(function (d) { return d.occasion === state.occ; });
-      h += '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' + santaNote(state.occ) + milestone(state.occ) + seeAlso(state.occ) + brandNote(state.occ) +
+      h += '<div class="browse-head"><h2>' + D.esc(D.occasions[state.occ]) + '</h2><span class="count">' + list.length + ' cards</span></div>' + catJump(groupById(groupOf(state.occ)), state.occ) + santaNote(state.occ) + milestone(state.occ) + seeAlso(state.occ) + brandNote(state.occ) +
         (list.length ? '<div class="grid">' + list.map(thumb).join('') + '</div>' : '<p class="empty">More greeting cards for this occasion are on the way.</p>');
     } else if (state.grp === 'all') {
       // Main page: this season's 10 categories, then every group as a button
@@ -814,7 +840,7 @@
     } else {
       // A group: one row per category, with short names (the heading already names the group)
       var g = groupById(state.grp);
-      h += '<div class="browse-head"><h2>' + D.esc(g ? g.name : '') + '</h2></div>' + (g && g.id === 'santa' ? santaNote('santaletter') : '') + (g ? g.keys.map(function (k) { return row(k, D.occasions[k]); }).join('') : '');
+      h += '<div class="browse-head"><h2>' + D.esc(g ? g.name : '') + '</h2></div>' + catJump(g, '') + (g && g.id === 'santa' ? santaNote('santaletter') : '') + (g ? g.keys.map(function (k) { return row(k, D.occasions[k]); }).join('') : '');
     }
     $('grid').innerHTML = h;
   }
@@ -828,7 +854,7 @@
     if (ra) { var r = ra.parentNode.querySelector('.rail'); r.scrollBy({ left: (ra.classList.contains('r') ? 1 : -1) * r.clientWidth, behavior: 'smooth' }); return; }
     var g = e.target.closest('[data-grp]');
     if (g) { state.grp = g.dataset.grp; state.occ = 'all'; renderGrid(); showGrid(); return; }
-    var sa = e.target.closest('.see-all[data-occ]');
+    var sa = e.target.closest('.see-all[data-occ], .chip[data-occ]');
     if (sa) { state.occ = sa.dataset.occ; state.grp = groupOf(state.occ); renderGrid(); showGrid(); return; }
     var a = e.target.closest('a[href="#browse"]');
     if (a && $('step1').hidden) { e.preventDefault(); goStep(1); }

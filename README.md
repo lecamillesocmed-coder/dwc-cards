@@ -1,7 +1,32 @@
 # DWC Cards - project notes
 
+VERSION: 15 December 2026, 13:50 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
+
+## File versions (check before every upload)
+
+Every file carries a VERSION line at the top: the date and time (Kuala Lumpur, UTC+8) that version was received or made. The table below is the master record. Added 15 December 2026, after an old `index.html` nearly went live while the Meta pixel was being fixed.
+
+Rules:
+
+- When Cami uploads a file, Claude records the date and time it was received in this table and in the file's VERSION line.
+- When Claude changes a file, Claude gives it a new VERSION line with the date and time it was delivered, and updates this table in the same delivery.
+- Before uploading to GitHub (or publishing rules in Firebase), check that the file's VERSION line matches this table. If a file has an older date than the table, or has no VERSION line, stop: it is an old copy.
+- Always work from the newest version listed here. Ask Cami for any file that is missing.
+- `database.rules.json` has no VERSION line, because JSON does not allow comments. Its version is recorded here only.
+
+| File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
+|---|---|---|---|
+| `index.html` | 15 December 2026, 13:50 | GitHub | Category buttons: full list on group pages, one swipeable row on category pages (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP, gift details, Santa price note, no buy consent tick boxes |
+| `cards-core.js` | 15 December 2026, 13:50 | GitHub | 109 categories, 975 designs; prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 17 Christmas and Santa drawings redrawn (15 December) |
+| `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
+| `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
+| `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
+| `README.md` | 15 December 2026, 13:50 | GitHub | This file |
+| `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
+| `DWC Cards master prompt.md` | 15 December 2026, 03:28 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 
 ## Start here (state at the end of 12 December 2026)
 
@@ -158,6 +183,7 @@ Every animation stops for visitors who turn on reduced motion.
 - Browse groups are set in `GROUPS` near the top of the script. A new category not listed there appears under More. Hero sample cards are set in `HERO`.
 - **Menu (12 December 2026, replaces the sticky tab bar and category buttons):** "Browse by occasion" is a row of round picture tiles, one per group, with a light left arrow and a plum right arrow (2 tiles at a time on a phone, 4 on a tablet, 6 on desktop). Each tile shows the drawing from one design in that group, with its words hidden (`TILE_ART` in `index.html`). Watercolour designs are used wherever the group has one: Santa's workshop (`npl-shop`), the door wreath (`xdv-door`), stacked gifts (`xsis-gifts`), the cat with a bauble (`xcl-bauble`), the cake slice (`bdv-slice`), Mum's cake (`bmu-cake`), the dog with balloons (`bdl-balloons`), the ring box (`anc-rings`), the suitcase (`nc-case`) and the tulip jar (`sr-tulips`). Love (`ly-roses`), Care (`ty-tulip`) and Inspire (`em-rocket`) use flat designs until they have watercolour ones; a group not in `TILE_ART` uses its first watercolour design automatically. The menu is not sticky; a small plum "Menu" button appears at the bottom right once the tiles scroll up out of view.
 - **Rails:** every row of greeting cards shows one card at a time on a phone, three on a tablet and four on desktop, with arrows either side. Swiping works too and stops on a whole card. The tile row uses the same rail code (`rail()`, `railArrows()`).
+- **Choose a category** (15 December 2026): on a group page, every category as a wrapped list of buttons under the heading; on a category page, one swipeable row with arrows (`rail('catrow')`), current category highlighted. One tap opens the category (`catJump()`, `showCatOn()`).
 - Inside a group, category names are short (Mum, Dad, Book lover). The group heading already says Christmas or Birthdays. A breadcrumb (Home &rsaquo; group &rsaquo; category) sits above every view except the main page.
 - `MILESTONES` adds a gift note under each anniversary milestone heading ("The 1st anniversary is paper. Gift ideas: ..."), in both the category view and the All cards rows. Entries for milestones not yet built stay hidden until the category has designs.
 - `SEE_ALSO` adds a cross-link line under a category heading. Small business thoughts points to both Small business owner categories (Christmas and Birthday), and each of them points back. A second link uses `occ2` and `text2`.
@@ -383,8 +409,52 @@ Each morning: free greetings by source in the admin CSV (send-back shows whether
 - `index.html`: DWC site header removed (Community, Directory, Reading Room, Podcasts and Buy Us a Coffee stay in the footer where listed; Directory, Reading Room and Podcasts are not in the footer). DWC Magazine button added to the footer row. Demo banner and its test codes removed from the page (demo mode stays in `cards-core.js` for local testing only; live codes come from Firebase).
 - `index.html`: buy consent tick boxes removed from the passes and the paid gift (see Buy consent).
 - `index.html`: price note under Letters from Santa headings (main page row, the Letters from Santa group and View all): "Letters from Santa are 1 GBP each, or unlimited with any pass. Your free greeting covers every other design." Santa stays first in Browse by occasion and first on the main page.
+- `card.html`: gift prompt for recipients. A greeting card with a gift shows a pulsing "There's a gift inside" pill above the envelope, then a plum "You have a gift: [gift name] See it" button above the card; tapping it shows the gift panel and scrolls to it. Santa greetings carry no gift, so they never show it. The pulse stops for visitors who turn on reduced motion.
 - Prices (Cami's decision, matched to Jacquie Lawson): single greeting 1 GBP (previously 3), 1 month 6 GBP (previously 7), 1 year 27 GBP (previously 29); 3 months unchanged at 15 GBP. Letters from Santa use the same single code, so they are 1 GBP too. The Shopify variant prices must match: change them in Shopify admin before uploading.
 - `index.html` and `cards-core.js`: gift tiles show each gift's `detail` line. Details: Life Direction Report "A personalised report written for them.", Potato Possibilities "A cookbook of potato recipes.", Moon Phases "A guide to the phases of the moon.", 2027 DWC Journal "A journal and calendar for 2027."
+
+## Session log: 15 December 2026 (file versions)
+
+- VERSION lines added to `index.html`, `card.html`, `admin.html`, `cards-core.js`, `README.md` and the product description. Nothing else in them changed.
+- New "File versions" section at the top of this README, with the rules for every upload.
+- `DWC Cards master prompt.md` written: one prompt holding the project, the house rules, the Meta tracking handoff and the to-do list. It replaces `DWC Cards Meta tracking handoff.md`.
+
+## Session log: 15 December 2026 (Christmas artwork redraws, batch 1)
+
+Drawings that looked fine small but made no sense large were redrawn. Design ids, words and themes are unchanged, so greeting cards already sent show the new drawing. Each drawing is used by one design only.
+
+| Design | Art | Was | Now |
+|---|---|---|---|
+| `snt-boots` Santa Was Here | `npboots` (flat) | A black "L" boot, grey dots | Red Santa boot with fur cuff, belt and buckle in a snowdrift; boot prints appear one by one |
+| `snt-elf` The Elves Say Hi | `wcnpelf` | Flat triangle ears, collar floating | Curved ears, collar at the neck, waving arm, swinging bell |
+| `snt-cookies` Don't Forget the Cookies | `wcnpcookies` | Stacked discs read as a pie | Three chocolate chip cookies (one bitten), milk with straw, note, carrot on the table |
+| `snt-rudolph` Rudolph Says Hello | `wcnprudolph` | Carrot hanging from a stick | Front-facing Rudolph, branched antlers, glowing nose, bell collar |
+| `npl-stamp` Official North Pole Post | `wcnpstamp` | Stamp with a white blob, postmark over the text | Envelope with red and green border, "To you", tree stamp, North Pole postmark |
+| `xpt-mittens` Hand in Hand | `wcmittenheart` | Two half-hearts read as a "U" | Two knitted mittens, thumbs linked, a beating heart above |
+| `xdv-nook` Peace and Quiet at Last | `wcreadingnook` | Unclear chair shape | Armchair with cushion and open book; tea steaming on a side table |
+| `xdv-cat` The Whole Sofa Is Mine Now | `sofacat` (flat) | Cat on its back, legs as lines | Ginger cat in a Santa hat asleep along the sofa, remote on the seat |
+| `xca-ribbon` You're Not Alone | `wcribbon` | Heart-shaped loop on stalks | Two sets of footprints climbing a snowy hill side by side to a heart ("every step"). No ribbon: every ribbon colour stands for one cause, and purple reads as domestic violence |
+| `xca-sun` Light Through the Clouds | `wcsunbreak` | Cloud and rays hard to read | Sun peeking from a fluffy cloud, rays onto snowy hills with pines |
+| `xgr-star` Shining On | `wcstarhill` | Star in a dark disc over a floating island | Twinkling star above a snowy hill, cottage with a lit window, pines |
+
+Batch 2 (same day, from Cami's screenshots):
+
+| Design | Art | Was | Now |
+|---|---|---|---|
+| `xaun-wrap` Chief Present Wrapper | `giftwrap` (flat) | Loose sheet, roll and floating bow | Wrapped present with gold ribbon and bow, a roll of paper and snipping scissors |
+| `xgd-swan` Grace and Joy | `wcswan` | Body and neck did not read | White swan with an S neck and a red bow, gliding between reeds |
+| `xnie-mittens` Merry Christmas, Niece | `wcmittens` | Mittens on a line, unclear cuffs | Mittens pegged on the line with wooden pegs, six-arm snowflakes, a heart between |
+| `xml-gravy` Queen of Christmas Dinner | `wcgravyboat` (now flat) | Gravy boat read as a teacup | Roast turkey on a platter with drumsticks, garnish and a gold crown. Watercolour version read as a blob, so it is flat |
+| `xwi-pearls` A Gem of a Wife | `wcpearls` | Dark box with a roof-like lid | Open plum jewellery box, mirror in the lid, pearl necklace spilling over the front, ring with a gem |
+| `xwi-bath` You Deserve a Long Soak | `wcbubblebath` | Tap read as a hook | Clawfoot bath heaped with foam, rubber duck, gold tap, red striped towel over the front, candle |
+
+The art key `wcgravyboat` now draws a flat turkey; the key was kept so the design id and sent cards still work.
+
+Never use awareness ribbons on greeting cards: each colour belongs to one cause (purple domestic violence, pink breast cancer, lavender all cancers) and readers take the wrong meaning.
+
+`index.html`: "Choose a category" buttons. On a group page (for example Christmas for Family) every category shows as a wrapped list under the heading. On a category page they sit in one row that swipes sideways, with arrows, the current category highlighted and slid into view (Cami's choice: the full list would push the designs off a phone screen). One tap opens a category, so nobody has to scroll through 25 rows (`catJump()`, `showCatOn()`; any `.chip` with `data-occ` opens a category). Groups with one category show no buttons.
+
+Rule from this session: check every new drawing rendered large (about twice card size) as well as at thumbnail size before sending. Snow and ground taper into long slopes, so scenes never look like floating islands on dark themes.
 
 ## Policies (12 December 2026)
 
