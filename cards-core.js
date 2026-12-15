@@ -1,4 +1,4 @@
-/* VERSION: 15 December 2026, 13:50 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. */
+/* VERSION: 15 December 2026, 14:14 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. */
 /* DWC Cards - shared core
    Settings, card designs, card drawing and storage.
    Used by index.html (card maker), card.html (card viewer) and admin.html.
@@ -3890,17 +3890,17 @@
         });
         return h + '</g></svg>';
       case 'wcmittens':
-        h = '<svg class="dwcc-art dwcc-wc dwcc-wcmitts" viewBox="8 0 104 112" width="126" height="136" aria-hidden="true">' + ink('<path d="M10 8 Q60 30 110 8"/>');
-        [[32, 17, 1, '#e7a9bf', 'a'], [88, 17, -1, '#b9a7e0', 'b']].forEach(function (m) {
-          h += '<g class="sk ' + m[4] + '" style="transform-origin:' + m[0] + 'px ' + m[1] + 'px"><g transform="translate(' + m[0] + ' ' + m[1] + ') scale(' + m[2] + ' 1) translate(-12 0)">' +
-            wc('<path d="M0 14 H24 V44 Q32 42 34 50 Q36 58 26 60 V72 Q26 82 14 82 H10 Q0 82 0 72 Z" fill="' + m[3] + '" opacity="0.92"/><rect x="-1" y="2" width="26" height="14" rx="3" fill="#f4efe6"/>' +
-              '<rect x="9" y="-6" width="6" height="14" rx="1.5" fill="#c9a06a"/>') +
-            ink('<path d="M0 14 H24 V44 Q32 42 34 50 Q36 58 26 60 V72 Q26 82 14 82 H10 Q0 82 0 72 Z"/><rect x="-1" y="2" width="26" height="14" rx="3"/><path d="M4 4 V14 M9 4 V14 M14 4 V14 M19 4 V14"/>' +
-              '<rect x="9" y="-6" width="6" height="14" rx="1.5"/><path d="M12 -5 V7"/>') +
-            '<path class="fl" d="M12 30 V48 M4.2 34.5 L19.8 43.5 M19.8 34.5 L4.2 43.5 M12 30 l-2 2.4 M12 30 l2 2.4 M12 48 l-2 -2.4 M12 48 l2 -2.4"/>' +
-            '<path class="zz" d="M2 66 L6 70 L10 66 L14 70 L18 66 L22 70"/></g></g>';
+        var stk = 'M0 14 H22 V50 Q22 57 30 59 L38 61 Q47 63 47 72 Q47 81 38 81 H14 Q0 81 0 67 Z';
+        h = '<svg class="dwcc-art dwcc-wc dwcc-wcmitts" viewBox="4 0 112 104" width="134" height="124" aria-hidden="true">' + ink('<path d="M6 10 Q60 22 114 10"/>');
+        [[12, 14, 1, '#e7a9bf', '#c97a96', 'a'], [108, 14, -1, '#b9a7e0', '#8f78c4', 'b']].forEach(function (m) {
+          h += '<g class="sk ' + m[5] + '" style="transform-origin:' + (m[0] + m[2] * 11) + 'px ' + m[1] + 'px"><g transform="translate(' + m[0] + ' ' + m[1] + ') scale(' + m[2] + ' 1)">' +
+            wc('<path d="' + stk + '" fill="' + m[3] + '"/><path d="M0 67 Q0 81 14 81 V72 Q6 72 6 62 Z" fill="' + m[4] + '"/><path d="M38 61 Q47 63 47 72 Q47 81 38 81 Q34 71 38 61 Z" fill="' + m[4] + '"/>' +
+              '<rect x="0" y="28" width="22" height="5" fill="#ffffff"/><rect x="0" y="40" width="22" height="5" fill="#ffffff"/>' +
+              '<rect x="-3" y="6" width="28" height="12" rx="5" fill="#ffffff"/><rect x="8" y="-6" width="6" height="14" rx="1.5" fill="#c9a06a"/>') +
+            ink('<path d="' + stk + '"/><rect x="-3" y="6" width="28" height="12" rx="5"/><rect x="8" y="-6" width="6" height="14" rx="1.5"/><path d="M11 -5 V7"/>') +
+            '<path class="fl" d="M11 51 V61 M6.7 53.5 L15.3 58.5 M15.3 53.5 L6.7 58.5"/></g></g>';
         });
-        return h + '<path class="hrt" d="' + heartPath(60, 40, 4.4) + '"/></svg>';
+        return h + '<polygon class="tw" points="' + starPts(60, 40, 4.4, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(60, 96, 3.4, 1.1, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
       case 'wcreindeer':
         return '<svg class="dwcc-art dwcc-wc dwcc-wcdeer" viewBox="16 2 88 108" width="114" height="140" aria-hidden="true"><g class="tilt">' +
           wc('<path d="M48 40 L40 20 L30 16 M42 25 L32 28 M40 20 L42 8 M72 40 L80 20 L90 16 M78 25 L88 28 M80 20 L78 8" stroke="#7a5a3e" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>' +
@@ -4502,18 +4502,27 @@
           '<rect class="candle" x="104" y="44" width="6" height="18" rx="1"/>' + flameSvg(107, 44, 0);
         return h + '</svg>';
       case 'wcmarketstall':
-        h = '<svg class="dwcc-art dwcc-wc dwcc-wcstall" viewBox="6 8 112 100" width="148" height="132" aria-hidden="true">' +
-          wc('<path d="M6 100 Q60 92 118 100 V108 H6 Z" fill="#dde7ef" opacity="0.95"/>' +
-            '<rect x="22" y="48" width="80" height="50" fill="#a6714a" opacity="0.85"/><path d="M14 50 L62 22 L110 50 Z" fill="#7a3b2e" opacity="0.85"/>' +
-            '<path d="M16 48 L62 22 L108 48" stroke="#eef3f7" stroke-width="3.4" fill="none" opacity="0.95"/>' +
-            '<rect x="30" y="60" width="64" height="22" fill="#f6e3a8" opacity="0.9"/><rect x="26" y="82" width="72" height="6" fill="#7a5a3e" opacity="0.9"/>' +
-            '<rect x="34" y="70" width="10" height="12" fill="#c8102e" opacity="0.85"/><rect x="48" y="66" width="12" height="16" fill="#2f7d4f" opacity="0.85"/>' +
-            '<circle cx="70" cy="76" r="6" fill="#e08aa0" opacity="0.85"/><rect x="80" y="68" width="10" height="14" fill="#2f6b8a" opacity="0.85"/>') +
-          ink('<rect x="22" y="48" width="80" height="50"/><path d="M30 60 H94 M26 88 H98"/><path d="M14 50 Q38 58 62 50 Q86 58 110 50"/>');
-        [[22, 53], [34, 56], [46, 57], [58, 56], [70, 56], [82, 57], [94, 55]].forEach(function (b, k) {
+        var aw = '', ao = '', ak;
+        for (ak = 0; ak < 8; ak++) {
+          aw += '<rect x="' + (14 + ak * 12) + '" y="26" width="12" height="16" fill="' + (ak % 2 ? '#fbeadf' : '#c8102e') + '"/><circle cx="' + (20 + ak * 12) + '" cy="42" r="6" fill="' + (ak % 2 ? '#fbeadf' : '#c8102e') + '"/>';
+          ao += '<path d="M' + (14 + ak * 12) + ' 42 A6 6 0 0 0 ' + (26 + ak * 12) + ' 42"/>';
+        }
+        h = '<svg class="dwcc-art dwcc-wc dwcc-wcstall" viewBox="6 10 112 98" width="146" height="128" aria-hidden="true">' +
+          wc('<path d="M4 104 Q30 98 60 100 Q90 102 118 98 Q118 108 100 108 H20 Q4 108 4 104 Z" fill="#eef3f8"/>' +
+            '<rect x="20" y="36" width="5" height="64" fill="#7a5a3e"/><rect x="99" y="36" width="5" height="64" fill="#7a5a3e"/>' +
+            '<rect x="25" y="46" width="74" height="34" fill="#e3c49a"/><rect x="25" y="62" width="74" height="3" fill="#a6714a"/>' +
+            '<rect x="30" y="52" width="7" height="10" fill="#c8102e"/><rect x="40" y="54" width="7" height="8" fill="#e0b84a"/><rect x="74" y="52" width="7" height="10" fill="#2f6b8a"/><rect x="84" y="54" width="7" height="8" fill="#c8102e"/>' +
+            '<polygon points="60,46 67,62 53,62" fill="#2f7d4f"/>' +
+            '<rect x="16" y="78" width="92" height="6" fill="#7a5a3e"/><rect x="18" y="84" width="88" height="16" fill="#a6714a"/>' +
+            '<rect x="26" y="70" width="12" height="8" fill="#2f7d4f"/><rect x="31" y="70" width="2" height="8" fill="#e0b84a"/><rect x="86" y="70" width="12" height="8" fill="#c8102e"/><rect x="91" y="70" width="2" height="8" fill="#e0b84a"/>' +
+            '<rect x="46" y="86" width="32" height="12" rx="2" fill="#fbf5ea"/>' + aw +
+            '<path d="M12 28 Q14 20 26 22 Q36 18 46 22 Q58 18 70 22 Q82 18 94 22 Q106 18 112 26 Q112 30 104 28 H20 Q12 31 12 28 Z" fill="#ffffff"/>') +
+          ink('<rect x="25" y="46" width="74" height="34"/><rect x="16" y="78" width="92" height="6"/><rect x="18" y="84" width="88" height="16"/><rect x="46" y="86" width="32" height="12" rx="2"/>' +
+            '<path d="M14 26 H110 V42 M14 26 V42"/>' + ao + '<rect x="20" y="48" width="5" height="52"/><rect x="99" y="48" width="5" height="52"/>') + '<text class="op" x="62" y="94.6">OPEN</text>';
+        [[22, 50], [34, 52], [46, 53], [58, 52], [70, 52], [82, 53], [94, 52], [104, 50]].forEach(function (b, k) {
           h += '<circle class="bulb c' + (k % 4) + '" cx="' + b[0] + '" cy="' + b[1] + '" r="2" style="animation-delay:' + (k * 0.25).toFixed(2) + 's"/>';
         });
-        return h + '</svg>';
+        return h + '<path class="wire" d="M20 49 Q34 54 46 53 Q58 51 70 52 Q86 54 106 49"/></svg>';
       case 'wcparcels':
         return '<svg class="dwcc-art dwcc-wc dwcc-wcparcels" viewBox="10 10 100 100" width="132" height="132" aria-hidden="true">' +
           wc('<ellipse cx="60" cy="104" rx="46" ry="5" fill="#d9cdbb" opacity="0.7"/>' +
@@ -5300,12 +5309,18 @@
           '<g class="b1"><rect class="bb0" x="14" y="20" width="56" height="30" rx="14"/><path class="bb0" d="M26 48 L22 58 L36 49 Z"/><text class="t0" x="42" y="40">Hello!</text></g>' +
           '<g class="b2"><rect class="bb1" x="46" y="58" width="60" height="30" rx="14"/><path class="bb1" d="M94 86 L98 96 L84 87 Z"/><text class="t1" x="76" y="78">Merry Xmas!</text></g></svg>';
       case 'wcpeas':
-        return '<svg class="dwcc-art dwcc-wc dwcc-wcpeas" viewBox="6 34 112 62" width="164" height="91" aria-hidden="true"><g class="sway">' +
-          wc('<path d="M12 66 Q60 36 108 66 Q60 92 12 66 Z" fill="#7fae6a" opacity="0.88"/><path d="M20 66 Q60 46 100 66 Q60 84 20 66 Z" fill="#c9e3b4" opacity="0.9"/>' +
-            '<circle cx="44" cy="66" r="11" fill="#6a9e3f" opacity="0.92"/><circle cx="76" cy="66" r="11" fill="#6a9e3f" opacity="0.92"/>' +
-            '<path d="M108 66 Q116 58 114 50" stroke="#5f8a4f" stroke-width="2.4" fill="none"/>') +
-          ink('<path d="M12 66 Q60 36 108 66 Q60 92 12 66"/><circle cx="40" cy="64" r="1.2" class="dot"/><circle cx="48" cy="64" r="1.2" class="dot"/><path d="M41 70 Q44 72 47 70"/>' +
-            '<circle cx="72" cy="64" r="1.2" class="dot"/><circle cx="80" cy="64" r="1.2" class="dot"/><path d="M73 70 Q76 72 79 70"/>') + '</g></svg>';
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcpeas" viewBox="4 22 112 76" width="160" height="108" aria-hidden="true"><g class="sway">' +
+          wc('<path d="M10 64 Q28 40 60 42 Q92 42 110 64 Q86 54 60 54 Q34 54 10 64 Z" fill="#a9cf8a"/>' +
+            '<path d="M110 64 Q118 56 116 46 Q122 52 118 60" stroke="#5f8a4f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M112 46 Q106 36 98 38 Q104 46 112 46 Z" fill="#6a9e3f"/>' +
+            '<circle cx="44" cy="64" r="12.6" fill="#6aae3f"/><circle cx="76" cy="64" r="12.6" fill="#6aae3f"/>' +
+            '<circle cx="40" cy="58" r="3.4" fill="#a8d985" opacity="0.8"/><circle cx="72" cy="58" r="3.4" fill="#a8d985" opacity="0.8"/>' +
+            '<circle cx="37" cy="67" r="2.6" fill="#f2a0a8" opacity="0.7"/><circle cx="51" cy="67" r="2.6" fill="#f2a0a8" opacity="0.7"/><circle cx="69" cy="67" r="2.6" fill="#f2a0a8" opacity="0.7"/><circle cx="83" cy="67" r="2.6" fill="#f2a0a8" opacity="0.7"/>' +
+            '<path d="M66 54 Q70 38 88 40 Q82 46 86 54 Z" fill="#c8102e"/><circle cx="88" cy="40" r="3" fill="#ffffff"/><rect x="64" y="52" width="24" height="5" rx="2.5" fill="#ffffff"/>' +
+            '<path d="M10 64 Q24 90 60 90 Q96 90 110 64 Q86 76 60 76 Q34 76 10 64 Z" fill="#5f9a45"/>') +
+          ink('<path d="M10 64 Q28 40 60 42 Q92 42 110 64"/><path d="M10 64 Q24 90 60 90 Q96 90 110 64 Q86 76 60 76 Q34 76 10 64"/>' +
+            '<circle cx="44" cy="64" r="12.6"/><circle cx="76" cy="64" r="12.6"/>' +
+            '<circle cx="40" cy="63" r="1.4" class="dot"/><circle cx="48" cy="63" r="1.4" class="dot"/><path d="M41 68 Q44 71 47 68"/>' +
+            '<circle cx="72" cy="63" r="1.4" class="dot"/><circle cx="80" cy="63" r="1.4" class="dot"/><path d="M73 68 Q76 71 79 68"/>') + '</g></svg>';
       case 'wctwinstars':
         h = '<svg class="dwcc-art dwcc-wc dwcc-wctwin" viewBox="10 10 100 100" width="132" height="132" aria-hidden="true">';
         [[44, 56, 24, '#f2d27a', 'a'], [76, 64, 18, '#e7a9bf', 'b']].forEach(function (s) {
@@ -5314,15 +5329,13 @@
         });
         return h + '</svg>';
       case 'wcotters':
-        return '<svg class="dwcc-art dwcc-wc dwcc-wcotters" viewBox="6 30 112 72" width="156" height="100" aria-hidden="true">' +
-          wc('<path d="M6 76 Q30 70 60 76 Q90 82 118 76 V102 H6 Z" fill="#7fa7c9" opacity="0.7"/>') + '<g class="float">' +
-          wc('<ellipse cx="38" cy="72" rx="22" ry="10" fill="#8a5a3b" opacity="0.88"/><ellipse cx="82" cy="72" rx="22" ry="10" fill="#8a5a3b" opacity="0.88"/>' +
-            '<circle cx="20" cy="66" r="9" fill="#8a5a3b" opacity="0.9"/><circle cx="100" cy="66" r="9" fill="#8a5a3b" opacity="0.9"/>' +
-            '<ellipse cx="20" cy="69" rx="5" ry="3.6" fill="#e8d3b5"/><ellipse cx="100" cy="69" rx="5" ry="3.6" fill="#e8d3b5"/>' +
-            '<ellipse cx="38" cy="70" rx="12" ry="5" fill="#c9a27a"/><ellipse cx="82" cy="70" rx="12" ry="5" fill="#c9a27a"/>' +
-            '<path d="M50 70 Q60 64 70 70" stroke="#8a5a3b" stroke-width="5" stroke-linecap="round" fill="none"/>') +
-          ink('<circle cx="18" cy="64" r="1" class="dot"/><circle cx="102" cy="64" r="1" class="dot"/><path d="M14 68 L8 66 M106 68 L112 66"/>') +
-          '</g><path class="rise" d="' + heartPath(60, 54, 5) + '"/></svg>';
+        var ccL = 'M60 98 L36 60 Q24 40 36 28 Q48 18 58 34', ccR = 'M60 98 L84 60 Q96 40 84 28 Q72 18 62 34';
+        return '<svg class="dwcc-art dwcc-wcotters" viewBox="12 10 96 98" width="120" height="122" aria-hidden="true"><g class="beat">' +
+          '<path class="co" d="' + ccL + '"/><path class="cw" d="' + ccL + '"/><path class="cr" d="' + ccL + '"/>' +
+          '<path class="co" d="' + ccR + '"/><path class="cw" d="' + ccR + '"/><path class="cr" d="' + ccR + '"/>' +
+          '<path class="bw" d="M60 80 Q46 70 44 78 Q42 86 60 80 Z"/><path class="bw" d="M60 80 Q74 70 76 78 Q78 86 60 80 Z"/>' +
+          '<path class="bt" d="M58 81 L52 94 M62 81 L68 94"/><circle class="bk" cx="60" cy="80" r="3.2"/></g>' +
+          '<polygon class="tw" points="' + starPts(22, 30, 4, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 26, 3.4, 1.2, 4, 0) + '" style="animation-delay:1s"/><polygon class="tw" points="' + starPts(96, 84, 3, 1, 4, 0) + '" style="animation-delay:1.8s"/></svg>';
       case 'wcphotostrip':
         return '<svg class="dwcc-art dwcc-wc dwcc-wcstrip" viewBox="24 2 72 116" width="94" height="151" aria-hidden="true"><g class="tilt">' +
           wc('<rect x="36" y="6" width="48" height="108" fill="#fbf7f0"/><rect x="40" y="10" width="40" height="30" fill="#e7a9bf" opacity="0.8"/>' +
@@ -9908,32 +9921,37 @@
         return h + '</svg>';
       // Christmas for a colleague (December 2026)
       case 'wcclmug':
-        return '<svg class="dwcc-art dwcc-wc dwcc-wcclmug" viewBox="16 4 88 102" width="104" height="121" aria-hidden="true">' +
-          wc('<path d="M36 52 H80 V90 Q80 100 70 100 H46 Q36 100 36 90 Z" fill="#3f7aa6" opacity="0.88"/><path d="M80 60 Q94 60 94 74 Q94 88 80 88" stroke="#3f7aa6" stroke-width="5" fill="none" opacity="0.88"/>') +
-          ink('<path d="M36 52 H80 V90 Q80 100 70 100 H46 Q36 100 36 90 Z"/>') + '<text class="lb" x="58" y="82">TEAM</text>' +
-          '<g class="hat">' + wc('<path d="M38 50 Q50 18 80 24 Q72 36 78 50 Z" fill="#c8102e" opacity="0.92"/><rect x="34" y="46" width="48" height="9" rx="4.5" fill="#fbf7f0"/><circle cx="81" cy="24" r="5" fill="#fbf7f0"/>') + '</g></svg>';
+        return '<svg class="dwcc-art dwcc-wcclmug" viewBox="6 6 108 100" width="134" height="124" aria-hidden="true">' +
+          '<path class="st" d="M32 40 Q28 33 32 27 Q36 21 32 15"/><path class="st" d="M90 40 Q86 33 90 27 Q94 21 90 15" style="animation-delay:1s"/>' +
+          '<path class="hr" d="' + heartPath(60, 24, 6) + '"/>' +
+          '<g class="ml"><path class="mbd1" d="M16 50 H48 V86 Q48 94 40 94 H24 Q16 94 16 86 Z"/><path class="hd1" d="M16 58 Q6 58 6 70 Q6 82 16 82"/><rect class="rim" x="16" y="50" width="32" height="5"/>' +
+          '<text class="lb" x="32" y="77">TEAM</text></g>' +
+          '<g class="mr"><path class="mbd2" d="M72 50 H104 V86 Q104 94 96 94 H80 Q72 94 72 86 Z"/><path class="hd2" d="M104 58 Q114 58 114 70 Q114 82 104 82"/><rect class="rim" x="72" y="50" width="32" height="5"/>' +
+          '<path class="hy" d="M80 66 l4 -6 l4 6 l4 -6 l4 6 M80 76 l4 -6 l4 6 l4 -6 l4 6"/></g>' +
+          '<path class="sp" d="M56 46 L52 38 M60 44 L60 35 M64 46 L68 38"/>' +
+          '<path class="tb" d="M10 100 H110"/></svg>';
       case 'wcclvideo':
-        h = '<svg class="dwcc-art dwcc-wc dwcc-wcclvid" viewBox="4 14 116 80" width="156" height="108" aria-hidden="true">' +
-          wc('<rect x="18" y="18" width="84" height="58" rx="4" fill="#2b3440"/><path d="M8 78 H112 L104 88 H16 Z" fill="#b8c2cc"/>');
-        [[22, 22, '#9cc5e0', '#e8c4a0'], [61, 22, '#e7a9bf', '#a6714a'], [22, 48, '#c9e3b4', '#f2d6b0'], [61, 48, '#f2d27a', '#7a5a3e']].forEach(function (t) {
-          var cx = t[0] + 18.5, cy = t[1] + 12;
-          h += wc('<rect x="' + t[0] + '" y="' + t[1] + '" width="37" height="24" fill="' + t[2] + '" opacity="0.92"/>' +
-            '<path d="M' + (cx - 9) + ' ' + (t[1] + 24) + ' Q' + (cx - 9) + ' ' + (cy + 4) + ' ' + cx + ' ' + (cy + 4) + ' Q' + (cx + 9) + ' ' + (cy + 4) + ' ' + (cx + 9) + ' ' + (t[1] + 24) + ' Z" fill="#6b2760" opacity="0.85"/>' +
-            '<circle cx="' + cx + '" cy="' + cy + '" r="5.5" fill="' + t[3] + '"/>' +
-            '<path d="M' + (cx - 6) + ' ' + (cy - 3) + ' Q' + (cx - 2) + ' ' + (cy - 14) + ' ' + (cx + 8) + ' ' + (cy - 11) + ' Q' + (cx + 4) + ' ' + (cy - 7) + ' ' + (cx + 6) + ' ' + (cy - 3) + ' Z" fill="#c8102e"/>' +
-            '<rect x="' + (cx - 7) + '" y="' + (cy - 5) + '" width="14" height="3.4" rx="1.7" fill="#fbf7f0"/><circle cx="' + (cx + 8) + '" cy="' + (cy - 11) + '" r="2" fill="#fbf7f0"/>');
+        h = '<svg class="dwcc-art dwcc-wcclvid" viewBox="4 12 116 84" width="156" height="113" aria-hidden="true">' +
+          '<rect class="bz" x="16" y="16" width="88" height="62" rx="5"/><rect class="scr" x="20" y="20" width="80" height="54"/>' +
+          '<path class="base" d="M6 78 H114 L106 88 Q104 90 100 90 H20 Q16 90 14 88 Z"/><rect class="pad" x="50" y="81" width="20" height="4" rx="2"/>';
+        [[22, 22, '#9cc5e0', '#e8c4a0', '#6b2760'], [61, 22, '#f3c6d3', '#a6714a', '#2f6b8a'], [22, 48, '#c9e3b4', '#f2d6b0', '#c8102e'], [61, 48, '#f6e0a0', '#7a5a3e', '#2f7d4f']].forEach(function (t) {
+          var cx = t[0] + 18.5, cy = t[1] + 13;
+          h += '<rect x="' + t[0] + '" y="' + t[1] + '" width="37" height="24" fill="' + t[2] + '"/>' +
+            '<path d="M' + (cx - 10) + ' ' + (t[1] + 24) + ' Q' + (cx - 10) + ' ' + (cy + 4) + ' ' + cx + ' ' + (cy + 4) + ' Q' + (cx + 10) + ' ' + (cy + 4) + ' ' + (cx + 10) + ' ' + (t[1] + 24) + ' Z" fill="' + t[4] + '"/>' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="5.6" fill="' + t[3] + '"/>' +
+            '<circle cx="' + (cx - 2) + '" cy="' + (cy - 0.4) + '" r="0.8" fill="#2b2b30"/><circle cx="' + (cx + 2) + '" cy="' + (cy - 0.4) + '" r="0.8" fill="#2b2b30"/><path d="M' + (cx - 2) + ' ' + (cy + 2) + ' Q' + cx + ' ' + (cy + 3.6) + ' ' + (cx + 2) + ' ' + (cy + 2) + '" stroke="#2b2b30" stroke-width="0.7" fill="none"/>' +
+            '<path d="M' + (cx - 6) + ' ' + (cy - 4) + ' Q' + (cx - 2) + ' ' + (cy - 14) + ' ' + (cx + 8) + ' ' + (cy - 11) + ' Q' + (cx + 4) + ' ' + (cy - 8) + ' ' + (cx + 6) + ' ' + (cy - 4) + ' Z" fill="#c8102e"/>' +
+            '<rect x="' + (cx - 7) + '" y="' + (cy - 6) + '" width="14" height="3.4" rx="1.7" fill="#ffffff"/><circle cx="' + (cx + 8) + '" cy="' + (cy - 11) + '" r="2" fill="#ffffff"/>';
         });
         return h + '<rect class="spk" x="22" y="22" width="37" height="24"/></svg>';
       case 'wcclmute':
-        return '<svg class="dwcc-art dwcc-wc dwcc-wcclmute" viewBox="14 0 92 106" width="104" height="120" aria-hidden="true">' +
-          wc('<path d="M30 62 Q30 24 60 24 Q90 24 90 62" stroke="#3a3a44" stroke-width="6" fill="none"/>' +
-            '<rect x="22" y="54" width="16" height="26" rx="6" fill="#3a3a44"/><rect x="82" y="54" width="16" height="26" rx="6" fill="#3a3a44"/>' +
-            '<rect x="34" y="58" width="5" height="18" rx="2" fill="#8a8f98"/><rect x="81" y="58" width="5" height="18" rx="2" fill="#8a8f98"/>' +
-            '<path d="M30 78 Q32 94 50 96" stroke="#3a3a44" stroke-width="3.4" fill="none"/><ellipse cx="54" cy="96" rx="5" ry="4" fill="#c8102e"/>' +
-            '<path d="M38 28 Q52 0 86 8 Q78 18 82 30 Z" fill="#c8102e" opacity="0.92"/><rect x="34" y="23" width="52" height="9" rx="4.5" fill="#fbf7f0"/><circle cx="86" cy="8" r="5" fill="#fbf7f0"/>') +
-          ink('<rect x="22" y="54" width="16" height="26" rx="6"/><rect x="82" y="54" width="16" height="26" rx="6"/>') +
-          '<g class="mb"><circle cx="94" cy="94" r="9" fill="#e5484d"/><rect x="91.5" y="87.5" width="5" height="8" rx="2.5" fill="#ffffff"/>' +
-          '<path d="M89 93 Q89 98.5 94 98.5 Q99 98.5 99 93 M94 98.5 V101" stroke="#ffffff" stroke-width="1.2" fill="none"/><path d="M87.5 87.5 L100.5 100.5" stroke="#ffffff" stroke-width="1.6"/></g></svg>';
+        return '<svg class="dwcc-art dwcc-wcclmute" viewBox="10 4 100 104" width="118" height="122" aria-hidden="true">' +
+          '<g class="bb"><path class="bub" d="M70 20 H104 Q108 20 108 24 V40 Q108 44 104 44 H82 L76 50 L77 44 H70 Q66 44 66 40 V24 Q66 20 70 20 Z"/>' +
+          '<circle class="dt" cx="78" cy="32" r="2.6"/><circle class="dt" cx="87" cy="32" r="2.6" style="animation-delay:0.3s"/><circle class="dt" cx="96" cy="32" r="2.6" style="animation-delay:0.6s"/></g>' +
+          '<g class="mb"><circle class="rd" cx="52" cy="72" r="30"/><circle class="rdi" cx="52" cy="72" r="25"/>' +
+          '<rect class="mic" x="45" y="56" width="14" height="22" rx="7"/><path class="mcl" d="M40 70 Q40 84 52 84 Q64 84 64 70 M52 84 V90 M45 90 H59"/>' +
+          '<path class="sl" d="M36 56 L68 88"/></g>' +
+          '<path class="hat" d="M26 52 Q30 22 58 26 Q66 28 70 40 Q60 34 56 40 Q60 44 66 50 Z"/><rect class="hatb" x="22" y="47" width="48" height="9" rx="4.5" transform="rotate(-8 46 51)"/><circle class="hatb" cx="71" cy="41" r="4.6"/></svg>';
       case 'wccldesktree':
         h = '<svg class="dwcc-art dwcc-wc dwcc-wcdtree" viewBox="20 28 80 80" width="110" height="110" aria-hidden="true">' +
           wc('<ellipse cx="60" cy="60" rx="6" ry="18" fill="#7fae6a" opacity="0.92"/><ellipse cx="48" cy="66" rx="5" ry="14" transform="rotate(-30 48 66)" fill="#6a9e3f" opacity="0.92"/>' +
@@ -9992,15 +10010,14 @@
         return h + '<circle class="dot" cx="60" cy="94" r="5"/><polygon class="tw" points="' + starPts(60, 36, 6, 2.4, 5, 0) + '"/></svg>';
       // Christmas for a boss (December 2026)
       case 'wcbschair':
-        return '<svg class="dwcc-art dwcc-wc dwcc-wcbschair" viewBox="20 2 80 106" width="98" height="130" aria-hidden="true"><g class="swv">' +
-          wc('<rect x="40" y="22" width="40" height="44" rx="10" fill="#2b3440" opacity="0.92"/><rect x="36" y="64" width="48" height="10" rx="5" fill="#3a4656"/>' +
-            '<rect x="30" y="56" width="6" height="16" rx="3" fill="#3a4656"/><rect x="84" y="56" width="6" height="16" rx="3" fill="#3a4656"/>' +
-            '<rect x="57" y="74" width="6" height="16" fill="#8c96a0"/><path d="M34 98 L60 90 L86 98" stroke="#8c96a0" stroke-width="4" fill="none"/>' +
-            '<circle cx="34" cy="101" r="3.5" fill="#2b2b2b"/><circle cx="86" cy="101" r="3.5" fill="#2b2b2b"/><circle cx="60" cy="96" r="3.5" fill="#2b2b2b"/>') +
-          ink('<rect x="40" y="22" width="40" height="44" rx="10"/>') +
-          '<polygon class="sr" points="' + starPts(60, 46, 7, 3, 5, 0) + '"/>' +
-          wc('<path d="M42 26 Q50 0 82 6 Q74 14 78 26 Z" fill="#c8102e" opacity="0.92"/><rect x="38" y="21" width="44" height="9" rx="4.5" fill="#fbf7f0"/><circle cx="82" cy="6" r="5" fill="#fbf7f0"/>') +
-          '</g></svg>';
+        return '<svg class="dwcc-art dwcc-wcbschair" viewBox="18 0 84 108" width="100" height="128" aria-hidden="true"><g class="swv">' +
+          '<rect class="bk" x="38" y="16" width="44" height="50" rx="12"/><path class="tuft" d="M46 28 H74 M46 40 H74 M46 52 H74"/>' +
+          '<rect class="arm" x="28" y="56" width="10" height="20" rx="5"/><rect class="arm" x="82" y="56" width="10" height="20" rx="5"/>' +
+          '<rect class="seat" x="34" y="64" width="52" height="13" rx="6.5"/>' +
+          '<rect class="pole" x="57" y="77" width="6" height="12"/><path class="leg" d="M60 89 L34 96 M60 89 L48 99 M60 89 L72 99 M60 89 L86 96"/>' +
+          '<circle class="cs" cx="34" cy="98" r="3.4"/><circle class="cs" cx="48" cy="101" r="3.4"/><circle class="cs" cx="72" cy="101" r="3.4"/><circle class="cs" cx="86" cy="98" r="3.4"/>' +
+          '<circle class="bdg" cx="60" cy="41" r="9"/><polygon class="sr" points="' + starPts(60, 41, 6, 2.6, 5, -90) + '"/>' +
+          '<path class="hat" d="M60 18 Q72 0 92 10 Q86 14 88 24 Q80 22 76 26 Z"/><path class="hatb" d="M58 16 Q70 12 80 26 L76 30 Q68 18 56 22 Z"/><circle class="hatb" cx="92" cy="12" r="4"/></g></svg>';
       case 'wcbsrudolph':
         return '<svg class="dwcc-art dwcc-wc dwcc-wcbsrud" viewBox="14 4 92 106" width="106" height="122" aria-hidden="true">' +
           wc('<path d="M46 36 Q38 22 42 8 M41 22 Q33 20 30 12 M44 28 Q50 20 50 12 M74 36 Q82 22 78 8 M79 22 Q87 20 90 12 M76 28 Q70 20 70 12" stroke="#8a5a3b" stroke-width="4" fill="none" stroke-linecap="round"/>' +
@@ -10011,13 +10028,13 @@
           ink('<circle cx="52" cy="54" r="1.8" class="dot"/><circle cx="68" cy="54" r="1.8" class="dot"/><path d="M54 77 Q60 81 66 77"/><rect x="51" y="94" width="18" height="12" rx="2"/>') +
           '<text class="bd" x="60" y="102.4">LEAD</text><circle class="nose" cx="60" cy="68" r="5.5"/></svg>';
       case 'wcbslaptop':
-        return '<svg class="dwcc-art dwcc-wc dwcc-wcbslap" viewBox="4 16 116 80" width="156" height="108" aria-hidden="true">' +
-          '<path class="st" d="M104 62 Q101 56 105 50"/><path class="st" d="M110 62 Q107 56 111 50" style="animation-delay:0.6s"/>' +
-          '<g class="lid">' + wc('<rect x="18" y="26" width="72" height="54" rx="4" fill="#2b3440"/><rect x="22" y="30" width="64" height="46" fill="#1f3346"/>' +
-            '<polygon points="54,36 44,56 64,56" fill="#2f7d4f"/><rect x="52" y="56" width="4" height="5" fill="#7a5a3e"/>') +
-          '<polygon class="sr" points="' + starPts(54, 36, 3.6, 1.5, 5, 0) + '"/><text class="tx" x="54" y="70">LOGGING OFF</text></g>' +
-          wc('<path d="M8 80 H100 L94 88 H14 Z" fill="#b8c2cc"/><path d="M98 66 H114 V84 Q114 88 110 88 H102 Q98 88 98 84 Z" fill="#c8102e" opacity="0.9"/>') +
-          ink('<path d="M8 80 H100 L94 88 H14 Z"/><path d="M98 66 H114 V84 Q114 88 110 88 H102 Q98 88 98 84 Z"/>') + '</svg>';
+        return '<svg class="dwcc-art dwcc-wcbslap" viewBox="4 14 116 84" width="156" height="113" aria-hidden="true">' +
+          '<path class="st" d="M104 58 Q101 52 105 46"/><path class="st" d="M110 58 Q107 52 111 46" style="animation-delay:0.6s"/>' +
+          '<g class="lid"><rect class="bz" x="16" y="24" width="76" height="56" rx="4"/><rect class="scr" x="20" y="28" width="68" height="48"/>' +
+          '<path class="mn" d="M54 34 A9 9 0 1 0 63 46 A7 7 0 1 1 54 34 Z"/><polygon class="sr" points="' + starPts(70, 36, 2.4, 1, 4, 0) + '"/><polygon class="sr" points="' + starPts(38, 40, 2, 0.8, 4, 0) + '"/>' +
+          '<text class="tx" x="54" y="62">LOGGING OFF</text><rect class="pb" x="34" y="66" width="40" height="3" rx="1.5"/><rect class="pf" x="34" y="66" width="40" height="3" rx="1.5"/></g>' +
+          '<path class="base" d="M6 80 H102 L96 88 Q94 90 90 90 H18 Q14 90 12 88 Z"/>' +
+          '<path class="mug" d="M98 62 H114 V82 Q114 88 108 88 H104 Q98 88 98 82 Z"/><path class="mh" d="M114 66 Q119 66 119 72 Q119 78 114 78"/><rect class="foam" x="98" y="62" width="16" height="4" rx="2"/></svg>';
       case 'wcbsstar':
         return '<svg class="dwcc-art dwcc-wc dwcc-wcbsstar" viewBox="22 10 76 98" width="92" height="119" aria-hidden="true"><g class="wb">' +
           wc('<path d="M50 70 L40 104 L50 98 L56 106 L60 74 Z" fill="#c8102e" opacity="0.92"/><path d="M70 70 L80 104 L70 98 L64 106 L60 74 Z" fill="#a50d26" opacity="0.92"/>' +
@@ -10025,15 +10042,17 @@
           ink('<circle cx="60" cy="50" r="23"/>') + '<polygon class="sr" points="' + starPts(60, 50, 15, 6.5, 5, 0) + '"/>' +
           '<path class="gl" d="M46 36 Q52 30 60 29"/></g></svg>';
       case 'wcbsvideo':
-        return '<svg class="dwcc-art dwcc-wc dwcc-wcbsvid" viewBox="8 12 104 90" width="136" height="118" aria-hidden="true">' +
-          wc('<rect x="14" y="18" width="92" height="64" rx="6" fill="#9cc5e0" opacity="0.92"/><rect x="74" y="26" width="24" height="16" fill="#fbf7f0" opacity="0.7"/>' +
-            '<path d="M38 82 Q38 60 60 60 Q82 60 82 82 Z" fill="#6b2760"/><circle cx="60" cy="46" r="12" fill="#e8c4a0"/>' +
-            '<path d="M48 46 Q48 33 60 33 Q72 33 72 46 Q66 39 60 39 Q54 39 48 46 Z" fill="#5a3d2b"/>' +
-            '<path d="M47 40 Q54 20 76 24 Q70 30 73 40 Z" fill="#c8102e"/><rect x="45" y="37" width="30" height="6" rx="3" fill="#fbf7f0"/><circle cx="76" cy="24" r="3.4" fill="#fbf7f0"/>' +
-            '<circle cx="48" cy="93" r="5" fill="#3a4656"/><circle cx="60" cy="93" r="5" fill="#3a4656"/><circle cx="72" cy="93" r="5" fill="#e5484d"/>') +
-          ink('<rect x="14" y="18" width="92" height="64" rx="6"/><circle cx="55" cy="47" r="1.2" class="dot"/><circle cx="65" cy="47" r="1.2" class="dot"/><path d="M56 51.5 Q60 54.5 64 51.5"/>') +
-          '<rect x="18" y="71" width="26" height="8" rx="2" fill="#000000" opacity="0.5"/><text class="hs" x="31" y="76.8">HOST</text>' +
-          '<path class="rise" d="' + heartPath(96, 66, 4) + '"/><path class="rise" d="' + heartPath(88, 72, 3) + '" style="animation-delay:1.1s"/><path class="rise" d="' + heartPath(100, 76, 3.4) + '" style="animation-delay:2.2s"/></svg>';
+        return '<svg class="dwcc-art dwcc-wcbsvid" viewBox="8 10 104 96" width="134" height="124" aria-hidden="true">' +
+          '<rect class="bz" x="14" y="16" width="92" height="64" rx="5"/><rect class="scr" x="18" y="20" width="84" height="56"/>' +
+          '<rect class="win" x="78" y="26" width="18" height="14"/><path class="wl" d="M87 26 V40 M78 33 H96"/>' +
+          '<path class="bd" d="M38 76 Q38 58 60 58 Q82 58 82 76 Z"/><path class="col" d="M54 58 L60 66 L66 58 Z"/>' +
+          '<circle class="fc" cx="60" cy="45" r="11"/><path class="hr2" d="M49 45 Q49 33 60 33 Q71 33 71 45 Q66 39 60 39 Q54 39 49 45 Z"/>' +
+          '<circle class="ey" cx="56" cy="46" r="1.2"/><circle class="ey" cx="64" cy="46" r="1.2"/><path class="sm" d="M56 50.5 Q60 53.5 64 50.5"/>' +
+          '<path class="hat" d="M48 38 Q54 20 74 24 Q70 30 72 36 Z"/><rect class="hatb" x="46" y="34" width="28" height="6" rx="3"/><circle class="hatb" cx="74" cy="24" r="3.2"/>' +
+          '<rect class="tag" x="20" y="68" width="22" height="6" rx="1.5"/><text class="hs" x="31" y="72.6">HOST</text>' +
+          '<circle class="bdg" cx="96" cy="66" r="8"/><polygon class="bst" points="' + starPts(96, 66, 5, 2.2, 5, -90) + '"/>' +
+          '<rect class="std" x="55" y="80" width="10" height="10"/><rect class="std" x="42" y="89" width="36" height="5" rx="2.5"/>' +
+          '<path class="rise" d="' + heartPath(24, 30, 3.4) + '"/><path class="rise" d="' + heartPath(30, 40, 2.6) + '" style="animation-delay:1.1s"/><path class="rise" d="' + heartPath(22, 50, 3) + '" style="animation-delay:2.2s"/></svg>';
       case 'wcbscoffee':
         return '<svg class="dwcc-art dwcc-wc dwcc-wcbscup" viewBox="28 2 64 106" width="78" height="129" aria-hidden="true">' +
           '<path class="st" d="M52 18 Q48 12 53 6"/><path class="st" d="M62 18 Q58 12 63 6" style="animation-delay:0.5s"/><path class="st" d="M72 18 Q68 12 73 6" style="animation-delay:1s"/>' +
@@ -10094,13 +10113,14 @@
         h += '<g class="fly">';
         [[36, 48], [52, 50]].forEach(function (r) {
           var x = r[0], y = r[1];
-          h += '<ellipse class="sh" cx="' + x + '" cy="' + y + '" rx="7" ry="3.4"/><path class="sh" d="M' + (x + 5) + ' ' + (y - 1) + ' L' + (x + 9) + ' ' + (y - 7) + ' L' + (x + 12) + ' ' + (y - 7) + ' L' + (x + 11) + ' ' + (y - 5) + ' Z"/>' +
+          h += '<g transform="translate(' + (2 * x) + ' 0) scale(-1 1)">' +
+            '<ellipse class="sh" cx="' + x + '" cy="' + y + '" rx="7" ry="3.4"/><path class="sh" d="M' + (x + 5) + ' ' + (y - 1) + ' L' + (x + 9) + ' ' + (y - 7) + ' L' + (x + 12) + ' ' + (y - 7) + ' L' + (x + 11) + ' ' + (y - 5) + ' Z"/>' +
             '<path class="sl" d="M' + (x - 5) + ' ' + (y + 2) + ' L' + (x - 9) + ' ' + (y + 6) + ' M' + (x - 2) + ' ' + (y + 3) + ' L' + (x - 4) + ' ' + (y + 8) + ' M' + (x + 3) + ' ' + (y + 3) + ' L' + (x + 6) + ' ' + (y + 7) + ' M' + (x + 5) + ' ' + (y + 2) + ' L' + (x + 10) + ' ' + (y + 5) +
-            ' M' + (x + 10) + ' ' + (y - 7) + ' L' + (x + 9) + ' ' + (y - 11) + ' M' + (x + 10) + ' ' + (y - 7) + ' L' + (x + 13) + ' ' + (y - 10) + '"/>';
+            ' M' + (x + 10) + ' ' + (y - 7) + ' L' + (x + 9) + ' ' + (y - 11) + ' M' + (x + 10) + ' ' + (y - 7) + ' L' + (x + 13) + ' ' + (y - 10) + '"/></g>';
         });
-        h += '<path class="sl" d="M62 50 L48 45 M62 52 L64 45"/>' +
-          '<path class="sh" d="M62 48 H82 Q88 48 88 42 L90 40 V50 Q90 58 82 58 H66 Q62 58 62 52 Z"/><circle class="sh" cx="72" cy="44" r="4.4"/><circle class="sh" cx="80" cy="44" r="5"/>' +
-          '<path class="sl" d="M60 62 H88 Q93 62 93 57 M66 58 V62 M84 58 V62"/></g>';
+        h += '<path class="sl" d="M64 47 Q60 46 57 49 M43 48 Q46 46 49 47"/>' +
+          '<g transform="translate(152 0) scale(-1 1)"><path class="sh" d="M62 48 H82 Q88 48 88 42 L90 40 V50 Q90 58 82 58 H66 Q62 58 62 52 Z"/><circle class="sh" cx="72" cy="44" r="4.4"/><circle class="sh" cx="80" cy="44" r="5"/>' +
+          '<path class="sl" d="M60 62 H88 Q93 62 93 57 M66 58 V62 M84 58 V62"/></g></g>';
         return h + '</svg>';
       case 'wcnpworkshop':
         return '<svg class="dwcc-art dwcc-wc dwcc-npshop" viewBox="10 14 100 88" width="136" height="120" aria-hidden="true">' +
@@ -11408,7 +11428,8 @@
     '.dwcc-wrap .spk{fill:#e0b84a;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
     '.dwcc-wcmitts .sk.a{animation:dwcc-sway 2.2s ease-in-out infinite alternate;}.dwcc-wcmitts .sk.b{animation:dwcc-sway 2.2s ease-in-out infinite alternate-reverse;}',
     '.dwcc-wcmitts .fl{fill:none;stroke:#ffffff;stroke-width:1.5;stroke-linecap:round;}.dwcc-wcmitts .zz{fill:none;stroke:#ffffff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:0.85;}',
-    '.dwcc-wcmitts .hrt{fill:#c8102e;transform-box:fill-box;transform-origin:center;animation:dwcc-beat 2.4s ease-in-out infinite;}',
+    '.dwcc-wcmitts .tw{fill:#e0b84a;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-wcstall .op{fill:#c8102e;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:7px;letter-spacing:1.4px;text-anchor:middle;}.dwcc-wcstall .wire{fill:none;stroke:#3a4656;stroke-width:0.6;}',
     '.dwcc-wcgravy .pl{fill:#ffffff;stroke:#c9d6e2;stroke-width:1.6;}.dwcc-wcgravy .pli{fill:#eef2f6;}.dwcc-wcgravy .lf{fill:#2f7d4f;}.dwcc-wcgravy .be{fill:#c8102e;}',
     '.dwcc-wcgravy .tb{fill:#d99550;}.dwcc-wcgravy .ts{fill:#b8783a;}.dwcc-wcgravy .th{fill:#f0bd78;}.dwcc-wcgravy .dm{fill:#a8642a;}.dwcc-wcgravy .dh{fill:none;stroke:#c98546;stroke-width:1.6;stroke-linecap:round;}',
     '.dwcc-wcgravy .bn{fill:#fbf6ee;stroke:#c9b49a;stroke-width:0.8;}.dwcc-wcgravy .fr{fill:#ffffff;stroke:#c9b49a;stroke-width:0.6;}.dwcc-wcgravy .cg{fill:#e0b84a;stroke:#b8902a;stroke-width:1;stroke-linejoin:round;}',
@@ -11789,7 +11810,32 @@
     '.dwcc-bubbles .b2{animation:dwcc-bubble 3s ease-out infinite 0.8s;transform-box:fill-box;transform-origin:right bottom;}',
     '.dwcc-wcpeas .sway{transform-origin:60px 66px;animation:dwcc-wobble 2.4s ease-in-out infinite alternate;}',
     '.dwcc-wctwin .tw2.a{animation:dwcc-pulse 2.4s ease-in-out infinite;}.dwcc-wctwin .tw2.b{animation:dwcc-pulse 2.4s ease-in-out infinite 1.2s;}',
-    '.dwcc-wcotters .float{animation:dwcc-bob 1.8s ease-in-out infinite alternate;}',
+    '.dwcc-wcotters .co{fill:none;stroke:#9e0b24;stroke-width:12;stroke-linecap:round;}.dwcc-wcotters .cw{fill:none;stroke:#ffffff;stroke-width:10;stroke-linecap:round;}.dwcc-wcotters .cr{fill:none;stroke:#c8102e;stroke-width:10;stroke-dasharray:5 6;}',
+    '.dwcc-wcotters .bw{fill:#2f7d4f;}.dwcc-wcotters .bt{fill:none;stroke:#2f7d4f;stroke-width:3;stroke-linecap:round;}.dwcc-wcotters .bk{fill:#256b40;}',
+    '.dwcc-wcotters .beat{transform-origin:60px 60px;animation:dwcc-beat 2.4s ease-in-out infinite;}.dwcc-wcotters .tw{fill:#e0b84a;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-wcclmute .bub{fill:#ffffff;stroke:#c9d6e2;stroke-width:1.2;}.dwcc-wcclmute .dt{fill:#8a96a6;animation:dwcc-gleam 1.4s ease-in-out infinite;}',
+    '.dwcc-wcclmute .rd{fill:#e5484d;}.dwcc-wcclmute .rdi{fill:#d93a40;}.dwcc-wcclmute .mic{fill:#ffffff;}.dwcc-wcclmute .mcl{fill:none;stroke:#ffffff;stroke-width:2.6;stroke-linecap:round;}.dwcc-wcclmute .sl{stroke:#ffffff;stroke-width:4;stroke-linecap:round;}',
+    '.dwcc-wcclmute .mb{transform-box:fill-box;transform-origin:center;animation:dwcc-pulse 1.8s ease-in-out infinite;}.dwcc-wcclmute .hat{fill:#c8102e;}.dwcc-wcclmute .hatb{fill:#ffffff;stroke:#e3e8ee;stroke-width:0.8;}',
+    '.dwcc-wcclmug .mbd1{fill:#3f7aa6;}.dwcc-wcclmug .mbd2{fill:#c8102e;}.dwcc-wcclmug .hd1{fill:none;stroke:#3f7aa6;stroke-width:5;}.dwcc-wcclmug .hd2{fill:none;stroke:#c8102e;stroke-width:5;}.dwcc-wcclmug .rim{fill:#5a3420;}',
+    '.dwcc-wcclmug .lb{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:7.4px;letter-spacing:1.4px;text-anchor:middle;}.dwcc-wcclmug .hy{fill:none;stroke:#ffffff;stroke-width:1.6;stroke-linejoin:round;}',
+    '.dwcc-wcclmug .ml{transform-origin:32px 94px;animation:dwcc-npclinkl 2.4s ease-in-out infinite;}.dwcc-wcclmug .mr{transform-origin:88px 94px;animation:dwcc-npclinkr 2.4s ease-in-out infinite;}',
+    '@keyframes dwcc-npclinkl{0%,100%{transform:rotate(0deg);}40%,60%{transform:rotate(12deg);}}@keyframes dwcc-npclinkr{0%,100%{transform:rotate(0deg);}40%,60%{transform:rotate(-12deg);}}',
+    '.dwcc-wcclmug .sp{fill:none;stroke:#c98a4e;stroke-width:2;stroke-linecap:round;animation:dwcc-gleam 2.4s ease-in-out infinite;}.dwcc-wcclmug .st{fill:none;stroke:#bfaea6;stroke-width:2;stroke-linecap:round;animation:dwcc-steam 3s ease-out infinite;}',
+    '.dwcc-wcclmug .hr{fill:#e05a6b;transform-box:fill-box;transform-origin:center;animation:dwcc-beat 2.4s ease-in-out infinite;}.dwcc-wcclmug .tb{fill:none;stroke:#c9b49a;stroke-width:2;opacity:0.6;}',
+    '.dwcc-wcclvid .bz{fill:#2b3440;}.dwcc-wcclvid .scr{fill:#1f2a36;}.dwcc-wcclvid .base{fill:#c3ccd5;}.dwcc-wcclvid .pad{fill:#a6b0ba;}',
+    '.dwcc-wcbsvid .bz,.dwcc-wcbslap .bz{fill:#2b3440;}.dwcc-wcbsvid .scr{fill:#bfdcef;}.dwcc-wcbsvid .win{fill:#ffffff;opacity:0.8;}.dwcc-wcbsvid .wl{stroke:#bfdcef;stroke-width:1.2;}',
+    '.dwcc-wcbsvid .bd{fill:#6b2760;}.dwcc-wcbsvid .col{fill:#ffffff;}.dwcc-wcbsvid .fc{fill:#e8c4a0;}.dwcc-wcbsvid .hr2{fill:#5a3d2b;}.dwcc-wcbsvid .ey{fill:#2b2b30;}.dwcc-wcbsvid .sm{fill:none;stroke:#2b2b30;stroke-width:1;stroke-linecap:round;}',
+    '.dwcc-wcbsvid .hat{fill:#c8102e;}.dwcc-wcbsvid .hatb{fill:#ffffff;}.dwcc-wcbsvid .tag{fill:#000000;opacity:0.55;}.dwcc-wcbsvid .std{fill:#8c96a0;}',
+    '.dwcc-wcbsvid .hs{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:4.4px;letter-spacing:1px;text-anchor:middle;}',
+    '.dwcc-wcbsvid .bdg{fill:#e0b84a;stroke:#b8902a;stroke-width:1;}.dwcc-wcbsvid .bst{fill:#ffffff;}',
+    '.dwcc-wcbslap .scr{fill:#1f3346;}.dwcc-wcbslap .mn{fill:#f6e7b4;}.dwcc-wcbslap .sr{fill:#f2d27a;}.dwcc-wcbslap .base{fill:#c3ccd5;}',
+    '.dwcc-wcbslap .tx{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:6px;letter-spacing:1.2px;text-anchor:middle;}.dwcc-wcbslap .pb{fill:#3a4c60;}.dwcc-wcbslap .pf{fill:#6fd36f;transform-box:fill-box;transform-origin:left center;animation:dwcc-bsbar 5s ease-in-out infinite;}',
+    '@keyframes dwcc-bsbar{0%{transform:scaleX(0.05);}60%,100%{transform:scaleX(1);}}',
+    '.dwcc-wcbslap .lid{transform-origin:54px 80px;animation:dwcc-bslid 5s ease-in-out infinite;}.dwcc-wcbslap .st{fill:none;stroke:#bfaea6;stroke-width:1.6;stroke-linecap:round;animation:dwcc-steam 2.6s ease-in-out infinite;}',
+    '.dwcc-wcbslap .mug{fill:#c8102e;}.dwcc-wcbslap .mh{fill:none;stroke:#c8102e;stroke-width:3;}.dwcc-wcbslap .foam{fill:#f4e3cf;}',
+    '.dwcc-wcbschair .swv{transform-origin:60px 60px;animation:dwcc-bsswivel 3.2s ease-in-out infinite;}.dwcc-wcbschair .bk{fill:#6b2760;}.dwcc-wcbschair .tuft{stroke:#56204d;stroke-width:1.4;stroke-linecap:round;}',
+    '.dwcc-wcbschair .arm{fill:#2b3440;}.dwcc-wcbschair .seat{fill:#7a2d6d;}.dwcc-wcbschair .pole{fill:#8c96a0;}.dwcc-wcbschair .leg{fill:none;stroke:#5a6470;stroke-width:3.4;stroke-linecap:round;}.dwcc-wcbschair .cs{fill:#2b2b30;}',
+    '.dwcc-wcbschair .bdg{fill:#e0b84a;stroke:#b8902a;stroke-width:1;}.dwcc-wcbschair .sr{fill:#ffffff;}.dwcc-wcbschair .hat{fill:#c8102e;}.dwcc-wcbschair .hatb{fill:#ffffff;stroke:#e3e8ee;stroke-width:0.6;}',
     '.dwcc-wcstrip .tilt{transform-origin:60px 6px;animation:dwcc-sway 3s ease-in-out infinite alternate;}',
     '.dwcc-wcmag .hop{animation:dwcc-robin 3.2s ease-in-out infinite;}',
     '.dwcc-mjump .jp{animation:dwcc-swing 2.2s ease-in-out infinite alternate;}.dwcc-mjump .body{fill:#c8102e;}',
@@ -12851,10 +12897,7 @@
     '.dwcc-wcftglobe .fl{fill:#ffffff;animation:dwcc-ftsnow 3s linear infinite;}',
     '.dwcc-ftcat .mt{transform-origin:60px 2px;animation:dwcc-sway 2.2s ease-in-out infinite alternate;}',
     '.dwcc-ftlights .wire{fill:none;stroke:var(--a2);stroke-width:1.4;stroke-linejoin:round;}.dwcc-ftlights .bl{animation:dwcc-bulb 1.8s ease-in-out infinite;}',
-    '.dwcc-wcclmug .lb{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:8px;letter-spacing:1.5px;text-anchor:middle;}',
-    '.dwcc-wcclmug .hat{transform-origin:58px 52px;animation:dwcc-sway 2.4s ease-in-out infinite alternate;}',
     '.dwcc-wcclvid .spk{fill:none;stroke:#6fd36f;stroke-width:1.8;animation:dwcc-clspk 6s steps(1) infinite;}',
-    '.dwcc-wcclmute .mb{transform-box:fill-box;transform-origin:center;animation:dwcc-pulse 1.8s ease-in-out infinite;}',
     '.dwcc-wcdtree .wire{fill:none;stroke:#2b3440;stroke-width:1;}.dwcc-wcdtree .bl{animation:dwcc-bulb 1.6s ease-in-out infinite;}',
     '.dwcc-wcdtree .st{fill:#d4af55;transform-box:fill-box;transform-origin:center;animation:dwcc-pulse 2.2s ease-in-out infinite;}',
     '.dwcc-wcsticky .tx{fill:#4a3528;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;text-anchor:middle;}.dwcc-wcsticky .tx.sm{font-size:8.5px;}',
@@ -12866,15 +12909,10 @@
     '.dwcc-wcsecret .tg{fill:#c8102e;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:9px;text-anchor:middle;}',
     '.dwcc-clcat .tw,.dwcc-bscat .tw,.dwcc-clwifi .tw{fill:var(--a3);transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
     '.dwcc-clwifi .arc{fill:none;stroke-width:6;stroke-linecap:round;animation:dwcc-clwifi 2.4s ease-in-out infinite;}.dwcc-clwifi .dot{fill:var(--a3);}',
-    '.dwcc-wcbschair .swv{transform-origin:60px 60px;animation:dwcc-bsswivel 3.2s ease-in-out infinite;}.dwcc-wcbschair .sr{fill:#d4af55;}',
     '.dwcc-wcbsrud .nose{fill:#e5484d;transform-box:fill-box;transform-origin:center;animation:dwcc-noseglow 1.6s ease-in-out infinite;}',
     '.dwcc-wcbsrud .bd{fill:#c8102e;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:5.5px;letter-spacing:0.6px;text-anchor:middle;}',
-    '.dwcc-wcbslap .lid{transform-origin:54px 80px;animation:dwcc-bslid 5s ease-in-out infinite;}.dwcc-wcbslap .sr{fill:#f2d27a;}',
-    '.dwcc-wcbslap .tx{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:5px;letter-spacing:1px;text-anchor:middle;}',
-    '.dwcc-wcbslap .st{fill:none;stroke:#bfaea6;stroke-width:1.6;stroke-linecap:round;animation:dwcc-steam 2.6s ease-in-out infinite;}',
     '.dwcc-wcbsstar .wb{transform-origin:60px 50px;animation:dwcc-wobble 2.6s ease-in-out infinite alternate;}.dwcc-wcbsstar .sr{fill:#fff8e1;}',
     '.dwcc-wcbsstar .gl{fill:none;stroke:#ffffff;stroke-width:2.4;stroke-linecap:round;animation:dwcc-gleam 2s ease-in-out infinite;}',
-    '.dwcc-wcbsvid .hs{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:5px;letter-spacing:1px;text-anchor:middle;}',
     '.dwcc-wcbscup .st{fill:none;stroke:#bfaea6;stroke-width:1.8;stroke-linecap:round;animation:dwcc-steam 2.8s ease-in-out infinite;}',
     '.dwcc-wcbscup .nm{fill:#6b2760;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:10px;text-anchor:middle;}',
     '.dwcc-wcbsthx .lt{animation:dwcc-bsletter 4.4s ease-in-out infinite;}.dwcc-wcbsthx .ty{fill:#6b2760;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:10px;text-anchor:middle;}',

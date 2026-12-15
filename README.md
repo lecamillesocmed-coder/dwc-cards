@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 15 December 2026, 13:50 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 15 December 2026, 14:14 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -20,11 +20,11 @@ Rules:
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
 | `index.html` | 15 December 2026, 13:50 | GitHub | Category buttons: full list on group pages, one swipeable row on category pages (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP, gift details, Santa price note, no buy consent tick boxes |
-| `cards-core.js` | 15 December 2026, 13:50 | GitHub | 109 categories, 975 designs; prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 17 Christmas and Santa drawings redrawn (15 December) |
+| `cards-core.js` | 15 December 2026, 14:14 | GitHub | 109 categories, 975 designs; prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 29 Christmas and Santa drawings redrawn (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 15 December 2026, 13:50 | GitHub | This file |
+| `README.md` | 15 December 2026, 14:14 | GitHub | This file |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
 | `DWC Cards master prompt.md` | 15 December 2026, 03:28 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 
@@ -443,12 +443,30 @@ Batch 2 (same day, from Cami's screenshots):
 |---|---|---|---|
 | `xaun-wrap` Chief Present Wrapper | `giftwrap` (flat) | Loose sheet, roll and floating bow | Wrapped present with gold ribbon and bow, a roll of paper and snipping scissors |
 | `xgd-swan` Grace and Joy | `wcswan` | Body and neck did not read | White swan with an S neck and a red bow, gliding between reeds |
-| `xnie-mittens` Merry Christmas, Niece | `wcmittens` | Mittens on a line, unclear cuffs | Mittens pegged on the line with wooden pegs, six-arm snowflakes, a heart between |
+| `xnie-mittens` Merry Christmas, Niece | `wcmittens` | Mittens on a line, unclear cuffs | Replaced in batch 3 by two Christmas stockings (see below) |
 | `xml-gravy` Queen of Christmas Dinner | `wcgravyboat` (now flat) | Gravy boat read as a teacup | Roast turkey on a platter with drumsticks, garnish and a gold crown. Watercolour version read as a blob, so it is flat |
 | `xwi-pearls` A Gem of a Wife | `wcpearls` | Dark box with a roof-like lid | Open plum jewellery box, mirror in the lid, pearl necklace spilling over the front, ring with a gem |
 | `xwi-bath` You Deserve a Long Soak | `wcbubblebath` | Tap read as a hook | Clawfoot bath heaped with foam, rubber duck, gold tap, red striped towel over the front, candle |
 
 The art key `wcgravyboat` now draws a flat turkey; the key was kept so the design id and sent cards still work.
+
+Batch 3 (same day):
+
+| Design | Art | Was | Now |
+|---|---|---|---|
+| `npl-sleigh` Santa Is on His Way | `wcnpsleigh` | Reindeer faced back towards the sleigh; sleigh front pointed the other way | Reindeer lead on the left, heads forward; sleigh front curls the same way; reins join them. The whole team moves left, the way the animation drifts |
+| `xnie-mittens` Merry Christmas, Niece | `wcmittens` | Mittens, pointed middle | Two Christmas stockings (pink and lilac) pegged on a gently curved line, toes facing each other, fur cuffs, stripes, snowflakes |
+| `xcf-otters` Never Letting Go | `wcotters` (now flat) | Otters (twice: the floating-otters redraw also did not work) | Two red and white candy canes hooked together into a heart, tied with a green bow |
+| `xcf-peas` Two Peas in a Pod | `wcpeas` | Closed leaf-like pod | Open pod, two smiling rosy-cheeked peas, one in a Santa hat, tendril and leaf |
+| `xbiz-stall` Merry Christmas, Boss | `wcmarketstall` | Roof shape, unclear stall | Christmas market stall: red and cream striped scalloped awning with snow, fairy lights, shelves of gifts, a little tree, OPEN sign |
+| `xco-mute` You're on Mute | `wcclmute` (now flat) | Headset with a floating hat | Big red muted-microphone button in a Santa hat, speech bubble with dots |
+| `xco-mug` Merry Christmas, Teammate | `wcclmug` (now flat) | One mug in a hat | Two mugs (TEAM and a Christmas jumper pattern) clinking, steam, a heart |
+| `xco-video` See You on the Next Call | `wcclvideo` (now flat) | Blurry laptop | Crisp laptop, four people in Santa hats with faces, the speaker framed in green |
+| `xbs-video` Best Boss on Any Screen | `wcbsvideo` (now flat) | Hat floating off the head | Monitor on a stand, the boss in a Santa hat, HOST tag, gold star badge, hearts rising |
+| `xbs-logoff` Time to Log Off | `wcbslaptop` (now flat) | Dark blurred screen | Laptop screen with a moon, LOGGING OFF and a filling progress bar, then the lid closes; cocoa steaming beside it |
+| `xbs-chair` Boss of the Season | `wcbschair` (now flat) | Dark blurred chair | Plum executive chair, gold star badge, Santa hat over the corner, five-leg base with castors |
+
+Screens, devices and chairs read better flat than watercolour: the watercolour filter blurs straight edges. Art keys were kept, so design ids and sent cards still work, even where the key name no longer matches the drawing (`wcotters`, `wcmittens`, `wcgravyboat`).
 
 Never use awareness ribbons on greeting cards: each colour belongs to one cause (purple domestic violence, pink breast cancer, lavender all cancers) and readers take the wrong meaning.
 
