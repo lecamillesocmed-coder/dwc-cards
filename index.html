@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 15 December 2026, 17:38 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 15 December 2026, 18:27 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -510,9 +510,9 @@
   // Browse groups. A category not listed here appears under More.
   var GROUPS = [
     { id: 'santa', name: 'Letters from Santa', keys: ['santaletter', 'santa'] },
-    { id: 'seasonal', name: 'Seasonal', keys: ['christmas', 'xmasgrief', 'xmascancer', 'xmasdivorce', 'newyear'] },
-    { id: 'xmasfamily', name: 'Christmas for Family', keys: ['xmaspartner', 'xmasfirst', 'xmashusband', 'xmaswife', 'xmasmum', 'xmasdad', 'xmasstepmum', 'xmasstepdad', 'xmasmil', 'xmasfil', 'xmasbro', 'xmassis', 'xmasson', 'xmasdau', 'xmasgrandma', 'xmasgrandad', 'xmasuncle', 'xmasauntie', 'xmasniece', 'xmasnephew', 'xmasgodmother', 'xmasgodfather', 'xmasgodson', 'xmasgoddau', 'xmasbaby'] },
-    { id: 'xmasfriends', name: 'Christmas for Friends & More', keys: ['xmasbizowner', 'xmasbooks', 'xmascats', 'xmasdogs', 'xmasnewfriend', 'xmasclosefriend', 'xmascolleague', 'xmasboss'] },
+    { id: 'seasonal', name: 'Seasonal', keys: ['christmas', 'xmasgrief', 'xmascancer', 'xmasdivorce', 'xmasalone', 'newyear'] },
+    { id: 'xmasfamily', name: 'Christmas for Family', keys: ['xmaspartner', 'xmasfirst', 'xmashusband', 'xmaswife', 'xmasmum', 'xmasdad', 'xmasstepmum', 'xmasstepdad', 'xmasmil', 'xmasfil', 'xmasbro', 'xmassis', 'xmasson', 'xmasdau', 'xmasgrandma', 'xmasgrandad', 'xmasuncle', 'xmasauntie', 'xmasniece', 'xmasnephew', 'xmascousin', 'xmasgodmother', 'xmasgodfather', 'xmasgodson', 'xmasgoddau', 'xmasbaby'] },
+    { id: 'xmasfriends', name: 'Christmas for Friends & More', keys: ['xmasbizowner', 'xmasbooks', 'xmascats', 'xmasdogs', 'xmasnewfriend', 'xmasclosefriend', 'xmascolleague', 'xmasboss', 'xmasteacher', 'xmascarer', 'xmasneighbour', 'xmasex'] },
     { id: 'birthdays', name: 'Birthdays', keys: ['birthday', 'birthdayhim', 'birthdayher', 'bdaygrief', 'bdaydivorce'] },
     { id: 'bdayfamily', name: 'Birthdays for Family', keys: ['bdaypartner', 'bdayhusband', 'bdaywife', 'bdaymum', 'bdaydad', 'bdaystepmum', 'bdaystepdad', 'bdaymil', 'bdayfil', 'bdaybro', 'bdaysis', 'bdayson', 'bdaydau', 'bdaygrandma', 'bdaygrandad', 'bdayuncle', 'bdayauntie', 'bdayniece', 'bdaynephew', 'bdaygodmother', 'bdaygodfather', 'bdaygodson', 'bdaygoddau', 'bdaybaby'] },
     { id: 'bdayfriends', name: 'Birthdays for Friends & More', keys: ['bdaybizowner', 'bdaybooks', 'bdaycats', 'bdaydogs', 'bdaynewfriend', 'bdayclosefriend'] },
@@ -766,7 +766,8 @@
   function renderMenu() {
     $('menuTiles').innerHTML = rail('tiles-wrap', groupsLive().map(function (g) {
       return '<button type="button" class="tile" data-grp="' + g.id + '"><span class="disc">' + tileArt(g) + '</span><span class="name">' + D.esc(g.name) + '</span></button>';
-    }).join(''), 'occasions');    fitTiles();
+    }).join(''), 'occasions');
+    fitTiles();
   }
   // Each tile picture is centred on its drawing and sized to fill the same share of the circle,
   // so a small drawing high on its greeting card does not sit small and off-centre in its tile.

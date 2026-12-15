@@ -1,4 +1,4 @@
-/* VERSION: 15 December 2026, 17:38 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. */
+/* VERSION: 15 December 2026, 18:27 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. */
 /* DWC Cards - shared core
    Settings, card designs, card drawing and storage.
    Used by index.html (card maker), card.html (card viewer) and admin.html.
@@ -108,6 +108,12 @@
     xmasclosefriend: 'Close friend',
     xmascolleague: 'Colleague',
     xmasboss: 'Boss',
+    xmasteacher: 'Teacher',
+    xmasneighbour: 'Neighbour',
+    xmasex: 'An ex, still friends',
+    xmascarer: 'Carer or nurse',
+    xmascousin: 'Cousin',
+    xmasalone: 'Far from home or alone',
     xmascancer: 'Christmas for someone facing cancer',
     xmaspartner: 'My partner',
     xmasfirst: 'Our first Christmas together',
@@ -341,6 +347,12 @@
   //        Letters from Santa: wcnplist, wcnpdesk, wcnpsleigh, wcnpworkshop, wcnpmail, wcnpkey, wcnphouse, wcnpstamp, wcnpbells, wcnpcocoa (letter fronts), wcnpsanta, wcnpsack, wcnpcookies, wcnpsign,
   //        wcnpchimney, wcnprudolph, wcnpelf, npcat, npboots
   //        boss: wcbschair, wcbsrudolph, wcbslaptop, wcbsstar, wcbsvideo, wcbscoffee, wcbsthanks, bscat, bsorg
+  //        teacher: wcxtapple, wcxtbooks, wcxtpencils, wcxtbell, wcxtchain, xtboard, xtreport, xtcat, xtdog
+  //        neighbour: wcxnbpies, wcxnbsnowman, wcxnbpoinsettia, wcxnblantern, wcxnbparcel, nbhouses, nbbin, nbcat, nbdog
+  //        an ex, still friends: wcxexjumper, wcxexcrown, wcxexcracker, wcxexcandles, wcxexmistletoe, extag, extruce, excat, exdog
+  //        carer or nurse: wcxcnwatch, wcxcnstetho, xcnlights, xcnsocks, xcntea, xcnbadge, xcnrota, xcncat, xcndog
+  //        cousin: wcxcstree, xcssledge, xcsginger, wcxcsskates, xcsroast, xcskids, xcsgame, xcscat, xcsdog
+  //        far from home or alone: wcxalcandle, wcxalmoon, wcxalletter, wcxalscarf, xalglobe, xalcall, xalmap, xalcat, xaldog
   // theme: any key in THEMES       size: 'xl' for a one-word headline
   var DESIGNS = [
     // Christmas
@@ -695,6 +707,68 @@
     { id: 'xbs-cat', occasion: 'xmasboss', art: 'bscat', headline: 'Top Cat', sub: 'Merry Christmas to the best boss around.', decor: 'sparkle', theme: 'plum' },
     { id: 'xbs-org', occasion: 'xmasboss', art: 'bsorg', headline: 'Holding It All Together', sub: 'Merry Christmas. Thank you for looking after the team.', decor: 'sparkle', theme: 'sky' },
     { id: 'xbs-boss', occasion: 'xmasboss', headline: 'BOSS', size: 'xl', sub: 'Merry Christmas to the best one I\'ve had.', decor: 'sparkle', theme: 'noir' },
+    // Christmas for Teacher, Neighbour and An ex, still friends (15 December 2026)
+    { id: 'xtc-apple', occasion: 'xmasteacher', art: 'wcxtapple', headline: 'Top of the Class', sub: 'Merry Christmas to a wonderful teacher.', decor: 'sparkle', theme: 'paper' },
+    { id: 'xtc-books', occasion: 'xmasteacher', art: 'wcxtbooks', headline: 'Thank You for Every Lesson', sub: 'Merry Christmas and a restful break.', decor: 'snow', theme: 'snowpaper' },
+    { id: 'xtc-pencils', occasion: 'xmasteacher', art: 'wcxtpencils', headline: 'Merry Christmas, Teacher', sub: 'Thank you for a brilliant term.', decor: 'sparkle', theme: 'rosepaper' },
+    { id: 'xtc-bell', occasion: 'xmasteacher', art: 'wcxtbell', headline: 'The Last Bell of Term', sub: 'Time to put your feet up. Merry Christmas!', decor: 'snow', theme: 'paper' },
+    { id: 'xtc-chain', occasion: 'xmasteacher', art: 'wcxtchain', headline: 'Made with Glue and Glitter', sub: 'Merry Christmas from your class.', decor: 'sparkle', theme: 'snowpaper' },
+    { id: 'xtc-board', occasion: 'xmasteacher', art: 'xtboard', headline: 'Lesson Over, Christmas On', sub: 'Thank you for everything this year.', decor: 'snow', theme: 'forest' },
+    { id: 'xtc-report', occasion: 'xmasteacher', art: 'xtreport', headline: 'Report: Outstanding', sub: 'Merry Christmas to a teacher who goes above and beyond.', decor: 'sparkle', theme: 'champagne' },
+    { id: 'xtc-cat', occasion: 'xmasteacher', art: 'xtcat', headline: 'Teacher\'s Pet', sub: 'Merry Christmas from your biggest fan.', decor: 'sparkle', theme: 'lilac' },
+    { id: 'xtc-dog', occasion: 'xmasteacher', art: 'xtdog', headline: 'The Dog Ate My Homework', sub: 'But not your Christmas greeting.', decor: 'snow', theme: 'ocean' },
+    { id: 'xtc-aplus', occasion: 'xmasteacher', headline: 'A+', size: 'xl', sub: 'Merry Christmas to a top-marks teacher.', decor: 'sparkle', theme: 'midnight' },
+    { id: 'xnb-pies', occasion: 'xmasneighbour', art: 'wcxnbpies', headline: 'Over the Fence', sub: 'A plate of Christmas wishes from next door.', decor: 'snow', theme: 'paper' },
+    { id: 'xnb-snowman', occasion: 'xmasneighbour', art: 'wcxnbsnowman', headline: 'Hello from Next Door', sub: 'Merry Christmas, neighbour.', decor: 'snow', theme: 'snowpaper' },
+    { id: 'xnb-poinsettia', occasion: 'xmasneighbour', art: 'wcxnbpoinsettia', headline: 'A Little Something from Next Door', sub: 'Merry Christmas, and thank you for being so lovely.', decor: 'sparkle', theme: 'rosepaper' },
+    { id: 'xnb-lantern', occasion: 'xmasneighbour', art: 'wcxnblantern', headline: 'Lighting Up the Street', sub: 'Merry Christmas to a neighbour who makes it brighter.', decor: 'snow', theme: 'paper' },
+    { id: 'xnb-parcel', occasion: 'xmasneighbour', art: 'wcxnbparcel', headline: 'Thanks for Taking In My Parcels', sub: 'All of them. Merry Christmas!', decor: 'snow', theme: 'snowpaper' },
+    { id: 'xnb-houses', occasion: 'xmasneighbour', art: 'nbhouses', headline: 'From Our House to Yours', sub: 'Warm wishes for a very happy Christmas.', decor: 'snow', theme: 'midnight' },
+    { id: 'xnb-bin', occasion: 'xmasneighbour', art: 'nbbin', headline: 'Bins Out, Mince Pies In', sub: 'Merry Christmas to the best neighbour on the street.', decor: 'snow', theme: 'sage' },
+    { id: 'xnb-cat', occasion: 'xmasneighbour', art: 'nbcat', headline: 'The Neighbourhood Watch', sub: 'Merry Christmas from your furry lookout next door.', decor: 'snow', theme: 'dawn' },
+    { id: 'xnb-dog', occasion: 'xmasneighbour', art: 'nbdog', headline: 'Woof from Over the Fence', sub: 'Merry Christmas from all of us next door, paws included.', decor: 'snow', theme: 'frost' },
+    { id: 'xnb-hiya', occasion: 'xmasneighbour', headline: 'Hiya', size: 'xl', sub: 'Merry Christmas from next door.', decor: 'sparkle', theme: 'berry' },
+    { id: 'xex-jumper', occasion: 'xmasex', art: 'wcxexjumper', headline: 'I Kept the Jumper', sub: 'Merry Christmas. It looks better on me anyway.', decor: 'snow', theme: 'paper' },
+    { id: 'xex-crown', occasion: 'xmasex', art: 'wcxexcrown', headline: 'Still the Bigger Person', sub: 'Merry Christmas from someone being very mature about this.', decor: 'confetti', theme: 'champagne' },
+    { id: 'xex-cracker', occasion: 'xmasex', art: 'wcxexcracker', headline: 'No Hard Feelings', sub: 'Merry Christmas. We both came out with a prize.', decor: 'confetti', theme: 'rosepaper' },
+    { id: 'xex-candles', occasion: 'xmasex', art: 'wcxexcandles', headline: 'Both Still Shining', sub: 'We didn\'t work out, but I\'m glad you\'re happy.', decor: 'sparkle', theme: 'snowpaper' },
+    { id: 'xex-mistletoe', occasion: 'xmasex', art: 'wcxexmistletoe', headline: 'Strictly No Mistletoe', sub: 'Merry Christmas. Let\'s keep it friendly.', decor: 'snow', theme: 'paper' },
+    { id: 'xex-tag', occasion: 'xmasex', art: 'extag', headline: 'Edited for Accuracy', sub: 'Merry Christmas, with very best wishes.', decor: 'sparkle', theme: 'scarlet' },
+    { id: 'xex-truce', occasion: 'xmasex', art: 'extruce', headline: 'A Christmas Truce', sub: 'Peace on earth, and between us.', decor: 'snow', theme: 'frost' },
+    { id: 'xex-cat', occasion: 'xmasex', art: 'excat', headline: 'I Got the Cat', sub: 'Merry Christmas. The cat sends regards. Not really.', decor: 'sparkle', theme: 'berry' },
+    { id: 'xex-dog', occasion: 'xmasex', art: 'exdog', headline: 'Your Turn on Boxing Day', sub: 'Merry Christmas from the best thing we ever shared.', decor: 'snow', theme: 'caramel' },
+    { id: 'xex-ex', occasion: 'xmasex', headline: 'Ex', size: 'xl', sub: 'Merry Christmas from your favourite one.', decor: 'sparkle', theme: 'noir' },
+    // Christmas for a Carer or nurse, a Cousin, and Far from home or alone (15 December 2026)
+    { id: 'xcn-watch', occasion: 'xmascarer', art: 'wcxcnwatch', headline: 'Every Minute Counted', sub: 'Merry Christmas, and thank you for your care.', decor: 'snow', theme: 'snowpaper' },
+    { id: 'xcn-stetho', occasion: 'xmascarer', art: 'wcxcnstetho', headline: 'All Heart', sub: 'Merry Christmas to someone who gives so much.', decor: 'sparkle', theme: 'rosepaper' },
+    { id: 'xcn-lights', occasion: 'xmascarer', art: 'xcnlights', headline: 'Lighting the Way', sub: 'Merry Christmas to someone who brings light to long shifts.', decor: 'sparkle', theme: 'midnight' },
+    { id: 'xcn-socks', occasion: 'xmascarer', art: 'xcnsocks', headline: 'Feet Up for Christmas', sub: 'You\'ve walked miles this year. Rest them now.', decor: 'snow', theme: 'snowpaper' },
+    { id: 'xcn-tea', occasion: 'xmascarer', art: 'xcntea', headline: 'Your Tea Break Is Overdue', sub: 'Merry Christmas. Have this one while it\'s hot.', decor: 'sparkle', theme: 'paper' },
+    { id: 'xcn-badge', occasion: 'xmascarer', art: 'xcnbadge', headline: 'Christmas Shift Hero', sub: 'Thank you for working while the rest of us celebrate.', decor: 'snow', theme: 'sky' },
+    { id: 'xcn-rota', occasion: 'xmascarer', art: 'xcnrota', headline: 'On Shift on Christmas Day', sub: 'Thank you. It doesn\'t go unnoticed.', decor: 'snow', theme: 'frost' },
+    { id: 'xcn-cat', occasion: 'xmascarer', art: 'xcncat', headline: 'Purr-fect Care', sub: 'Merry Christmas, and thank you for everything.', decor: 'sparkle', theme: 'dawn' },
+    { id: 'xcn-dog', occasion: 'xmascarer', art: 'xcndog', headline: 'Thank You for Looking After Us', sub: 'Merry Christmas from your grateful patients.', decor: 'snow', theme: 'sage' },
+    { id: 'xcn-care', occasion: 'xmascarer', headline: 'Care', size: 'xl', sub: 'Merry Christmas to someone who gives so much of it.', decor: 'sparkle', theme: 'plum' },
+    { id: 'xcs-tree', occasion: 'xmascousin', art: 'wcxcstree', headline: 'Branches of the Same Tree', sub: 'Merry Christmas, cousin.', decor: 'snow', theme: 'snowpaper' },
+    { id: 'xcs-sledge', occasion: 'xmascousin', art: 'xcssledge', headline: 'Race You to the Bottom', sub: 'Merry Christmas. I\'m still faster.', decor: 'snow', theme: 'paper' },
+    { id: 'xcs-ginger', occasion: 'xmascousin', art: 'xcsginger', headline: 'Cut from the Same Dough', sub: 'Family, with extra spice. Merry Christmas.', decor: 'sparkle', theme: 'rosepaper' },
+    { id: 'xcs-skates', occasion: 'xmascousin', art: 'wcxcsskates', headline: 'Gliding into Christmas', sub: 'Wishing you a merry one, cousin.', decor: 'snow', theme: 'snowpaper' },
+    { id: 'xcs-roastie', occasion: 'xmascousin', art: 'xcsroast', headline: 'Dibs on the Last Roastie', sub: 'Merry Christmas, cousin. Hands off.', decor: 'snow', theme: 'paper' },
+    { id: 'xcs-kids', occasion: 'xmascousin', art: 'xcskids', headline: 'Still on the Kids\' Table', sub: 'Merry Christmas. Some things never change.', decor: 'sparkle', theme: 'sky' },
+    { id: 'xcs-game', occasion: 'xmascousin', art: 'xcsgame', headline: 'Game On, Cousin', sub: 'Merry Christmas. Rematch at New Year?', decor: 'snow', theme: 'forest' },
+    { id: 'xcs-cat', occasion: 'xmascousin', art: 'xcscat', headline: 'Who Ate the Pigs in Blankets?', sub: 'Merry Christmas. It wasn\'t me.', decor: 'sparkle', theme: 'coral' },
+    { id: 'xcs-dog', occasion: 'xmascousin', art: 'xcsdog', headline: 'Merry Christmas, Cousin', sub: 'From your favourite branch of the family.', decor: 'snow', theme: 'stone' },
+    { id: 'xcs-fam', occasion: 'xmascousin', headline: 'Fam', size: 'xl', sub: 'Merry Christmas to my favourite cousin.', decor: 'sparkle', theme: 'slate' },
+    { id: 'xal-candle', occasion: 'xmasalone', art: 'wcxalcandle', headline: 'A Light in the Window', sub: 'Thinking of you this Christmas.', decor: 'snow', theme: 'snowpaper' },
+    { id: 'xal-moon', occasion: 'xmasalone', art: 'wcxalmoon', headline: 'Same Moon, Same Sky', sub: 'Wherever you are this Christmas, you\'re close to my heart.', decor: 'sparkle', theme: 'snowpaper' },
+    { id: 'xal-letter', occasion: 'xmasalone', art: 'wcxalletter', headline: 'Sending Love Across the Miles', sub: 'Merry Christmas, wherever you are.', decor: 'snow', theme: 'paper' },
+    { id: 'xal-scarf', occasion: 'xmasalone', art: 'wcxalscarf', headline: 'Wrapped in Warm Wishes', sub: 'Sending you a hug this Christmas.', decor: 'snow', theme: 'rosepaper' },
+    { id: 'xal-globe', occasion: 'xmasalone', art: 'xalglobe', headline: 'Far Away, Close at Heart', sub: 'You\'re in my thoughts this Christmas.', decor: 'sparkle', theme: 'snowpaper' },
+    { id: 'xal-call', occasion: 'xmasalone', art: 'xalcall', headline: 'Call Me Anytime', sub: 'Even on Christmas Day. Especially on Christmas Day.', decor: 'snow', theme: 'mist' },
+    { id: 'xal-map', occasion: 'xmasalone', art: 'xalmap', headline: 'Every Mile Between Us', sub: 'Is full of love. Merry Christmas.', decor: 'snow', theme: 'stone' },
+    { id: 'xal-cat', occasion: 'xmasalone', art: 'xalcat', headline: 'A Little Company', sub: 'Sending a purr and a hug your way this Christmas.', decor: 'snow', theme: 'sage' },
+    { id: 'xal-dog', occasion: 'xmasalone', art: 'xaldog', headline: 'Special Delivery', sub: 'A big hug from me to you, wherever you are.', decor: 'snow', theme: 'frost' },
+    { id: 'xal-here', occasion: 'xmasalone', headline: 'Here', size: 'xl', sub: 'Wherever you are this Christmas, I\'m here.', decor: 'glow', theme: 'slate' },
     // Letters from Santa. letter: the letter written from the parent's answers (LETTERS below).
     { id: 'npl-list', occasion: 'santaletter', art: 'wcnplist', letter: 'nice', headline: 'You\'re on the Nice List', sub: 'A letter from Santa is inside.', decor: 'snow', theme: 'snowpaper' },
     { id: 'npl-desk', occasion: 'santaletter', art: 'wcnpdesk', letter: 'workshop', headline: 'Special Delivery from the North Pole', sub: 'Santa has written you a letter.', decor: 'snow', theme: 'paper' },
@@ -1435,7 +1509,7 @@
   // stores the words, so changing a line here leaves cards already sent unchanged.
   // A category shows only the tones it has lines for, in this order.
   var TONES = { classic: 'Classic', heartfelt: 'Heartfelt', comforting: 'Comforting', remembering: 'Remembering', hopeful: 'Hopeful',
-    funny: 'Funny', snarky: 'Snarky', inspiring: 'Inspiring' };
+    funny: 'Funny', snarky: 'Snarky', inspiring: 'Inspiring', nohard: 'No hard feelings' };
   var LINES = {
     newchapter: {
       classic: ["Wishing you every happiness in your new chapter.", "Good luck with everything that comes next.", "Here's to new beginnings and all the joy they bring."],
@@ -1658,6 +1732,42 @@
       funny: ["Merry Christmas. I promise this isn't a request for a pay rise.", "Merry Christmas. Please ignore my inbox until January.", "Merry Christmas to the only person allowed to book meetings at 9am."],
       snarky: ["Merry Christmas. Yes, I'm switching my notifications off.", "Merry Christmas. Let's circle back in January.", "Merry Christmas. Consider this my end-of-year update."],
       inspiring: ["Thank you for believing in the team, near and far.", "Great leaders make the work feel lighter. Thank you.", "Thank you for leading with kindness this year."]
+    },
+    xmasteacher: {
+      classic: ["Merry Christmas, and thank you for everything you do.", "Wishing you a restful break. You've more than earned it.", "Thank you for a wonderful term. Merry Christmas!"],
+      funny: ["Merry Christmas. No homework over the holidays, please. For either of us.", "Merry Christmas. Thank you for surviving the nativity rehearsals.", "You deserve a gold star, a mince pie and a very long lie-in."],
+      snarky: ["Merry Christmas. Please mark this greeting generously.", "Merry Christmas. I've done my reading. Mostly.", "Merry Christmas. Enjoy two whole weeks without anyone asking to go to the toilet."],
+      inspiring: ["Thank you for believing in us, even on the Mondays.", "The best lessons this year came from you. Thank you.", "You make a difference every single day. Merry Christmas."]
+    },
+    xmasneighbour: {
+      classic: ["Merry Christmas from next door.", "Wishing you a warm and happy Christmas, neighbour.", "Thank you for being such a lovely neighbour this year."],
+      funny: ["Merry Christmas. Thanks for taking in all my parcels.", "Merry Christmas. Sorry about the fairy lights. They're staying up until February.", "Merry Christmas. I promise to turn the music down by New Year."],
+      snarky: ["Merry Christmas. Yes, our lights are brighter. No, we won't be discussing it.", "Merry Christmas. The bins go out on a different day this week. You're welcome.", "Merry Christmas. I've seen how many parcels you've had. Your secret's safe with me."],
+      inspiring: ["Good neighbours make a street feel like home. Merry Christmas.", "Thank you for every wave, every chat and every kindness this year.", "A friendly face next door is a gift all year round."]
+    },
+    xmasex: {
+      classic: ["Merry Christmas. I hope this year has been kind to you.", "Wishing you a happy Christmas and a great year ahead.", "Merry Christmas. Glad we're still on each other's list."],
+      funny: ["Merry Christmas. We were terrible at sharing the duvet, but we're great at this.", "Merry Christmas. I'm still not giving back the good scissors.", "Merry Christmas. Our families' Christmas plans are now officially someone else's problem."],
+      snarky: ["Merry Christmas. You're still on my list. Just a different section.", "Merry Christmas. I kept the jumper. It always suited me better.", "Merry Christmas. Look at us, being mature about it.", "Merry Christmas. No, this doesn't mean we're getting back together.", "Merry Christmas. You can keep the tangled fairy lights.", "Merry Christmas. I'm thriving, thanks for asking. You didn't, but still."],
+      nohard: ["We didn't work out, but I'm genuinely happy for you.", "Not together, still rooting for you. Merry Christmas.", "Different paths, same good wishes. I hope you're happy this Christmas."]
+    },
+    xmascarer: {
+      classic: ["Merry Christmas, and thank you for all the care you give.", "Wishing you a peaceful Christmas, whenever your shift ends.", "Thank you for looking after us this year. Merry Christmas."],
+      funny: ["Merry Christmas. May your shift be quiet and your biscuits be plentiful.", "Merry Christmas. Please put your feet up. That's a professional recommendation.", "Merry Christmas. Ten thousand steps before lunch deserves a mince pie."],
+      snarky: ["Merry Christmas. Yes, you've earned the whole tin of chocolates.", "Merry Christmas. Don't say the Q word on shift.", "Merry Christmas. Your tea's gone cold again, hasn't it?"],
+      inspiring: ["The world is kinder because of the work you do.", "Thank you for being there when it mattered most.", "Your care makes hard days lighter for so many people."]
+    },
+    xmascousin: {
+      classic: ["Merry Christmas, cousin. Wishing you a wonderful festive season.", "Thinking of you this Christmas, cousin.", "Merry Christmas from my branch of the family to yours."],
+      funny: ["Merry Christmas. Let's see who gets roped into the washing-up first.", "Merry Christmas. Remember when we tried to stay up to see Santa?", "Merry Christmas to my partner in crime at every family gathering."],
+      snarky: ["Merry Christmas. I'm still not over that board game.", "Merry Christmas. We both know who the favourite cousin is.", "Merry Christmas. Same family, better sense of humour."],
+      inspiring: ["Family by birth, friends by choice. Merry Christmas.", "So many Christmas memories, and you're in the best ones.", "Here's to many more Christmases together, cousin."]
+    },
+    xmasalone: {
+      heartfelt: ["Thinking of you this Christmas, wherever you are.", "Miles apart, but you're in my heart this Christmas.", "Sending you all my love this Christmas."],
+      comforting: ["However you spend Christmas, you are not forgotten.", "If the day feels long, I'm only a call away.", "Be gentle with yourself this Christmas. You're doing better than you think."],
+      hopeful: ["Here's to the next Christmas we spend together.", "The distance is only for now.", "A new year is coming, with new chances to be together."],
+      inspiring: ["Home is wherever someone is thinking of you, and I am.", "Every Christmas apart makes the next one together sweeter.", "Same moon, same stars, same love."]
     },
     santa: {
       classic: ["Merry Christmas from all of us at the North Pole.", "The elves and I are busy making your Christmas magical.", "Be kind, sleep tight, and I'll see you on Christmas Eve."],
@@ -10318,6 +10428,614 @@
           '<path class="fr" d="M66 44 Q64 36 70 34 Q72 29 78 31 Q82 27 87 31 Q93 29 95 34 Q100 36 97 43 Q98 49 92 49 Q88 52 82 49 Q76 52 72 49 Q65 50 66 44 Z"/>' +
           '<path class="frs" d="M68 46 Q76 50 82 47 Q88 50 95 46"/></g>' +
           '<polygon class="tw" points="' + starPts(56, 40, 5, 1.6, 4, 0) + '"/><polygon class="tw" points="' + starPts(110, 40, 4, 1.4, 4, 0) + '" style="animation-delay:1s"/><polygon class="tw" points="' + starPts(40, 58, 3, 1, 4, 0) + '" style="animation-delay:1.8s"/></svg>';
+      // Christmas for Teacher, Neighbour and An ex, still friends (15 December 2026)
+      case 'wcxtapple':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxtapple" viewBox="14 6 92 108" width="104" height="122" aria-hidden="true"><g class="sw">' +
+          wc('<path d="M60 40 C48 30 22 34 22 64 C22 90 40 110 52 108 C56 107 58 105 60 105 C62 105 64 107 68 108 C80 110 98 90 98 64 C98 34 72 30 60 40 Z" fill="#c8102e" opacity="0.92"/>' +
+            '<path d="M70 40 C84 36 96 46 96 64 C96 84 84 102 72 106 C86 92 92 64 70 40 Z" fill="#8e0a20" opacity="0.55"/>' +
+            '<ellipse cx="38" cy="58" rx="5" ry="11" transform="rotate(20 38 58)" fill="#ffffff" opacity="0.4"/>' +
+            '<path d="M60 42 Q58 30 63 20" stroke="#6b4428" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+            '<path transform="translate(64 30) rotate(-28) scale(0.55)" d="' + hollyLeaf() + '" fill="#2f7d4f"/>' +
+            '<path transform="translate(56 30) rotate(208) scale(0.55)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+            '<circle cx="60" cy="31" r="3.6" fill="#a50d26"/><circle cx="65" cy="34" r="3.4" fill="#c8102e"/><circle cx="55" cy="34" r="3.4" fill="#c8102e"/>') +
+          ink('<path d="M60 40 C48 30 22 34 22 64 C22 90 40 110 52 108 C56 107 58 105 60 105 C62 105 64 107 68 108 C80 110 98 90 98 64 C98 34 72 30 60 40 Z"/><path d="M65 29 L86 18 M55 29 L34 18"/>') +
+          '<g class="sk"><polygon class="sr" points="' + starPts(74, 76, 12, 5.2, 5, 0) + '"/><polygon class="sri" points="' + starPts(74, 76, 6.4, 2.8, 5, 0) + '"/></g></g>' +
+          '<polygon class="tw" points="' + starPts(24, 30, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(100, 42, 4, 1.2, 4, 0) + '" style="animation-delay:1.1s"/><polygon class="tw" points="' + starPts(100, 100, 3.5, 1, 4, 0) + '" style="animation-delay:1.9s"/></svg>';
+      case 'wcxtbooks':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxtbooks" viewBox="10 14 100 94" width="128" height="120" aria-hidden="true">' +
+          wc('<rect x="16" y="84" width="88" height="18" rx="2" fill="#2f7d4f"/><rect x="22" y="87" width="80" height="12" fill="#fbf3e2"/>' +
+            '<rect x="24" y="66" width="76" height="18" rx="2" fill="#3f6fa6"/><rect x="24" y="69" width="70" height="12" fill="#fbf3e2"/>' +
+            '<rect x="20" y="48" width="74" height="18" rx="2" fill="#6b2760"/><rect x="26" y="51" width="66" height="12" fill="#fbf3e2"/>' +
+            '<rect x="55" y="48" width="8" height="54" fill="#c8102e"/>' +
+            '<path transform="translate(54 46) rotate(205) scale(0.5)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(64 46) rotate(-25) scale(0.5)" d="' + hollyLeaf() + '" fill="#246b40"/>') +
+          ink('<rect x="16" y="84" width="88" height="18" rx="2"/><rect x="24" y="66" width="76" height="18" rx="2"/><rect x="20" y="48" width="74" height="18" rx="2"/><path d="M26 91 H100 M26 95 H100 M30 73 H92 M30 77 H92 M30 55 H90 M30 59 H90"/>') +
+          '<g class="bw"><path class="rb" d="M59 46 C48 32 36 36 42 45 C46 50 54 48 59 46 Z"/><path class="rb" d="M59 46 C70 32 82 36 76 45 C72 50 64 48 59 46 Z"/>' +
+          '<path class="rbd" d="M57 47 L49 61 L53 60 L55 64 Z"/><path class="rbd" d="M61 47 L69 61 L65 60 L63 64 Z"/><circle class="kn" cx="59" cy="46" r="4"/></g>' +
+          '<polygon class="tw" points="' + starPts(26, 30, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 34, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'wcxtpencils':
+        h = '';
+        [[46, 18, '#f2c14e', -7], [56, 10, '#4fb36b', -2], [78, 26, '#3f7aa6', 7]].forEach(function (p) {
+          h += '<g transform="rotate(' + p[3] + ' ' + p[0] + ' 100)"><rect x="' + (p[0] - 4) + '" y="' + (p[1] + 10) + '" width="8" height="' + (72 - p[1]) + '" fill="' + p[2] + '"/>' +
+            '<polygon points="' + (p[0] - 4) + ',' + (p[1] + 10) + ' ' + (p[0] + 4) + ',' + (p[1] + 10) + ' ' + p[0] + ',' + p[1] + '" fill="#f1d3a6"/>' +
+            '<polygon points="' + (p[0] - 1.4) + ',' + (p[1] + 3.5) + ' ' + (p[0] + 1.4) + ',' + (p[1] + 3.5) + ' ' + p[0] + ',' + p[1] + '" fill="#3a3a3a"/></g>';
+        });
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxtpen" viewBox="22 6 76 104" width="100" height="137" aria-hidden="true">' +
+          wc(h + '<path d="M66 84 V34 Q66 26 72 26 Q78 26 78 32" stroke="#ffffff" stroke-width="6.4" fill="none" stroke-linecap="round"/>' +
+            '<path d="M66 84 V34 Q66 26 72 26 Q78 26 78 32" stroke="#c8102e" stroke-width="6.4" fill="none" stroke-dasharray="5 5"/>' +
+            '<path d="M34 62 H86 L82 104 Q82 108 78 108 H42 Q38 108 38 104 Z" fill="#2f6b48"/><path d="M74 62 H86 L82 104 Q82 108 78 108 H72 Z" fill="#1f4a33" opacity="0.4"/>' +
+            '<path d="M35 72 H85 L84 82 H36 Z" fill="#c8102e"/>') +
+          ink('<path d="M34 62 H86 L82 104 Q82 108 78 108 H42 Q38 108 38 104 Z"/><path d="M35 72 H85 M36 82 H84"/>') +
+          '<circle class="dt" cx="46" cy="77" r="1.4"/><circle class="dt" cx="56" cy="77" r="1.4"/><circle class="dt" cx="66" cy="77" r="1.4"/><circle class="dt" cx="76" cy="77" r="1.4"/>' +
+          '<polygon class="tw" points="' + starPts(26, 28, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(96, 50, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'wcxtbell':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxtbell" viewBox="4 2 112 108" width="128" height="123" aria-hidden="true">' +
+          '<path class="rg" d="M22 66 Q14 78 22 90"/><path class="rg" d="M13 60 Q2 78 13 96" style="animation-delay:0.4s"/><path class="rg" d="M98 66 Q106 78 98 90"/><path class="rg" d="M107 60 Q118 78 107 96" style="animation-delay:0.4s"/>' +
+          '<g class="sw">' +
+          wc('<rect x="53" y="6" width="14" height="38" rx="7" fill="#8a5a3b"/><rect x="51" y="40" width="18" height="9" rx="2" fill="#b8902a"/>' +
+            '<path d="M42 88 Q40 52 60 48 Q80 52 78 88 Q82 94 90 96 H30 Q38 94 42 88 Z" fill="#d4af55"/>' +
+            '<path d="M64 50 Q80 54 78 88 Q82 94 90 96 H74 Q72 70 64 50 Z" fill="#a8841f" opacity="0.55"/>' +
+            '<path d="M49 58 Q46 72 47 86" stroke="#fff3c4" stroke-width="3.5" fill="none" opacity="0.75"/>' +
+            '<circle cx="60" cy="101" r="5" fill="#6b5420"/>' +
+            '<path transform="translate(55 46) rotate(160) scale(0.5)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(65 46) rotate(20) scale(0.5)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+            '<path d="M60 45 C50 34 40 38 46 46 C50 50 56 47 60 45 Z M60 45 C70 34 80 38 74 46 C70 50 64 47 60 45 Z" fill="#c8102e"/>') +
+          ink('<path d="M42 88 Q40 52 60 48 Q80 52 78 88 Q82 94 90 96 H30 Q38 94 42 88 Z"/><rect x="53" y="6" width="14" height="38" rx="7"/><path d="M57 12 V36"/>') +
+          '<circle class="kn" cx="60" cy="45" r="3.4"/></g></svg>';
+      case 'wcxtchain':
+        var xtCols = ['#c8102e', '#2f7d4f', '#e0b84a', '#3f7aa6', '#b05a7a'];
+        var xtChain = function (x0, x1, y0, sag, n, off) {
+          var ring = '', edge = '', k, x, y, a;
+          for (k = 0; k < n; k++) {
+            x = x0 + k * (x1 - x0) / (n - 1); y = y0 + sag * Math.sin(Math.PI * (x - x0) / (x1 - x0));
+            a = Math.atan(sag * Math.PI / (x1 - x0) * Math.cos(Math.PI * (x - x0) / (x1 - x0))) * 180 / Math.PI;
+            var t = ' transform="rotate(' + a.toFixed(1) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"', c = xtCols[(k + off) % 5];
+            if (k % 2) edge += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="3" ry="8"' + t + ' fill="' + c + '"/>';
+            else ring += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="8.6" ry="5.8"' + t + ' fill="none" stroke="' + c + '" stroke-width="4.2"/>';
+          }
+          return ring + edge;
+        };
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxtchain" viewBox="2 16 116 86" width="152" height="113" aria-hidden="true">' +
+          '<g class="sw">' + wc(xtChain(12, 108, 26, 24, 11, 0)) + '<circle class="gt" cx="34" cy="40" r="1.3"/><circle class="gt" cx="70" cy="49" r="1.2" style="animation-delay:0.6s"/><circle class="gt" cx="92" cy="38" r="1.1" style="animation-delay:1.2s"/></g>' +
+          '<g class="sw2">' + wc(xtChain(24, 96, 64, 20, 9, 2)) + '<circle class="gt" cx="44" cy="78" r="1.2" style="animation-delay:0.9s"/><circle class="gt" cx="78" cy="80" r="1.3" style="animation-delay:1.5s"/></g>' +
+          '<circle class="pin" cx="12" cy="24" r="4.6"/><circle class="pin" cx="108" cy="24" r="4.6"/><circle class="pin" cx="24" cy="62" r="4.2"/><circle class="pin" cx="96" cy="62" r="4.2"/>' +
+          '<circle class="pinh" cx="10.6" cy="22.6" r="1.4"/><circle class="pinh" cx="106.6" cy="22.6" r="1.4"/><circle class="pinh" cx="22.8" cy="60.8" r="1.2"/><circle class="pinh" cx="94.8" cy="60.8" r="1.2"/>' +
+          '<polygon class="tw" points="' + starPts(60, 22, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(60, 98, 4, 1.2, 4, 0) + '" style="animation-delay:1s"/></svg>';
+      case 'xtboard':
+        return '<svg class="dwcc-art dwcc-xtboard" viewBox="2 0 116 100" width="150" height="129" aria-hidden="true">' +
+          '<rect class="fr" x="8" y="18" width="104" height="70" rx="3"/><rect class="bd" x="14" y="24" width="92" height="58"/>' +
+          '<path class="smg" d="M20 78 Q38 72 56 78 M70 30 Q84 27 98 31"/>' +
+          '<text class="ch" x="60" y="49">Merry</text><text class="ch" x="60" y="70">Christmas!</text>' +
+          '<path class="dr" d="M24 30 L26.5 35.5 L32 35.5 L27.5 39 L29.5 44.5 L24 41 L18.5 44.5 L20.5 39 L16 35.5 L21.5 35.5 Z"/>' +
+          '<path class="ul" d="M30 75 Q60 79 92 74"/>' +
+          '<rect class="tray" x="4" y="88" width="112" height="6" rx="2"/><rect class="chk" x="22" y="84" width="16" height="4" rx="2"/><rect class="er" x="84" y="81" width="20" height="7" rx="1.5"/><rect class="erf" x="84" y="85" width="20" height="3"/>' +
+          '<path class="hat" d="M92 24 Q96 2 118 8 Q108 12 110 22 Z"/><rect class="hb" x="88" y="19" width="28" height="7" rx="3.5" transform="rotate(8 102 22)"/><circle class="hb" cx="118" cy="8" r="4"/></svg>';
+      case 'xtreport':
+        h = '<svg class="dwcc-art dwcc-xtreport" viewBox="12 2 100 114" width="114" height="130" aria-hidden="true"><g transform="rotate(-4 60 58)">' +
+          '<rect class="pp" x="22" y="8" width="76" height="100" rx="3"/><path class="hd" d="M25 8 H95 Q98 8 98 11 V26 H22 V11 Q22 8 25 8 Z"/>' +
+          '<text class="tt" x="60" y="19.6">CHRISTMAS REPORT</text>';
+        ['Kindness', 'Patience', 'Brilliance'].forEach(function (t, k) {
+          var y = 42 + k * 14;
+          h += '<text class="lb" x="30" y="' + y + '">' + t + '</text><path class="rl" d="M30 ' + (y + 4) + ' H90"/>';
+          for (var s = 0; s < 3; s++) h += '<polygon class="st" points="' + starPts(70 + s * 9, y - 2.6, 4, 1.7, 5, 0) + '" style="animation-delay:' + (k * 0.6 + s * 0.2).toFixed(1) + 's"/>';
+        });
+        return h + '<text class="lb" x="30" y="92">Overall</text><text class="gr" x="74" y="96">A+</text><ellipse class="rc" cx="74" cy="90.5" rx="15" ry="10"/></g>' +
+          '<path transform="translate(100 110) rotate(200) scale(0.42)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(102 110) rotate(250) scale(0.42)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+          '<circle cx="102" cy="110" r="3" fill="#c8102e"/><circle cx="106" cy="107" r="2.8" fill="#c8102e"/></svg>';
+      case 'xtcat':
+        return '<svg class="dwcc-art dwcc-pet dwcc-xtcat" viewBox="14 6 92 120" width="112" height="146" aria-hidden="true">' +
+          catFront({ fur: '#3a2a24', dark: '#241812', cream: '#e9b47a', eye: '#e0b040', ear: '#e9a6b4', whisker: '#cdbfb4',
+            under: '<path d="M40 50 Q44 38 56 39 Q50 46 52 54 Q44 57 40 50 Z" fill="#d9822b"/><path d="M71 68 Q79 63 81 55 Q79 66 72 71 Z" fill="#d9822b"/>',
+            face: '<circle cx="51" cy="56" r="7" fill="none" stroke="#c8a24a" stroke-width="1.8"/><circle cx="69" cy="56" r="7" fill="none" stroke="#c8a24a" stroke-width="1.8"/><path d="M58 55 Q60 53 62 55" stroke="#c8a24a" stroke-width="1.6" fill="none"/>',
+            top: '<path d="M46 26 V33 Q60 39 74 33 V26 Z" fill="#2b2b30"/><polygon points="60,12 85,19 60,26 35,19" fill="#2b2b30"/><polygon points="60,14 80,19 60,24 40,19" fill="#3a3a42"/>' +
+              '<path d="M60 19 L80 21 V33" stroke="#c8102e" stroke-width="1.6" fill="none"/><path d="M78 33 L80 40 L82 33 Z" fill="#c8102e"/><circle cx="60" cy="19" r="1.8" fill="#c8102e"/>',
+            front: '<path d="M38 94 Q44 86 50 92 Q46 102 40 106 Z" fill="#d9822b"/>' +
+              '<g class="ap"><path d="M60 100 C54 95 45 97 45 106 C45 114 52 120 56 119 Q60 118 64 119 C68 120 75 114 75 106 C75 97 66 95 60 100 Z" fill="#c8102e"/><path d="M60 100 Q59 95 61 92" stroke="#6b4428" stroke-width="2" fill="none"/>' +
+              '<path d="M61 95 Q67 89 72 93 Q66 97 61 95 Z" fill="#2f7d4f"/><ellipse cx="51" cy="105" rx="2" ry="4" fill="#ffffff" opacity="0.5"/></g>' }) +
+          '<polygon class="tw" points="' + starPts(24, 36, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 50, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'xtdog':
+        return '<svg class="dwcc-art dwcc-pet dwcc-xtdog" viewBox="14 4 92 124" width="110" height="148" aria-hidden="true">' +
+          dogFront({ fur: '#f4f1ea', ear: '#c98a4b', muzzle: '#fbf8f2', chest: '#fbf8f2', tail: '#e9e4da',
+            patch: '<path d="M62 40 Q77 38 79 52 Q75 61 64 57 Q60 48 62 40 Z" fill="#c98a4b"/>',
+            face: '<g transform="rotate(-8 60 71)"><path d="M32 65 H82 L86 68 L82 71 L86 74 L82 77 H32 Z" fill="#ffffff" stroke="#bdb5a8" stroke-width="0.8"/>' +
+              '<text x="55" y="73.2" font-family="DM Sans,Arial,sans-serif" font-weight="700" font-size="5.6" letter-spacing="0.5" text-anchor="middle" fill="#3f6fa6">HOMEWORK</text></g>',
+            top: '<path d="M42 40 Q44 12 76 16 Q66 22 72 36 Z" fill="#c8102e"/><rect x="40" y="34" width="40" height="8" rx="4" fill="#ffffff"/><circle cx="77" cy="16" r="5" fill="#ffffff"/>',
+            front: '<path d="M24 120 L30 116 L33 121 L28 124 Z" fill="#ffffff" stroke="#bdb5a8" stroke-width="0.6"/><path d="M88 118 L95 117 L94 123 L89 122 Z" fill="#ffffff" stroke="#bdb5a8" stroke-width="0.6"/>' }) +
+          '<polygon class="tw" points="' + starPts(24, 34, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 44, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'wcxnbpies':
+        h = '';
+        [[38, 70], [82, 70], [60, 80]].forEach(function (p) {
+          h += '<path d="M' + (p[0] - 19) + ' ' + p[1] + ' L' + (p[0] - 15) + ' ' + (p[1] + 12) + ' H' + (p[0] + 15) + ' L' + (p[0] + 19) + ' ' + p[1] + ' Z" fill="#c8904e"/>' +
+            '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="19" ry="7" fill="#e6b877"/>' +
+            '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="18.4" ry="6.5" fill="none" stroke="#b5783a" stroke-width="2.6" stroke-dasharray="3 2"/>' +
+            '<polygon transform="translate(' + p[0] + ' ' + p[1] + ') scale(1 0.5)" points="' + starPts(0, 0, 9, 3.8, 5, 0) + '" fill="#7a2e1e"/>' +
+            '<circle cx="' + (p[0] - 7) + '" cy="' + (p[1] - 1) + '" r="0.9" fill="#ffffff"/><circle cx="' + (p[0] + 8) + '" cy="' + (p[1] + 1) + '" r="0.9" fill="#ffffff"/>';
+        });
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxnbpies" viewBox="8 42 104 62" width="168" height="100" aria-hidden="true">' +
+          '<path class="st" d="M38 60 Q35 55 38 50 Q41 45 38 42"/><path class="st" d="M82 60 Q79 55 82 50 Q85 45 82 42" style="animation-delay:0.9s"/><path class="st" d="M60 70 Q57 64 60 58 Q63 52 60 46" style="animation-delay:1.8s"/>' +
+          wc('<ellipse cx="60" cy="89" rx="52" ry="14" fill="#fbf7f0"/><ellipse cx="60" cy="89" rx="49" ry="12" fill="none" stroke="#3f7aa6" stroke-width="2.4" stroke-dasharray="4 3"/>' +
+            '<ellipse cx="60" cy="87" rx="38" ry="9" fill="#eef2f6"/>' + h +
+            '<path transform="translate(16 92) rotate(-30) scale(0.4)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(16 92) rotate(15) scale(0.4)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+            '<circle cx="16" cy="92" r="3" fill="#c8102e"/><circle cx="12" cy="94" r="2.8" fill="#c8102e"/>') +
+          ink('<path d="M8 89 A52 14 0 0 0 112 89"/>') + '</svg>';
+      case 'wcxnbsnowman':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxnbsnow" viewBox="4 2 112 114" width="134" height="137" aria-hidden="true">' +
+          wc('<path d="M0 116 Q22 102 46 104 Q60 106 74 104 Q98 102 120 116 Z" fill="#e3ecf5"/>' +
+            '<path d="M45 64 L24 48 M30 53 L24 54 M30 53 L28 47" stroke="#6b4428" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+            '<circle cx="60" cy="92" r="22" fill="#d3e0ec"/><circle cx="57" cy="90" r="20" fill="#ffffff"/>' +
+            '<circle cx="60" cy="63" r="16" fill="#d3e0ec"/><circle cx="57.5" cy="61.5" r="14.5" fill="#ffffff"/>' +
+            '<circle cx="60" cy="38" r="13" fill="#d3e0ec"/><circle cx="58" cy="37" r="11.8" fill="#ffffff"/>' +
+            '<path d="M46 49 Q60 55 74 49 L74 55 Q60 61 46 55 Z" fill="#2f7d4f"/><path d="M50 54 L46 74 L54 74 L56 56 Z" fill="#2f7d4f"/><path d="M46.6 70 H54.4" stroke="#c8102e" stroke-width="2"/>' +
+            '<path d="M46 30 Q47 12 60 11 Q73 12 74 30 Z" fill="#c8102e"/><rect x="44" y="25" width="32" height="6" rx="3" fill="#a50d26"/><circle cx="60" cy="9" r="5" fill="#ffffff"/>' +
+            '<polygon points="60,40.5 74,43 60,44.5" fill="#e07a2a"/>') +
+          ink('<circle cx="60" cy="92" r="22"/><circle cx="60" cy="63" r="16"/><path d="M47 38 A13 13 0 0 0 73 38"/><path d="M46 30 Q47 12 60 11 Q73 12 74 30"/>') +
+          '<circle class="cl" cx="55" cy="36" r="1.7"/><circle class="cl" cx="64" cy="36" r="1.7"/><circle class="cl" cx="54.5" cy="45" r="0.9"/><circle class="cl" cx="57.5" cy="46.6" r="0.9"/><circle class="cl" cx="61.5" cy="46.6" r="0.9"/><circle class="cl" cx="64.5" cy="45" r="0.9"/>' +
+          '<circle class="cl" cx="60" cy="65" r="1.8"/><circle class="cl" cx="60" cy="73" r="1.8"/><circle class="cl" cx="60" cy="88" r="1.9"/>' +
+          '<g class="wv">' + wc('<path d="M75 64 L96 46 M90 51 L96 52 M90 51 L91 45" stroke="#6b4428" stroke-width="2.6" fill="none" stroke-linecap="round"/>') + '</g></svg>';
+      case 'wcxnbpoinsettia':
+        h = '';
+        for (i = 0; i < 5; i++) h += '<ellipse cx="60" cy="32" rx="7.5" ry="20" transform="rotate(' + (i * 72 + 36) + ' 60 52)" fill="#2f6b48"/>';
+        for (i = 0; i < 7; i++) h += '<ellipse cx="60" cy="36" rx="6.6" ry="16" transform="rotate(' + (i * 51.4) + ' 60 52)" fill="#c8102e" opacity="0.92"/>';
+        for (i = 0; i < 5; i++) h += '<ellipse cx="60" cy="44" rx="4.4" ry="9" transform="rotate(' + (i * 72 + 25) + ' 60 52)" fill="#e5484d"/>';
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxnbpoin" viewBox="10 8 100 104" width="112" height="116" aria-hidden="true">' +
+          wc(h + '<circle cx="58" cy="50" r="2.2" fill="#d4c23a"/><circle cx="62" cy="50" r="2.2" fill="#8db35a"/><circle cx="60" cy="54" r="2.2" fill="#d4c23a"/>' +
+            '<path d="M34 72 L44 69 L52 76 L60 69 L68 76 L76 69 L86 72 L80 108 H40 Z" fill="#c9a27a"/><path d="M70 72 L86 72 L80 108 H72 Z" fill="#a9824f" opacity="0.5"/>' +
+            '<path d="M37 86 Q60 90 83 86" stroke="#7a5230" stroke-width="2.4" fill="none"/>') +
+          ink('<path d="M34 72 L44 69 L52 76 L60 69 L68 76 L76 69 L86 72 L80 108 H40 Z"/>') +
+          '<path class="bw" d="M50 88 Q42 80 46 92 Q48 96 50 88 Z M50 88 Q58 80 54 92 Q52 96 50 88 Z"/>' +
+          '<g class="tg"><path class="ts" d="M50 89 Q52 96 56 98"/><g transform="rotate(-8 64 102)"><rect class="tgb" x="54" y="96" width="24" height="12" rx="2"/><text class="tgt" x="66" y="104.2">Hello!</text></g></g></svg>';
+      case 'wcxnblantern':
+        h = '';
+        for (i = 0; i < 18; i++) {
+          var nbX = 6 + i * 6, nbY = 11 - 6 * Math.sin(Math.PI * i / 17);
+          h += '<path d="M' + nbX.toFixed(1) + ' ' + nbY.toFixed(1) + ' l-4 -6 M' + nbX.toFixed(1) + ' ' + nbY.toFixed(1) + ' l4 -6 M' + nbX.toFixed(1) + ' ' + nbY.toFixed(1) + ' l-3 6 M' + nbX.toFixed(1) + ' ' + nbY.toFixed(1) + ' l3 6" stroke="' + (i % 2 ? '#2f6b48' : '#3f8a5a') + '" stroke-width="2.2" stroke-linecap="round"/>';
+        }
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxnblant" viewBox="6 -2 108 112" width="116" height="120" aria-hidden="true">' +
+          wc('<path d="M2 14 Q60 -2 118 12" stroke="#6b4428" stroke-width="3.4" fill="none"/>' + h + '<path d="M18 6 Q40 -2 60 2 Q80 -2 102 6 Q80 2 60 6 Q40 2 18 6 Z" fill="#ffffff"/>') +
+          '<g class="sw"><circle class="gl" cx="60" cy="68" r="30"/>' +
+          wc('<path d="M60 6 V24" stroke="#2b2b30" stroke-width="2"/><circle cx="60" cy="26" r="4" stroke="#2b2b30" stroke-width="2.4" fill="none"/>' +
+            '<rect x="44" y="42" width="32" height="48" fill="#f6d98a"/><rect x="54" y="62" width="12" height="27" rx="1.5" fill="#fbf3e2"/>' +
+            '<path d="M38 42 L48 30 H72 L82 42 Z" fill="#2b2b30"/><path d="M46 32 Q60 24 74 32 L72 34 H48 Z" fill="#ffffff"/>' +
+            '<rect x="38" y="89" width="44" height="6" fill="#2b2b30"/><rect x="42" y="95" width="36" height="5" fill="#2b2b30"/>') +
+          '<path class="fm" d="M44 42 V90 M76 42 V90"/><rect class="fm2" x="38" y="40" width="44" height="4"/>' + flameSvg(60, 62, 0) +
+          '<path class="bw" d="M60 30 Q50 20 48 28 Q50 34 60 30 Z M60 30 Q70 20 72 28 Q70 34 60 30 Z"/><path class="bw" d="M58 31 L54 40 L58 38 Z M62 31 L66 40 L62 38 Z"/></g>' +
+          '<polygon class="tw" points="' + starPts(22, 50, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 70, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'wcxnbparcel':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxnbparc" viewBox="8 14 104 96" width="128" height="118" aria-hidden="true"><g class="hp">' +
+          wc('<polygon points="20,52 84,52 100,40 36,40" fill="#dcb47e"/>' +
+            '<rect x="20" y="52" width="64" height="50" fill="#c9a06a"/>' +
+            '<polygon points="84,52 100,40 100,90 84,102" fill="#a97f4c"/>' +
+            '<path d="M52 52 V102 M20 77 H84 L100 65 M52 52 L68 40 M28 46 L92 46" stroke="#f5ead6" stroke-width="2.4" fill="none"/>' +
+            '<path transform="translate(60 45) rotate(185) scale(0.45)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(60 45) rotate(-15) scale(0.45)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+            '<rect x="25" y="82" width="25" height="13" fill="#fbf7f0" transform="rotate(-5 37 88)"/>') +
+          ink('<polygon points="20,52 84,52 100,40 36,40"/><rect x="20" y="52" width="64" height="50"/><path d="M84 102 L100 90 V40"/>') +
+          '<text class="lb" x="37.5" y="90.4" transform="rotate(-5 37 88)">THANK YOU</text>' +
+          '<path class="rb" d="M60 45 C50 32 40 36 46 44 C50 48 56 47 60 45 Z M60 45 C70 32 80 36 74 44 C70 48 64 47 60 45 Z"/><circle class="kn" cx="60" cy="45" r="3.4"/>' +
+          '<circle class="br" cx="66" cy="49" r="2.6"/><circle class="br" cx="69" cy="47" r="2.4"/></g>' +
+          '<polygon class="tw" points="' + starPts(18, 30, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(104, 28, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'nbhouses':
+        h = '<svg class="dwcc-art dwcc-nbhouses" viewBox="4 2 112 110" width="148" height="145" aria-hidden="true">' +
+          '<circle class="pf" cx="30" cy="10" r="4"/><circle class="pf" cx="88" cy="10" r="4" style="animation-delay:1.3s"/>' +
+          '<rect class="cy" x="25" y="14" width="10" height="20"/><rect class="cy" x="83" y="14" width="10" height="20"/><rect class="cys" x="24" y="13" width="12" height="3"/><rect class="cys" x="82" y="13" width="12" height="3"/>' +
+          '<rect class="hl" x="14" y="48" width="46" height="58"/><rect class="hr" x="60" y="48" width="46" height="58"/><path class="pw" d="M60 48 V106"/>' +
+          '<polygon class="rf" points="8,50 26,26 94,26 112,50"/><path class="sr" d="M8 50 L26 26 H94 L112 50"/>';
+        [[20, 56], [44, 56], [66, 56], [90, 56], [20, 80], [90, 80]].forEach(function (w, k) {
+          h += '<rect class="wn" x="' + w[0] + '" y="' + w[1] + '" width="10" height="13" style="animation-delay:' + (k * 0.5) + 's"/><path class="wf" d="M' + (w[0] + 5) + ' ' + w[1] + ' V' + (w[1] + 13) + ' M' + w[0] + ' ' + (w[1] + 6.5) + ' H' + (w[0] + 10) + '"/>';
+        });
+        h += '<rect class="dl" x="40" y="80" width="14" height="26"/><rect class="dr" x="66" y="80" width="14" height="26"/>' +
+          '<circle class="wr" cx="47" cy="89" r="4.4"/><circle class="wr" cx="73" cy="89" r="4.4"/><path class="bw" d="M47 93 l-2.4 2.6 l4.8 0 Z M73 93 l-2.4 2.6 l4.8 0 Z"/>' +
+          '<path class="wire" d="M8 51 Q21 58 34 51 Q47 58 60 51 Q73 58 86 51 Q99 58 112 51"/>';
+        [8, 34, 60, 86].forEach(function (a, s) {
+          [[6.5, 53.6], [13, 54.5], [19.5, 53.6]].forEach(function (b, k) {
+            h += '<circle class="bl c' + ((s * 3 + k) % 4) + '" cx="' + (a + b[0]) + '" cy="' + b[1] + '" r="2" style="animation-delay:' + (((s * 3 + k) % 5) * 0.35).toFixed(2) + 's"/>';
+          });
+        });
+        return h + '<path class="gd" d="M2 112 Q8 104 20 105 H100 Q112 104 118 112 Z"/></svg>';
+      case 'nbbin':
+        return '<svg class="dwcc-art dwcc-nbbin" viewBox="14 0 92 116" width="100" height="126" aria-hidden="true">' +
+          '<ellipse class="sh" cx="60" cy="109" rx="34" ry="4"/>' +
+          '<path class="bd" d="M34 40 H86 L82 102 H38 Z"/><path class="bs" d="M74 40 H86 L82 102 H72 Z"/>' +
+          '<path class="tn" d="M35 58 Q47 66 60 58 Q73 66 85 58"/><path class="tn2" d="M35 58 Q47 66 60 58 Q73 66 85 58"/>' +
+          '<text class="no" x="58" y="90">12</text>' +
+          '<circle class="wh" cx="40" cy="103" r="7"/><circle class="wh" cx="80" cy="103" r="7"/><circle class="hub" cx="40" cy="103" r="2.4"/><circle class="hub" cx="80" cy="103" r="2.4"/>' +
+          '<g class="ld"><path class="lid" d="M30 32 H90 Q92 32 92 35 V41 H28 V35 Q28 32 30 32 Z"/>' +
+          '<path class="hat" d="M42 34 Q48 6 76 10 Q66 16 70 32 Z"/><rect class="hb" x="40" y="28" width="34" height="7" rx="3.5"/><circle class="hb" cx="77" cy="10" r="5"/></g>' +
+          '<polygon class="tw" points="' + starPts(22, 30, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 52, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/><polygon class="tw" points="' + starPts(96, 18, 3.5, 1, 4, 0) + '" style="animation-delay:2s"/></svg>';
+      case 'nbcat':
+        return '<svg class="dwcc-art dwcc-pet dwcc-nbcat" viewBox="6 8 108 140" width="108" height="140" aria-hidden="true">' +
+          catFront({ fur: '#e08a3a', dark: '#b8651f', cream: '#ffffff', eye: '#5aa36b', ear: '#f0b0b8', whisker: '#f3e2d0', marks: true, paw: '#ffffff',
+            back: '<rect x="8" y="121" width="104" height="27" fill="#a5473a"/><path d="M8 134 H112 M28 121 V134 M56 121 V134 M84 121 V134 M14 134 V148 M42 134 V148 M70 134 V148 M98 134 V148" stroke="#7e3328" stroke-width="1.4"/>' +
+              '<path d="M6 122 Q30 115 60 118 Q90 115 114 122 V126 Q90 122 60 124 Q30 122 6 126 Z" fill="#ffffff"/>',
+            front: '<path d="M44 78 Q60 86 76 78" stroke="#2f7d4f" stroke-width="4" fill="none" stroke-linecap="round"/><circle class="bell" cx="60" cy="85" r="3.4" fill="#e0b84a"/>' }) +
+          '<polygon class="tw" points="' + starPts(22, 40, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(100, 52, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'nbdog':
+        h = '';
+        for (i = 0; i < 8; i++) {
+          var fx = 12 + i * 12;
+          h += '<path d="M' + fx + ' 90 L' + (fx + 5) + ' 84 L' + (fx + 10) + ' 90 V132 H' + fx + ' Z" fill="#b98a5a" stroke="#8a5a3b" stroke-width="1"/><path d="M' + fx + ' 90 L' + (fx + 5) + ' 84 L' + (fx + 10) + ' 90 Q' + (fx + 5) + ' 88 ' + fx + ' 90 Z" fill="#ffffff"/>';
+        }
+        h += '<path d="M10 104 H108" stroke="#8a5a3b" stroke-width="3"/><path class="wire" d="M10 98 Q24 104 38 98 Q52 104 66 98 Q80 104 94 98 Q101 101 108 98"/>';
+        [17, 31, 45, 59, 73, 87, 101].forEach(function (x, k) { h += '<circle class="bl c' + (k % 4) + '" cx="' + x + '" cy="' + (x === 101 ? 100.4 : 101.2) + '" r="2" style="animation-delay:' + ((k % 5) * 0.35).toFixed(2) + 's"/>'; });
+        h += '<ellipse cx="47" cy="86" rx="7" ry="4.5" fill="#2a2522"/><ellipse cx="73" cy="86" rx="7" ry="4.5" fill="#2a2522"/>';
+        return '<svg class="dwcc-art dwcc-pet dwcc-nbdog" viewBox="6 4 108 130" width="112" height="135" aria-hidden="true">' +
+          dogFront({ fur: '#2a2522', ear: '#1d1816', muzzle: '#3d3430', chest: '#2a2522', tail: '#2a2522', eye: '#8a6034', tongue: true,
+            top: '<path d="M44 38 Q52 6 86 14 Q72 22 76 36 Z" fill="#2f7d4f"/><rect x="42" y="33" width="38" height="7" rx="3.5" fill="#c8102e"/><circle cx="87" cy="14" r="4" fill="#e0b84a"/>',
+            front: h }) +
+          '<polygon class="tw" points="' + starPts(20, 40, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(102, 60, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'wcxexjumper':
+        h = '<path d="M34 67';
+        for (i = 0; i < 13; i++) h += ' l2 ' + (i % 2 ? '4' : '-4') + ' l2 ' + (i % 2 ? '-4' : '4');
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxexjump" viewBox="4 0 112 112" width="130" height="130" aria-hidden="true"><g class="sw">' +
+          wc('<path d="M60 4 Q66 4 66 10 Q66 15 60 17 V22" stroke="#8a8f98" stroke-width="2.2" fill="none"/><path d="M60 22 L22 37 H98 Z" fill="none" stroke="#8a5a3b" stroke-width="4" stroke-linejoin="round"/>' +
+            '<path d="M42 30 L24 38 L10 74 L24 80 L34 56 L34 104 H86 L86 56 L96 80 L110 74 L96 38 L78 30 Q70 38 60 38 Q50 38 42 30 Z" fill="#c8102e"/>' +
+            '<path d="M86 56 L86 104 H76 L78 50 Z" fill="#8e0a20" opacity="0.35"/>' +
+            '<path d="M34 62 H86 V72 H34 Z" fill="#fbf7f0"/>' + h + '" stroke="#2f7d4f" stroke-width="2" fill="none"/>' +
+            '<rect x="34" y="96" width="52" height="8" fill="#2f7d4f"/><path d="M10 74 L24 80 L22 86 L8 80 Z M110 74 L96 80 L98 86 L112 80 Z" fill="#2f7d4f"/>' +
+            '<path d="M42 30 Q50 38 60 38 Q70 38 78 30 Q72 43 60 43 Q48 43 42 30 Z" fill="#2f7d4f"/>' +
+            '<path d="M46 80 V88 M42 84 H50 M43 81 L49 87 M49 81 L43 87 M74 80 V88 M70 84 H78 M71 81 L77 87 M77 81 L71 87 M60 47 V55 M56 51 H64 M57 48 L63 54 M63 48 L57 54" stroke="#ffffff" stroke-width="1.4"/>') +
+          ink('<path d="M42 30 L24 38 L10 74 L24 80 L34 56 L34 104 H86 L86 56 L96 80 L110 74 L96 38 L78 30 Q70 38 60 38 Q50 38 42 30 Z"/>') +
+          '<path class="tl" d="M101 83 L103 92"/><g transform="rotate(8 104 98)"><rect class="tgb" x="93" y="92" width="22" height="11" rx="1.5"/><text class="tgt" x="104" y="99.6">MINE</text></g></g></svg>';
+      case 'wcxexcrown':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxexcrown" viewBox="10 14 100 82" width="146" height="120" aria-hidden="true">' +
+          '<rect class="cf c0" x="18" y="22" width="5" height="3" rx="0.8"/><rect class="cf c1" x="98" y="22" width="5" height="3" rx="0.8" style="animation-delay:0.7s"/><rect class="cf c2" x="100" y="82" width="5" height="3" rx="0.8" style="animation-delay:1.4s"/><rect class="cf c3" x="12" y="82" width="5" height="3" rx="0.8" style="animation-delay:2s"/>' +
+          '<g class="bb"><g transform="rotate(-8 60 60)">' +
+          wc('<path d="M18 56 L30 30 L40 52 L52 24 L60 48 L68 24 L80 52 L90 30 L102 56 V82 Q60 90 18 82 Z" fill="#f2c14e"/>' +
+            '<path d="M18 68 Q60 76 102 68 V82 Q60 90 18 82 Z" fill="#e0a92e"/>' +
+            '<path d="M26 60 V76" stroke="#fff3c4" stroke-width="3" opacity="0.8"/><path d="M86 52 L90 32 L102 56 V82 Q94 84 86 85 Z" fill="#c98f1e" opacity="0.35"/>') +
+          ink('<path d="M18 56 L30 30 L40 52 L52 24 L60 48 L68 24 L80 52 L90 30 L102 56 V82 Q60 90 18 82 Z"/><path d="M40 52 V84 M60 48 V86 M80 52 V84 M18 68 Q60 76 102 68"/>') +
+          '</g></g><polygon class="tw" points="' + starPts(26, 20, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(100, 34, 4, 1.2, 4, 0) + '" style="animation-delay:1.1s"/><polygon class="tw" points="' + starPts(60, 93, 3.5, 1, 4, 0) + '" style="animation-delay:1.8s"/></svg>';
+      case 'wcxexcracker':
+        var exHalf = '<path d="M52 46 H26 Q21 46 19 52 Q14 49 6 43 Q8 52 3 58 Q8 62 3 68 Q9 66 6 77 Q14 71 19 68 Q21 74 26 74 H52 L48 70 L52 66 L48 62 L52 58 L48 54 L52 50 Z" fill="CL"/>' +
+          '<rect x="27" y="46" width="4" height="28" fill="#e0b84a"/><rect x="42" y="46" width="4" height="28" fill="#e0b84a"/><path d="M26 50 H50" stroke="#ffffff" stroke-width="2.4" opacity="0.45"/>';
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxexcrack" viewBox="0 24 120 72" width="164" height="98" aria-hidden="true">' +
+          '<g class="bs"><path d="M60 38 V28 M50 42 L43 35 M70 42 L77 35 M60 82 V92 M50 78 L43 85 M70 78 L77 85"/></g>' +
+          '<g class="pz"><path class="ph" d="M50 66 V55 L54 59 L57 51 L60 57 L63 51 L66 59 L70 55 V66 Z"/><polygon class="ps" points="' + starPts(60, 43, 4.5, 2, 5, 0) + '"/></g>' +
+          '<g class="hl">' + wc(exHalf.replace('CL', '#c8102e')) + ink('<path d="M52 46 H26 Q21 46 19 52 M19 68 Q21 74 26 74 H52"/>') + '</g>' +
+          '<g class="hr"><g transform="translate(120 0) scale(-1 1)">' + wc(exHalf.replace('CL', '#2f7d4f')) + ink('<path d="M52 46 H26 Q21 46 19 52 M19 68 Q21 74 26 74 H52"/>') + '</g></g></svg>';
+      case 'wcxexcandles':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxexcand" viewBox="8 8 104 98" width="128" height="121" aria-hidden="true">' +
+          '<circle class="gl" cx="38" cy="25" r="10"/><circle class="gl" cx="82" cy="33" r="10" style="animation-delay:0.8s"/>' +
+          wc('<rect x="31" y="34" width="14" height="58" rx="2" fill="#fbf3e2"/><path d="M31 34 H45 V40 Q43 46 41 40 Q38 50 36 40 Q34 44 31 39 Z" fill="#efe2c6"/>' +
+            '<rect x="75" y="42" width="14" height="50" rx="2" fill="#f6dfe4"/><path d="M75 42 H89 V47 Q86 54 84 47 Q81 51 78 46 Q76 49 75 46 Z" fill="#ecc9d1"/>' +
+            '<ellipse cx="38" cy="94" rx="18" ry="5" fill="#d4af55"/><path d="M20 94 Q20 102 38 102 Q56 102 56 94 Z" fill="#b8902a"/><circle cx="17" cy="96" r="4" stroke="#b8902a" stroke-width="2.4" fill="none"/>' +
+            '<ellipse cx="82" cy="94" rx="18" ry="5" fill="#d4af55"/><path d="M64 94 Q64 102 82 102 Q100 102 100 94 Z" fill="#b8902a"/><circle cx="103" cy="96" r="4" stroke="#b8902a" stroke-width="2.4" fill="none"/>' +
+            '<path transform="translate(60 100) rotate(200) scale(0.4)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(60 100) rotate(-20) scale(0.4)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+            '<circle cx="58" cy="100" r="2.8" fill="#c8102e"/><circle cx="62" cy="101" r="2.8" fill="#c8102e"/><circle cx="60" cy="97" r="2.6" fill="#a50d26"/>') +
+          ink('<rect x="31" y="34" width="14" height="58" rx="2"/><rect x="75" y="42" width="14" height="50" rx="2"/><path d="M20 94 Q20 102 38 102 Q56 102 56 94 M64 94 Q64 102 82 102 Q100 102 100 94"/>') +
+          '<path class="wk" d="M38 34 V30 M82 42 V38"/>' + flameSvg(38, 31, 0) + flameSvg(82, 39, 1) + '</svg>';
+      case 'wcxexmistletoe':
+        h = '';
+        [[34, 72, 40], [46, 74, -30], [54, 80, 20], [66, 80, -20], [74, 74, 30], [86, 72, -40], [48, 54, 62], [72, 54, -62]].forEach(function (l, k) {
+          h += '<ellipse cx="' + l[0] + '" cy="' + l[1] + '" rx="5.4" ry="13" transform="rotate(' + l[2] + ' ' + l[0] + ' ' + l[1] + ')" fill="' + (k % 2 ? '#7ea34f' : '#94b85e') + '"/>';
+        });
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxexmist" viewBox="22 0 96 90" width="132" height="124" aria-hidden="true"><g class="sw">' +
+          wc('<path d="M60 0 V26" stroke="#c8102e" stroke-width="3"/><path d="M60 30 V42 M60 42 Q48 52 40 64 M60 42 Q72 52 80 64 M60 42 V70" stroke="#6b7a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + h) +
+          ink('<path d="M60 42 Q48 52 40 64 M60 42 Q72 52 80 64 M60 42 V70"/>') +
+          '<circle class="be" cx="39" cy="64" r="3.2"/><circle class="be" cx="43" cy="67" r="3"/><circle class="be" cx="58" cy="70" r="3.2"/><circle class="be" cx="62" cy="72" r="3"/><circle class="be" cx="80" cy="64" r="3.2"/><circle class="be" cx="77" cy="67" r="3"/>' +
+          '<path class="rb" d="M60 28 C50 16 40 20 46 28 C50 33 56 30 60 28 Z M60 28 C70 16 80 20 74 28 C70 33 64 30 60 28 Z"/><path class="rb" d="M58 29 L52 40 L56 38 Z M62 29 L68 40 L64 38 Z"/><circle class="kn" cx="60" cy="28" r="3.2"/>' +
+          '<path class="ts" d="M64 30 Q76 32 88 34"/><g class="tg"><g transform="rotate(10 98 40)"><rect class="tgb" x="86" y="33" width="26" height="13" rx="2"/><circle class="th" cx="89.5" cy="39.5" r="1.4"/><text class="tgt" x="100.5" y="42.6">NOPE</text></g></g></g></svg>';
+      case 'extag':
+        return '<svg class="dwcc-art dwcc-extag" viewBox="2 6 116 96" width="150" height="124" aria-hidden="true">' +
+          '<path class="str" d="M0 22 Q10 34 18 56"/>' +
+          '<g transform="rotate(-6 60 56)"><path class="tg" d="M24 24 H108 Q112 24 112 28 V84 Q112 88 108 88 H24 L8 72 V40 Z"/>' +
+          '<circle class="hole" cx="18" cy="56" r="3.6"/><path class="ring" d="M18 56 m-6 0 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"/>' +
+          '<text class="to" x="28" y="44">Merry Christmas,</text>' +
+          '<text class="lv" x="28" y="66">Love</text><path class="sk" d="M26 62 H56"/>' +
+          '<text class="bw" x="58" y="66">best wishes</text>' +
+          '<text class="me" x="28" y="80">Me x</text>' +
+          '<path transform="translate(104 30) rotate(115) scale(0.34)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(104 30) rotate(70) scale(0.34)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+          '<circle cx="104" cy="30" r="2.6" fill="#c8102e"/><circle cx="100" cy="29" r="2.4" fill="#c8102e"/></g></svg>';
+      case 'extruce':
+        return '<svg class="dwcc-art dwcc-extruce" viewBox="6 2 108 112" width="118" height="122" aria-hidden="true">' +
+          '<path class="cw" d="M46 106 V26 Q46 12 34 12 Q22 12 22 22"/><path class="cr" d="M46 106 V26 Q46 12 34 12 Q22 12 22 22"/>' +
+          '<g class="fl"><path class="fw" d="M49 30 Q66 24 82 30 Q96 36 108 30 V64 Q96 70 82 64 Q66 58 49 64 Z"/><path class="fs" d="M49 42 Q66 36 82 42 Q96 48 108 42 M49 54 Q66 48 82 54"/></g>' +
+          '<path class="sd" d="M2 114 Q22 98 46 99 Q70 98 118 114 Z"/><path class="snl" d="M14 106 Q30 100 46 101 Q62 100 80 104"/>' +
+          '<path transform="translate(50 100) rotate(-20) scale(0.4)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(50 100) rotate(25) scale(0.4)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+          '<circle cx="50" cy="100" r="2.8" fill="#c8102e"/><circle cx="54" cy="102" r="2.6" fill="#c8102e"/>' +
+          '<polygon class="tw" points="' + starPts(96, 14, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(16, 60, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'excat':
+        return '<svg class="dwcc-art dwcc-pet dwcc-excat" viewBox="14 6 92 120" width="112" height="146" aria-hidden="true">' +
+          catFront({ fur: '#f7f5f2', dark: '#ddd6cc', cream: '#ffffff', eye: '#6fa8dc', ear: '#f4b0bf', whisker: '#c9c2ba', tail: '#ece8e2',
+            face: '<path d="M46.6 50.6 H55.4 V56.2 Q51 54.4 46.6 56.2 Z" fill="#e6e0d8"/><path d="M64.6 50.6 H73.4 V56.2 Q69 54.4 64.6 56.2 Z" fill="#e6e0d8"/><path d="M46.6 56.2 Q51 54.4 55.4 56.2 M64.6 56.2 Q69 54.4 73.4 56.2" stroke="#8a8078" stroke-width="1" fill="none"/>',
+            top: '<g transform="rotate(-18 76 34)"><path d="M66 36 Q70 16 90 19 Q80 24 84 34 Z" fill="#c8102e"/><rect x="63" y="31" width="25" height="6" rx="3" fill="#ffffff"/><circle cx="90" cy="19" r="3.6" fill="#ffffff"/></g>',
+            front: '<path d="M49 79 L60 83.5 L49 88 Z M71 79 L60 83.5 L71 88 Z" fill="#c8102e"/><circle cx="60" cy="83.5" r="2.6" fill="#a50d26"/>' }) +
+          '<polygon class="tw" points="' + starPts(24, 36, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 50, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'exdog':
+        return '<svg class="dwcc-art dwcc-pet dwcc-exdog" viewBox="14 6 92 120" width="112" height="146" aria-hidden="true">' +
+          dogFront({ fur: '#d9822b', ear: '#d9822b', muzzle: '#ffffff', chest: '#ffffff', ears: 'up', tongue: true,
+            blaze: '<path d="M57.5 36 Q60 34 62.5 36 L64 60 H56 Z" fill="#ffffff"/>',
+            front: '<path d="M42 79 Q60 88 78 79 L78 84 Q60 93 42 84 Z" fill="#c8102e"/><path d="M46 81 V86 M54 83.5 V88.5 M62 84 V89 M70 82.6 V87.6" stroke="#ffffff" stroke-width="2"/>' +
+              '<g class="cal"><rect x="45" y="94" width="30" height="27" rx="2" fill="#ffffff" stroke="#d8d2c8" stroke-width="0.8"/><path d="M47 94 H73 Q75 94 75 96 V102 H45 V96 Q45 94 47 94 Z" fill="#c8102e"/>' +
+              '<text x="60" y="100.4" font-family="DM Sans,Arial,sans-serif" font-weight="700" font-size="5" letter-spacing="0.6" text-anchor="middle" fill="#ffffff">DEC</text>' +
+              '<text x="60" y="117" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="14" text-anchor="middle" fill="#320f2c">26</text>' +
+              '<path d="M51 92 V96 M69 92 V96" stroke="#6b6b6b" stroke-width="1.6" stroke-linecap="round"/></g>' }) +
+          '<polygon class="tw" points="' + starPts(24, 36, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 50, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      // Christmas for a Carer or nurse, a Cousin, and Far from home or alone (15 December 2026)
+      case 'wcxcnwatch':
+        h = '';
+        for (i = 0; i < 12; i++) {
+          var cnA = i * Math.PI / 6, cnR1 = i % 3 ? 21 : 18.5;
+          h += '<path d="M' + (60 + Math.sin(cnA) * cnR1).toFixed(1) + ' ' + (66 - Math.cos(cnA) * cnR1).toFixed(1) + ' L' + (60 + Math.sin(cnA) * 23).toFixed(1) + ' ' + (66 - Math.cos(cnA) * 23).toFixed(1) + '"/>';
+        }
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxcnwatch" viewBox="20 4 80 102" width="98" height="125" aria-hidden="true"><g class="sw">' +
+          wc('<path d="M60 22 V34" stroke="#9aa0a8" stroke-width="2.4"/><rect x="55" y="32" width="10" height="5" rx="1.5" fill="#b8bec6"/>' +
+            '<circle cx="60" cy="66" r="30" fill="#c9ccd2"/><circle cx="66" cy="70" r="26" fill="#a9aeb6" opacity="0.5"/><circle cx="60" cy="66" r="25" fill="#fbf7f0"/>' +
+            '<path transform="translate(60 20) rotate(200) scale(0.46)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(60 20) rotate(-20) scale(0.46)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+            '<path d="M60 20 C50 8 40 12 46 20 C50 25 56 22 60 20 Z M60 20 C70 8 80 12 74 20 C70 25 64 22 60 20 Z" fill="#c8102e"/>') +
+          ink('<circle cx="60" cy="66" r="30"/><circle cx="60" cy="66" r="25"/>' + h) +
+          '<path class="hd" d="M60 66 V52"/><g class="mh"><path class="hd2" d="M60 66 V46"/></g><circle class="hc" cx="60" cy="66" r="2.4"/><circle class="kn" cx="60" cy="20" r="3.2"/></g>' +
+          '<polygon class="tw" points="' + starPts(26, 40, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(94, 52, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'wcxcnstetho':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxcnstet" viewBox="14 4 92 110" width="104" height="124" aria-hidden="true">' +
+          '<path class="hr" d="' + heartPath(22, 40, 4) + '"/><path class="hr" d="' + heartPath(98, 34, 3.4) + '" style="animation-delay:1.4s"/>' +
+          '<g class="bt">' +
+          wc('<path d="M60 50 L50 30 Q46 22 48 14 M60 50 L70 30 Q74 22 72 14" stroke="#9aa0a8" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '<path d="' + heartPath(60, 62, 28) + '" stroke="#2f6b8a" stroke-width="5.4" fill="none" stroke-linejoin="round"/>' +
+            '<path d="M60 87 V96" stroke="#2f6b8a" stroke-width="5"/><circle cx="60" cy="102" r="8" fill="#c9ccd2"/><circle cx="60" cy="102" r="5" fill="#c8102e"/>' +
+            '<path transform="translate(30 50) rotate(130) scale(0.42)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(30 50) rotate(200) scale(0.42)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+            '<circle cx="30" cy="50" r="2.8" fill="#c8102e"/><circle cx="33" cy="53" r="2.6" fill="#c8102e"/>') +
+          ink('<circle cx="60" cy="102" r="8"/><circle cx="48" cy="14" r="2" class="dot"/><circle cx="72" cy="14" r="2" class="dot"/>') +
+          '<circle class="gl" cx="57.6" cy="99.6" r="1.6"/></g></svg>';
+      case 'xcnlights':
+        var clPts = [], clK, clT;
+        for (clK = 0; clK < 60; clK++) {
+          clT = clK * Math.PI * 2 / 60;
+          clPts.push([60 + 2.55 * 16 * Math.pow(Math.sin(clT), 3), 56 - 2.55 * (13 * Math.cos(clT) - 5 * Math.cos(2 * clT) - 2 * Math.cos(3 * clT) - Math.cos(4 * clT))]);
+        }
+        h = '<svg class="dwcc-art dwcc-xcnlights" viewBox="8 12 104 104" width="146" height="146" aria-hidden="true">' +
+          '<path class="wire" d="M' + clPts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + ' Z"/>' +
+          '<path class="wire" d="M60 99.4 Q58 106 64 108 Q70 110 68 104"/><rect class="plug" x="63.4" y="102" width="7" height="5" rx="1.2"/><path class="pin" d="M65 102 V99.6 M69 102 V99.6"/>';
+        for (clK = 0; clK < 60; clK += 3) {
+          var clP = clPts[clK], clN = clPts[(clK + 1) % 60], clA = Math.atan2(clN[1] - clP[1], clN[0] - clP[0]) * 180 / Math.PI - 90;
+          h += '<g transform="translate(' + clP[0].toFixed(1) + ' ' + clP[1].toFixed(1) + ') rotate(' + clA.toFixed(0) + ')">' +
+            '<rect class="cap" x="-2.2" y="-2.6" width="4.4" height="4" rx="0.8"/><ellipse class="bl c' + ((clK / 3) % 4) + '" cx="0" cy="5.6" rx="3.8" ry="5.4" style="animation-delay:' + (((clK / 3) % 5) * 0.32).toFixed(2) + 's"/>' +
+            '<ellipse class="shn" cx="-1.3" cy="4.2" rx="1" ry="1.8"/></g>';
+        }
+        return h + '<polygon class="tw" points="' + starPts(60, 58, 6, 2.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(22, 24, 4, 1.2, 4, 0) + '" style="animation-delay:1s"/><polygon class="tw" points="' + starPts(100, 96, 3.5, 1, 4, 0) + '" style="animation-delay:1.8s"/></svg>';
+      case 'xcnsocks':
+        var cnSockF = function (c, d) {
+          return '<path d="M32 16 H54 V62 L76 70 Q92 76 89 90 Q86 104 70 100 L40 93 Q28 90 30 78 Z" fill="' + c + '"/>' +
+            '<path d="M48 30 H54 V62 L58 63.5 V30 Z M76 70 Q92 76 89 90 Q88 96 84 99 Q90 82 74 72 Z" fill="#000000" opacity="0.1"/>' +
+            '<rect x="32" y="16" width="22" height="13" rx="1.5" fill="' + d + '"/><path d="M36 18 V27 M40 18 V27 M44 18 V27 M48 18 V27 M52 18 V27" stroke="#ffffff" stroke-width="1.1" opacity="0.45"/>' +
+            '<rect x="32" y="37" width="22" height="13" fill="#ffffff"/><path d="M32 43.5 l3.7 -3.5 l3.6 3.5 l3.7 -3.5 l3.6 3.5 l3.7 -3.5 l3.7 3.5 M32 47 l3.7 -3.5 l3.6 3.5 l3.7 -3.5 l3.6 3.5 l3.7 -3.5 l3.7 3.5" stroke="' + c + '" stroke-width="1.3" fill="none"/>' +
+            '<path d="M30 78 Q28 92 42 93.4 L46 80 Q38 75 30 78 Z" fill="' + d + '"/><path d="M76 70 Q92 76 89 90 Q87 99 78 100.4 Q84 86 73 74 Z" fill="' + d + '"/>' +
+            '<path d="M60 78 V90 M54 84 H66 M55.8 79.8 L64.2 88.2 M64.2 79.8 L55.8 88.2" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>';
+        };
+        return '<svg class="dwcc-art dwcc-xcnsocks" viewBox="20 6 98 100" width="120" height="122" aria-hidden="true">' +
+          '<ellipse class="sh" cx="70" cy="104" rx="44" ry="3.4"/>' +
+          '<g class="c2"><g transform="translate(26 -6)">' + cnSockF('#3f9aa6', '#286873') + '</g></g>' +
+          '<g class="c1">' + cnSockF('#c8102e', '#8e0a20') +
+          '<path transform="translate(43 22) rotate(200) scale(0.32)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(43 22) rotate(-20) scale(0.32)" d="' + hollyLeaf() + '" fill="#3f8a5a"/><circle cx="43" cy="22" r="2.4" fill="#e0b84a"/></g>' +
+          '<polygon class="tw" points="' + starPts(26, 52, 4.5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(110, 30, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'xcntea':
+        return '<svg class="dwcc-art dwcc-xcntea" viewBox="12 22 98 80" width="138" height="113" aria-hidden="true">' +
+          '<path class="st" d="M50 48 Q46 42 50 36 Q54 30 50 24"/><path class="st" d="M61 48 Q57 42 61 36 Q65 30 61 24" style="animation-delay:0.9s"/><path class="st" d="M72 48 Q68 42 72 36 Q76 30 72 24" style="animation-delay:1.8s"/>' +
+          '<ellipse class="shd" cx="62" cy="95" rx="44" ry="4"/>' +
+          '<ellipse class="sc" cx="60" cy="89" rx="45" ry="9.5"/><ellipse class="scr" cx="60" cy="88.4" rx="42" ry="8"/><ellipse class="scw" cx="60" cy="87" rx="28" ry="4.6"/>' +
+          '<path class="hdo" d="M87 59 Q101 59 99 70 Q97 80 84 79"/><path class="hdl" d="M87 59 Q101 59 99 70 Q97 80 84 79"/>' +
+          '<path class="cup" d="M32 53 H88 Q86 82 60 86 Q34 82 32 53 Z"/><path class="cs" d="M74 55 H88 Q86 80 64 85.6 Q80 76 74 55 Z"/>' +
+          '<path class="band" d="M36 74 Q60 82 84 74"/>' +
+          '<ellipse class="rim" cx="60" cy="53" rx="28" ry="5.6"/><ellipse class="tea" cx="60" cy="54" rx="25.4" ry="4.2"/><ellipse class="teh" cx="51" cy="53" rx="7" ry="1.2"/>' +
+          '<path transform="translate(60 66) rotate(200) scale(0.3)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(60 66) rotate(-20) scale(0.3)" d="' + hollyLeaf() + '" fill="#3f8a5a"/>' +
+          '<circle cx="58.2" cy="65" r="2" fill="#c8102e"/><circle cx="61.8" cy="65" r="2" fill="#c8102e"/><circle cx="60" cy="62.6" r="2" fill="#a50d26"/>' +
+          '<path class="sp" d="M22 90 L38 85.6"/><ellipse class="spb" cx="40.5" cy="84.8" rx="3.6" ry="2" transform="rotate(-16 40.5 84.8)"/>' +
+          '<path class="pb" d="M84 86 L86 92 H100 L102 86 Z"/><ellipse class="pt" cx="93" cy="86" rx="9" ry="3.2"/><polygon class="ps" transform="translate(93 86) scale(1 0.5)" points="' + starPts(0, 0, 4.4, 1.9, 5, 0) + '"/></svg>';
+      case 'xcnbadge':
+        return '<svg class="dwcc-art dwcc-xcnbadge" viewBox="18 0 84 116" width="96" height="133" aria-hidden="true">' +
+          '<path class="ly" d="M30 0 L56 44 M90 0 L64 44"/><path class="ly2" d="M30 0 L56 44 M90 0 L64 44"/>' +
+          '<g class="sw"><rect class="clip" x="54" y="40" width="12" height="10" rx="2"/>' +
+          '<rect class="bg" x="28" y="48" width="64" height="62" rx="6"/><path class="hd" d="M34 48 H86 Q92 48 92 54 V60 H28 V54 Q28 48 34 48 Z"/>' +
+          '<text class="t1" x="60" y="56.6">STAFF</text><circle class="ph" cx="60" cy="76" r="11"/><circle class="fc" cx="60" cy="73" r="4.4"/><path class="fc" d="M52 84 Q52 78 60 78 Q68 78 68 84 Z"/>' +
+          '<text class="t2" x="60" y="98">CHRISTMAS</text><text class="t3" x="60" y="106">SHIFT HERO</text>' +
+          '<polygon class="sr" points="' + starPts(80, 74, 7, 3, 5, 0) + '"/>' +
+          '<path class="hat" d="M50 68 Q52 56 66 58 Q60 62 62 68 Z"/><rect class="hb" x="48" y="66" width="18" height="4" rx="2"/><circle class="hb" cx="66" cy="58" r="2.4"/></g>' +
+          '<polygon class="tw" points="' + starPts(22, 60, 4.5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 90, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'xcnrota':
+        h = '<svg class="dwcc-art dwcc-xcnrota" viewBox="8 10 104 92" width="138" height="122" aria-hidden="true">' +
+          '<rect class="pp" x="14" y="22" width="92" height="72" rx="4"/><path class="hd" d="M18 22 H102 Q106 22 106 26 V40 H14 V26 Q14 22 18 22 Z"/>' +
+          '<text class="mo" x="60" y="34.6">DECEMBER</text><circle class="pin" cx="60" cy="20" r="3.6"/>';
+        ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (d, k) {
+          var x = 23 + k * 12.3;
+          h += '<text class="dy" x="' + x.toFixed(1) + '" y="52">' + d + '</text><text class="dn' + (k === 3 ? ' on' : '') + '" x="' + x.toFixed(1) + '" y="66">' + (22 + k) + '</text>';
+        });
+        return h + '<circle class="rc" cx="59.9" cy="62.6" r="8"/>' +
+          '<g class="tg"><rect class="tgb" x="40" y="74" width="40" height="12" rx="6"/><text class="tgt" x="60" y="82.4">ON SHIFT</text></g>' +
+          '<path transform="translate(102 92) rotate(200) scale(0.36)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(102 92) rotate(250) scale(0.36)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+          '<circle cx="102" cy="92" r="2.6" fill="#c8102e"/><circle cx="106" cy="89" r="2.4" fill="#c8102e"/></svg>';
+      case 'xcncat':
+        return '<svg class="dwcc-art dwcc-pet dwcc-xcncat" viewBox="14 4 92 122" width="112" height="148" aria-hidden="true">' +
+          catFront({ fur: '#e9c48a', dark: '#c99a55', cream: '#fbf3e2', eye: '#5aa36b', ear: '#f0b0b8', whisker: '#c9b49a', marks: true,
+            top: '<path d="M42 40 Q42 20 60 19 Q78 20 78 40 Z" fill="#c8102e"/><path d="M44 30 H76 M43 35 H77" stroke="#ffffff" stroke-width="2.4"/><rect x="40" y="37" width="40" height="6" rx="3" fill="#f4efe6"/><circle cx="60" cy="16" r="5" fill="#ffffff"/>',
+            front: '<path d="M46 78 Q42 96 54 104 M74 78 Q78 96 66 104" stroke="#3f6fa6" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M54 104 Q60 108 66 104" stroke="#3f6fa6" stroke-width="2.6" fill="none"/>' +
+              '<path d="M60 106 V110" stroke="#3f6fa6" stroke-width="2.6"/><circle cx="60" cy="114" r="5.4" fill="#c9ccd2"/><circle cx="60" cy="114" r="3.2" fill="#e5e8ec"/>' }) +
+          '<polygon class="tw" points="' + starPts(24, 44, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 50, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'xcndog':
+        return '<svg class="dwcc-art dwcc-pet dwcc-xcndog" viewBox="14 10 92 118" width="110" height="141" aria-hidden="true">' +
+          dogFront({ fur: '#8a5a3b', ear: '#5e3a24', muzzle: '#e9d2b4', chest: '#e9d2b4', tail: '#8a5a3b',
+            face: '<path d="M46 46 Q52 42 56 46 M64 46 Q68 42 74 46" stroke="#5e3a24" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+            front: '<path d="M40 80 Q60 90 80 80 L80 86 Q60 96 40 86 Z" fill="#c8102e"/><path d="M70 84 L76 100 L82 98 L76 84 Z" fill="#c8102e"/><path d="M73 92 H79" stroke="#2f7d4f" stroke-width="1.6"/>' +
+              '<rect x="41" y="113" width="16" height="9" rx="3" fill="#f6e0c6" stroke="#d6b994" stroke-width="0.8"/><path d="M45 115 V120 M49 115 V120 M53 115 V120" stroke="#d6b994" stroke-width="0.6"/>' +
+              '<path class="hr" d="' + heartPath(84, 64, 3.6) + '"/><path class="hr" d="' + heartPath(36, 58, 3) + '" style="animation-delay:1.5s"/>' }) +
+          '<polygon class="tw" points="' + starPts(24, 36, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(96, 40, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'wcxcstree':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxcstree" viewBox="14 0 92 116" width="106" height="134" aria-hidden="true">' +
+          wc('<path d="M4 116 Q30 104 60 106 Q90 104 116 116 Z" fill="#e3ecf5"/><rect x="54" y="98" width="12" height="10" fill="#6b4428"/>' + pine(60, 100, 88, 84) +
+            '<path d="M38 76 Q60 84 82 74 M44 54 Q60 60 76 52" stroke="#e0b84a" stroke-width="1.6" fill="none"/>' +
+            '<circle cx="34" cy="90" r="4" fill="#3f7aa6"/><circle cx="88" cy="88" r="4" fill="#b05a7a"/><circle cx="60" cy="44" r="3.4" fill="#e0b84a"/>') +
+          '<g class="bb"><path class="st" d="M50 60 V66 M70 60 V66"/><circle class="b1" cx="50" cy="71" r="6"/><circle class="b2" cx="70" cy="71" r="6"/><rect class="cp" x="47.5" y="64" width="5" height="3"/><rect class="cp" x="67.5" y="64" width="5" height="3"/>' +
+          '<path class="lk" d="M56 71 Q60 66 64 71"/><circle class="sh" cx="48" cy="69" r="1.6"/><circle class="sh" cx="68" cy="69" r="1.6"/></g>' +
+          '<polygon class="top" points="' + starPts(60, 13, 8, 3.4, 5, 0) + '"/></svg>';
+      case 'xcssledge':
+        return '<svg class="dwcc-art dwcc-xcssledge" viewBox="0 18 120 88" width="150" height="110" aria-hidden="true">' +
+          '<g class="pine" transform="translate(16 46)"><polygon points="0,-24 9,-8 -9,-8"/><polygon points="0,-16 11,2 -11,2"/><rect class="tk" x="-1.6" y="2" width="3.2" height="4"/><path class="snw" d="M-5 -12 L0 -20 L5 -12 M-7 -2 L0 -10 L7 -2"/></g>' +
+          '<g class="pine" transform="translate(32 52) scale(0.7)"><polygon points="0,-24 9,-8 -9,-8"/><polygon points="0,-16 11,2 -11,2"/><rect class="tk" x="-1.6" y="2" width="3.2" height="4"/><path class="snw" d="M-5 -12 L0 -20 L5 -12 M-7 -2 L0 -10 L7 -2"/></g>' +
+          '<path class="sl" d="M6 48 Q60 64 120 90 Q126 96 116 102 Q90 106 60 101 Q20 94 6 62 Q0 54 6 48 Z"/><path class="sll" d="M6 48 Q60 64 120 90"/><path class="slt" d="M8 60 Q40 72 74 84 M40 84 Q64 92 96 98"/>' +
+          '<path class="ml" d="M8 40 H24 M4 48 H18 M12 56 H22"/>' +
+          '<circle class="spr" cx="22" cy="50" r="2.4"/><circle class="spr" cx="28" cy="46" r="1.8" style="animation-delay:0.3s"/><circle class="spr" cx="18" cy="44" r="1.4" style="animation-delay:0.6s"/>' +
+          '<g class="sd"><g transform="translate(0 -16) rotate(20 62 78)">' +
+          '<path class="rn" d="M30 78 H92 Q104 78 104 66 Q104 58 96 58"/><path class="st" d="M40 78 V67 M61 78 V67 M82 78 V67"/>' +
+          '<rect class="sk" x="28" y="64" width="66" height="4" rx="1"/><rect class="tp" x="28" y="58" width="66" height="7" rx="2"/>' +
+          '<path class="gp" d="M50 58 V65 M72 58 V65"/><path class="hl" d="M32 60 H90"/>' +
+          '<path class="rp" d="M96 60 Q112 66 110 52 Q108 44 100 48"/></g></g></svg>';
+      case 'xcsginger':
+        var gMan = function (cx) {
+          return '<circle cx="' + cx + '" cy="32" r="11"/>' +
+            '<path d="M' + (cx - 8) + ' 42 H' + (cx + 8) + ' L' + (cx + 20) + ' 48 Q' + (cx + 25) + ' 52 ' + (cx + 20) + ' 57 L' + (cx + 10) + ' 55 L' + (cx + 12) + ' 74 L' + (cx + 18) + ' 94 Q' + (cx + 18) + ' 101 ' + (cx + 11) + ' 99 L' + cx + ' 81 L' + (cx - 11) + ' 99 Q' + (cx - 18) + ' 101 ' + (cx - 18) + ' 94 L' + (cx - 12) + ' 74 L' + (cx - 10) + ' 55 L' + (cx - 20) + ' 57 Q' + (cx - 25) + ' 52 ' + (cx - 20) + ' 48 Z"/>';
+        };
+        var gIce = function (cx, b1, b2) {
+          return '<circle class="ey" cx="' + (cx - 4) + '" cy="30.5" r="1.7"/><circle class="ey" cx="' + (cx + 4) + '" cy="30.5" r="1.7"/>' +
+            '<circle class="ck" cx="' + (cx - 6.5) + '" cy="35" r="1.8"/><circle class="ck" cx="' + (cx + 6.5) + '" cy="35" r="1.8"/>' +
+            '<path class="ic" d="M' + (cx - 4) + ' 36 Q' + cx + ' 39.6 ' + (cx + 4) + ' 36"/>' +
+            '<path class="ic" d="M' + (cx - 8) + ' 46 q2 2.4 4 0 q2 2.4 4 0 q2 2.4 4 0 q2 2.4 4 0"/>' +
+            '<path class="gd ' + b1 + '" d="M' + (cx - 2.6) + ' 60 Q' + (cx - 2.6) + ' 55.6 ' + cx + ' 55.6 Q' + (cx + 2.6) + ' 55.6 ' + (cx + 2.6) + ' 60 Z"/><path class="gd ' + b2 + '" d="M' + (cx - 2.6) + ' 68 Q' + (cx - 2.6) + ' 63.6 ' + cx + ' 63.6 Q' + (cx + 2.6) + ' 63.6 ' + (cx + 2.6) + ' 68 Z"/>' +
+            '<path class="ic" d="M' + (cx - 16) + ' 92.6 q2 -2.6 4 0 q2 2.6 4 0 M' + (cx + 8) + ' 92.6 q2 -2.6 4 0 q2 2.6 4 0"/>';
+        };
+        return '<svg class="dwcc-art dwcc-xcsginger" viewBox="14 10 92 96" width="118" height="123" aria-hidden="true">' +
+          '<path class="hr" d="' + heartPath(60, 18, 5) + '"/>' +
+          '<g class="ga"><g class="ck1">' + gMan(42) + '</g>' + gIce(42, 'r', 'g') + '<path class="ic" d="M24 51 q-1.6 2 0 4 M60 51 q1.6 2 0 4"/></g>' +
+          '<g class="gb"><g class="ck2">' + gMan(78) + '</g>' + gIce(78, 'g', 'r') + '<path class="ic" d="M60 51 q-1.6 2 0 4 M96 51 q1.6 2 0 4"/></g></svg>';
+      case 'wcxcsskates':
+        var csSkate = function (c) {
+          return '<path d="M32 40 H50 Q52 40 52 46 V62 Q52 66 58 68 L76 72 Q82 74 82 80 V86 H32 Z" fill="' + c + '"/><path d="M32 82 H82 V86 H32 Z" fill="#8a5a3b"/>' +
+            '<path d="M30 92 H84 Q90 92 88 86" stroke="#9aa0a8" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M40 86 V92 M72 86 V92" stroke="#9aa0a8" stroke-width="2.4"/>' +
+            '<path d="M32 46 H38 M32 52 H40 M34 58 H42" stroke="#c8102e" stroke-width="1.6"/><path d="M32 40 H50 V44 H32 Z" fill="#c8102e"/>';
+        };
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxcsskate" viewBox="16 0 90 100" width="112" height="124" aria-hidden="true"><g class="sw">' +
+          '<path class="lc" d="M40 40 Q50 14 60 8 Q66 16 58 30"/>' +
+          '<g transform="translate(14 -8)">' + wc(csSkate('#dfe6ee')) + ink('<path d="M32 40 H50 Q52 40 52 46 V62 Q52 66 58 68 L76 72 Q82 74 82 80 V86 H32 Z"/>') + '</g>' +
+          wc(csSkate('#ffffff')) + ink('<path d="M32 40 H50 Q52 40 52 46 V62 Q52 66 58 68 L76 72 Q82 74 82 80 V86 H32 Z"/>') +
+          '<path class="lc" d="M44 40 Q52 20 60 8"/><circle class="kn" cx="60" cy="8" r="2.4"/></g>' +
+          '<polygon class="tw" points="' + starPts(96, 30, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(22, 70, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'xcsroast':
+        var rFork = function (x, y, r) {
+          return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')"><rect class="fh" x="-34" y="-2.2" width="26" height="4.4" rx="2.2"/><path class="fn" d="M-9 0 H0"/>' +
+            '<path class="fn" d="M0 -4.8 V4.8"/><path class="ft" d="M0 -4.4 H13 M0 -1.5 H13 M0 1.5 H13 M0 4.4 H13"/></g>';
+        };
+        return '<svg class="dwcc-art dwcc-xcsroast" viewBox="6 36 108 64" width="160" height="95" aria-hidden="true">' +
+          '<path class="st" d="M56 58 Q52 52 56 46 Q60 40 56 38"/><path class="st" d="M66 58 Q62 52 66 46 Q70 40 66 38" style="animation-delay:1s"/>' +
+          '<ellipse class="shd" cx="62" cy="95" rx="44" ry="3.4"/><ellipse class="hd" cx="12" cy="83" rx="6" ry="3.4"/><ellipse class="hd" cx="108" cy="83" rx="6" ry="3.4"/>' +
+          '<ellipse class="ds" cx="60" cy="83" rx="47" ry="15"/><ellipse class="dsi" cx="60" cy="80.6" rx="39" ry="10.6"/><ellipse class="dsb" cx="60" cy="82" rx="34" ry="7.6"/>' +
+          '<path class="rm" d="M28 84 L46 78 M32 85 L33 81.6 M36 83.6 L37 80.2 M40 82.4 L41 79 M34 84 L35.6 87 M38 82.8 L39.6 85.8 M42 81.6 L43.6 84.6"/>' +
+          '<path class="pt" d="M46 78 Q42 64 56 60 Q70 57 76 66 Q82 76 72 82 Q60 88 50 84 Z"/>' +
+          '<path class="pc" d="M46 78 Q48 84 50 84 Q60 88 72 82 Q80 77 78 70 Q74 78 64 80 Q54 82 46 78 Z"/><path class="pc" d="M56 60 Q66 58 72 61 Q66 62 60 64 Z"/>' +
+          '<path class="ph" d="M52 66 Q58 62 66 63 M54 71 Q60 69 64 70"/><circle class="sa" cx="58" cy="67" r="0.8"/><circle class="sa" cx="66" cy="72" r="0.8"/><circle class="sa" cx="52" cy="74" r="0.7"/>' +
+          '<g class="fl">' + rFork(38, 62, 24) + '</g><g class="fr"><g transform="translate(120 0) scale(-1 1)">' + rFork(38, 62, 24) + '</g></g></svg>';
+      case 'xcskids':
+        return '<svg class="dwcc-art dwcc-xcskids" viewBox="6 6 108 102" width="142" height="134" aria-hidden="true">' +
+          '<path class="lg" d="M26 78 L20 104 M94 78 L100 104 M40 78 L38 100 M80 78 L82 100"/>' +
+          '<rect class="tp" x="14" y="66" width="92" height="8" rx="2"/>' +
+          '<path class="cl" d="M14 70 H106 V82 Q100 88 94 82 Q88 88 82 82 Q76 88 70 82 Q64 88 58 82 Q52 88 46 82 Q40 88 34 82 Q28 88 22 82 Q18 86 14 82 Z"/>' +
+          '<rect class="sg" x="38" y="22" width="44" height="18" rx="2"/><path class="sk" d="M60 40 V66"/><text class="sgt" x="60" y="34.4">KIDS\u2019 TABLE</text>' +
+          '<g class="c1"><path class="hp" d="M18 66 V54 L23 59 L27 50 L31 59 L36 54 V66 Z"/></g>' +
+          '<g class="c2"><path class="hg" d="M84 66 V54 L89 59 L93 50 L97 59 L102 54 V66 Z"/></g>' +
+          '<path class="ck" d="M44 60 H76 M44 56 L40 52 V68 L44 64 M76 56 L80 52 V68 L76 64"/><rect class="ckb" x="44" y="56" width="32" height="8"/><rect class="ckg" x="54" y="56" width="3" height="8"/><rect class="ckg" x="63" y="56" width="3" height="8"/>' +
+          '<polygon class="tw" points="' + starPts(20, 26, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(100, 34, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'xcsgame':
+        h = '<svg class="dwcc-art dwcc-xcsgame" viewBox="6 10 108 96" width="140" height="124" aria-hidden="true">' +
+          '<path class="bd" d="M28 26 H92 L108 80 H12 Z"/>';
+        for (i = 0; i < 8; i++) {
+          var gt = i / 8, gt2 = (i + 1) / 8;
+          h += '<path class="sq c' + (i % 4) + '" d="M' + (28 + 64 * gt).toFixed(1) + ' 26 H' + (28 + 64 * gt2).toFixed(1) + ' L' + (30.4 + 59.2 * gt2).toFixed(1) + ' 32 H' + (30.4 + 59.2 * gt).toFixed(1) + ' Z"/>' +
+            '<path class="sq c' + ((i + 2) % 4) + '" d="M' + (12 + 96 * gt).toFixed(1) + ' 80 H' + (12 + 96 * gt2).toFixed(1) + ' L' + (15.6 + 88.8 * gt2).toFixed(1) + ' 72 H' + (15.6 + 88.8 * gt).toFixed(1) + ' Z"/>';
+        }
+        return h + '<path class="ln" d="M28 26 H92 L108 80 H12 Z"/><polygon class="sr" points="' + starPts(60, 52, 9, 4, 5, 0) + '"/>' +
+          '<g class="pa"><path class="pr" d="M38 64 L42 50 L46 64 Z"/><circle class="pr" cx="42" cy="48" r="4"/></g><g class="pb"><path class="pg" d="M74 60 L78 46 L82 60 Z"/><circle class="pg" cx="78" cy="44" r="4"/></g>' +
+          '<g class="d1"><rect class="dc" x="26" y="82" width="18" height="18" rx="3"/><circle class="pp" cx="31" cy="87" r="1.6"/><circle class="pp" cx="35" cy="91" r="1.6"/><circle class="pp" cx="39" cy="95" r="1.6"/></g>' +
+          '<g class="d2"><rect class="dc" x="76" y="84" width="18" height="18" rx="3"/><circle class="pp" cx="81" cy="89" r="1.6"/><circle class="pp" cx="89" cy="89" r="1.6"/><circle class="pp" cx="81" cy="97" r="1.6"/><circle class="pp" cx="89" cy="97" r="1.6"/></g></svg>';
+      case 'xcscat':
+        return '<svg class="dwcc-art dwcc-pet dwcc-xcscat" viewBox="14 6 92 120" width="112" height="146" aria-hidden="true">' +
+          catFront({ fur: '#8c7a6b', dark: '#5e4f43', cream: '#efe4d6', eye: '#d4a72c', ear: '#e9a6b4', whisker: '#d8cdbf', marks: true,
+            face: '<path d="M57.6 68.4 Q57.6 74 60 74 Q62.4 74 62.4 68.4 Z" fill="#f08aa0"/>',
+            front: '<ellipse cx="60" cy="118" rx="22" ry="5.5" fill="#ffffff" stroke="#d8d2c8" stroke-width="0.8"/>' +
+              '<g transform="rotate(-8 50 113)"><rect x="40" y="109" width="20" height="8" rx="4" fill="#a0532e"/><path d="M45 108.6 L43 117.4 M51 108.6 L49 117.4 M57 108.6 L55 117.4" stroke="#f2b8a8" stroke-width="2.6"/></g>' +
+              '<circle cx="72" cy="115" r="1.4" fill="#c99a55"/><circle cx="76" cy="117" r="1.1" fill="#c99a55"/><circle cx="70" cy="118" r="1" fill="#c99a55"/>' }) +
+          '<polygon class="tw" points="' + starPts(24, 36, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 50, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'xcsdog':
+        return '<svg class="dwcc-art dwcc-pet dwcc-xcsdog" viewBox="14 0 92 126" width="110" height="150" aria-hidden="true">' +
+          dogFront({ fur: '#3a2a22', ear: '#2a1d17', muzzle: '#c98a4b', chest: '#c98a4b', tail: '#3a2a22', eye: '#1d120a',
+            patch: '<circle cx="51" cy="46" r="3" fill="#c98a4b"/><circle cx="69" cy="46" r="3" fill="#c98a4b"/>',
+            face: '<circle class="nose" cx="60" cy="62" r="4.6" fill="#e5484d"/>',
+            top: '<path d="M50 38 Q44 26 46 14 M46 26 Q40 24 38 18 M70 38 Q76 26 74 14 M74 26 Q80 24 82 18" stroke="#a0683e" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M46 39 Q60 32 74 39" stroke="#c8102e" stroke-width="3" fill="none"/>',
+            front: '<path d="M42 80 Q60 88 78 80" stroke="#2f7d4f" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="60" cy="86" r="3.2" fill="#e0b84a"/>' }) +
+          '<polygon class="tw" points="' + starPts(24, 40, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 50, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'wcxalcandle':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxalcan" viewBox="14 6 92 104" width="106" height="120" aria-hidden="true">' +
+          wc('<rect x="24" y="12" width="72" height="76" fill="#8a6b52"/><rect x="30" y="18" width="60" height="64" fill="#2b3a5a"/>' +
+            '<circle cx="74" cy="30" r="6" fill="#f3e6b8"/><circle cx="77" cy="28" r="5.4" fill="#2b3a5a"/>' +
+            '<rect x="18" y="86" width="84" height="8" fill="#a07f63"/>' +
+            '<circle cx="60" cy="58" r="16" fill="#ffd88a" opacity="0.45"/>' +
+            '<rect x="54" y="62" width="12" height="24" rx="1.5" fill="#fbf3e2"/><ellipse cx="60" cy="86" rx="12" ry="3" fill="#d4af55"/>' +
+            '<path transform="translate(60 86) rotate(195) scale(0.36)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(60 86) rotate(-15) scale(0.36)" d="' + hollyLeaf() + '" fill="#246b40"/>') +
+          ink('<rect x="24" y="12" width="72" height="76"/><rect x="30" y="18" width="60" height="64"/><path d="M60 18 V58 M30 50 H52 M68 50 H90"/>') +
+          '<circle class="fl" cx="38" cy="26" r="1.1"/><circle class="fl" cx="48" cy="22" r="0.9" style="animation-delay:0.8s"/><circle class="fl" cx="84" cy="44" r="1" style="animation-delay:1.6s"/><circle class="fl" cx="40" cy="40" r="0.9" style="animation-delay:2.2s"/>' +
+          flameSvg(60, 61, 0) + '</svg>';
+      case 'wcxalmoon':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxalmoon" viewBox="0 4 120 104" width="146" height="127" aria-hidden="true">' +
+          wc('<circle cx="60" cy="34" r="20" fill="#e9d79a"/><circle cx="70" cy="28" r="17" fill="#f2f5f9"/>' +
+            '<path d="M-8 98 Q12 76 34 78 Q48 80 60 94 Q72 80 86 78 Q108 76 128 98 Q60 106 -8 98 Z" fill="#dbe5ee"/>' +
+            '<path d="M14 78 L24 70 L34 78 V88 H14 Z" fill="#a5473a"/><path d="M86 78 L96 70 L106 78 V88 H86 Z" fill="#6b7a8c"/>') +
+          ink('<path d="M14 78 L24 70 L34 78 V88 H14 Z M86 78 L96 70 L106 78 V88 H86 Z"/>') +
+          '<rect class="wn" x="21" y="79" width="6" height="6"/><rect class="wn" x="93" y="79" width="6" height="6" style="animation-delay:1.2s"/>' +
+          '<path class="dl" d="M30 72 Q60 54 90 72"/>' +
+          '<polygon class="tw" points="' + starPts(26, 24, 5, 1.5, 4, 0) + '"/><polygon class="tw" points="' + starPts(96, 18, 4.5, 1.4, 4, 0) + '" style="animation-delay:0.8s"/><polygon class="tw" points="' + starPts(104, 46, 3.5, 1, 4, 0) + '" style="animation-delay:1.6s"/><polygon class="tw" points="' + starPts(14, 50, 3.5, 1, 4, 0) + '" style="animation-delay:2.2s"/></svg>';
+      case 'wcxalletter':
+        h = '';
+        for (i = 0; i < 12; i++) h += '<path d="M' + (22 + i * 7.2).toFixed(1) + ' 34 l4 -4 h3 l-4 4 Z" fill="' + (i % 2 ? '#3f6fa6' : '#c8102e') + '"/><path d="M' + (22 + i * 7.2).toFixed(1) + ' 92 l4 -4 h3 l-4 4 Z" fill="' + (i % 2 ? '#3f6fa6' : '#c8102e') + '"/>';
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxallet" viewBox="6 14 108 88" width="142" height="116" aria-hidden="true">' +
+          '<path class="ml" d="M8 50 H18 M4 60 H16 M10 70 H18"/><g class="fly"><g transform="rotate(-6 60 62)">' +
+          wc('<rect x="20" y="30" width="88" height="62" fill="#fbf7f0"/>' + h + '<path d="M20 30 L64 64 L108 30" stroke="#d8cfc0" stroke-width="1.6" fill="none"/>' +
+            '<rect x="86" y="38" width="16" height="18" fill="#2f7d4f"/><polygon points="94,41 99,51 89,51" fill="#ffffff"/>') +
+          ink('<rect x="20" y="30" width="88" height="62"/><rect x="86" y="38" width="16" height="18"/><path d="M30 76 H56 M30 82 H50"/>') +
+          '<text class="am" x="43" y="70">AIRMAIL</text><path class="sl" d="' + heartPath(64, 64, 6) + '"/></g></g></svg>';
+      case 'wcxalscarf':
+        return '<svg class="dwcc-art dwcc-wc dwcc-wcxalscarf" viewBox="12 4 96 108" width="108" height="122" aria-hidden="true">' +
+          '<path class="hr" d="' + heartPath(60, 46, 6) + '"/>' +
+          wc('<circle cx="60" cy="46" r="28" stroke="#6b2760" stroke-width="15" fill="none"/><circle cx="60" cy="46" r="28" stroke="#f3e6ef" stroke-width="15" fill="none" stroke-dasharray="6 12"/>' +
+            '<path d="M44 66 L34 104 H48 L54 70 Z" fill="#6b2760"/><path d="M38 86 H50 M36 94 H48" stroke="#f3e6ef" stroke-width="3"/>' +
+            '<path d="M76 66 L84 102 H70 L66 70 Z" fill="#5c2d4e"/><path d="M68 84 H80 M70 92 H82" stroke="#f3e6ef" stroke-width="3"/>' +
+            '<ellipse cx="60" cy="70" rx="12" ry="8" fill="#6b2760"/>') +
+          ink('<circle cx="60" cy="46" r="35.5"/><circle cx="60" cy="46" r="20.5"/>') +
+          '<path class="fr" d="M36 104 V110 M40 104 V110 M44 104 V110 M48 104 V110 M72 102 V108 M76 102 V108 M80 102 V108 M84 102 V108"/></svg>';
+      case 'xalglobe':
+        return '<svg class="dwcc-art dwcc-xalglobe" viewBox="18 4 84 108" width="100" height="129" aria-hidden="true">' +
+          '<ellipse class="shd" cx="60" cy="106" rx="24" ry="3"/>' +
+          '<path class="ax" d="M28 34 A34 34 0 0 0 86 84"/><circle class="kb" cx="28" cy="34" r="2.6"/><circle class="kb" cx="86" cy="84" r="2.6"/>' +
+          '<path class="stm" d="M57 86 H63 L64 98 H56 Z"/><ellipse class="bs" cx="60" cy="101" rx="20" ry="5"/><ellipse class="bst" cx="60" cy="99.6" rx="20" ry="3.6"/>' +
+          '<g class="gl"><circle class="oc" cx="60" cy="56" r="30"/><circle class="oh" cx="51" cy="46" r="18"/>' +
+          '<path class="ld" d="M38 36 Q46 31 51 37 Q49 44 45 48 Q49 56 47 66 Q43 73 41 65 Q38 57 36 51 Q34 43 38 36 Z"/>' +
+          '<path class="ld" d="M62 33 Q70 31 74 35 Q70 39 72 43 Q80 45 80 53 Q77 64 71 71 Q67 63 67 55 Q63 49 65 43 Q61 39 62 33 Z"/>' +
+          '<path class="ld" d="M76 31 Q86 34 88 45 Q83 44 79 40 Z"/><path class="ld" d="M78 70 Q84 68 85 73 Q80 77 77 74 Z"/>' +
+          '<ellipse class="gr" cx="60" cy="56" rx="30" ry="7"/><ellipse class="gr" cx="60" cy="56" rx="13" ry="30"/><circle class="rim" cx="60" cy="56" r="30"/></g>' +
+          '<path class="dl" d="M45 41 Q56 16 74 50"/>' +
+          '<g class="pn"><path d="' + heartPath(45, 39, 4.4) + '"/></g><g class="pn" style="animation-delay:1.1s"><path d="' + heartPath(74, 48, 4.4) + '"/></g>' +
+          '<polygon class="tw" points="' + starPts(24, 18, 4.5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 24, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'xalcall':
+        return '<svg class="dwcc-art dwcc-xalcall" viewBox="20 4 80 114" width="88" height="126" aria-hidden="true">' +
+          '<circle class="rg" cx="60" cy="58" r="30"/><circle class="rg" cx="60" cy="58" r="30" style="animation-delay:1.2s"/>' +
+          '<rect class="bz" x="36" y="10" width="48" height="96" rx="8"/><rect class="sc" x="40" y="18" width="40" height="78" rx="3"/><rect class="nt" x="54" y="13" width="12" height="2.4" rx="1.2"/>' +
+          '<path class="hr" d="' + heartPath(60, 46, 9) + '"/><text class="cl" x="60" y="70">Calling you</text>' +
+          '<circle class="dt" cx="54" cy="76" r="1.4"/><circle class="dt" cx="60" cy="76" r="1.4" style="animation-delay:0.3s"/><circle class="dt" cx="66" cy="76" r="1.4" style="animation-delay:0.6s"/>' +
+          '<circle class="gn" cx="60" cy="88" r="5"/><path class="hs" d="M57.4 87.4 Q60 85.4 62.6 87.4"/>' +
+          '<path transform="translate(84 102) rotate(200) scale(0.36)" d="' + hollyLeaf() + '" fill="#2f7d4f"/><path transform="translate(84 102) rotate(250) scale(0.36)" d="' + hollyLeaf() + '" fill="#246b40"/>' +
+          '<circle cx="84" cy="102" r="2.6" fill="#c8102e"/><circle cx="88" cy="99" r="2.4" fill="#c8102e"/></svg>';
+      case 'xalmap':
+        return '<svg class="dwcc-art dwcc-xalmap" viewBox="6 10 108 92" width="140" height="119" aria-hidden="true">' +
+          '<path class="m1" d="M12 26 L42 20 V92 L12 98 Z"/><path class="m2" d="M42 20 L78 26 V98 L42 92 Z"/><path class="m1" d="M78 26 L108 20 V92 L78 98 Z"/>' +
+          '<path class="rd" d="M16 60 Q30 54 40 64 Q52 76 66 58 M84 40 Q96 50 104 44"/><path class="rv" d="M48 26 Q56 46 50 66 Q46 80 54 94"/>' +
+          '<path class="tr" d="M28 78 Q50 30 88 42"/>' +
+          '<path class="p1" d="M28 80 Q20 70 22 64 Q24 58 28 58 Q32 58 34 64 Q36 70 28 80 Z"/><circle class="pc" cx="28" cy="65" r="2.4"/>' +
+          '<path class="p2" d="M88 44 Q80 34 82 28 Q84 22 88 22 Q92 22 94 28 Q96 34 88 44 Z"/><circle class="pc" cx="88" cy="29" r="2.4"/>' +
+          '<path class="hr" d="' + heartPath(56, 44, 5) + '"/></svg>';
+      case 'xalcat':
+        return '<svg class="dwcc-art dwcc-pet dwcc-xalcat" viewBox="14 6 92 120" width="112" height="146" aria-hidden="true">' +
+          catFront({ fur: '#8c96a8', dark: '#6a7486', cream: '#dfe3ea', eye: '#e0b040', ear: '#e9b0bc', whisker: '#d4d8e0',
+            front: '<path d="M40 78 Q60 90 80 78 L80 85 Q60 97 40 85 Z" fill="#c9a3bf"/><path d="M68 86 L72 104 L78 102 L74 86 Z" fill="#c9a3bf"/><path d="M70 96 H76 M71 100 H77" stroke="#ffffff" stroke-width="1.2"/>' +
+              '<path class="hr" d="' + heartPath(86, 60, 3.6) + '"/><path class="hr" d="' + heartPath(34, 54, 3) + '" style="animation-delay:1.5s"/>' }) +
+          '<polygon class="tw" points="' + starPts(24, 36, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(98, 40, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
+      case 'xaldog':
+        return '<svg class="dwcc-art dwcc-pet dwcc-xaldog" viewBox="14 10 92 118" width="110" height="141" aria-hidden="true">' +
+          dogFront({ fur: '#d9a45f', ear: '#c48a46', muzzle: '#f0d3a6', chest: '#f0d3a6', tail: '#d9a45f',
+            face: '<g transform="rotate(-6 60 72)"><rect x="42" y="65" width="36" height="20" rx="1.5" fill="#fbf7f0" stroke="#d8cfc0" stroke-width="0.8"/><path d="M42 65 L60 77 L78 65" stroke="#d8cfc0" stroke-width="1" fill="none"/>' +
+              '<path d="' + heartPath(60, 76, 3.4) + '" fill="#c8102e"/></g>' }) +
+          '<polygon class="tw" points="' + starPts(24, 36, 5, 1.4, 4, 0) + '"/><polygon class="tw" points="' + starPts(96, 44, 4, 1.2, 4, 0) + '" style="animation-delay:1.2s"/></svg>';
       case 'trophy':
         h = '<svg class="dwcc-art dwcc-trophy" viewBox="0 0 120 108" width="118" height="106" aria-hidden="true"><g class="float">' +
           '<path class="ear" d="M38 32 H28 Q22 32 22 40 Q22 54 40 58"/><path class="ear" d="M82 32 H92 Q98 32 98 40 Q98 54 80 58"/>' +
@@ -13015,6 +13733,157 @@
     '.dwcc-snight .hat{fill:#c8102e;}.dwcc-snight .hb{fill:#ffffff;}.dwcc-snight .br{transform-origin:60px 92px;animation:dwcc-breath 3s ease-in-out infinite;}',
     '.dwcc-dwin .room{fill:#f6d98a;}.dwcc-dwin .lamp{fill:#fff3c4;}.dwcc-dwin .gl{fill:#dce8f2;opacity:0.22;}.dwcc-dwin .fog{fill:#ffffff;opacity:0.5;animation:dwcc-gleam 2.6s ease-in-out infinite;}',
     '.dwcc-dwin .frm{fill:none;stroke:#8a5a3b;stroke-width:6;stroke-linejoin:round;}.dwcc-dwin .sill{fill:#7a4e30;}.dwcc-dwin .snw{fill:#ffffff;}.dwcc-dwin .wr{fill:#2f7d4f;}.dwcc-dwin .wri{fill:#f6d98a;}.dwcc-dwin .bow{fill:#c8102e;}',
+    // Christmas for Teacher, Neighbour and An ex, still friends (15 December 2026)
+    '@keyframes dwcc-xtdraw{0%,10%{stroke-dashoffset:80;opacity:1;}45%,88%{stroke-dashoffset:0;opacity:1;}100%{stroke-dashoffset:0;opacity:0;}}',
+    '@keyframes dwcc-xtstar{0%,8%{opacity:0;transform:scale(0.3);}18%,88%{opacity:1;transform:scale(1);}100%{opacity:0;transform:scale(1);}}',
+    '@keyframes dwcc-xtcircle{0%,40%{stroke-dashoffset:90;opacity:1;}62%,90%{stroke-dashoffset:0;opacity:1;}100%{stroke-dashoffset:0;opacity:0;}}',
+    '@keyframes dwcc-xnbwin{0%,100%{opacity:1;}50%{opacity:0.72;}}',
+    '@keyframes dwcc-xexconf{from{transform:translateY(-4px) rotate(0deg);}to{transform:translateY(6px) rotate(160deg);}}',
+    '@keyframes dwcc-xexpulll{0%,100%{transform:translateX(4px);}50%{transform:translateX(-5px);}}@keyframes dwcc-xexpullr{0%,100%{transform:translateX(-4px);}50%{transform:translateX(5px);}}',
+    '@keyframes dwcc-xexsnap{0%,35%{opacity:0;}50%{opacity:1;}75%,100%{opacity:0;}}',
+    '@keyframes dwcc-xexprize{0%,30%{transform:translateY(10px);opacity:0;}55%,85%{transform:translateY(0);opacity:1;}100%{transform:translateY(0);opacity:0;}}',
+    '@keyframes dwcc-xexstrike{0%,15%{stroke-dashoffset:34;opacity:1;}35%,90%{stroke-dashoffset:0;opacity:1;}100%{stroke-dashoffset:0;opacity:0;}}',
+    '@keyframes dwcc-xexwrite{0%,35%{opacity:0;}50%,90%{opacity:1;}100%{opacity:0;}}',
+    '.dwcc-wcxtapple .tw,.dwcc-wcxtbooks .tw,.dwcc-wcxtpen .tw,.dwcc-wcxtchain .tw,.dwcc-wcxnblant .tw,.dwcc-wcxnbparc .tw,.dwcc-wcxexcrown .tw{fill:#e0b84a;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-nbbin .tw,.dwcc-extruce .tw{fill:var(--a3);transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-wcxtapple .sw{transform-origin:60px 105px;animation:dwcc-sway 2.8s ease-in-out infinite alternate;}.dwcc-wcxtapple .sr{fill:#e0b84a;}.dwcc-wcxtapple .sri{fill:#f6d98a;}',
+    '.dwcc-wcxtapple .sk{transform-box:fill-box;transform-origin:center;animation:dwcc-pulse 2.2s ease-in-out infinite;}',
+    '.dwcc-wcxtbooks .rb{fill:#c8102e;}.dwcc-wcxtbooks .rbd,.dwcc-wcxtbooks .kn{fill:#a50d26;}.dwcc-wcxtbooks .bw{transform-origin:59px 46px;animation:dwcc-breath 2.4s ease-in-out infinite;}',
+    '.dwcc-wcxtpen .dt{fill:#ffffff;}',
+    '.dwcc-wcxtbell .sw{transform-origin:60px 6px;animation:dwcc-swing 1.1s ease-in-out infinite alternate;}.dwcc-wcxtbell .kn{fill:#a50d26;}',
+    '.dwcc-wcxtbell .rg{fill:none;stroke:#d4af55;stroke-width:2.2;stroke-linecap:round;animation:dwcc-gleam 1.1s ease-in-out infinite;}',
+    '.dwcc-wcxtchain .sw{transform-origin:60px 24px;animation:dwcc-sway 3s ease-in-out infinite alternate;}.dwcc-wcxtchain .sw2{transform-origin:60px 62px;animation:dwcc-sway 2.6s ease-in-out infinite alternate-reverse;}.dwcc-wcxtchain .pin{fill:#c8102e;}.dwcc-wcxtchain .pinh{fill:#ffffff;opacity:0.7;}.dwcc-wcxtchain .gt{fill:#fff8d0;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 1.8s ease-in-out infinite;}',
+    '.dwcc-xtboard .fr{fill:#8a5a3b;}.dwcc-xtboard .bd{fill:#2f4a3a;}.dwcc-xtboard .smg{fill:none;stroke:rgba(255,255,255,0.1);stroke-width:6;stroke-linecap:round;}',
+    '.dwcc-xtboard .ch{fill:#f4f1e8;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:15px;text-anchor:middle;}',
+    '.dwcc-xtboard .dr{fill:none;stroke:#f6d98a;stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:80;animation:dwcc-xtdraw 5s ease-in-out infinite;}',
+    '.dwcc-xtboard .ul{fill:none;stroke:#f4f1e8;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:80;animation:dwcc-xtdraw 5s ease-in-out infinite;animation-delay:0.6s;}',
+    '.dwcc-xtboard .tray{fill:#6b4428;}.dwcc-xtboard .chk{fill:#ffffff;}.dwcc-xtboard .er{fill:#3f6fa6;}.dwcc-xtboard .erf{fill:#c9b49a;}.dwcc-xtboard .hat{fill:#c8102e;}.dwcc-xtboard .hb{fill:#ffffff;}',
+    '.dwcc-xtreport .pp{fill:#ffffff;stroke:#e0d4b8;stroke-width:1;}.dwcc-xtreport .hd{fill:#c8102e;}.dwcc-xtreport .rl{fill:none;stroke:#ece3d2;stroke-width:0.8;}',
+    '.dwcc-xtreport .tt{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:5.6px;letter-spacing:0.6px;text-anchor:middle;}',
+    '.dwcc-xtreport .lb{fill:#4a3528;font-family:"DM Sans",Arial,sans-serif;font-weight:500;font-size:7px;}',
+    '.dwcc-xtreport .st{fill:#e0b84a;transform-box:fill-box;transform-origin:center;animation:dwcc-xtstar 4.8s ease-out infinite;}',
+    '.dwcc-xtreport .gr{fill:#c8102e;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:15px;text-anchor:middle;}',
+    '.dwcc-xtreport .rc{fill:none;stroke:#c8102e;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:90;animation:dwcc-xtcircle 4.8s ease-in-out infinite;}',
+    '.dwcc-wcxnbpies .st{fill:none;stroke:#bfaea6;stroke-width:1.8;stroke-linecap:round;animation:dwcc-steam 2.8s ease-in-out infinite;}',
+    '.dwcc-wcxnbsnow .cl{fill:#2b2b30;}.dwcc-wcxnbsnow .wv{transform-origin:75px 60px;animation:dwcc-npwave 0.9s ease-in-out infinite alternate;}',
+    '.dwcc-wcxnbpoin .bw{fill:#c8102e;}.dwcc-wcxnbpoin .tg{transform-origin:50px 89px;animation:dwcc-swing 2.4s ease-in-out infinite alternate;}.dwcc-wcxnbpoin .ts{fill:none;stroke:#7a5230;stroke-width:1;}',
+    '.dwcc-wcxnbpoin .tgb{fill:#fbf7f0;stroke:#c9b49a;stroke-width:0.8;}.dwcc-wcxnbpoin .tgt{fill:#c8102e;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:7px;text-anchor:middle;}',
+    '.dwcc-wcxnblant .sw{transform-origin:60px 6px;animation:dwcc-sway 3s ease-in-out infinite alternate;}.dwcc-wcxnblant .gl{fill:#ffd88a;opacity:0.35;animation:dwcc-gleam 2.2s ease-in-out infinite;}',
+    '.dwcc-wcxnblant .fm{fill:none;stroke:#2b2b30;stroke-width:2.6;}.dwcc-wcxnblant .fm2{fill:#2b2b30;}.dwcc-wcxnblant .bw{fill:#c8102e;}',
+    '.dwcc-wcxnbparc .hp{animation:dwcc-bob 1.6s ease-in-out infinite alternate;}.dwcc-wcxnbparc .lb{fill:#4a3528;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:4.4px;letter-spacing:0.5px;text-anchor:middle;}',
+    '.dwcc-wcxnbparc .rb,.dwcc-wcxnbparc .br{fill:#c8102e;}.dwcc-wcxnbparc .kn{fill:#a50d26;}',
+    '.dwcc-nbhouses .pf{fill:#c9cfe0;animation:dwcc-steam 2.6s ease-in-out infinite;}.dwcc-nbhouses .cy{fill:#7a3b30;}.dwcc-nbhouses .cys{fill:#5a2a22;}',
+    '.dwcc-nbhouses .hl{fill:#9e4a3a;}.dwcc-nbhouses .hr{fill:#d9c7a5;}.dwcc-nbhouses .pw{fill:none;stroke:#5a2a22;stroke-width:1.2;}.dwcc-nbhouses .rf{fill:#4a4f66;}',
+    '.dwcc-nbhouses .sr{fill:none;stroke:#ffffff;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;}.dwcc-nbhouses .wn{fill:#f6d77a;animation:dwcc-xnbwin 2.6s ease-in-out infinite;}',
+    '.dwcc-nbhouses .wf{fill:none;stroke:#ffffff;stroke-width:1.2;}.dwcc-nbhouses .dl{fill:#2f7d4f;}.dwcc-nbhouses .dr{fill:#c8102e;}.dwcc-nbhouses .wr{fill:none;stroke:#3f8a5a;stroke-width:2.6;}',
+    '.dwcc-nbhouses .bw{fill:#e0b84a;}.dwcc-nbhouses .gd{fill:#ffffff;}',
+    '.dwcc-nbhouses .wire{fill:none;stroke:#1e2436;stroke-width:1;}.dwcc-nbdog .wire{fill:none;stroke:#4a3528;stroke-width:1;}',
+    '.dwcc-nbhouses .bl,.dwcc-nbdog .bl{animation:dwcc-bulb 1.6s ease-in-out infinite;}',
+    '.dwcc-nbhouses .c0,.dwcc-nbdog .c0{fill:#e5484d;color:#e5484d;}.dwcc-nbhouses .c1,.dwcc-nbdog .c1{fill:#f2c14e;color:#f2c14e;}.dwcc-nbhouses .c2,.dwcc-nbdog .c2{fill:#4fb36b;color:#4fb36b;}.dwcc-nbhouses .c3,.dwcc-nbdog .c3{fill:#4a8fe0;color:#4a8fe0;}',
+    '.dwcc-nbbin .sh{fill:rgba(0,0,0,0.12);}.dwcc-nbbin .bd{fill:#2f5d3a;}.dwcc-nbbin .bs{fill:#1f4a2b;}.dwcc-nbbin .lid{fill:#3a6b47;}.dwcc-nbbin .hat{fill:#c8102e;}.dwcc-nbbin .hb{fill:#ffffff;}',
+    '.dwcc-nbbin .tn{fill:none;stroke:#e0b84a;stroke-width:4;stroke-linecap:round;}.dwcc-nbbin .tn2{fill:none;stroke:#fff3c4;stroke-width:1.4;stroke-dasharray:2 3;}',
+    '.dwcc-nbbin .no{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:13px;text-anchor:middle;}.dwcc-nbbin .wh{fill:#2b2b30;}.dwcc-nbbin .hub{fill:#8a8f98;}',
+    '.dwcc-nbbin .ld{transform-origin:92px 38px;animation:dwcc-lid 3.4s ease-in-out infinite;}',
+    '.dwcc-wcxexjump .sw{transform-origin:60px 4px;animation:dwcc-sway 2.8s ease-in-out infinite alternate;}.dwcc-wcxexjump .tl{fill:none;stroke:#8a8f98;stroke-width:1;}',
+    '.dwcc-wcxexjump .tgb{fill:#fbf7f0;stroke:#c9b49a;stroke-width:0.8;}.dwcc-wcxexjump .tgt{fill:#c8102e;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:5.4px;letter-spacing:0.6px;text-anchor:middle;}',
+    '.dwcc-wcxexcrown .bb{animation:dwcc-bob 1.8s ease-in-out infinite alternate;}.dwcc-wcxexcrown .cf{transform-box:fill-box;transform-origin:center;animation:dwcc-xexconf 1.6s ease-in-out infinite alternate;}',
+    '.dwcc-wcxexcrown .c0{fill:#c8102e;}.dwcc-wcxexcrown .c1{fill:#2f7d4f;}.dwcc-wcxexcrown .c2{fill:#6b2760;}.dwcc-wcxexcrown .c3{fill:#3f7aa6;}',
+    '.dwcc-wcxexcrack .hl{animation:dwcc-xexpulll 2.6s ease-in-out infinite;}.dwcc-wcxexcrack .hr{animation:dwcc-xexpullr 2.6s ease-in-out infinite;}',
+    '.dwcc-wcxexcrack .bs path{fill:none;stroke:#e0b84a;stroke-width:2.4;stroke-linecap:round;}.dwcc-wcxexcrack .bs{animation:dwcc-xexsnap 2.6s ease-in-out infinite;}',
+    '.dwcc-wcxexcrack .pz{animation:dwcc-xexprize 2.6s ease-in-out infinite;}.dwcc-wcxexcrack .ph{fill:#f2c14e;stroke:#c98f1e;stroke-width:0.8;}.dwcc-wcxexcrack .ps{fill:#e0b84a;}',
+    '.dwcc-wcxexcand .gl{fill:#ffd88a;opacity:0.3;animation:dwcc-gleam 2.2s ease-in-out infinite;}.dwcc-wcxexcand .wk{fill:none;stroke:#3a2a1a;stroke-width:1.2;}',
+    '.dwcc-wcxexmist .sw{transform-origin:60px 0px;animation:dwcc-sway 3.2s ease-in-out infinite alternate;}.dwcc-wcxexmist .be{fill:#ffffff;stroke:#b8bfa8;stroke-width:0.8;}',
+    '.dwcc-wcxexmist .rb{fill:#c8102e;}.dwcc-wcxexmist .kn{fill:#a50d26;}.dwcc-wcxexmist .ts{fill:none;stroke:#8a8f98;stroke-width:1;}',
+    '.dwcc-wcxexmist .tg{transform-origin:88px 34px;animation:dwcc-swing 2s ease-in-out infinite alternate;}.dwcc-wcxexmist .tgb{fill:#fbf7f0;stroke:#c9b49a;stroke-width:0.8;}.dwcc-wcxexmist .th{fill:none;stroke:#c9b49a;stroke-width:0.8;}',
+    '.dwcc-wcxexmist .tgt{fill:#c8102e;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:6.6px;letter-spacing:1px;text-anchor:middle;}',
+    '.dwcc-extag .str{fill:none;stroke:#8a5a3b;stroke-width:1.4;}.dwcc-extag .tg{fill:#d9b07a;stroke:#b88a52;stroke-width:1;}.dwcc-extag .hole{fill:#fbf7f0;}.dwcc-extag .ring{fill:none;stroke:#b88a52;stroke-width:0.8;}',
+    '.dwcc-extag .to,.dwcc-extag .me{fill:#4a3528;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:8.6px;}.dwcc-extag .lv{fill:#4a3528;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:12px;}',
+    '.dwcc-extag .sk{fill:none;stroke:#c8102e;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:34;animation:dwcc-xexstrike 5s ease-in-out infinite;}',
+    '.dwcc-extag .bw{fill:#c8102e;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:9.6px;animation:dwcc-xexwrite 5s ease-in-out infinite;}',
+    '.dwcc-extruce .cw{fill:none;stroke:#ffffff;stroke-width:7;stroke-linecap:round;}.dwcc-extruce .cr{fill:none;stroke:#c8102e;stroke-width:7;stroke-dasharray:5 6;}',
+    '.dwcc-extruce .fl{transform-origin:49px 47px;animation:dwcc-flag 1.2s ease-in-out infinite alternate;}.dwcc-extruce .fw{fill:#ffffff;stroke:#c9d4e0;stroke-width:1;}.dwcc-extruce .fs{fill:none;stroke:#e3e9f0;stroke-width:1.2;}',
+    '.dwcc-extruce .sd{fill:#ffffff;}.dwcc-extruce .snl{fill:none;stroke:#c9d9ea;stroke-width:1.4;stroke-linecap:round;}',
+    // Christmas for a Carer or nurse, a Cousin, and Far from home or alone (15 December 2026)
+    '@keyframes dwcc-xcnspin{to{transform:rotate(360deg);}}',
+    '@keyframes dwcc-xcsslide{0%,100%{transform:translate(-3px,-1px);}50%{transform:translate(4px,1.5px);}}',
+    '@keyframes dwcc-xcsjabl{0%,100%{transform:translate(-5px,-3px);}50%{transform:translate(1px,0);}}@keyframes dwcc-xcsjabr{0%,100%{transform:translate(1px,0);}50%{transform:translate(5px,-3px);}}',
+    '@keyframes dwcc-xcsdice{0%,100%{transform:translateY(0) rotate(0deg);}40%{transform:translateY(-8px) rotate(-14deg);}70%{transform:translateY(0) rotate(4deg);}}',
+    '@keyframes dwcc-xalring{0%{transform:scale(0.7);opacity:0.6;}100%{transform:scale(1.15);opacity:0;}}',
+    '.dwcc-wcxcnwatch .tw,.dwcc-wcxcsskate .tw{fill:#e0b84a;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-xcnbadge .tw,.dwcc-xcskids .tw{fill:var(--a3);transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-wcxcnwatch .sw{transform-origin:60px 20px;animation:dwcc-sway 2.6s ease-in-out infinite alternate;}.dwcc-wcxcnwatch .hd,.dwcc-wcxcnwatch .hd2{fill:none;stroke:#2b2b30;stroke-width:2;stroke-linecap:round;}',
+    '.dwcc-wcxcnwatch .hd2{stroke-width:1.4;}.dwcc-wcxcnwatch .mh{transform-origin:60px 66px;animation:dwcc-xcnspin 8s linear infinite;}.dwcc-wcxcnwatch .hc{fill:#c8102e;}.dwcc-wcxcnwatch .kn{fill:#2b7480;}',
+    '.dwcc-wcxcnstet .bt{transform-origin:60px 66px;animation:dwcc-breath 1.6s ease-in-out infinite;}.dwcc-wcxcnstet .gl{fill:#ffffff;opacity:0.8;}',
+    '.dwcc-wcxcnstet .hr,.dwcc-xcndog .hr,.dwcc-xalcat .hr{fill:#e05a6b;transform-box:fill-box;transform-origin:center;animation:dwcc-heartpop 3s ease-in-out infinite;}',
+    '.dwcc-xcnbadge .ly{fill:none;stroke:#c8102e;stroke-width:5;}.dwcc-xcnbadge .ly2{fill:none;stroke:#2f7d4f;stroke-width:5;stroke-dasharray:4 6;}.dwcc-xcnbadge .clip{fill:#9aa0a8;}',
+    '.dwcc-xcnbadge .sw{transform-origin:60px 44px;animation:dwcc-sway 2.4s ease-in-out infinite alternate;}.dwcc-xcnbadge .bg{fill:#ffffff;stroke:#d8dde4;stroke-width:1;}.dwcc-xcnbadge .hd{fill:#2b7480;}',
+    '.dwcc-xcnbadge .t1{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:6px;letter-spacing:1.2px;text-anchor:middle;}.dwcc-xcnbadge .ph{fill:#dcecef;}.dwcc-xcnbadge .fc{fill:#7aa8b0;}',
+    '.dwcc-xcnbadge .t2,.dwcc-xcnbadge .t3{fill:#1c3a52;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:6.4px;letter-spacing:0.6px;text-anchor:middle;}.dwcc-xcnbadge .t3{fill:#c8102e;}',
+    '.dwcc-xcnbadge .sr{fill:#e0b84a;transform-box:fill-box;transform-origin:center;animation:dwcc-pulse 2.2s ease-in-out infinite;}.dwcc-xcnbadge .hat{fill:#c8102e;}.dwcc-xcnbadge .hb{fill:#ffffff;}',
+    '.dwcc-xcnrota .pp{fill:#ffffff;stroke:#d8dde4;stroke-width:1;}.dwcc-xcnrota .hd{fill:#2b7480;}.dwcc-xcnrota .pin{fill:#c8102e;}',
+    '.dwcc-xcnrota .mo{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:7.4px;letter-spacing:1.6px;text-anchor:middle;}',
+    '.dwcc-xcnrota .dy{fill:#8a96a6;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:5.4px;text-anchor:middle;}.dwcc-xcnrota .dn{fill:#1c3a52;font-family:"DM Sans",Arial,sans-serif;font-weight:500;font-size:8px;text-anchor:middle;}.dwcc-xcnrota .dn.on{fill:#c8102e;font-weight:700;}',
+    '.dwcc-xcnrota .rc{fill:none;stroke:#c8102e;stroke-width:1.6;stroke-dasharray:52;animation:dwcc-xtcircle 4.8s ease-in-out infinite;}',
+    '.dwcc-xcnrota .tgb{fill:#c8102e;}.dwcc-xcnrota .tgt{fill:#ffffff;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:5.8px;letter-spacing:1px;text-anchor:middle;}.dwcc-xcnrota .tg{transform-box:fill-box;transform-origin:center;animation:dwcc-breath 2.4s ease-in-out infinite;}',
+    '.dwcc-wcxcstree .top{fill:#e0b84a;transform-box:fill-box;transform-origin:center;animation:dwcc-pulse 2.2s ease-in-out infinite;}.dwcc-wcxcstree .st{fill:none;stroke:#8a6b80;stroke-width:0.8;}',
+    '.dwcc-wcxcstree .bb{transform-origin:60px 60px;animation:dwcc-sway 2.4s ease-in-out infinite alternate;}.dwcc-wcxcstree .b1{fill:#c8102e;}.dwcc-wcxcstree .b2{fill:#e0b84a;}.dwcc-wcxcstree .cp{fill:#b8902a;}',
+    '.dwcc-wcxcstree .lk{fill:none;stroke:#ffffff;stroke-width:1.4;stroke-linecap:round;}.dwcc-wcxcstree .sh{fill:#ffffff;opacity:0.6;}',
+    '.dwcc-wcxcsskate .sw{transform-origin:60px 8px;animation:dwcc-sway 2.4s ease-in-out infinite alternate;}.dwcc-wcxcsskate .lc{fill:none;stroke:#c8102e;stroke-width:1.4;stroke-linecap:round;}.dwcc-wcxcsskate .kn{fill:#c8102e;}',
+    '.dwcc-xcskids .lg{fill:none;stroke:#8a5a3b;stroke-width:3;stroke-linecap:round;}.dwcc-xcskids .tp{fill:#8a5a3b;}.dwcc-xcskids .cl{fill:#c8102e;}',
+    '.dwcc-xcskids .sg{fill:#fbf7f0;stroke:#c9b49a;stroke-width:1;}.dwcc-xcskids .sk{fill:none;stroke:#8a5a3b;stroke-width:2;}.dwcc-xcskids .sgt{fill:#1c3a52;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:6px;letter-spacing:0.8px;text-anchor:middle;}',
+    '.dwcc-xcskids .hp{fill:#f4a7c0;}.dwcc-xcskids .hg{fill:#8fd19e;}.dwcc-xcskids .c1{transform-origin:27px 66px;animation:dwcc-wobble 1.6s ease-in-out infinite alternate;}.dwcc-xcskids .c2{transform-origin:93px 66px;animation:dwcc-wobble 1.6s ease-in-out infinite alternate-reverse;}',
+    '.dwcc-xcskids .ck{fill:#2f7d4f;stroke:#2f7d4f;stroke-width:1;stroke-linejoin:round;}.dwcc-xcskids .ckb{fill:#2f7d4f;}.dwcc-xcskids .ckg{fill:#e0b84a;}',
+    '.dwcc-xcsgame .bd{fill:#f4efe6;}.dwcc-xcsgame .ln{fill:none;stroke:#8a5a3b;stroke-width:1.4;}.dwcc-xcsgame .sq{stroke:#f4efe6;stroke-width:0.6;}',
+    '.dwcc-xcsgame .c0{fill:#c8102e;}.dwcc-xcsgame .c1{fill:#2f7d4f;}.dwcc-xcsgame .c2{fill:#e0b84a;}.dwcc-xcsgame .c3{fill:#3f7aa6;}.dwcc-xcsgame .sr{fill:#e0b84a;}',
+    '.dwcc-xcsgame .pr{fill:#c8102e;}.dwcc-xcsgame .pg{fill:#4fb36b;}.dwcc-xcsgame .pa{animation:dwcc-bob 0.9s ease-in-out infinite alternate;}.dwcc-xcsgame .pb{animation:dwcc-bob 0.9s ease-in-out infinite alternate-reverse;}',
+    '.dwcc-xcsgame .dc{fill:#ffffff;stroke:#c9c2b6;stroke-width:1;}.dwcc-xcsgame .pp{fill:#2b2b30;}',
+    '.dwcc-xcsgame .d1{transform-box:fill-box;transform-origin:center;animation:dwcc-xcsdice 2s ease-in-out infinite;}.dwcc-xcsgame .d2{transform-box:fill-box;transform-origin:center;animation:dwcc-xcsdice 2s ease-in-out infinite;animation-delay:0.5s;}',
+    '.dwcc-xcsdog .nose{transform-box:fill-box;transform-origin:center;animation:dwcc-noseglow 1.6s ease-in-out infinite;}',
+    '.dwcc-wcxalcan .fl{fill:#ffffff;animation:dwcc-ftsnow 3s linear infinite;}',
+    '.dwcc-wcxalmoon .wn{fill:#f6d77a;animation:dwcc-xnbwin 2.6s ease-in-out infinite;}.dwcc-wcxalmoon .tw{fill:#d4af55;transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-wcxalmoon .dl{fill:none;stroke:#c9a3bf;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:2 4;}',
+    '.dwcc-wcxallet .fly{animation:dwcc-bob 1.8s ease-in-out infinite alternate;}.dwcc-wcxallet .ml{fill:none;stroke:#9cb4c8;stroke-width:1.6;stroke-linecap:round;animation:dwcc-gleam 1.6s ease-in-out infinite;}',
+    '.dwcc-wcxallet .am{fill:#3f6fa6;font-family:"DM Sans",Arial,sans-serif;font-weight:700;font-size:5.6px;letter-spacing:1px;text-anchor:middle;}.dwcc-wcxallet .sl{fill:#c8102e;}',
+    '.dwcc-wcxalscarf .hr{fill:#e05a6b;transform-box:fill-box;transform-origin:center;animation:dwcc-pulse 2.2s ease-in-out infinite;}.dwcc-wcxalscarf .fr{fill:none;stroke:#6b2760;stroke-width:1.4;stroke-linecap:round;}',
+    '.dwcc-xalcall .rg{fill:none;stroke:var(--a3);stroke-width:1.6;transform-origin:60px 58px;animation:dwcc-xalring 2.4s ease-out infinite;}',
+    '.dwcc-xalcall .bz{fill:#2b2b30;}.dwcc-xalcall .sc{fill:#f4f1f6;}.dwcc-xalcall .nt{fill:#4a4a52;}.dwcc-xalcall .hr{fill:#c9a3bf;transform-box:fill-box;transform-origin:center;animation:dwcc-pulse 1.6s ease-in-out infinite;}',
+    '.dwcc-xalcall .cl{fill:#5c2d4e;font-family:"DM Sans",Arial,sans-serif;font-weight:500;font-size:6.4px;text-anchor:middle;}.dwcc-xalcall .dt{fill:#8a6b80;animation:dwcc-typedot 0.9s ease-in-out infinite;}',
+    '.dwcc-xalcall .gn{fill:#4fb36b;}.dwcc-xalcall .hs{fill:none;stroke:#ffffff;stroke-width:1.6;stroke-linecap:round;}',
+    '.dwcc-xalmap .m1{fill:#f4efe6;stroke:#d8cfc0;stroke-width:0.8;}.dwcc-xalmap .m2{fill:#ebe4d6;stroke:#d8cfc0;stroke-width:0.8;}.dwcc-xalmap .rd{fill:none;stroke:#d8cfc0;stroke-width:2;}.dwcc-xalmap .rv{fill:none;stroke:#b9cfe0;stroke-width:2.4;}',
+    '.dwcc-xalmap .tr{fill:none;stroke:#5c2d4e;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:3 3;}',
+    '.dwcc-xalmap .p1{fill:#c8102e;}.dwcc-xalmap .p2{fill:#6b2760;}.dwcc-xalmap .pc{fill:#ffffff;}.dwcc-xalmap .hr{fill:#e05a6b;transform-box:fill-box;transform-origin:center;animation:dwcc-pulse 2.2s ease-in-out infinite;}',
+    '.dwcc-xcnlights .wire{fill:none;stroke:#2f6b48;stroke-width:1.8;stroke-linejoin:round;}.dwcc-xcnlights .cap{fill:#3a4a3e;}.dwcc-xcnlights .plug{fill:#e9e4da;}.dwcc-xcnlights .pin{fill:none;stroke:#b8bec6;stroke-width:1;}',
+    '.dwcc-xcnlights .bl{animation:dwcc-bulb 1.6s ease-in-out infinite;}.dwcc-xcnlights .shn{fill:#ffffff;opacity:0.55;}',
+    '.dwcc-xcnlights .c0{fill:#ff6b6b;color:#ff6b6b;}.dwcc-xcnlights .c1{fill:#ffd166;color:#ffd166;}.dwcc-xcnlights .c2{fill:#6fdc8c;color:#6fdc8c;}.dwcc-xcnlights .c3{fill:#74b9ff;color:#74b9ff;}',
+    '.dwcc-xcnlights .tw,.dwcc-xcnsocks .tw,.dwcc-xalglobe .tw{fill:var(--a3);transform-box:fill-box;transform-origin:center;animation:dwcc-twinkle 2.4s ease-in-out infinite;}',
+    '.dwcc-xcnsocks .sh{fill:rgba(28,58,82,0.1);}.dwcc-xcnsocks .c1{animation:dwcc-bob 1.4s ease-in-out infinite alternate;}.dwcc-xcnsocks .c2{animation:dwcc-bob 1.4s ease-in-out infinite alternate-reverse;}',
+    '.dwcc-xcntea .st{fill:none;stroke:#bfaea6;stroke-width:1.8;stroke-linecap:round;animation:dwcc-steam 2.8s ease-in-out infinite;}.dwcc-xcntea .shd{fill:rgba(74,53,40,0.08);}',
+    '.dwcc-xcntea .sc{fill:#ffffff;stroke:#e3d9c6;stroke-width:1;}.dwcc-xcntea .scr{fill:none;stroke:#d4af55;stroke-width:0.8;}.dwcc-xcntea .scw{fill:#f4efe6;}',
+    '.dwcc-xcntea .hdo{fill:none;stroke:#e3d9c6;stroke-width:7;stroke-linecap:round;}.dwcc-xcntea .hdl{fill:none;stroke:#ffffff;stroke-width:4.6;stroke-linecap:round;}',
+    '.dwcc-xcntea .cup{fill:#ffffff;stroke:#e3d9c6;stroke-width:1;}.dwcc-xcntea .cs{fill:#ece6dc;}.dwcc-xcntea .band{fill:none;stroke:#d4af55;stroke-width:1.2;}',
+    '.dwcc-xcntea .rim{fill:#fbf7f0;stroke:#d4af55;stroke-width:1.4;}.dwcc-xcntea .tea{fill:#9a5a2e;}.dwcc-xcntea .teh{fill:#c98a52;}',
+    '.dwcc-xcntea .sp{fill:none;stroke:#b8bec6;stroke-width:2;stroke-linecap:round;}.dwcc-xcntea .spb{fill:#c9ced6;}',
+    '.dwcc-xcntea .pb{fill:#c8904e;}.dwcc-xcntea .pt{fill:#e6b877;stroke:#b5783a;stroke-width:1;stroke-dasharray:2 1.4;}.dwcc-xcntea .ps{fill:#7a2e1e;}',
+    '.dwcc-xcssledge .pine polygon{fill:#2f7d4f;}.dwcc-xcssledge .pine .tk{fill:#6b4428;}.dwcc-xcssledge .pine .snw{fill:none;stroke:#ffffff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}',
+    '.dwcc-xcssledge .sl{fill:#ffffff;}.dwcc-xcssledge .sll{fill:none;stroke:#c9d9ea;stroke-width:1.6;}.dwcc-xcssledge .slt{fill:none;stroke:#e3ecf5;stroke-width:2.4;stroke-linecap:round;}',
+    '.dwcc-xcssledge .ml{fill:none;stroke:#9cb4c8;stroke-width:1.6;stroke-linecap:round;animation:dwcc-gleam 1.6s ease-in-out infinite;}.dwcc-xcssledge .spr{fill:#ffffff;stroke:#c9d9ea;stroke-width:0.6;animation:dwcc-steam 1.4s ease-out infinite;}',
+    '.dwcc-xcssledge .sd{animation:dwcc-xcsslide 1.6s ease-in-out infinite;}.dwcc-xcssledge .rn{fill:none;stroke:#c8102e;stroke-width:4;stroke-linecap:round;}.dwcc-xcssledge .st{fill:none;stroke:#a50d26;stroke-width:3;}',
+    '.dwcc-xcssledge .sk{fill:#8a5530;}.dwcc-xcssledge .tp{fill:#c98a4b;}.dwcc-xcssledge .gp{fill:none;stroke:#8a5530;stroke-width:1.2;}.dwcc-xcssledge .hl{fill:none;stroke:#e6b877;stroke-width:1.2;stroke-linecap:round;}.dwcc-xcssledge .rp{fill:none;stroke:#e0b84a;stroke-width:1.6;stroke-linecap:round;}',
+    '.dwcc-xcsginger .ck1 circle,.dwcc-xcsginger .ck1 path{fill:#c47a3e;stroke:#93542a;stroke-width:1.4;stroke-linejoin:round;}.dwcc-xcsginger .ck2 circle,.dwcc-xcsginger .ck2 path{fill:#b56d34;stroke:#8a4c24;stroke-width:1.4;stroke-linejoin:round;}',
+    '.dwcc-xcsginger .ga{transform-origin:42px 100px;animation:dwcc-sway 1.4s ease-in-out infinite alternate;}.dwcc-xcsginger .gb{transform-origin:78px 100px;animation:dwcc-sway 1.4s ease-in-out infinite alternate-reverse;}',
+    '.dwcc-xcsginger .ey{fill:#3a2414;}.dwcc-xcsginger .ck{fill:#e98a8a;opacity:0.75;}.dwcc-xcsginger .ic{fill:none;stroke:#ffffff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}',
+    '.dwcc-xcsginger .gd.r{fill:#e5484d;}.dwcc-xcsginger .gd.g{fill:#4fb36b;}.dwcc-xcsginger .hr{fill:#e05a6b;transform-box:fill-box;transform-origin:center;animation:dwcc-pulse 2s ease-in-out infinite;}',
+    '.dwcc-xcsroast .st{fill:none;stroke:#bfaea6;stroke-width:1.8;stroke-linecap:round;animation:dwcc-steam 2.8s ease-in-out infinite;}.dwcc-xcsroast .shd{fill:rgba(74,53,40,0.08);}',
+    '.dwcc-xcsroast .hd{fill:#3f6fa6;}.dwcc-xcsroast .ds{fill:#f7f4ee;stroke:#3f6fa6;stroke-width:3;}.dwcc-xcsroast .dsi{fill:#ebe4d6;}.dwcc-xcsroast .dsb{fill:#e3d6be;}',
+    '.dwcc-xcsroast .rm{fill:none;stroke:#4f7a3a;stroke-width:1.4;stroke-linecap:round;}.dwcc-xcsroast .pt{fill:#ecb95e;}.dwcc-xcsroast .pc{fill:#c8873a;}.dwcc-xcsroast .ph{fill:none;stroke:#f8dc9a;stroke-width:1.6;stroke-linecap:round;}.dwcc-xcsroast .sa{fill:#ffffff;}',
+    '.dwcc-xcsroast .fh{fill:#8a5a3b;}.dwcc-xcsroast .fn,.dwcc-xcsroast .ft{fill:none;stroke:#aab0b8;stroke-width:1.8;stroke-linecap:round;}.dwcc-xcsroast .fn{stroke-width:2.6;}',
+    '.dwcc-xcsroast .fl{animation:dwcc-xcsjabl 1.4s ease-in-out infinite;}.dwcc-xcsroast .fr{animation:dwcc-xcsjabr 1.4s ease-in-out infinite;}',
+    '.dwcc-xalglobe .shd{fill:rgba(28,58,82,0.1);}.dwcc-xalglobe .ax{fill:none;stroke:#b8902a;stroke-width:3.4;stroke-linecap:round;}.dwcc-xalglobe .kb{fill:#d4af55;}',
+    '.dwcc-xalglobe .stm{fill:#b8902a;}.dwcc-xalglobe .bs{fill:#a8841f;}.dwcc-xalglobe .bst{fill:#d4af55;}',
+    '.dwcc-xalglobe .oc{fill:#5b9bd5;}.dwcc-xalglobe .oh{fill:#8cc0e8;opacity:0.5;}.dwcc-xalglobe .ld{fill:#86c48a;}.dwcc-xalglobe .gr{fill:none;stroke:#ffffff;stroke-width:0.7;opacity:0.55;}.dwcc-xalglobe .rim{fill:none;stroke:#3f7ab0;stroke-width:1.2;}',
+    '.dwcc-xalglobe .gl{transform-origin:60px 56px;animation:dwcc-sway 3s ease-in-out infinite alternate;}',
+    '.dwcc-xalglobe .dl{fill:none;stroke:#c8102e;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:3 3;animation:dwcc-dash 1.2s linear infinite;}',
+    '.dwcc-xalglobe .pn{fill:#c8102e;stroke:#ffffff;stroke-width:1;transform-box:fill-box;transform-origin:center;animation:dwcc-pulse 2.2s ease-in-out infinite;}',
     '@media (prefers-reduced-motion: reduce){.dwcc-decor span,.dwcc-ray,.dwcc-art *,.dwcc-burst i,.dwcc-headline-xl,.dwcc-numerals{animation:none !important;}.dwcc-confetti span,.dwcc-petals span,.dwcc-snow span{top:auto;bottom:8px;}.dwcc-burst i{opacity:0.8;}.dwcc-cocoa .steam,.dwcc-globe .flake{opacity:0.7;}.dwcc-countdown .yr{opacity:1;}.dwcc-calendar .old{opacity:0;}.dwcc-glasses .fizz{opacity:0.6;}.dwcc-hourglass .bottom,.dwcc-hourglass .stream{opacity:0;}.dwcc-popper .streamer{opacity:1;}.dwcc-vinyl .note{opacity:0.8;}.dwcc-chart .tip,.dwcc-plant .bud{opacity:1;}.dwcc-lapcat .zz,.dwcc-bed .zz,.dwcc-soup .steam{opacity:0.8;}.dwcc-paws .print{opacity:0.7;}.dwcc-kiss .stamp{opacity:1;}.dwcc-phone .sent{opacity:1;}.dwcc-phone .typing{opacity:0;}.dwcc-mega .wave{opacity:0.8;}.dwcc-pudding .steam{opacity:0.7;}.dwcc-cracker .crown{opacity:1;}.dwcc-turkey .steam{opacity:0.7;}.dwcc-lightscat .bulb{opacity:1;}.dwcc-mulled .steam{opacity:0.7;}.dwcc-snowballs .throw{opacity:0;}.dwcc-snowballs .splat circle{opacity:0;}.dwcc-ghouse .smoke{opacity:0.5;}.dwcc-sprouts .roll{transform:translate(100px,96px);}.dwcc-wcblanket .steam{opacity:0.7;}.dwcc-wcwheart .draw{stroke-dasharray:none;}.dwcc-wccocoa .steam{opacity:0.7;}.dwcc-gmug .steam{opacity:0.7;}.dwcc-bake .steam{opacity:0.7;}.dwcc-wcpot .steam{opacity:0.7;}.dwcc-basset .zz{opacity:0.8;}.dwcc-quill .ink{stroke-dashoffset:0;}.dwcc-wcobook .rs{opacity:0.8;}.dwcc-wcnote .steam,.dwcc-wcspecs .steam{opacity:0.7;}.dwcc-wcnook .steam{opacity:0.7;}.dwcc-wish .shoot{opacity:1;}.dwcc-wcgravy .steam,.dwcc-cakestand .steam{opacity:0.7;}.dwcc-wcperfume .ms,.dwcc-wctractor .puff{opacity:0.6;}.dwcc-wcrecipe .wl{stroke-dashoffset:0;}.dwcc-wctie .tie{transform:translateY(-4px);}.dwcc-wcplaster .pl,.dwcc-wcspeech .hh{opacity:1;}.dwcc-wcspeech .jm{opacity:0;}.dwcc-rainclear .arc{stroke-dashoffset:0;}.dwcc-rainclear .sun{opacity:1;}.dwcc-puddleboot .spl{opacity:0;}.dwcc-wceraser .crumb{opacity:0.7;}.dwcc-wccolander .lt{opacity:0.8;}.dwcc-wcteapour .steam,.dwcc-wchpie .steam{opacity:0.7;}.dwcc-bkspace .cur{opacity:1;}.dwcc-wcmissed .ring{stroke-dashoffset:0;}.dwcc-wcpbench .lf{opacity:0;}.dwcc-wcwater .drp{opacity:0;}.dwcc-tumble .tw{transform:translate(50px,84px);}.dwcc-wccoffee2 .steam{opacity:0.7;}.dwcc-deflate .ps{opacity:0;}.dwcc-wcgrill .smk{opacity:0.5;}.dwcc-wcbath .bub{opacity:0.7;}.dwcc-wcbmug .steam{opacity:0.7;}.dwcc-wcpaws .pp{opacity:1;}.dwcc-wccurl .zz,.dwcc-wcdsleep .zz{opacity:0.7;}.dwcc-stairs .climb{transform:translate(100px,31px);}.dwcc-compass .ndl{transform:rotate(180deg);}.dwcc-wcsprout .gr{transform:none;}.dwcc-bedtray .steam{opacity:0.7;}.dwcc-handbag .it{opacity:1;}.dwcc-pint .fz{opacity:0.7;}.dwcc-djoke .sm{opacity:0.8;}.dwcc-cologne .ms{opacity:0.5;}.dwcc-cafet .steam{opacity:0.7;}.dwcc-dnd .zz{opacity:0.8;}.dwcc-cocktail .fz{opacity:0.7;}.dwcc-bunk .zz{opacity:0.8;}.dwcc-hphones .nt,.dwcc-hbmic .nt{opacity:0.8;}.dwcc-popcorn .kn{opacity:0.8;}.dwcc-dandel .sd{opacity:0.8;}.dwcc-twocones .sp{opacity:0;}.dwcc-bwand .bb{opacity:0.8;}.dwcc-bball .bl{opacity:1;}.dwcc-gwcan .dr{opacity:0.7;}.dwcc-gcup .steam,.dwcc-gchips .steam{opacity:0.7;}.dwcc-ghug .mini{opacity:0.7;}.dwcc-bingo .dab{opacity:0.7;}.dwcc-vespa .pf,.dwcc-mbike .pf{opacity:0.5;}.dwcc-spritz .fz{opacity:0.7;}.dwcc-coaster .hrt{opacity:0.7;}.dwcc-vcrate .nt,.dwcc-rockcat .nt{opacity:0.8;}.dwcc-eight .msg{opacity:1;}.dwcc-trellis .pt{opacity:0.8;}.dwcc-kettle .pf{opacity:0.6;}.dwcc-trumpet .nt{opacity:0.8;}.dwcc-bbqf .smk{opacity:0.6;}.dwcc-volcano .cf{opacity:0.8;}.dwcc-nsub .bb{opacity:0.7;}.dwcc-fist .pow{opacity:0.8;}.dwcc-pancake .steam path{opacity:0.7;}.dwcc-ducky .bb{opacity:0.8;}.dwcc-whale .sp{opacity:1;}.dwcc-apron .steam path,.dwcc-cupstk .steam path,.dwcc-flask .steam path{opacity:0.7;}.dwcc-lemnade .fz{opacity:0.7;}.dwcc-boots .hb{opacity:1;}.dwcc-chbucket .bb,.dwcc-chcat .bb{opacity:0.8;}.dwcc-fpen .wl{stroke-dashoffset:0;}.dwcc-hifive .bm path{opacity:1;}.dwcc-magnif .lg{transform:none;}.dwcc-bzmug .steam,.dwcc-bktea .steam{opacity:0.7;}.dwcc-bzplan .ring{stroke-dashoffset:0;}.dwcc-bzrcpt .rw{opacity:1;}.dwcc-bklib .stp{opacity:1;}.dwcc-bkpop .pop{transform:none;}.dwcc-dlbed .zz{opacity:0.8;}.dwcc-dlblow .bx{transform:none;}.dwcc-clbag .hd{transform:none;}.dwcc-nfcoffee .steam{opacity:0.7;}.dwcc-freq .add{opacity:0;}.dwcc-freq .ok{opacity:1;}.dwcc-freq .hrt{transform:none;}.dwcc-cfclink .bb,.dwcc-shake .bb{opacity:0.7;}.dwcc-cfclink .sp{opacity:1;}.dwcc-cfumb .rd{opacity:0.7;}.dwcc-thats .cf{opacity:0.9;}.dwcc-cfcat .tw{opacity:1;}.dwcc-grtea .steam{opacity:0.7;}.dwcc-gbloom .rh{opacity:0.9;transform:none;}.dwcc-mirror .wr{opacity:1;}.dwcc-cpop .ck{opacity:1;}.dwcc-cpop .fz{opacity:0.8;}.dwcc-anvcot .pf{opacity:0.85;}.dwcc-anvbrk .steam,.dwcc-anvmugs .steam{opacity:0.7;}.dwcc-anvdance .nt{opacity:0.8;}.dwcc-anvsky .cl,.dwcc-andate .ring{stroke-dashoffset:0;}.dwcc-ambox .hs{opacity:0.85;}.dwcc-amspool .th{stroke-dashoffset:0;}.dwcc-amtpot .sh,.dwcc-amcups .st{opacity:0.7;}.dwcc-amreef .bb,.dwcc-amhorse .bb,.dwcc-amkiss .bb{opacity:0.8;}.dwcc-amftree .fall{opacity:0;}.dwcc-amoaks .lf{opacity:0;}.dwcc-amlock .ld{transform:scaleX(0.2);}.dwcc-agwin .gw{opacity:0.4;}.dwcc-agbfly .b2{opacity:0.6;}.dwcc-agthr .ln{stroke-dashoffset:0;}.dwcc-wcftmugs .st,.dwcc-wcbslap .st,.dwcc-wcbscup .st{opacity:0.7;}.dwcc-wcftmugs .hr{opacity:1;}.dwcc-wcftglobe .fl{opacity:0.8;}.dwcc-wcchat .m1,.dwcc-wcchat .m2,.dwcc-wcchat .m3{opacity:1;}.dwcc-wcsecret .qm{opacity:0.8;}.dwcc-clwifi .arc{opacity:1;}.dwcc-wcclvid .spk{transform:none;}.dwcc-wcbsthx .lt{transform:none;}.dwcc-nplist .tk{stroke-dashoffset:0;}.dwcc-npsanta .ew{opacity:0;}.dwcc-npsanta .ho{opacity:0.8;}.dwcc-npchim .pf{opacity:0.6;}.dwcc-npsign .fl{opacity:0.8;}.dwcc-npboots .pr{opacity:0.75;}.dwcc-npmail .lt{opacity:1;transform:none;}.dwcc-nphouse .pf{opacity:0.6;}.dwcc-npstamp .pm{opacity:0.75;}.dwcc-npcocoa .st{opacity:0.7;}.dwcc-npcocoa .hr{opacity:1;}}',
     /* inside */
     '.dwcc-inside{background:#fff;color:#320f2c;border:1px solid #eadbe5;display:flex;flex-direction:column;}',

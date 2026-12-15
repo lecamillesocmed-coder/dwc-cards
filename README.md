@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 15 December 2026, 17:38 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 15 December 2026, 18:27 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -15,22 +15,66 @@ Rules:
 - When Claude changes a file, Claude gives it a new VERSION line with the date and time it was delivered, and updates this table in the same delivery.
 - Before uploading to GitHub (or publishing rules in Firebase), check that the file's VERSION line matches this table. If a file has an older date than the table, or has no VERSION line, stop: it is an old copy.
 - Always work from the newest version listed here. Ask Cami for any file that is missing.
+- New session logs go at the top, under "Latest updates", newest first.
 - `database.rules.json` has no VERSION line, because JSON does not allow comments. Its version is recorded here only.
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 15 December 2026, 17:38 | GitHub | Menu tiles centred and sized to fill their circles, new Seasonal, Friends and Anniversaries pictures (15 December); category buttons: full list on group pages, one swipeable row on category pages (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP, gift details, Santa price note, no buy consent tick boxes |
-| `cards-core.js` | 15 December 2026, 17:38 | GitHub | 109 categories, 975 designs; prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
+| `index.html` | 15 December 2026, 18:27 | GitHub | Far from home or alone in Seasonal, Cousin in Christmas for Family, Carer or nurse in Christmas for Friends & More (`GROUPS`, 15 December, 18:20); Teacher, Neighbour and An ex, still friends in Christmas for Friends & More (18:07); menu tiles centred and sized to fill their circles, new Seasonal, Friends and Anniversaries pictures (15 December); category buttons: full list on group pages, one swipeable row on category pages (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP, gift details, Santa price note, no buy consent tick boxes |
+| `cards-core.js` | 15 December 2026, 18:27 | GitHub | 115 categories, 1,035 designs (Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 15 December 2026, 17:32 | GitHub | This file |
+| `README.md` | 15 December 2026, 18:27 | GitHub | This file |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 15 December 2026, 03:28 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards master prompt.md` | 15 December 2026, 18:27 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+
+## Latest updates (newest first)
+
+New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 15 December 2026, 18:27 (seven drawings redrawn from Cami's screenshots)
+
+Cami circled seven designs as unclear. Each is now a crisp flat drawing (watercolour blurred them), following the rule "if watercolour won't read clearly, use flat". Words and themes unchanged except where noted.
+
+| Design | Was | Now |
+|---|---|---|
+| `xcn-lights` Lighting the Way (was `xcn-lamp`) | Oil lamp | A heart of twinkling fairy lights with a little plug, on midnight. New image at Cami's request; id changed before going live |
+| `xcn-socks` Feet Up for Christmas | Watercolour socks | Red and teal Christmas socks with ribbed cuffs, zigzag band, heel and toe patches, snowflake, holly |
+| `xcn-tea` Your Tea Break Is Overdue | Watercolour cup | White china cup with gold rim and holly, saucer, spoon, mince pie, steam |
+| `xcs-sledge` Race You to the Bottom | Watercolour sledge | Wooden sledge with red runners and a rope on a rounded snow slope, two snowy pines, snow spray |
+| `xcs-ginger` Cut from the Same Dough | Watercolour gingerbread | Two iced gingerbread people holding hands, gumdrop buttons, rosy cheeks |
+| `xcs-roastie` Dibs on the Last Roastie | Watercolour dish | Blue-rimmed enamel dish, one golden roast potato, rosemary, two forks |
+| `xal-globe` Far Away, Close at Heart | Watercolour globe | Globe on a brass stand, continents, two heart pins joined by a moving dotted line |
+
+Watercolour per category is now below the usual 5: Carer or nurse 2, Cousin 2, Far from home or alone 4 (Cami asked for clearer, more polished images).
+
+### Session log: 15 December 2026, 18:20 (Carer or nurse, Cousin, Far from home or alone)
+
+Built the last three Christmas categories, 30 designs (15 watercolour) and 27 new drawings. From the pet is dropped (Cami's decision), so the Christmas list is complete. The featured lists are unchanged (Cami's decision).
+
+- Carer or nurse (`xmascarer`, ids `xcn-`), in Christmas for Friends & More after Teacher: fob watch with a moving hand, stethoscope curled into a heart, a heart of fairy lights, a pair of Christmas socks ("Feet Up for Christmas"), tea and a biscuit, a lanyard badge ("Christmas Shift Hero"), a December rota with the 25th circled and ON SHIFT, a cream tabby in a bobble hat with a stethoscope, a spaniel with a bandaged paw ("Thank You for Looking After Us"). xl word Care. Lines suit nurses and paid or family carers. No red cross anywhere: it is a protected emblem.
+- Cousin (`xmascousin`, ids `xcs-`), in Christmas for Family after Nephew: tree with two baubles ("Branches of the Same Tree"), sledge on a slope, two gingerbread people holding hands ("Cut from the Same Dough"), ice skates, one roast potato and two forks ("Dibs on the Last Roastie"), the kids' table, a board game with dice, a tabby with a plate of pigs in blankets, a black-and-tan dog with antlers and a red nose. xl word Fam. Lines work for any age and never assume who is older.
+- Far from home or alone (`xmasalone`, ids `xal-`), in Seasonal after Christmas after divorce, with the other hard-Christmas categories: candle in a window, the same moon over two houses, an airmail envelope, a knitted scarf, a globe with two hearts joined by a dotted line, a phone "Calling you", a map with two pins, a blue-grey cat in a scarf, a golden dog carrying an envelope. xl word Here. Sad-category rules: muted themes, no confetti, no "Happy" headlines, tones Heartfelt, Comforting, Hopeful, Inspiring. Lines never pity the reader and work for far from home and for spending Christmas alone.
+- Redrawn after the first check: the stethoscope (read as a U, now a heart), the clogs (read as slugs, replaced by socks; design id `xcn-socks`, art `wcxcnsocks`), the sledge slope (was a floating block), the roast potato (too small), the cousin cat (the sausage read as teeth, now a plate) and the moon hills (looked like islands).
+- Checked in a browser at card size and about twice card size with the real fonts. Big words keep 40px (Care), 47px (Fam) and 34px (Here) each side. The write step shows the right tones for each, and each group page lists the new category button.
+
+### Session log: 15 December 2026 (Teacher, Neighbour, An ex, still friends)
+
+Built three categories in one round (Cami's choice: three per round to finish the Christmas list today), 30 designs (15 watercolour) and 27 new drawings, all at the end of Christmas for Friends & More in `GROUPS` (`index.html`, nothing else on the page changed).
+
+- Teacher (`xmasteacher`, ids `xtc-`): apple with a gold star, stacked books tied as a present, pencil pot with a candy cane, school hand bell, two paper chains, chalkboard, Christmas report (A+ circled), tortoiseshell cat in glasses and a mortarboard ("Teacher's Pet"), Jack Russell with the homework in its mouth. xl word A+.
+- Neighbour (`xmasneighbour`, ids `xnb-`): mince pies on a plate, waving snowman, poinsettia with a "Hello!" tag, lantern on a pine branch, parcel ("Thanks for Taking In My Parcels"), two terraced houses under fairy lights, wheelie bin in a Santa hat, ginger and white cat on a garden wall, black Labrador over the fence. xl word Hiya.
+- An ex, still friends (`xmasex`, ids `xex-`): Christmas jumper tagged MINE, paper cracker crown ("Still the Bigger Person"), cracker pulled in two with a prize in the middle ("No Hard Feelings"), two candles in separate holders ("Both Still Shining"), mistletoe with a NOPE tag, gift tag with "Love" crossed out for "best wishes", white flag on a candy cane ("A Christmas Truce"), smug white cat ("I Got the Cat"), corgi with a 26 DEC calendar ("Your Turn on Boxing Day"). xl word Ex.
+- New tone in `TONES`: `nohard` ("No hard feelings"). A category shows a tone only when it has lines for it, so no other category changes. The ex category has 6 Snarky lines; the page shows every line in a tone, so more than three works.
+- Art keys `wcxt*`, `wcxnb*`, `wcxex*`, `xt*`, `nb*`, `ex*`; class names were checked first (`dwcc-tccat` was already taken, so Teacher classes use `xt`).
+- Redrawn after the first check: the pencil pot (a pencil poked through the side), the paper chains (the first version, with a hanging star, read as a necklace), the mince pies and the snowman (both too small), the candle glows (read as balloons), and the gift tag text and holly (ran off the tag). The Jack Russell moved to the ocean theme because the white dog disappeared on the pale sky theme.
+- Checked in a browser at card size and at about twice card size with the real fonts. The three big words keep 40px (Hiya), 84px (A+) and 88px (Ex) each side.
+- None of the three is in a season's `featured` list. Christmas for Friends & More now has 11 category buttons.
 
 ## Start here (state at the end of 12 December 2026)
 
-- Live build: 109 categories, 975 designs. The latest upload is six files: `index.html`, `cards-core.js`, `card.html`, `admin.html`, `database.rules.json`, `README.md`. Always work from the newest of these, not from older copies.
+- Live build: 115 categories, 1,035 designs (updated 15 December 2026, 18:27). The latest upload is six files: `index.html`, `cards-core.js`, `card.html`, `admin.html`, `database.rules.json`, `README.md`. Always work from the newest of these, not from older copies.
 - Built on 12 December: a Blue Mountain-style main page (round watercolour picture tiles as the menu, 10 featured categories per season, one card at a time with arrows, a Menu button, an FAQ), a buy consent tick box before every Buy button, terms and cookie settings links, the 6-month clean-up in `admin.html` (with new database rules), and a new message in `card.html` for expired greeting cards. Combined privacy, terms and refund policies for dwcmagazine.com and DWC Cards are on Shopify (a solicitor will polish them). Details are in the 12 December session log.
 - Meta: every greeting sent fires Lead (Santa included). Santa ads link to `cards.dwcmagazine.com/?tab=santa`. The five Santa ad images (`santa-letter`, `santa-sleigh`, `santa-chimney`, `santa-cookies`, `santa-key`) and their captions say the letter can be printed and never say "free". Pixel checked on 12 December: one Lead per send, none for refused sends.
 - Next: see "Still to do". Check first with Cami before changing anything outside `cards-core.js`.
@@ -67,13 +111,13 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 
 ## What is built (December 2026)
 
-109 categories, 975 designs (433 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
+115 categories, 1,035 designs (456 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
-| Seasonal | Christmas (`christmas`), Christmas after a loss (`xmasgrief`), Christmas for someone facing cancer (`xmascancer`), Christmas after divorce (`xmasdivorce`), New Year 2027 (`newyear`) |
-| Christmas for Family | Partner (`xmaspartner`), Our first Christmas together (`xmasfirst`), Husband (`xmashusband`), Wife (`xmaswife`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Mother-in-law (`xmasmil`), Father-in-law (`xmasfil`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`), Baby's first Christmas (`xmasbaby`) |
-| Christmas for Friends & More | Small business owner (`xmasbizowner`), Book lover (`xmasbooks`), Cat lover (`xmascats`), Dog lover (`xmasdogs`), New friend (`xmasnewfriend`), Close friend (`xmasclosefriend`), Colleague (`xmascolleague`), Boss (`xmasboss`) |
+| Seasonal | Christmas (`christmas`), Christmas after a loss (`xmasgrief`), Christmas for someone facing cancer (`xmascancer`), Christmas after divorce (`xmasdivorce`), Far from home or alone (`xmasalone`), New Year 2027 (`newyear`) |
+| Christmas for Family | Partner (`xmaspartner`), Our first Christmas together (`xmasfirst`), Husband (`xmashusband`), Wife (`xmaswife`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Mother-in-law (`xmasmil`), Father-in-law (`xmasfil`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Cousin (`xmascousin`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`), Baby's first Christmas (`xmasbaby`) |
+| Christmas for Friends & More | Small business owner (`xmasbizowner`), Book lover (`xmasbooks`), Cat lover (`xmascats`), Dog lover (`xmasdogs`), New friend (`xmasnewfriend`), Close friend (`xmasclosefriend`), Colleague (`xmascolleague`), Boss (`xmasboss`), Teacher (`xmasteacher`), Carer or nurse (`xmascarer`), Neighbour (`xmasneighbour`), An ex, still friends (`xmasex`) |
 | Letters from Santa | Personalised letter (`santaletter`), Greetings from Santa (`santa`). Paid: a single greeting code or any pass, never the free greeting. |
 | Birthdays | Birthdays (`birthday`), Birthdays for him (`birthdayhim`), Birthdays for her (`birthdayher`), Birthday after a loss (`bdaygrief`), Birthday after divorce (`bdaydivorce`) |
 | Birthdays for Family | My partner (`bdaypartner`), Husband (`bdayhusband`), Wife (`bdaywife`), Mum (`bdaymum`), Dad (`bdaydad`), Stepmum (`bdaystepmum`), Stepdad (`bdaystepdad`), Mother-in-law (`bdaymil`), Father-in-law (`bdayfil`), Brother (`bdaybro`), Sister (`bdaysis`), Son (`bdayson`), Daughter (`bdaydau`), Grandma (`bdaygrandma`), Grandad (`bdaygrandad`), Uncle (`bdayuncle`), Auntie (`bdayauntie`), Niece (`bdayniece`), Nephew (`bdaynephew`), Godmother (`bdaygodmother`), Godfather (`bdaygodfather`), Godson (`bdaygodson`), Goddaughter (`bdaygoddau`), Baby's first birthday (`bdaybaby`) |
@@ -107,6 +151,11 @@ Standing design decisions:
 - Anniversaries: For a couple (to a couple you know) and For my partner (your own anniversary). For my partner wording suits married and unmarried couples, so it says "partner", never husband or wife.
 - Anniversary milestones each get their own category, so their one-liners can name the year: 3 designs each, art from the traditional gift. 1st to 35th use Classic, Funny, Snarky, Inspiring; 40th to 70th use Classic, Heartfelt, Funny, Inspiring (no Snarky on cards to grandparents).
 - Milestones are built six categories at a time (18 designs per batch), an agreed exception to the two-at-a-time rule.
+- An ex, still friends (`xmasex`) is for exes on good terms. It is not a sad category: lines are playful snark or "we didn't work out, but I'm happy for you", never bitter and never about getting back together. Tones: Classic, Funny, Snarky (6 lines, Cami's choice) and No hard feelings (`nohard`, a tone only this category uses). It sits apart from Christmas after divorce, which is written for the person going through the divorce.
+- Far from home or alone (`xmasalone`) follows the sad-category rules (muted colours, no confetti, no "Happy" headlines) with tones Heartfelt, Comforting, Hopeful, Inspiring. It sits in Seasonal after Christmas after divorce. Lines never pity the reader.
+- Carer or nurse lines suit nurses and paid or family carers. Never use a red cross on a design: it is a protected emblem.
+- Cousin lines work for any age and never assume who is older.
+- Teacher lines and designs work for any teacher (nursery to secondary, or a tutor), sent by a child or a parent.
 - Anniversary after a loss is for someone whose partner has died, on their anniversary. It follows the sad-category rules: muted colours, no confetti, headlines never say "Happy", tones Heartfelt, Comforting, Remembering, Inspiring. Lines say "them", so they suit married and unmarried couples. It sits at the end of the Anniversaries row.
 
 ## cards-core.js, section by section
@@ -490,6 +539,16 @@ Never use awareness ribbons on greeting cards: each colour belongs to one cause 
 
 Rule from this session: check every new drawing rendered large (about twice card size) as well as at thumbnail size before sending. Snow and ground taper into long slopes, so scenes never look like floating islands on dark themes.
 
+## Shopify cookie consent (15 December 2026): never remove
+
+Consent given on `cards.dwcmagazine.com` stayed on the subdomain, so Shopify checkout held back the browser Purchase event. `index.html` now passes the visitor's choice to Shopify's Customer Privacy API with `setTrackingConsent` (`SHOP_CONSENT` and `shareConsent()`).
+
+- Settings sent: `headlessStorefront: true`, `checkoutRootDomain` and `storefrontRootDomain` `'dwcmagazine.com'`, and the public Storefront API token from Shopify's Headless channel.
+- Accept sends true, Decline sends false. A returning visitor's earlier choice is re-sent on page load. A Buy click never grants consent.
+- The script loads from `dwcmagazine.com/cdn/shopifycloud/consent-tracking-api/v0.1/consent-tracking-api.js`, falling back to `cdn.shopify.com`.
+- Result: a `_tracking_consent` cookie on `.dwcmagazine.com`, which checkout reads. Check it in DevTools > Application > Cookies: the Domain must start with a dot.
+- Keep this block in every later build of `index.html`. Never put the Admin API token (`shpat_...`) or any private token in page code; the Storefront token is public by design.
+
 ## Session log: 15 December 2026 (big words, menu tiles)
 
 `cards-core.js`: BOSS ran off the right edge of its greeting card. The big one-word cards use 104px, or 66px for words over four letters. Four capital letters are wider than four mixed-case letters, so a four-letter word in all capitals (BOSS, NICE) now gets the class `dwcc-xl-caps` at 88px. All 67 big-word designs were measured in a browser with the real Libre Bodoni font: none run past the text area, and the tightest (Woof, Mum, OOO) keep about 10px each side.
@@ -542,7 +601,7 @@ Promises the site must keep, because the policies state them:
 
 ## Still to do
 
-1. Christmas categories agreed, not yet built: Teacher, Neighbour, Carer or nurse, Cousin, Far from home or spending Christmas alone (sad: heartfelt tones), From the pet.
+1. Christmas categories: all built (15 December 2026). From the pet was dropped (Cami's decision).
 2. Other categories not yet built: Support small business (fun, quirky), and year-round Husband, Wife, Cat lovers and Dog lovers (the Christmas versions are built).
 3. Birthday categories still to match Christmas: Birthday for someone facing cancer (the Christmas version exists).
 4. DWC Women: Michelle done (5 designs), advertising note live. Julie still to do (see "DWC Women").
