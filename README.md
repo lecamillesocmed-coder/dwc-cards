@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 15 December 2026, 14:14 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 15 December 2026, 17:38 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -19,12 +19,12 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 15 December 2026, 13:50 | GitHub | Category buttons: full list on group pages, one swipeable row on category pages (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP, gift details, Santa price note, no buy consent tick boxes |
-| `cards-core.js` | 15 December 2026, 14:14 | GitHub | 109 categories, 975 designs; prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 29 Christmas and Santa drawings redrawn (15 December) |
+| `index.html` | 15 December 2026, 17:38 | GitHub | Menu tiles centred and sized to fill their circles, new Seasonal, Friends and Anniversaries pictures (15 December); category buttons: full list on group pages, one swipeable row on category pages (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP, gift details, Santa price note, no buy consent tick boxes |
+| `cards-core.js` | 15 December 2026, 17:38 | GitHub | 109 categories, 975 designs; prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 15 December 2026, 14:14 | GitHub | This file |
+| `README.md` | 15 December 2026, 17:32 | GitHub | This file |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
 | `DWC Cards master prompt.md` | 15 December 2026, 03:28 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 
@@ -468,11 +468,40 @@ Batch 3 (same day):
 
 Screens, devices and chairs read better flat than watercolour: the watercolour filter blurs straight edges. Art keys were kept, so design ids and sent cards still work, even where the key name no longer matches the drawing (`wcotters`, `wcmittens`, `wcgravyboat`).
 
+Batch 4 (same day): Christmas Cat lover and Dog lover, flat, drawn with `catFront()` and `dogFront()` like the approved Rudolph Who? and Dear Santa. Kept as they were: Rudolph Who?, Purr, Dear Santa (cats); Jumper Season, Pawsitively Festive, Christmas Dinner Is Served, Santa's Little Helper, Walkies Then Mince Pies, All the Balls, Woof, Snow Dog (dogs).
+
+| Design | Art | Now | Cat or dog |
+|---|---|---|---|
+| `xcl-curl` All Is Calm | `wccatcurl` | Curled up asleep on a red cushion with gold tassels and holly, z z floating | Ginger tabby |
+| `xcl-bauble` Decorating, Cat Style | `wccatbauble` | Paw raised to swat a red bauble swinging from a pine branch; a gold bauble already on the floor | Blue-grey, amber eyes |
+| `xcl-box` The Box Was the Present | `wccatbox` | Sitting in an open red gift box with gold ribbon, the gold bow on its head | Black, green eyes |
+| `xcl-stocking` Look What Santa Left | `wccatstocking` | Kitten peeking over the cuff of a striped red stocking, holly on the cuff | Brown tabby kitten |
+| `xcl-paws` Following the Fish | `wcpawtrail` | Watching a fish toy swing from a wand, paw prints behind | Siamese, blue eyes |
+| `xcl-tree` Found the Cat | `treecat` | Peeking out of the decorated tree, paws over a branch; gold star, baubles, tinsel, presents | Ginger with dark patches |
+| `xcl-yarn` Irresistible | `yarnbauble` | Tangled in blinking fairy lights, a bauble rolling away | Black and white tuxedo |
+| `xdl-sleep` Silent Night | `wcdogsleep` | Asleep in a round red dog bed, Santa hat slipping, z z floating | Sandy spaniel |
+| `xdl-window` Waiting for Santa | `wcdognose` | Seen through a lit window, paws on the glass, breath fogging; snow on the sill, wreath above | Beagle |
+
+Every cat in Cat lover is now a different cat (no repeats with Rudolph Who?, a grey-brown tabby, or Dear Santa, a white calico). New class names (`dwcc-calm`, `dwcc-catdec`, `dwcc-catgift`, `dwcc-catstk`, `dwcc-fish`, `dwcc-cattree`, `dwcc-tangle`, `dwcc-snight`, `dwcc-dwin`) were checked against the file first: `dwcc-decor`, `dwcc-catbox` and `dwcc-treecat` were already taken by other designs.
+
 Never use awareness ribbons on greeting cards: each colour belongs to one cause (purple domestic violence, pink breast cancer, lavender all cancers) and readers take the wrong meaning.
 
 `index.html`: "Choose a category" buttons. On a group page (for example Christmas for Family) every category shows as a wrapped list under the heading. On a category page they sit in one row that swipes sideways, with arrows, the current category highlighted and slid into view (Cami's choice: the full list would push the designs off a phone screen). One tap opens a category, so nobody has to scroll through 25 rows (`catJump()`, `showCatOn()`; any `.chip` with `data-occ` opens a category). Groups with one category show no buttons.
 
 Rule from this session: check every new drawing rendered large (about twice card size) as well as at thumbnail size before sending. Snow and ground taper into long slopes, so scenes never look like floating islands on dark themes.
+
+## Session log: 15 December 2026 (big words, menu tiles)
+
+`cards-core.js`: BOSS ran off the right edge of its greeting card. The big one-word cards use 104px, or 66px for words over four letters. Four capital letters are wider than four mixed-case letters, so a four-letter word in all capitals (BOSS, NICE) now gets the class `dwcc-xl-caps` at 88px. All 67 big-word designs were measured in a browser with the real Libre Bodoni font: none run past the text area, and the tightest (Woof, Mum, OOO) keep about 10px each side.
+
+`index.html`: Browse by occasion tiles.
+
+- Each tile picture is centred on its drawing and scaled so the drawing fills the same share of the circle (`fitTiles()`, run after the menu is drawn and again when the circle size changes between phone and desktop). Before, every tile showed the same crop of its greeting card, so small drawings sat small and high.
+- Seasonal: the green wreath with a bow (`xdau-wreath`) replaces the front door, which read as a panel.
+- Christmas for Friends & More: the clinking mugs (`xco-mug`) replace the cat, whose garland was cut off by the circle.
+- Anniversaries: the lovebirds on a branch (`anc-birds`) replace the ring box, which read as a purple blob. The swans were tried and were too pale at tile size.
+
+To change a tile picture, change its id in `TILE_ART`. The fit is automatic, so no sizes need setting.
 
 ## Policies (12 December 2026)
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 15 December 2026, 13:50 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 15 December 2026, 17:38 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -726,8 +726,8 @@
   // Menu tile pictures: a watercolour design from each group (its words are hidden on the tile).
   // Love, Care and Inspire have no watercolour designs yet, so they use a flat one.
   // A group not listed here uses its first watercolour design, or its first design with a drawing.
-  var TILE_ART = { santa: 'npl-shop', seasonal: 'xdv-door', xmasfamily: 'xsis-gifts', xmasfriends: 'xcl-bauble',
-    birthdays: 'bdv-slice', bdayfamily: 'bmu-cake', bdayfriends: 'bdl-balloons', love: 'ly-roses', anniversaries: 'anc-rings',
+  var TILE_ART = { santa: 'npl-shop', seasonal: 'xdau-wreath', xmasfamily: 'xsis-gifts', xmasfriends: 'xco-mug',
+    birthdays: 'bdv-slice', bdayfamily: 'bmu-cake', bdayfriends: 'bdl-balloons', love: 'ly-roses', anniversaries: 'anc-birds',
     celebrate: 'nc-case', care: 'ty-tulip', inspire: 'em-rocket', sorry: 'sr-tulips' };
   function tileArt(g) {
     var d = TILE_ART[g.id] && D.getDesign(TILE_ART[g.id]);
@@ -766,8 +766,36 @@
   function renderMenu() {
     $('menuTiles').innerHTML = rail('tiles-wrap', groupsLive().map(function (g) {
       return '<button type="button" class="tile" data-grp="' + g.id + '"><span class="disc">' + tileArt(g) + '</span><span class="name">' + D.esc(g.name) + '</span></button>';
-    }).join(''), 'occasions');
+    }).join(''), 'occasions');    fitTiles();
   }
+  // Each tile picture is centred on its drawing and sized to fill the same share of the circle,
+  // so a small drawing high on its greeting card does not sit small and off-centre in its tile.
+  function fitTiles() {
+    Array.prototype.forEach.call(document.querySelectorAll('.tile .disc'), function (disc) {
+      var card = disc.querySelector('.dwcc-card'), art = card && card.querySelector('.dwcc-art');
+      if (!art || !disc.clientWidth) return;
+      card.style.transform = 'none';
+      var c = card.getBoundingClientRect(), box = null;
+      var parts = art.tagName.toLowerCase() === 'svg' ? art.querySelectorAll('*') : [art];
+      Array.prototype.forEach.call(parts, function (el) {
+        if (el.closest && el.closest('defs,clipPath,mask,linearGradient,radialGradient,filter,pattern')) return;
+        var r = el.getBoundingClientRect();
+        if (!r.width && !r.height) return;
+        box = box ? { l: Math.min(box.l, r.left), t: Math.min(box.t, r.top), r: Math.max(box.r, r.right), b: Math.max(box.b, r.bottom) }
+                  : { l: r.left, t: r.top, r: r.right, b: r.bottom };
+      });
+      if (!box) { card.style.transform = ''; return; }
+      var w = box.r - box.l, h = box.b - box.t, room = disc.clientWidth * 0.72;
+      var k = Math.min(room / w, room / h, disc.clientWidth * 0.86 / Math.sqrt(w * w + h * h), 1.1);
+      var dx = c.width / 2 - ((box.l + box.r) / 2 - c.left), dy = c.height / 2 - ((box.t + box.b) / 2 - c.top);
+      card.style.transform = 'scale(' + k.toFixed(3) + ') translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+    });
+  }
+  var tileSize = 0;
+  window.addEventListener('resize', function () {
+    var d = document.querySelector('.tile .disc');
+    if (d && d.clientWidth !== tileSize) { tileSize = d.clientWidth; fitTiles(); }
+  });
   // Marks the selected tile and slides the tile row so it shows, without moving the page.
   function markTiles() {
     var on = null;
