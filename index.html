@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 16 December 2026, 14:05 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 16 December 2026, 16:50 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -73,6 +73,8 @@
   .tile .dwcc-headline,.tile .dwcc-sub,.tile .dwcc-rule,.tile .dwcc-mark,.tile .dwcc-eyebrow{display:none !important;}
   .tile .name{font-size:14px;font-weight:600;line-height:1.3;max-width:150px;text-align:center;}
   .tile:hover .disc,.tile:focus-visible .disc{transform:translateY(-3px);}
+  a.tile,a.chip,a.see-all{text-decoration:none;}
+  a.see-all:hover{text-decoration:underline;}
   .tile.on .disc{border-color:#6b2760;}
   .tile.on .name{color:#6b2760;}
   /* Rails: one row of items with round arrows either side. Swiping works too, and each swipe stops on a whole card. */
@@ -550,6 +552,17 @@
     { id: 'inspire', name: 'Inspire', keys: ['empowerment', 'dwcwomen', 'smallbiz'] },
     { id: 'sorry', name: 'Sorry', keys: ['sorry', 'sorrysaid', 'sorrybday', 'sorryfriend'] }
   ];
+  // Occasion pages (made by site-tools/build.js). Tiles, category buttons and View all open these pages,
+  // so every view a visitor browses has its own address. A key missing here falls back to browsing inside this page.
+  var PAGES = {"g":{"santa":"/letters-from-santa/","seasonal":"/christmas-and-new-year/","xmasfamily":"/christmas-for-family/","xmasfriends":"/christmas-for-friends/","birthdays":"/birthdays/","bdayfamily":"/birthdays-for-family/","bdayfriends":"/birthdays-for-friends/","love":"/love/","anniversaries":"/anniversaries/","celebrate":"/celebrate/","care":"/care/","inspire":"/inspire/","sorry":"/sorry/"},"k":{"santaletter":"/letters-from-santa/personalised-letter/","santa":"/letters-from-santa/greetings-from-santa/","christmas":"/christmas-and-new-year/christmas/","xmasgrief":"/christmas-and-new-year/christmas-after-a-loss/","xmascancer":"/christmas-and-new-year/christmas-facing-cancer/","xmasdivorce":"/christmas-and-new-year/christmas-after-divorce/","xmasalone":"/christmas-and-new-year/far-from-home-or-alone/","newyear":"/christmas-and-new-year/new-year/","xmaspartner":"/christmas-for-family/my-partner/","xmasfirst":"/christmas-for-family/our-first-christmas-together/","xmashusband":"/christmas-for-family/husband/","xmaswife":"/christmas-for-family/wife/","xmasmum":"/christmas-for-family/mum/","xmasdad":"/christmas-for-family/dad/","xmasstepmum":"/christmas-for-family/stepmum/","xmasstepdad":"/christmas-for-family/stepdad/","xmasmil":"/christmas-for-family/mother-in-law/","xmasfil":"/christmas-for-family/father-in-law/","xmasbro":"/christmas-for-family/brother/","xmassis":"/christmas-for-family/sister/","xmasson":"/christmas-for-family/son/","xmasdau":"/christmas-for-family/daughter/","xmasgrandma":"/christmas-for-family/grandma/","xmasgrandad":"/christmas-for-family/grandad/","xmasuncle":"/christmas-for-family/uncle/","xmasauntie":"/christmas-for-family/auntie/","xmasniece":"/christmas-for-family/niece/","xmasnephew":"/christmas-for-family/nephew/","xmascousin":"/christmas-for-family/cousin/","xmasgodmother":"/christmas-for-family/godmother/","xmasgodfather":"/christmas-for-family/godfather/","xmasgodson":"/christmas-for-family/godson/","xmasgoddau":"/christmas-for-family/goddaughter/","xmasbaby":"/christmas-for-family/babys-first-christmas/","xmasbizowner":"/christmas-for-friends/small-business-owner/","xmasbooks":"/christmas-for-friends/book-lover/","xmascats":"/christmas-for-friends/cat-lover/","xmasdogs":"/christmas-for-friends/dog-lover/","xmasnewfriend":"/christmas-for-friends/new-friend/","xmasclosefriend":"/christmas-for-friends/close-friend/","xmascolleague":"/christmas-for-friends/colleague/","xmasboss":"/christmas-for-friends/boss/","xmasteacher":"/christmas-for-friends/teacher/","xmascarer":"/christmas-for-friends/carer-or-nurse/","xmasneighbour":"/christmas-for-friends/neighbour/","xmasex":"/christmas-for-friends/an-ex-still-friends/","birthday":"/birthdays/happy-birthday/","birthdayhim":"/birthdays/for-him/","birthdayher":"/birthdays/for-her/","bdaygrief":"/birthdays/birthday-after-a-loss/","bdaydivorce":"/birthdays/birthday-after-divorce/","bdaypartner":"/birthdays-for-family/my-partner/","bdayhusband":"/birthdays-for-family/husband/","bdaywife":"/birthdays-for-family/wife/","bdaymum":"/birthdays-for-family/mum/","bdaydad":"/birthdays-for-family/dad/","bdaystepmum":"/birthdays-for-family/stepmum/","bdaystepdad":"/birthdays-for-family/stepdad/","bdaymil":"/birthdays-for-family/mother-in-law/","bdayfil":"/birthdays-for-family/father-in-law/","bdaybro":"/birthdays-for-family/brother/","bdaysis":"/birthdays-for-family/sister/","bdayson":"/birthdays-for-family/son/","bdaydau":"/birthdays-for-family/daughter/","bdaygrandma":"/birthdays-for-family/grandma/","bdaygrandad":"/birthdays-for-family/grandad/","bdayuncle":"/birthdays-for-family/uncle/","bdayauntie":"/birthdays-for-family/auntie/","bdayniece":"/birthdays-for-family/niece/","bdaynephew":"/birthdays-for-family/nephew/","bdaygodmother":"/birthdays-for-family/godmother/","bdaygodfather":"/birthdays-for-family/godfather/","bdaygodson":"/birthdays-for-family/godson/","bdaygoddau":"/birthdays-for-family/goddaughter/","bdaybaby":"/birthdays-for-family/babys-first-birthday/","bdaybizowner":"/birthdays-for-friends/small-business-owner/","bdaybooks":"/birthdays-for-friends/book-lover/","bdaycats":"/birthdays-for-friends/cat-lover/","bdaydogs":"/birthdays-for-friends/dog-lover/","bdaynewfriend":"/birthdays-for-friends/new-friend/","bdayclosefriend":"/birthdays-for-friends/close-friend/","loveyou":"/love/i-love-you/","dating":"/love/not-quite-a-couple-yet/","annicouple":"/anniversaries/for-a-couple/","annipartner":"/anniversaries/for-my-partner/","anni1":"/anniversaries/1st-paper/","anni2":"/anniversaries/2nd-cotton/","anni3":"/anniversaries/3rd-leather/","anni5":"/anniversaries/5th-wood/","anni10":"/anniversaries/10th-tin/","anni15":"/anniversaries/15th-crystal/","anni20":"/anniversaries/20th-china/","anni25":"/anniversaries/25th-silver/","anni30":"/anniversaries/30th-pearl/","anni35":"/anniversaries/35th-coral/","anni40":"/anniversaries/40th-ruby/","anni45":"/anniversaries/45th-sapphire/","anni50":"/anniversaries/50th-gold/","anni55":"/anniversaries/55th-emerald/","anni60":"/anniversaries/60th-diamond/","anni70":"/anniversaries/70th-platinum/","annigrief":"/anniversaries/anniversary-after-a-loss/","congrats":"/celebrate/congratulations/","thankyou":"/celebrate/thank-you/","newchapter":"/celebrate/new-chapter/","thinking":"/care/thinking-of-you/","getwell":"/care/get-well-soon/","sympathy":"/care/with-sympathy/","empowerment":"/inspire/empowerment/","dwcwomen":"/inspire/dwc-women/","smallbiz":"/inspire/small-business-thoughts/","sorry":"/sorry/im-sorry/","sorrysaid":"/sorry/sorry-i-said-something-stupid/","sorrybday":"/sorry/sorry-i-forgot-your-birthday/","sorryfriend":"/sorry/sorry-ive-been-a-bad-friend/"}};
+  function catLink(k, cls, inner) {
+    return PAGES.k[k] ? '<a class="' + cls + '" href="' + PAGES.k[k] + '">' + inner + '</a>'
+      : '<button type="button" class="' + cls + '" data-occ="' + k + '">' + inner + '</button>';
+  }
+  function grpLink(id, cls, inner) {
+    return PAGES.g[id] ? '<a class="' + cls + '" href="' + PAGES.g[id] + '">' + inner + '</a>'
+      : '<button type="button" class="' + cls + '" data-grp="' + id + '">' + inner + '</button>';
+  }
   // Cross-links between related categories, shown under the category's heading.
   var SEE_ALSO = {
     smallbiz: { occ: 'xmasbizowner', text: 'Sending Christmas wishes to a business owner?', occ2: 'bdaybizowner', text2: 'Is it their birthday?' },
@@ -559,8 +572,8 @@
   function seeAlso(k) {
     var x = SEE_ALSO[k];
     if (!x || !D.occasions[x.occ] || !count(x.occ)) return '';
-    var h = '<p class="see-also">' + D.esc(x.text) + ' <button type="button" class="see-all" data-occ="' + x.occ + '">' + D.esc(D.occasions[x.occ]) + ' &rarr;</button>';
-    if (x.occ2 && D.occasions[x.occ2] && count(x.occ2)) h += '<br>' + D.esc(x.text2) + ' <button type="button" class="see-all" data-occ="' + x.occ2 + '">Birthday ' + D.esc(D.occasions[x.occ2].toLowerCase()) + ' &rarr;</button>';
+    var h = '<p class="see-also">' + D.esc(x.text) + ' ' + catLink(x.occ, 'see-all', D.esc(D.occasions[x.occ]) + ' &rarr;');
+    if (x.occ2 && D.occasions[x.occ2] && count(x.occ2)) h += '<br>' + D.esc(x.text2) + ' ' + catLink(x.occ2, 'see-all', 'Birthday ' + D.esc(D.occasions[x.occ2].toLowerCase()) + ' &rarr;');
     return h + '</p>';
   }
   // DWC Women: advertising note under the category heading. Stays hidden until ADVERTISE_URL holds the sign-up page link.
@@ -789,10 +802,17 @@
   }, true);
   window.addEventListener('resize', allArrows);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(allArrows);
+  // Check the arrows again once everything has loaded, and whenever the page changes size (16 December 2026:
+  // on some browsers the first check ran before the rows were laid out and hid every arrow)
+  window.addEventListener('load', allArrows);
+  setTimeout(allArrows, 1000);
+  if ('ResizeObserver' in window) new ResizeObserver(allArrows).observe(document.body);
 
   function renderMenu() {
     $('menuTiles').innerHTML = rail('tiles-wrap', groupsLive().map(function (g) {
-      return '<button type="button" class="tile" data-grp="' + g.id + '"><span class="disc">' + tileArt(g) + '</span><span class="name">' + D.esc(g.name) + '</span></button>';
+      var inner = '<span class="disc">' + tileArt(g) + '</span><span class="name">' + D.esc(g.name) + '</span>';
+      return PAGES.g[g.id] ? '<a class="tile" href="' + PAGES.g[g.id] + '" data-tile="' + g.id + '">' + inner + '</a>'
+        : '<button type="button" class="tile" data-grp="' + g.id + '">' + inner + '</button>';
     }).join(''), 'occasions');
     fitTiles();
   }
@@ -827,7 +847,7 @@
   // Marks the selected tile and slides the tile row so it shows, without moving the page.
   function markTiles() {
     var on = null;
-    Array.prototype.forEach.call(document.querySelectorAll('.tile'), function (t) { var y = t.dataset.grp === state.grp; t.classList.toggle('on', y); if (y) on = t; });
+    Array.prototype.forEach.call(document.querySelectorAll('.tile'), function (t) { var y = (t.dataset.grp || t.dataset.tile) === state.grp; t.classList.toggle('on', y); if (y) on = t; });
     if (on) {
       var r = on.parentNode, x = on.getBoundingClientRect().left - r.getBoundingClientRect().left;
       if (x < 0 || x + on.offsetWidth > r.clientWidth) r.scrollLeft += x;
@@ -862,7 +882,7 @@
   function catJump(g, cur) {
     if (!g || g.keys.length < 2) return '';
     var chips = g.keys.map(function (k) {
-      return '<button type="button" class="chip' + (k === cur ? ' on' : '') + '" data-occ="' + k + '">' + D.esc(D.occasions[k]) + '</button>';
+      return catLink(k, 'chip' + (k === cur ? ' on' : ''), D.esc(D.occasions[k]));
     }).join('');
     return '<div class="cat-jump"><p>Choose a category</p>' + (cur ? rail('catrow', chips, 'categories') : '<div class="occ-list">' + chips + '</div>') + '</div>';
   }
@@ -876,7 +896,7 @@
   function row(k, label) {
     var list = D.designs.filter(function (d) { return d.occasion === k; });
     return '<div class="row"><div class="row-head"><h3>' + D.esc(label) + '</h3>' +
-      '<button type="button" class="see-all" data-occ="' + k + '">View all ' + list.length + ' &rarr;</button></div>' + (state.grp === 'all' ? santaNote(k) : '') + milestone(k) + seeAlso(k) + brandNote(k) +
+      catLink(k, 'see-all', 'View all ' + list.length + ' &rarr;') + '</div>' + (state.grp === 'all' ? santaNote(k) : '') + milestone(k) + seeAlso(k) + brandNote(k) +
       rail('cards', list.map(thumb).join(''), 'greeting cards') + '</div>';
   }
   function renderGrid() { drawGrid(); markTiles(); watchThumbs(); showCatOn(); allArrows(); }
@@ -892,7 +912,7 @@
       var feat = (SEASONS[SEASON].featured || []).filter(function (f) { return D.occasions[f[0]] && count(f[0]) && !HIDDEN[f[0]]; });
       h += feat.map(function (f) { return row(f[0], f[1]); }).join('') +
         '<div class="more-occ"><h3>More occasions</h3><div class="occ-list">' +
-        groupsLive().map(function (g) { return '<button type="button" class="chip" data-grp="' + g.id + '">' + D.esc(g.name) + '</button>'; }).join('') + '</div></div>';
+        groupsLive().map(function (g) { return grpLink(g.id, 'chip', D.esc(g.name)); }).join('') + '</div></div>';
     } else {
       // A group: one row per category, with short names (the heading already names the group)
       var g = groupById(state.grp);
@@ -1019,7 +1039,11 @@
     return true;
   }
   $('message').addEventListener('input', function () { $('counter').textContent = $('message').value.length + ' / 600'; });
-  $('changeCard').onclick = function () { goStep(1); };
+  // "Choose a different design": back to the occasion page she came from, or to the menu on this page
+  var BACK_TO = (function () {
+    try { var r = new URL(document.referrer); return r.origin === location.origin && r.pathname !== '/' && r.pathname !== '/index.html' ? r.pathname : ''; } catch (err) { return ''; }
+  })();
+  $('changeCard').onclick = function () { if (BACK_TO) location.href = BACK_TO; else goStep(1); };
 
   /* ---- One-liners ---- */
   function renderLines() {

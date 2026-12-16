@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 16 December 2026, 14:05 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 16 December 2026, 16:50 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -20,21 +20,39 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 16 December 2026, 14:05 | GitHub | Occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
+| `index.html` | 16 December 2026, 16:50 | GitHub | Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
 | `cards-core.js` | 15 December 2026, 18:27 | GitHub | 115 categories, 1,035 designs (Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 16 December 2026, 14:05 | GitHub | This file |
-| 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 16 December 2026, 14:05 | GitHub (13 folders) | Search pages made by `build.js` and `bake.py`, one per group and category. Each holds its own VERSION line |
+| `README.md` | 16 December 2026, 16:50 | GitHub | This file |
+| 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 16 December 2026, 15:20 | GitHub (13 folders) | Search pages made by `build.js` and `bake.py`, one per group and category. Each holds its own VERSION line |
 | `sitemap.xml`, `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Sitemap of the main page and 128 occasion pages; robots.txt points to it and keeps `admin.html` out of search |
-| `site-tools/` (`build.js`, `bake.py`, `content.js`) | 16 December 2026, 14:05 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
+| `site-tools/` (`build.js`, `bake.py`, `content.js`) | 16 December 2026, 16:50 (`build.js`; `bake.py` and `content.js` 14:05) | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
 | `DWC Cards master prompt.md` | 16 December 2026, 14:05 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 16 December 2026, 16:50 (one way to browse)
+
+Cami tested the occasion pages and flagged that a first-time visitor would be confused: the card maker browsed inside one page (the address never changed), while visitors from Google landed on separate occasion pages. Her choice: the card maker opens the occasion pages.
+
+- `index.html`: the Browse by occasion tiles, the "View all" links on the main page, the More occasions buttons, the category buttons and the See also links are now real links to the occasion pages (`PAGES`, `catLink()`, `grpLink()`). A category with no occasion page falls back to the old in-page view.
+- Tapping a design on an occasion page opens the card maker (`/?card=ID`). "Choose a different design" now goes back to the occasion page the visitor came from (`BACK_TO`, read from the previous page's address); with no occasion page behind it, it opens the menu as before.
+- `?tab=santa` (the Santa ad link) still opens the Letters from Santa view inside the card maker, so the ad landing page keeps the pixel. Its category buttons now link to the occasion pages.
+- When a new category or group gets an occasion page, add its address to `PAGES` in `index.html` (`build.js` prints the list; see Occasion pages).
+- Tested in a browser: tile > group page > View all > category page > design > card maker > Choose a different design > back on the category page. No errors; arrows show.
+
+### Session log: 16 December 2026, 15:20 (occasion page eyebrow font)
+
+The "DWC Magazine &middot; Animated Greeting Cards" line on the occasion pages showed in Playfair Display, because it sits inside the heading. `.lp-eyebrow` in `build.js` now sets DM Sans, weight 400, matching `.hero-eyebrow` on the main page (checked in a browser: same font, weight, size and spacing). All 128 pages updated; nothing else changed.
+
+### Session log: 16 December 2026, 15:15 (missing arrows)
+
+Cami saw every rail arrow missing on the live main page, in normal and incognito Chrome; a fresh browser showed them. The arrows are checked once while the page loads, and on her browser that check ran before the rows were laid out, so every arrow was hidden. `index.html` now checks again on page load, after one second and whenever the page changes size (ResizeObserver). Nothing else changed.
 
 ### Session log: 16 December 2026, 14:05 (occasion pages for search)
 
@@ -99,6 +117,7 @@ One page per group and per category, made by `site-tools/build.js` and `site-too
 - To rebuild (a Claude session can run this): put `index.html` and `cards-core.js` in one folder, serve the output folder at localhost:8765 with `cards-core.js` in it, then `STAMP="<date, time>" node build.js <folder> out [group ids or category keys]` followed by `python3 bake.py out <page paths>`. `bake.py` needs Playwright and Chrome. Every page gets the VERSION stamp.
 - Sizes: category pages 60 to 90 KB; the largest group page (Christmas for Family) is 513 KB, about 56 KB compressed.
 - No pixel, no cookie bar, no Firebase on these pages.
+- The card maker links to these pages from its tiles, View all links and category buttons (`PAGES` in `index.html`, 16 December 2026). Add every new page's address there.
 - Season changes do not touch these pages. The New Year page says "New Year" with no year; its designs say 2027 until they are relabelled.
 
 ## Start here (state at the end of 12 December 2026)
