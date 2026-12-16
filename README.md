@@ -1,13 +1,13 @@
 # DWC Cards - project notes
 
-VERSION: 15 December 2026, 18:27 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 16 December 2026, 14:05 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
 
 ## File versions (check before every upload)
 
-Every file carries a VERSION line at the top: the date and time (Kuala Lumpur, UTC+8) that version was received or made. The table below is the master record. Added 15 December 2026, after an old `index.html` nearly went live while the Meta pixel was being fixed.
+Every file carries a VERSION line at the top: the date and time (Kuala Lumpur, UTC+8) that version was received or made. The table below is the master record. Added 15 December 2026, after an old `index.html` nearly went live while the Meta pixel was being fixed. On 16 December 2026, 13:21, Cami uploaded `index.html`, `cards-core.js`, `README.md`, the master prompt and the 18:27 zip again; all matched this table, so the unchanged files keep their 15 December VERSION lines.
 
 Rules:
 
@@ -20,18 +20,34 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 15 December 2026, 18:27 | GitHub | Far from home or alone in Seasonal, Cousin in Christmas for Family, Carer or nurse in Christmas for Friends & More (`GROUPS`, 15 December, 18:20); Teacher, Neighbour and An ex, still friends in Christmas for Friends & More (18:07); menu tiles centred and sized to fill their circles, new Seasonal, Friends and Anniversaries pictures (15 December); category buttons: full list on group pages, one swipeable row on category pages (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP, gift details, Santa price note, no buy consent tick boxes |
+| `index.html` | 16 December 2026, 14:05 | GitHub | Occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
 | `cards-core.js` | 15 December 2026, 18:27 | GitHub | 115 categories, 1,035 designs (Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 15 December 2026, 18:27 | GitHub | This file |
+| `README.md` | 16 December 2026, 14:05 | GitHub | This file |
+| 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 16 December 2026, 14:05 | GitHub (13 folders) | Search pages made by `build.js` and `bake.py`, one per group and category. Each holds its own VERSION line |
+| `sitemap.xml`, `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Sitemap of the main page and 128 occasion pages; robots.txt points to it and keeps `admin.html` out of search |
+| `site-tools/` (`build.js`, `bake.py`, `content.js`) | 16 December 2026, 14:05 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 15 December 2026, 18:27 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards master prompt.md` | 16 December 2026, 14:05 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 16 December 2026, 14:05 (occasion pages for search)
+
+Google Search Console showed cards.dwcmagazine.com indexed as a single page, with an old title ("DWC Magazine: Send a Card"), 5 impressions and no clicks in three months. Every category opened with a button and the canonical tag pointed every `?tab=` link back to the home page, so Google could only ever see one page. Cami asked for search pages for everything that is built.
+
+- 128 occasion pages: 13 group pages (`/birthdays/`, `/christmas-for-family/` and so on) and 115 category pages (`/birthdays-for-family/mum/`). Each has its own title, heading, Google description, an introduction of about 100 words (approved by Cami in five batches), every design in the category, links to the other categories in its group and to all 13 groups, BreadcrumbList and CollectionPage structured data, and the house footer.
+- Tapping a design opens it in the card maker (`/?card=DESIGN-ID`). `index.html` stays the only card maker.
+- The pages hold their designs as plain HTML with only the CSS those designs use (`bake.py`), so they never load `cards-core.js`. Category pages are 60 to 90 KB (about 13 KB compressed) instead of 1.7 MB. Ads traffic was the reason: a visitor from an ad leaves if the page is slow.
+- No Meta pixel and no cookie bar on the occasion pages, so they need no consent and the privacy promises are unchanged. Visitors count in Meta once they reach the card maker.
+- Santa pages never say free and show the 1 GBP price note. Sad categories follow the sad-category rules.
+- `index.html`: a "Greeting cards by occasion" list of 13 plain links above the footer, so Google can find the pages; the Seasonal tile is now "Christmas and New Year" (Cami's decision, so the tile matches its search page; the group id is still `seasonal`, so `?tab=seasonal` still works).
+- `sitemap.xml` and `robots.txt` added at the top level of the repo.
+- Upload: the 13 group folders, `sitemap.xml`, `robots.txt` and `index.html`. Then in Search Console: Sitemaps > add `https://cards.dwcmagazine.com/sitemap.xml` > Submit, and URL Inspection > the home page > Request indexing.
 
 ### Session log: 15 December 2026, 18:27 (seven drawings redrawn from Cami's screenshots)
 
@@ -71,6 +87,19 @@ Built three categories in one round (Cami's choice: three per round to finish th
 - Redrawn after the first check: the pencil pot (a pencil poked through the side), the paper chains (the first version, with a hanging star, read as a necklace), the mince pies and the snowman (both too small), the candle glows (read as balloons), and the gift tag text and holly (ran off the tag). The Jack Russell moved to the ocean theme because the white dog disappeared on the pale sky theme.
 - Checked in a browser at card size and at about twice card size with the real fonts. The three big words keep 40px (Hiya), 84px (A+) and 88px (Ex) each side.
 - None of the three is in a season's `featured` list. Christmas for Friends & More now has 11 category buttons.
+
+## Occasion pages (search pages, 16 December 2026)
+
+One page per group and per category, made by `site-tools/build.js` and `site-tools/bake.py`. They exist so Google can find and rank each occasion; the card maker stays in `index.html`.
+
+- Words for every page live in `site-tools/content.js` (title, heading, Google description, two-paragraph introduction, address). The group list and category order come from `GROUPS` in `index.html`; the designs come from `cards-core.js`.
+- Addresses: `/<group>/` and `/<group>/<category>/`, for example `/christmas-for-friends/an-ex-still-friends/`. Never rename a live address: Google and any links would lose it.
+- The pages hold a copy of each design. **Rebuild the pages for a category whenever one of its designs is redrawn, a design is added, or its words change.** Greeting cards already sent are unaffected.
+- A new category: add its words to `content.js` (copy an existing entry), add it to `GROUPS` as usual, rebuild its page and its group page, add its address to `sitemap.xml`, and upload.
+- To rebuild (a Claude session can run this): put `index.html` and `cards-core.js` in one folder, serve the output folder at localhost:8765 with `cards-core.js` in it, then `STAMP="<date, time>" node build.js <folder> out [group ids or category keys]` followed by `python3 bake.py out <page paths>`. `bake.py` needs Playwright and Chrome. Every page gets the VERSION stamp.
+- Sizes: category pages 60 to 90 KB; the largest group page (Christmas for Family) is 513 KB, about 56 KB compressed.
+- No pixel, no cookie bar, no Firebase on these pages.
+- Season changes do not touch these pages. The New Year page says "New Year" with no year; its designs say 2027 until they are relabelled.
 
 ## Start here (state at the end of 12 December 2026)
 
@@ -621,6 +650,9 @@ Promises the site must keep, because the policies state them:
 18. Letters from Santa: test a print from a phone and a home printer (A4), and a real single code and pass on the live site.
 19. Michelle's cards as individual images: needs her 5 photos attached in the chat (the sandbox cannot reach cdn.shopify.com), or cdn.shopify.com allowed in Claude's settings.
 20. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
+21. Occasion pages: submit `sitemap.xml` in Search Console and request indexing of the home page after uploading (16 December 2026).
+22. DWC Women occasion page shows Julie Hayes's two placeholder designs, as the card maker does. Rebuild the DWC Women page (and the Inspire group page) once Julie's photo and quotes are in.
+23. Valentine's Day: build the designs first (Cami's choice), then its occasion page and sitemap entry, before the mid-January ads.
 
 ## Known limits
 

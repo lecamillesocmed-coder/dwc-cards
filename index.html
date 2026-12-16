@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 15 December 2026, 18:27 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 16 December 2026, 14:05 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -194,6 +194,12 @@
   .tier h3{margin:0 0 4px;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:22px;}
   .tier .price{font-size:28px;font-weight:700;margin:8px 0;}
   .tier p{margin:0 0 18px;font-size:14px;color:#5c2d4e;flex:1;}
+  /* Occasion pages: plain links above the footer */
+  .occ-pages{max-width:1100px;margin:0 auto;padding:28px 32px 8px;border-top:1px solid #eadbe5;text-align:center;}
+  .occ-pages-title{margin:0 0 12px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#8a6b80;}
+  .occ-pages-list{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:14px;}
+  .occ-pages-list a{color:#5c2d4e;text-decoration:none;}
+  .occ-pages-list a:hover{color:#6b2760;text-decoration:underline;}
   /* DWC footer (house standard) */
   .dwc-footer{background:#fff;border-top:2px solid #7a3868;padding:56px 32px 32px;margin-top:40px;}
   .dwc-footer-inner{max-width:1100px;margin:0 auto;}
@@ -271,6 +277,7 @@
     .cards .rail-arrow.l{left:-6px;}
     .cards .rail-arrow.r{right:-6px;}
     .pricing{padding:36px 16px 30px;}
+    .occ-pages{padding:24px 16px 4px;}
     .dwc-footer{padding:40px 20px 24px;}
     .dwc-footer-bottom{flex-direction:column;align-items:flex-start;}
     .dwc-footer-copy{text-align:left;}
@@ -457,6 +464,26 @@
 
 <a class="menu-jump" href="#browse" id="menuJump" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2l5 6H1z"/></svg>Menu</a>
 
+<!-- Occasion pages: plain links so search engines can find every occasion page (made by build.js, 16 December 2026) -->
+<nav class="occ-pages" aria-label="Greeting cards by occasion">
+  <p class="occ-pages-title">Greeting cards by occasion</p>
+  <div class="occ-pages-list">
+      <a href="/letters-from-santa/">Letters from Santa</a>
+      <a href="/christmas-and-new-year/">Christmas and New Year</a>
+      <a href="/christmas-for-family/">Christmas for Family</a>
+      <a href="/christmas-for-friends/">Christmas for Friends &amp; More</a>
+      <a href="/birthdays/">Birthdays</a>
+      <a href="/birthdays-for-family/">Birthdays for Family</a>
+      <a href="/birthdays-for-friends/">Birthdays for Friends &amp; More</a>
+      <a href="/love/">Love</a>
+      <a href="/anniversaries/">Anniversaries</a>
+      <a href="/celebrate/">Celebrate</a>
+      <a href="/care/">Care</a>
+      <a href="/inspire/">Inspire</a>
+      <a href="/sorry/">Sorry</a>
+  </div>
+</nav>
+
 <footer class="dwc-footer">
   <div class="dwc-footer-inner">
     <div class="dwc-footer-row">
@@ -510,7 +537,7 @@
   // Browse groups. A category not listed here appears under More.
   var GROUPS = [
     { id: 'santa', name: 'Letters from Santa', keys: ['santaletter', 'santa'] },
-    { id: 'seasonal', name: 'Seasonal', keys: ['christmas', 'xmasgrief', 'xmascancer', 'xmasdivorce', 'xmasalone', 'newyear'] },
+    { id: 'seasonal', name: 'Christmas and New Year', keys: ['christmas', 'xmasgrief', 'xmascancer', 'xmasdivorce', 'xmasalone', 'newyear'] },
     { id: 'xmasfamily', name: 'Christmas for Family', keys: ['xmaspartner', 'xmasfirst', 'xmashusband', 'xmaswife', 'xmasmum', 'xmasdad', 'xmasstepmum', 'xmasstepdad', 'xmasmil', 'xmasfil', 'xmasbro', 'xmassis', 'xmasson', 'xmasdau', 'xmasgrandma', 'xmasgrandad', 'xmasuncle', 'xmasauntie', 'xmasniece', 'xmasnephew', 'xmascousin', 'xmasgodmother', 'xmasgodfather', 'xmasgodson', 'xmasgoddau', 'xmasbaby'] },
     { id: 'xmasfriends', name: 'Christmas for Friends & More', keys: ['xmasbizowner', 'xmasbooks', 'xmascats', 'xmasdogs', 'xmasnewfriend', 'xmasclosefriend', 'xmascolleague', 'xmasboss', 'xmasteacher', 'xmascarer', 'xmasneighbour', 'xmasex'] },
     { id: 'birthdays', name: 'Birthdays', keys: ['birthday', 'birthdayhim', 'birthdayher', 'bdaygrief', 'bdaydivorce'] },
@@ -573,7 +600,7 @@
   // Seasons. The page picks one by the visitor's date. Preview another with ?season=christmas, newyear or love.
   // Repeats every year:
   //   christmas: 1 to 25 December, the page as built.
-  //   newyear:   26 December to 7 January. New Year leads the Seasonal tab and the hero.
+  //   newyear:   26 December to 7 January. New Year leads the Christmas and New Year tab and the hero.
   //   love:      8 January to 30 November. Love is the first tab, Love cards fill the hero, New Year is hidden
   //              and the three Christmas tabs and Letters from Santa move to the end of the row.
   //   Letters from Santa is the first tab (after All cards) until 25 December, then moves to the end.
