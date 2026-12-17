@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 16 December 2026, 16:50 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 17 December 2026, 19:11 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -25,16 +25,25 @@ Rules:
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 16 December 2026, 16:50 | GitHub | This file |
-| 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 16 December 2026, 15:20 | GitHub (13 folders) | Search pages made by `build.js` and `bake.py`, one per group and category. Each holds its own VERSION line |
+| `README.md` | 17 December 2026, 19:11 | GitHub | This file |
+| 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 17 December 2026, 19:06 | GitHub (13 folders) | Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
 | `sitemap.xml`, `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Sitemap of the main page and 128 occasion pages; robots.txt points to it and keeps `admin.html` out of search |
-| `site-tools/` (`build.js`, `bake.py`, `content.js`) | 16 December 2026, 16:50 (`build.js`; `bake.py` and `content.js` 14:05) | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
+| `site-tools/` (`build.js`, `bake.py`, `content.js`) | 17 December 2026, 19:06 (`build.js` and `bake.py`; `content.js` 16 December, 14:05) | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 16 December 2026, 14:05 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards master prompt.md` | 17 December 2026, 19:11 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 17 December 2026, 19:11 (big words and category row on the occasion pages)
+
+Cami found two faults on the occasion pages made on 16 December.
+
+- **Big one-word designs showed no word** (for example "Mum" on `/christmas-for-family/mum/`), on 80 of the 128 pages, about 60 designs, plus the 2 big-number designs. The main page was fine. Cause: `bake.py` copied each style rule as Chrome writes it back, and Chrome writes the big-word gradient (a `background` shorthand using `var()`) as empty values (`background-image: ;`). The word is see-through so the gradient can show through it, so with no gradient it vanished. Fix: `bake.py` now copies any such rule exactly as written in `cards-core.js`, and stops the build if an empty CSS value is ever left in a page.
+- **No category list at the top of the group pages** (for example `/christmas-for-family/`, 26 sections): visitors had to scroll to the bottom. `build.js` now puts a "Choose a category" row under the free-greeting note on every group and category page: one row that swipes sideways, round arrows either side (same look as the card maker), the current category highlighted and slid into view on category pages. The "More in [group]" list at the bottom of category pages was removed, because the row replaces it. "More occasions" stays at the bottom.
+- All 128 pages rebuilt. Checked: no other change on any page (compared line by line with the 16 December pages), no empty CSS values left, ASCII only, px only; at desktop and phone width the big word shows, the arrows scroll the row and the page shows no script errors. `PAGES` in `index.html` is unchanged, so `index.html` does not need uploading.
+- Upload: the 13 group folders (two batches, as before) and `README.md`.
 
 ### Session log: 16 December 2026, 16:50 (one way to browse)
 
@@ -112,6 +121,7 @@ One page per group and per category, made by `site-tools/build.js` and `site-too
 
 - Words for every page live in `site-tools/content.js` (title, heading, Google description, two-paragraph introduction, address). The group list and category order come from `GROUPS` in `index.html`; the designs come from `cards-core.js`.
 - Addresses: `/<group>/` and `/<group>/<category>/`, for example `/christmas-for-friends/an-ex-still-friends/`. Never rename a live address: Google and any links would lose it.
+- Each group and category page has a "Choose a category" row at the top with arrows (17 December 2026); category pages no longer list their sister categories at the bottom.
 - The pages hold a copy of each design. **Rebuild the pages for a category whenever one of its designs is redrawn, a design is added, or its words change.** Greeting cards already sent are unaffected.
 - A new category: add its words to `content.js` (copy an existing entry), add it to `GROUPS` as usual, rebuild its page and its group page, add its address to `sitemap.xml`, and upload.
 - To rebuild (a Claude session can run this): put `index.html` and `cards-core.js` in one folder, serve the output folder at localhost:8765 with `cards-core.js` in it, then `STAMP="<date, time>" node build.js <folder> out [group ids or category keys]` followed by `python3 bake.py out <page paths>`. `bake.py` needs Playwright and Chrome. Every page gets the VERSION stamp.
@@ -121,6 +131,8 @@ One page per group and per category, made by `site-tools/build.js` and `site-too
 - Season changes do not touch these pages. The New Year page says "New Year" with no year; its designs say 2027 until they are relabelled.
 
 ## Start here (state at the end of 12 December 2026)
+
+- 16 December 2026: 128 occasion pages for search are live (see "Occasion pages"), the card maker's tiles and buttons open them, and the Seasonal group is now called "Christmas and New Year". The latest session logs are under "Latest updates".
 
 - Live build: 115 categories, 1,035 designs (updated 15 December 2026, 18:27). The latest upload is six files: `index.html`, `cards-core.js`, `card.html`, `admin.html`, `database.rules.json`, `README.md`. Always work from the newest of these, not from older copies.
 - Built on 12 December: a Blue Mountain-style main page (round watercolour picture tiles as the menu, 10 featured categories per season, one card at a time with arrows, a Menu button, an FAQ), a buy consent tick box before every Buy button, terms and cookie settings links, the 6-month clean-up in `admin.html` (with new database rules), and a new message in `card.html` for expired greeting cards. Combined privacy, terms and refund policies for dwcmagazine.com and DWC Cards are on Shopify (a solicitor will polish them). Details are in the 12 December session log.
@@ -669,7 +681,7 @@ Promises the site must keep, because the policies state them:
 18. Letters from Santa: test a print from a phone and a home printer (A4), and a real single code and pass on the live site.
 19. Michelle's cards as individual images: needs her 5 photos attached in the chat (the sandbox cannot reach cdn.shopify.com), or cdn.shopify.com allowed in Claude's settings.
 20. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
-21. Occasion pages: submit `sitemap.xml` in Search Console and request indexing of the home page after uploading (16 December 2026).
+21. Occasion pages: sitemap submitted in Search Console on 16 December 2026 (Domain property `dwcmagazine.com`; Success, 129 pages). Request indexing for the home page and key group pages, about 10 a day; check Indexing > Pages in a week.
 22. DWC Women occasion page shows Julie Hayes's two placeholder designs, as the card maker does. Rebuild the DWC Women page (and the Inspire group page) once Julie's photo and quotes are in.
 23. Valentine's Day: build the designs first (Cami's choice), then its occasion page and sitemap entry, before the mid-January ads.
 
