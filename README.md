@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 17 December 2026, 19:11 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 18 December 2026, 04:28 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -20,21 +20,35 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 16 December 2026, 16:50 | GitHub | Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
+| `index.html` | 18 December 2026, 04:28 | GitHub | Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
 | `cards-core.js` | 15 December 2026, 18:27 | GitHub | 115 categories, 1,035 designs (Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 17 December 2026, 19:11 | GitHub | This file |
+| `README.md` | 18 December 2026, 04:28 | GitHub | This file |
 | 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 17 December 2026, 19:06 | GitHub (13 folders) | Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
 | `sitemap.xml`, `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Sitemap of the main page and 128 occasion pages; robots.txt points to it and keeps `admin.html` out of search |
 | `site-tools/` (`build.js`, `bake.py`, `content.js`) | 17 December 2026, 19:06 (`build.js` and `bake.py`; `content.js` 16 December, 14:05) | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 17 December 2026, 19:11 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards master prompt.md` | 18 December 2026, 04:28 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 18 December 2026, 04:28 (Back button and drafts)
+
+Cami found that the browser's Back button did not take visitors back to the page they had been on, and that visitors had to know to click the header to get back to the menu.
+
+Causes: the write and send steps were shown inside the page without browser history, so Back left the site or skipped the menu. And every visit to the main page opened a saved draft straight on the write step, so a visitor returning from an occasion page (or days later) landed on an old unfinished greeting card.
+
+- `index.html` only. The write step now has its own address (`?card=DESIGN-ID`). The browser's Back button returns to the menu (at the row she was browsing) or to the occasion page she came from; Forward reopens the write step. A reload on the write step keeps what she wrote.
+- After sending, Back goes to where she was before the write step, never to the filled-in form, so nobody sends the same greeting twice and uses a second code by mistake.
+- Drafts: still saved on this device for 14 days while she buys a code in another tab (checkout opens in a new tab, so the form stays open). The main page no longer opens a draft by itself: a plum bar at the top says "You have a greeting card in progress: [design] (to [name])" with "Continue it" and "Discard". The bar shows only once she has written something (opening a design, or a Santa letter's own text, does not count).
+- "&lsaquo; Back to designs" link at the top of the write step, above the preview. It and "Choose a different design" act like the browser's Back button when the page before was the menu or an occasion page, otherwise they open the menu.
+- Unchanged: `?tab=santa`, `?season=`, the pixel, consent, codes, checkout, `PAGES`. `cards-core.js` and the occasion pages are untouched.
+- Tested in a browser (demo mode, phone and desktop): main page > design > Back > draft bar > Continue it > Back to designs > Forward > reload > header link; a free greeting sent, then Back, Forward and Send another; occasion page > design > Back, Forward, Back to designs and Choose a different design; `?tab=santa`; the See prices link on the write step. No script errors.
+- Upload: `index.html` and `README.md`.
 
 ### Session log: 17 December 2026, 19:11 (big words and category row on the occasion pages)
 

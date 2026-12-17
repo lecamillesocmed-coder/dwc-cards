@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 16 December 2026, 16:50 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 18 December 2026, 04:28 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -156,6 +156,14 @@
   .toggle button{font:inherit;font-size:13px;padding:6px 16px;border-radius:999px;border:1px solid #d9c3d2;background:#fff;color:#320f2c;cursor:pointer;}
   .toggle button.on{background:#320f2c;border-color:#320f2c;color:#fff;}
   .link-btn{font:inherit;font-size:14px;background:none;border:0;color:#6b2760;text-decoration:underline;cursor:pointer;margin-top:16px;padding:4px;}
+  /* Back to designs: top of the write step (18 December 2026) */
+  .back-top{display:inline-block;margin:0 0 16px;padding:4px 0;font-size:15px;font-weight:500;text-decoration:none;}
+  .back-top:hover{text-decoration:underline;}
+  /* Greeting card in progress: offered on the main page instead of opening it (18 December 2026) */
+  .draft-bar{background:#6b2760;color:#ffffff;padding:10px 16px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;font-size:14px;text-align:center;}
+  .draft-bar p{margin:0;}
+  .draft-bar .go{font:inherit;font-size:14px;font-weight:700;padding:7px 18px;border-radius:999px;border:1px solid #ffffff;background:#ffffff;color:#320f2c;cursor:pointer;}
+  .draft-bar .drop{font:inherit;font-size:13px;padding:4px;border:0;background:none;color:#f3e6ef;text-decoration:underline;cursor:pointer;}
   .field{margin:0 0 18px;}
   .field label{display:block;font-weight:500;font-size:15px;margin:0 0 6px;}
   .field .hint{display:block;font-size:13px;color:#8a6b80;margin-top:5px;}
@@ -312,6 +320,12 @@
   </div>
 </div>
 
+<div class="draft-bar" id="draftBar" role="region" aria-label="Greeting card in progress" hidden>
+  <p>You have a greeting card in progress: <b id="draftName"></b></p>
+  <button type="button" class="go" id="draftGo">Continue it</button>
+  <button type="button" class="drop" id="draftDrop">Discard</button>
+</div>
+
 <section class="hero" id="hero">
   <div class="hero-inner">
     <div>
@@ -354,6 +368,7 @@
 
   <!-- STEP 2: write -->
   <section id="step2" hidden>
+    <button type="button" class="link-btn back-top" id="backTop">&lsaquo; Back to designs</button>
     <div class="write">
       <div class="preview-col">
         <div class="toggle" id="toggle">
@@ -1023,10 +1038,26 @@
     D.lsSet('dwcc_draft', { design: state.design.id, to: $('to').value, message: $('message').value,
       line: state.line, tone: state.tone, gift: state.gift, deed: $('deed').value, wish: $('wish').value, edited: state.letterEdited, ts: Date.now() });
   }
-  function clearDraft() { D.lsSet('dwcc_draft', null); $('draftNote').hidden = true; }
-  function restoreDraft() {
+  function clearDraft() { D.lsSet('dwcc_draft', null); $('draftNote').hidden = true; showDraftBar(); }
+  // A saved draft counts only once she has written something (opening a design saves an empty draft).
+  // A Santa letter writes its own text, so for letters only her own boxes count.
+  function savedDraft() {
     var d = D.lsGet('dwcc_draft');
-    if (!d || !d.design || !D.getDesign(d.design) || Date.now() - d.ts > 14 * 86400000) return false;
+    var dz = d && d.design && D.getDesign(d.design);
+    if (!dz || Date.now() - d.ts > 14 * 86400000) return null;
+    var t = function (v) { return String(v || '').trim(); };
+    var wrote = t(d.to) || t(d.deed) || t(d.wish) || d.edited || (!dz.letter && t(d.message));
+    return wrote ? d : null;
+  }
+  // Main page: offers the draft in a bar at the top, instead of opening it (18 December 2026)
+  function showDraftBar() {
+    var d = curStep === 1 ? savedDraft() : null;
+    $('draftBar').hidden = !d;
+    if (d) $('draftName').textContent = D.getDesign(d.design).headline + (String(d.to || '').trim() ? ' (to ' + d.to.trim() + ')' : '');
+  }
+  function restoreDraft() {
+    var d = savedDraft();
+    if (!d) return false;
     choose(d.design);
     $('to').value = d.to || ''; $('message').value = d.message || '';
     $('deed').value = d.deed || ''; $('wish').value = d.wish || '';
@@ -1039,11 +1070,19 @@
     return true;
   }
   $('message').addEventListener('input', function () { $('counter').textContent = $('message').value.length + ' / 600'; });
-  // "Choose a different design": back to the occasion page she came from, or to the menu on this page
+  $('draftGo').onclick = function () { restoreDraft(); };
+  $('draftDrop').onclick = function () { clearDraft(); };
+  // "Back to designs" and "Choose a different design": the same as the browser's Back button when the page
+  // before was the menu here or an occasion page, otherwise the menu on this page (18 December 2026)
   var BACK_TO = (function () {
     try { var r = new URL(document.referrer); return r.origin === location.origin && r.pathname !== '/' && r.pathname !== '/index.html' ? r.pathname : ''; } catch (err) { return ''; }
   })();
-  $('changeCard').onclick = function () { if (BACK_TO) location.href = BACK_TO; else goStep(1); };
+  function backToDesigns() {
+    var h = history.state;
+    if (h && h.step === 2 && (h.pushed || BACK_TO)) history.back(); else goStep(1);
+  }
+  $('changeCard').onclick = backToDesigns;
+  $('backTop').onclick = backToDesigns;
 
   /* ---- One-liners ---- */
   function renderLines() {
@@ -1247,14 +1286,66 @@
   };
 
   /* ---- Steps and bundles ---- */
-  function goStep(n) {
+  // Browser history (18 December 2026): the write step has its own address (?card=DESIGN-ID), so the browser's
+  // Back button returns to the menu, the row she was browsing or the occasion page she came from. The sent step
+  // takes the write step's place, so Back after sending never reopens a filled-in form (no second send by mistake).
+  var curStep = 1, popping = false, sentShown = false;
+  try { history.scrollRestoration = 'manual'; } catch (err) {}
+  function pageUrl(card) {
+    var u = new URL(location.href);
+    if (card) u.searchParams.set('card', card); else u.searchParams.delete('card');
+    u.hash = '';
+    return u.pathname + u.search;
+  }
+  function urlCard() { return new URLSearchParams(location.search).get('card'); }
+  function remember(n) {
+    if (popping) return;
+    try {
+      if (n === 2) {
+        var id = state.design.id;
+        if (urlCard() === id) history.replaceState({ step: 2, card: id, pushed: !!(history.state && history.state.pushed) }, '', pageUrl(id));
+        else {
+          if (curStep === 1) history.replaceState({ step: 1, y: window.pageYOffset }, '', location.href);
+          history.pushState({ step: 2, card: id, pushed: true }, '', pageUrl(id));
+        }
+      } else if (n === 3) {
+        history.replaceState({ step: 3, card: state.design.id }, '', location.href);
+      } else if (curStep !== 1) {
+        history.pushState({ step: 1, y: 0 }, '', pageUrl(''));
+      }
+    } catch (err) {}
+  }
+  function goStep(n, y) {
+    remember(n);
     [1, 2, 3].forEach(function (i) { $('step' + i).hidden = i !== n; });
     $('steps').hidden = n === 1;
     $('hero').hidden = n !== 1;
     Array.prototype.forEach.call($('steps').children, function (li) { li.classList.toggle('on', +li.dataset.step === n); });
     if (n === 2) { alertBox(''); renderPreview(); }
-    if (n === 1) showBrowse(); else window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (n === 3) sentShown = true;
+    if (n === 1 && typeof y === 'number') window.scrollTo(0, y);
+    else if (n === 1) showBrowse(); else window.scrollTo({ top: 0, behavior: 'smooth' });
+    curStep = n;
     menuJump();
+    showDraftBar();
+  }
+  // Back and Forward buttons
+  window.addEventListener('popstate', function (e) {
+    var s = e.state, card = urlCard();
+    popping = true;
+    try {
+      if (card && D.getDesign(card)) {
+        if (s && s.step === 3 && sentShown) goStep(3);
+        else if (!(curStep === 2 && state.design && state.design.id === card)) openCard(card);
+      } else if (curStep !== 1) {
+        goStep(1, s && typeof s.y === 'number' ? s.y : undefined);
+      }
+    } finally { popping = false; }
+  });
+  // Opens a design; brings back her draft when it is for this design (for example after a reload)
+  function openCard(id) {
+    var d = savedDraft();
+    if (d && d.design === id) restoreDraft(); else choose(id);
   }
   $('tiers').innerHTML = D.config.bundles.map(function (b) {
     var best = b.tier === 'year';
@@ -1312,8 +1403,10 @@
   renderFaq();
   // Link straight to a design: index.html?card=jh-birthday
   var pre = new URLSearchParams(location.search).get('card');
-  if (pre && D.getDesign(pre)) choose(pre);
-  else restoreDraft();
+  // A saved draft no longer opens by itself: the main page offers it in the bar at the top (18 December 2026)
+  try { if (!history.state) history.replaceState({ step: 1, y: 0 }, '', location.href); } catch (err) {}
+  if (pre && D.getDesign(pre)) openCard(pre);
+  else showDraftBar();
 })();
 </script>
 <div id="printArea"></div>
