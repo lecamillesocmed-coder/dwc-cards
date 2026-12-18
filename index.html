@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 18 December 2026, 04:28 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 19 December 2026, 06:12 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -191,6 +191,22 @@
   .share-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px;}
   .share-row .btn{padding:11px 20px;font-size:15px;}
   .credit{background:#f5ecf2;border-radius:8px;padding:12px 16px;font-size:14px;margin:6px 0 22px;}
+  /* Passes inside the write and sent steps, so nobody has to scroll to the bottom to buy (19 December 2026) */
+  .pass-box{border:1px solid #eadbe5;border-radius:12px;padding:14px 14px 12px;margin:0 0 20px;background:#ffffff;text-align:center;}
+  .pass-head{margin:0 0 14px;font-size:14px;line-height:1.5;color:#5c2d4e;}
+  .pass-head b{color:#320f2c;}
+  .pass-tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .pt{position:relative;border:1px solid #eadbe5;border-radius:10px;padding:14px 6px 10px;display:flex;flex-direction:column;align-items:center;background:#faf5f8;}
+  .pt.best{border:2px solid #6b2760;background:#ffffff;}
+  .pt-badge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#6b2760;color:#ffffff;font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;}
+  .pt-name{font-size:12px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#8a6b80;}
+  .pt-price{font-size:22px;font-weight:700;color:#320f2c;margin:2px 0;}
+  .pt-sub{font-size:12px;line-height:1.3;color:#5c2d4e;margin:0 0 8px;}
+  .pt-buy{display:inline-block;font-size:14px;font-weight:700;padding:7px 20px;border-radius:999px;background:#320f2c;color:#ffffff;text-decoration:none;}
+  .pt-buy:hover{background:#5c2d4e;}
+  .pass-foot{margin:10px 0 0;font-size:12px;line-height:1.5;color:#8a6b80;}
+  .note-link{font:inherit;font-size:14px;font-weight:600;color:#6b2760;background:none;border:0;padding:6px 0 0;cursor:pointer;text-decoration:underline;display:block;margin:0;text-align:left;}
+  .hint-link{font:inherit;font-size:13px;font-weight:600;color:#6b2760;background:none;border:0;padding:4px 0 0;cursor:pointer;text-decoration:underline;display:block;}
   .pricing{margin-top:70px;padding:44px 28px 40px;border-radius:16px;background:#f9f4ee;text-align:center;scroll-margin-top:130px;}
   .pricing .eyebrow{margin:0 auto 8px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#6b2760;font-weight:700;}
   .pricing h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:30px;margin:0 0 6px;}
@@ -265,6 +281,7 @@
     .cards-rail > .thumb{flex:0 0 33.3333%;}
   }
   @media (max-width:760px){
+    .pass-tiers{grid-template-columns:1fr 1fr;gap:14px 8px;}
     .cards-bar{padding:0 16px;}
     .cards-links a.hide-sm{display:none;}
     .hero-inner{padding:32px 20px;}
@@ -294,6 +311,9 @@
     .legal-links{text-align:left;}
     .write{grid-template-columns:1fr;gap:28px;}
     .preview-col{position:static;}
+    /* Phones: the preview at three-quarters size, so the form starts sooner (19 December 2026) */
+    #preview{width:225px;height:300px;}
+    #preview > .dwcc-card{transform:scale(0.75);transform-origin:0 0;}
     .tiers{grid-template-columns:1fr 1fr;}
     .grid{grid-template-columns:repeat(2,150px);justify-content:center;gap:22px 16px;}
   }
@@ -381,8 +401,12 @@
 
       <form id="form" novalidate>
         <p class="free-note" id="draftNote" hidden>Your greeting card is just as you left it. Enter your code below to send it.</p>
-        <p class="free-note" id="freeNote">Your first greeting is free. After that, send one greeting card for &pound;1 or choose a pass for unlimited greeting cards.</p>
-        <p class="free-note" id="santaNote" hidden></p>
+        <p class="free-note" id="freeNote"><b>Your first greeting is free.</b> No code needed.</p>
+        <div class="pass-box" id="passBox" hidden>
+          <p class="pass-head" id="passHead"></p>
+          <div class="pass-tiers" id="passTiers"></div>
+          <p class="pass-foot">Checkout opens in a new tab, and your greeting card stays open here. Your code arrives by email in a minute or two: enter it in the Code box below.</p>
+        </div>
         <div class="field">
           <label for="to" id="toLabel">To</label>
           <input type="text" id="to" maxlength="60" autocomplete="off" placeholder="Their first name">
@@ -426,6 +450,7 @@
           <label for="code">Code <span class="small" id="codeOpt">(if you have one)</span></label>
           <input type="text" id="code" maxlength="30" autocomplete="off" placeholder="DWC-XXXX-XXXX">
           <span class="hint" id="codeHint">Bought a pass or a single greeting? Enter the code from your email here. Leave it blank to use your free greeting.</span>
+          <button type="button" class="hint-link" id="codeBuy">No code yet? Choose a pass</button>
         </div>
         <div class="field" id="giftField">
           <label id="giftLabel">Add a gift <span class="small">(optional)</span></label>
@@ -461,6 +486,11 @@
         <button type="button" class="btn btn-ghost" id="printBtn" hidden>Print the letter</button>
       </div>
       <p class="credit" id="creditNote"></p>
+      <div class="pass-box" id="passBox3" hidden>
+        <p class="pass-head"><b>Keep sending.</b> One more greeting, or unlimited greetings with a pass.</p>
+        <div class="pass-tiers" id="passTiers3"></div>
+        <p class="pass-foot">Checkout opens in a new tab. Your code arrives by email in a minute or two: enter it in the Code box when you create your next greeting card.</p>
+      </div>
       <button type="button" class="btn" id="againBtn">Send another greeting card</button>
     </div>
   </section>
@@ -763,7 +793,7 @@
   if (saved.email) $('email').value = saved.email;
   if (saved.code) $('code').value = saved.code;
   if (saved.marketing) $('marketing').checked = true;
-  if (saved.freeUsed) $('freeNote').textContent = 'You have used your free greeting. Enter your code below, or choose a pass.';
+  var freeUsedNow = !!saved.freeUsed;
 
   /* ---- Step 1 ---- */
   function count(k) { return D.designs.filter(function (d) { return d.occasion === k; }).length; }
@@ -1008,8 +1038,6 @@
     $('msgLabel').textContent = lt ? 'Santa\'s letter' : sn ? 'Santa\'s message' : 'Your message';
     $('message').placeholder = lt ? 'Fill in the two boxes above and Santa writes the letter here. You can change any of it.'
       : sn ? 'Write as Santa. Mention something only they would know.' : 'Write something from the heart';
-    $('santaNote').hidden = !sn;
-    if (sn) $('santaNote').innerHTML = 'Letters from Santa are not included in the free greeting. Send one with a single greeting code (' + D.esc(D.config.bundles[0].price) + '), or as many as you like with any pass. <a href="#pricing">See prices</a>';
     $('codeOpt').hidden = sn;
     $('codeHint').textContent = sn ? 'Enter the code from your email: a single greeting code or any pass.' : 'Bought a pass or a single greeting? Enter the code from your email here. Leave it blank to use your free greeting.';
     $('emailHint').textContent = sn ? 'We use your email to check your code, and for news only if you tick the box below.' : 'Your email unlocks your free greeting.';
@@ -1128,8 +1156,53 @@
     $('giftCodeWrap').hidden = !paid;
     $('codeField').hidden = paid;
     if (paid) $('giftHint').textContent = 'Buy the ' + sel.name + ' first (' + sel.price + ', your greeting card included). Your gift code arrives by email: enter it here.';
-    $('freeNote').hidden = paid || sn;
+    renderPassBox();
   }
+
+  /* ---- Passes in the write and sent steps (19 December 2026) ----
+     First greeting: "Your first greeting is free" with the passes underneath. Free greeting used: the passes lead.
+     Letters from Santa: the passes, since a letter always needs a code. Hidden once a code is typed, unless
+     she presses "No code yet? Choose a pass" or the code is refused. Buy opens checkout in a new tab. */
+  var PASS_LABEL = { single: ['1 greeting', 'One greeting card'], month: ['1 month', 'Unlimited greetings'],
+    quarter: ['3 months', 'Unlimited greetings'], year: ['1 year', 'Unlimited greetings'] };
+  function passTiers() {
+    return D.config.bundles.map(function (b) {
+      var l = PASS_LABEL[b.tier] || [b.name, ''], best = b.tier === 'year';
+      return '<div class="pt' + (best ? ' best' : '') + '">' + (best ? '<span class="pt-badge">Best value</span>' : '') +
+        '<span class="pt-name">' + D.esc(l[0]) + '</span><span class="pt-price">' + D.esc(b.price) + '</span><span class="pt-sub">' + D.esc(l[1]) + '</span>' +
+        '<a class="pt-buy" href="' + D.esc(b.url) + '" target="_blank" rel="noopener" data-checkout="' + b.tier + '" data-value="' + priceNum(b.price) + '">Buy</a></div>';
+    }).join('');
+  }
+  $('passTiers').innerHTML = $('passTiers3').innerHTML = passTiers();
+  var passOpen = false;
+  function renderPassBox() {
+    var sel = state.gift && D.getGift(state.gift);
+    var sn = !!state.design && D.isSanta(state.design);
+    var paid = !sn && !!(sel && !sel.free);
+    var hasCode = !!$('code').value.trim();
+    var head;
+    if (sn) head = '<b>Letters from Santa need a code.</b> One letter is ' + D.esc(D.config.bundles[0].price) + ', or send as many as you like with any pass.';
+    else if (freeUsedNow) head = '<b>You have used your free greeting.</b> Choose a pass and keep sending.';
+    else head = '<b>Sending to more than one person?</b> Unlimited greetings from ' + D.esc(D.config.bundles[1].price) + ' a month.';
+    $('passHead').innerHTML = head;
+    // First greeting: the passes stay folded behind one link until she taps it (19 December 2026)
+    var first = !sn && !freeUsedNow;
+    $('passBox').hidden = paid || (hasCode && !passOpen) || (first && !passOpen);
+    $('codeBuy').hidden = paid || first || !$('passBox').hidden;
+    $('freeNote').hidden = paid || sn || (freeUsedNow && (!hasCode || passOpen));
+    $('freeNote').innerHTML = freeUsedNow ? 'Your code is filled in below, ready for your next greeting card.'
+      : '<b>Your first greeting is free.</b> No code needed.' + ($('passBox').hidden ? '<button type="button" class="note-link" data-passes>Sending to more than one person? See passes from ' + D.esc(D.config.bundles[0].price) + ' &rsaquo;</button>' : '');
+  }
+  // Opens the passes and brings them into view (used instead of scrolling down to the Passes section)
+  function openPasses() {
+    passOpen = true; renderPassBox();
+    $('passBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  $('codeBuy').onclick = openPasses;
+  $('freeNote').addEventListener('click', function (e) { if (e.target.closest('[data-passes]')) openPasses(); });
+  $('code').addEventListener('input', renderPassBox);
+  // Keeps the greeting card safe before checkout opens, in case the app's browser replaces the page
+  $('passBox').addEventListener('click', function (e) { if (e.target.closest('.pt-buy')) saveDraft(); });
   function pickGift(el) {
     var id = el.dataset.gift;
     state.gift = state.gift === id ? '' : id;
@@ -1146,13 +1219,7 @@
   renderGifts();
 
   function alertBox(msg) { $('formError').textContent = msg; $('formError').classList.toggle('show', !!msg); }
-  function flashMsg(msg) { $('freeNote').textContent = msg; }
   function validEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); }
-  function showBundles() {
-    var p = $('pricing');
-    p.scrollIntoView({ behavior: 'smooth' });
-    p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash');
-  }
 
   $('form').addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -1181,7 +1248,7 @@
       var gsel = state.gift ? D.getGift(state.gift) : null;
       if (sn) {
         // Letters from Santa: a single greeting code or any pass. Never the free greeting or a gift.
-        if (!code) { alertBox('Letters from Santa need a code: a single greeting code or any pass. Your free greeting cannot be used for Santa.'); showBundles(); return; }
+        if (!code) { alertBox('Letters from Santa need a code: a single greeting code or any pass. Choose one above, then enter your code.'); openPasses(); return; }
       } else if (gsel && !gsel.free) {
         if (!giftCode) { alertBox('Enter the gift code from your email. It arrives straight after you buy the ' + gsel.name + '.'); return; }
         var g = await D.store.getCode(giftCode);
@@ -1199,14 +1266,14 @@
       } else if (code) {
         var codeData = await D.store.getCode(code);
         status = D.codeStatus(codeData);
-        if (!status.ok) { alertBox(status.msg); if (codeData) showBundles(); return; }
+        if (!status.ok) { alertBox(codeData ? String(status.msg).replace(/ below/g, ' above') : status.msg); if (codeData) openPasses(); return; }
         opts.access = 'code'; opts.code = code; opts.codeData = codeData;
       } else {
         if (await D.store.isFreeUsed(key)) {
           saveSender({ freeUsed: true });
-          flashMsg('You have used your free greeting. Enter your code below, or choose a pass.');
-          alertBox('You have already sent your free greeting with this email. Choose a pass below, then enter your code here.');
-          showBundles();
+          freeUsedNow = true;
+          alertBox('You have already sent your free greeting with this email. Choose a pass above, then enter your code in the Code box.');
+          openPasses();
           return;
         }
         opts.access = 'free';
@@ -1256,12 +1323,16 @@
       : 'Share the link below with ' + c.to + '. Your greeting card opens with its animation and message.';
     var credit;
     if (opts.access === 'gift') credit = 'Your greeting card came free with your gift.';
-    else if (opts.access === 'free') credit = 'This was your free greeting. Your next greeting card is \u00A31, or choose a pass below.';
+    else if (opts.access === 'free') credit = 'This was your free greeting.';
     else if (status && status.pass) credit = (status.firstUse ? 'Your pass starts today and' : 'Your pass') + ' runs until ' + D.fmtDate(status.expires) + '. Send as many cards as you like.';
-    else credit = 'Your single greeting card code is now used. For your next greeting card, choose a pass below.';
+    else credit = 'Your single greeting card code is now used.';
     var gid = opts.gift ? opts.gift.item : opts.freeGift;
     if (gid) credit += ' Your gift, ' + D.getGift(gid).name + ', is attached to this card.';
     $('creditNote').textContent = credit;
+    // Passes straight after sending, unless she sent with a pass (19 December 2026)
+    $('passBox3').hidden = !!(status && status.pass);
+    if (opts.access === 'free') freeUsedNow = true;
+    passOpen = false;
     $('printBtn').hidden = !sn;
     $('openBtn').textContent = sn ? 'View the letter' : 'View greeting card';
     if (sn) $('printBtn').onclick = function () {
@@ -1281,7 +1352,8 @@
     $('deed').value = ''; $('wish').value = ''; state.lastLetter = ''; state.letterEdited = false;
     $('counter').textContent = '0 / 600';
     var s = D.lsGet('dwcc_sender') || {};
-    if (s.freeUsed) flashMsg(s.code ? 'Your code is filled in below, ready for your next greeting card.' : 'You have used your free greeting. Enter your code below, or choose a pass.');
+    if (s.freeUsed) freeUsedNow = true;
+    renderPassBox();
     goStep(1);
   };
 
@@ -1320,6 +1392,7 @@
     [1, 2, 3].forEach(function (i) { $('step' + i).hidden = i !== n; });
     $('steps').hidden = n === 1;
     $('hero').hidden = n !== 1;
+    document.querySelector('.promise').hidden = n !== 1;
     Array.prototype.forEach.call($('steps').children, function (li) { li.classList.toggle('on', +li.dataset.step === n); });
     if (n === 2) { alertBox(''); renderPreview(); }
     if (n === 3) sentShown = true;

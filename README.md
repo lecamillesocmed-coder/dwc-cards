@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 18 December 2026, 04:28 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 19 December 2026, 06:12 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -20,21 +20,47 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 18 December 2026, 04:28 | GitHub | Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
+| `index.html` | 19 December 2026, 06:12 | GitHub | Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
 | `cards-core.js` | 15 December 2026, 18:27 | GitHub | 115 categories, 1,035 designs (Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 18 December 2026, 04:28 | GitHub | This file |
+| `README.md` | 19 December 2026, 06:12 | GitHub | This file |
 | 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 17 December 2026, 19:06 | GitHub (13 folders) | Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
 | `sitemap.xml`, `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Sitemap of the main page and 128 occasion pages; robots.txt points to it and keeps `admin.html` out of search |
 | `site-tools/` (`build.js`, `bake.py`, `content.js`) | 17 December 2026, 19:06 (`build.js` and `bake.py`; `content.js` 16 December, 14:05) | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 18 December 2026, 04:28 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards master prompt.md` | 19 December 2026, 06:12 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 19 December 2026, 06:12 (shorter write step for first-timers)
+
+The ads are now optimised for sales (Purchase), so the free greeting is the way in and the sent screen's passes are where she buys. A walk through the site as a first-time visitor on a phone showed the "To" box about two screens down and the Create button about four screens down.
+
+- `index.html` only. First greeting: the passes are folded behind one link inside the free note, "Sending to more than one person? See passes from 1 GBP", which opens the box in place. Unchanged: the box leads once the free greeting is used, shows for Letters from Santa, opens when a code is refused, and shows on the sent screen. "No code yet? Choose a pass" under the Code box is hidden for first-timers (it could suggest a code is needed).
+- The promise strip (Animated, Free gifts, Share) shows on the choose step only, not on the write and send steps.
+- Phones: the preview is shown at three-quarters size (225 x 300); desktop unchanged.
+- Gifts stay as they are (Cami's decision: folding them adds upkeep as gifts are added).
+- Result on a 390 x 760 phone screen: "To" moved from 1,419px to 761px down the page, and the Create button from 3,062px to 2,404px.
+- Tested: the 14 sending paths from the 06:03 session, the folded link, desktop preview size and the promise strip returning on the main page. No script errors.
+- Upload: `index.html` and `README.md`.
+
+### Session log: 19 December 2026, 06:03 (passes in the sending steps)
+
+Ads are running and free greetings are going out. Cami found the passes hard to find while sending: the write step said "choose a pass" with no link, and every route to the passes scrolled down to the Passes section at the bottom of the page, away from the greeting card.
+
+- `index.html` only. A pass box with the four options (1 greeting, 1 month, 3 months, 1 year, "Best value" on the year) and a Buy button each, read from `CONFIG.bundles` in `cards-core.js`, so prices and Shopify links stay in one place. Buy opens checkout in a new tab and fires InitiateCheckout as before. Two columns on a phone, four on desktop.
+- Write step, first greeting: "Your first greeting is free. No code needed." then the pass box headed "Sending to more than one person? Unlimited greetings from 6 GBP a month."
+- Write step, free greeting used: the pass box leads ("You have used your free greeting. Choose a pass and keep sending."). Letters from Santa: "Letters from Santa need a code. One letter is 1 GBP, or send as many as you like with any pass." (replaces the old Santa note and its See prices link).
+- The box hides once a code is typed; a "No code yet? Choose a pass" link under the Code box brings it back. When the free greeting is already used, a code is refused or a Santa letter has no code, the error shows at the button and the box opens and scrolls into view, instead of scrolling to the bottom of the page. A refused code's message now says "Choose an option above".
+- Sent screen: after a free greeting, a single code or a gift, the same box ("Keep sending.") sits under the credit note. Hidden after a send with a pass.
+- Pressing Buy saves the draft first, so if the Facebook or Instagram app's browser replaces the page, the "Continue it" bar brings the greeting card back.
+- The Passes section, FAQ, codes, checkout links, pixel and consent are unchanged. `cards-core.js` is untouched.
+- Tested in a browser (demo mode, phone width): first greeting, free greeting sent, free used on the same device and on a new device, single code sent, used code refused, pass sent, Santa letter, paid gift, Buy (new tab and draft bar). No script errors.
+- Upload: `index.html` and `README.md`.
 
 ### Session log: 18 December 2026, 04:28 (Back button and drafts)
 
