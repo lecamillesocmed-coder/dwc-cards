@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 19 December 2026, 13:24 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 19 December 2026, 13:56 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -778,7 +778,38 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
       document.head.appendChild(s);
     })(0);
   }
+  // The choice set on cards.dwcmagazine.com does not cross over to checkout by itself (found 19 December 2026), so every
+  // Buy link also carries it. Shopify makes the tag (_cs): ask for an empty basket with the visitor's choice and read the
+  // tag from its checkout address. Nothing is added for a visitor who has not chosen, and if Shopify does not answer the
+  // Buy links work as plain links.
+  var checkoutTag = '', tagRound = 0;
+  function getCheckoutTag(yes) {
+    var round = ++tagRound;
+    checkoutTag = '';
+    fetch('https://' + SHOP_CONSENT.checkoutRootDomain + '/api/2026-10/graphql.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': SHOP_CONSENT.storefrontAccessToken },
+      body: JSON.stringify({
+        query: 'mutation($c: VisitorConsent) @inContext(visitorConsent: $c) { cartCreate { cart { checkoutUrl } } }',
+        variables: { c: { marketing: yes, analytics: yes, preferences: yes } }
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (round !== tagRound) return; // she changed her choice while Shopify was answering
+      checkoutTag = new URL(j.data.cartCreate.cart.checkoutUrl).searchParams.get('_cs') || '';
+    }).catch(function (err) { console.warn('DWC Cards: checkout consent tag not available', err); });
+  }
+  function tagBuyLink(e) {
+    var a = e.target.closest && e.target.closest('a[data-checkout]');
+    if (!a) return;
+    var u = new URL(a.href);
+    if (checkoutTag) u.searchParams.set('_cs', checkoutTag); else u.searchParams.delete('_cs');
+    a.href = u.href;
+  }
+  document.addEventListener('pointerdown', tagBuyLink, true);
+  document.addEventListener('click', tagBuyLink, true);
+
   function shareConsent(yes) {
+    getCheckoutTag(yes);
     withShopifyPrivacy(function (cp) {
       var opts = { marketing: yes, analytics: yes, preferences: yes };
       Object.keys(SHOP_CONSENT).forEach(function (k) { opts[k] = SHOP_CONSENT[k]; });

@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 19 December 2026, 13:24 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 19 December 2026, 13:56 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -20,21 +20,33 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 19 December 2026, 13:24 | GitHub | Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
+| `index.html` | 19 December 2026, 13:56 | GitHub | Buy links carry the cookie choice to Shopify checkout (19 December, 13:56); Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
 | `cards-core.js` | 15 December 2026, 18:27 | GitHub | 115 categories, 1,035 designs (Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 19 December 2026, 13:24 | GitHub | This file |
+| `README.md` | 19 December 2026, 13:56 | GitHub | This file |
 | 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 19 December 2026, 12:53 | GitHub (13 folders) | Links carry ad tags to the card maker (19 December, 12:53). The free button scrolls to the designs on the same page (19 December). Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
 | `sitemap.xml`, `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Sitemap of the main page and 128 occasion pages; robots.txt points to it and keeps `admin.html` out of search |
 | `site-tools/` (`build.js`, `bake.py`, `content.js`) | `build.js` 19 December 2026, 12:53; `bake.py` 17 December 2026, 19:06; `content.js` 16 December 2026, 14:05 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 19 December 2026, 13:24 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards master prompt.md` | 19 December 2026, 13:56 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 19 December 2026, 13:56 (cookie choice reaches checkout)
+
+Cami saw no pixel at checkout after pressing Accept on the card site. Checked in her Chrome: the card site had the choice as "yes", `dwcmagazine.com` had it as blank, and checkout loaded only the one app pixel that needs no consent, so the Facebook pixel was held back. The pixel itself is set up correctly (`839068327507839`). The consent code had not changed since 15 December; why it passed that day is unknown.
+
+- `index.html` only: after Accept or Decline (and on a returning visit), the page asks Shopify for its consent tag, and every Buy link carries it to checkout as `_cs` (`getCheckoutTag()` and `tagBuyLink()`). This is Shopify's documented way for a site outside the shop (`visitorConsent` in the Storefront API). Prices, products and steps are unchanged.
+- It asks with an empty basket, so it makes no abandoned checkouts. It takes about half a second.
+- No choice made: nothing is added. Shopify does not answer: the plain Buy link opens, so no sale is blocked.
+- Tested against the live shop in Chrome before building: a Buy link with the Decline tag set the shop to "no" and the Facebook pixel stayed off; with the Accept tag the shop was set to "yes" and the pixel loaded. The finished page was then tested with stand-ins for Accept, Decline, no choice, a changed choice and Shopify not answering.
+- `setTrackingConsent` stays as it was.
+- Still to confirm once live: one 1 GBP order in a new incognito window, refunded afterwards, with a Purchase in Events Manager.
+- Upload: `index.html` and `README.md`.
 
 ### Session log: 19 December 2026, 13:24 (clearer write step)
 
@@ -676,7 +688,9 @@ Consent given on `cards.dwcmagazine.com` stayed on the subdomain, so Shopify che
 - Settings sent: `headlessStorefront: true`, `checkoutRootDomain` and `storefrontRootDomain` `'dwcmagazine.com'`, and the public Storefront API token from Shopify's Headless channel.
 - Accept sends true, Decline sends false. A returning visitor's earlier choice is re-sent on page load. A Buy click never grants consent.
 - The script loads from `dwcmagazine.com/cdn/shopifycloud/consent-tracking-api/v0.1/consent-tracking-api.js`, falling back to `cdn.shopify.com`.
-- Result: a `_tracking_consent` cookie on `.dwcmagazine.com`, which checkout reads. Check it in DevTools > Application > Cookies: the Domain must start with a dot.
+- **Buy links carry the choice too (19 December 2026):** `setTrackingConsent` alone did not reach checkout, so each Buy link carries Shopify's consent tag, `_cs` (`getCheckoutTag()`, `tagBuyLink()`). Keep both parts.
+- How to check, in a new incognito window: press Accept on the card site, click Buy, and look for `_cs=` in the checkout address. Then DevTools > Network, filter `facebook`, tick Keep log, reload: `tr/` lines should show id `839068327507839`. Do not look for a `_tracking_consent` cookie: Shopify retired it in September 2025.
+- The Storefront API version is in the address (`/api/2026-10/`). Shopify supports each version for about a year: move it to a current one by October 2027.
 - Keep this block in every later build of `index.html`. Never put the Admin API token (`shpat_...`) or any private token in page code; the Storefront token is public by design.
 
 ## Session log: 15 December 2026 (big words, menu tiles)
