@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 19 December 2026, 06:12 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 19 December 2026, 12:53 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -335,7 +335,7 @@
     <div class="cards-links">
       <a href="#browse" id="browseLink" class="hide-sm">Browse greeting cards</a>
       <a href="#pricing" class="hide-sm">Passes</a>
-      <span class="free-pill">First greeting free</span>
+      <span class="free-pill" id="freePill">First greeting free</span>
     </div>
   </div>
 </div>
@@ -349,10 +349,10 @@
 <section class="hero" id="hero">
   <div class="hero-inner">
     <div>
-      <h1><span class="hero-eyebrow">DWC Magazine &middot; Animated Greeting Cards</span> Say it <em>beautifully.</em></h1>
-      <p class="lede">Animated greeting cards for every occasion, from Christmas to &ldquo;not quite a couple yet&rdquo;. Choose a design, write from the heart and share it in minutes. Your first greeting is free.</p>
+      <h1><span class="hero-eyebrow">DWC Magazine &middot; Animated Greeting Cards</span> <span id="heroTitle">Say it <em>beautifully.</em></span></h1>
+      <p class="lede" id="heroLede">Animated greeting cards for every occasion, from Christmas to &ldquo;not quite a couple yet&rdquo;. Choose a design, write from the heart and share it in minutes. Your first greeting is free.</p>
       <div class="hero-actions">
-        <a class="btn btn-light" href="#browse">Your first greeting is free</a>
+        <a class="btn btn-light" id="heroBtn" href="#browse">Your first greeting is free</a>
         <a class="btn btn-outline-light" href="#pricing">Unlimited greetings from &pound;6</a>
       </div>
       <a class="hero-peek" id="heroPeek" href="card.html" target="_blank" rel="noopener">See how a greeting card opens &rarr;</a>
@@ -364,10 +364,26 @@
 <div class="promise">
   <ul>
     <li><b>Animated</b> greeting cards that open with an envelope</li>
-    <li><b>Free gifts</b> to attach, from cookbooks to guides</li>
+    <li id="promiseGift"><b>Free gifts</b> to attach, from cookbooks to guides</li>
     <li><b>Share</b> by WhatsApp, email or link</li>
   </ul>
 </div>
+<script>
+/* Santa ad link (?tab=santa): the top of the page is about Letters from Santa, and never says free.
+   Runs here, before the designs load, so the general heading never flashes up first. */
+window.dwccHero = (function () {
+  var el = function (id) { return document.getElementById(id); };
+  var title = el('heroTitle').innerHTML, lede = el('heroLede').innerHTML, btn = el('heroBtn').innerHTML;
+  return function (santa) {
+    el('heroTitle').innerHTML = santa ? 'Letters from Santa, written to your child' : title;
+    el('heroLede').innerHTML = santa ? 'A letter from Santa that knows their name, what they did this year and what they wished for. Add three details and Santa writes the letter for you. You can print it on A4 to keep.' : lede;
+    el('heroBtn').innerHTML = santa ? 'Send a letter from Santa' : btn;
+    el('heroBtn').setAttribute('href', santa ? '#grid' : '#browse');
+    el('heroPeek').hidden = el('freePill').hidden = el('promiseGift').hidden = santa;
+  };
+})();
+if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero(true);
+</script>
 
 <main>
 
@@ -663,9 +679,10 @@
   //              and the three Christmas tabs and Letters from Santa move to the end of the row.
   //   Letters from Santa is the first tab (after All cards) until 25 December, then moves to the end.
   //   featured: the 10 categories on the main page, in order, with the full name each row shows.
+  //   The first row is always covered by the free greeting, because the hero's free button leads to it.
   var SEASONS = {
     christmas: { hero: ['xmas-star', 'ly-roses', 'bd-cat'],
-      featured: [['santaletter', 'Personalised letter from Santa'], ['christmas', 'Christmas'], ['xmaspartner', 'Christmas for my partner'], ['xmasmum', 'Christmas for Mum'], ['xmasdad', 'Christmas for Dad'], ['xmasclosefriend', 'Christmas for a close friend'], ['xmascolleague', 'Christmas for a colleague'], ['xmasgrief', 'Christmas after a loss'], ['newyear', 'New Year 2027'], ['birthday', 'Birthdays']] },
+      featured: [['christmas', 'Christmas'], ['santaletter', 'Personalised letter from Santa'], ['xmaspartner', 'Christmas for my partner'], ['xmasmum', 'Christmas for Mum'], ['xmasdad', 'Christmas for Dad'], ['xmasclosefriend', 'Christmas for a close friend'], ['xmascolleague', 'Christmas for a colleague'], ['xmasgrief', 'Christmas after a loss'], ['newyear', 'New Year 2027'], ['birthday', 'Birthdays']] },
     newyear: { hero: ['ny-countdown', 'ny-champagne', 'ny-sparkler'], firstKey: { seasonal: 'newyear' }, lastGroups: ['santa'],
       featured: [['newyear', 'New Year 2027'], ['birthday', 'Birthdays'], ['birthdayher', 'Birthdays for her'], ['birthdayhim', 'Birthdays for him'], ['thankyou', 'Thank you'], ['thinking', 'Thinking of you'], ['loveyou', 'I love you'], ['congrats', 'Congratulations'], ['newchapter', 'New chapter'], ['sympathy', 'With sympathy']] },
     love: { hero: ['ly-cat', 'ly-roses', 'dt-butterflies'], firstGroup: 'love', lastGroups: ['seasonal', 'xmasfamily', 'xmasfriends', 'santa'], hide: ['newyear'],
@@ -699,6 +716,25 @@
     var parts = ['utm_source', 'utm_campaign', 'utm_content'].map(function (k) { return (q.get(k) || '').trim(); });
     if (!parts[0]) return '';
     return parts.filter(Boolean).join('/').replace(/[^A-Za-z0-9 _.\/-]/g, '').slice(0, 80);
+  })();
+
+  /* ---- Ad tags on links to the occasion pages (same code as the pages, made by build.js) ---- */
+  (function () {
+    // Ad tags: if this page was opened from a tagged link, links to the rest of the site carry the same tags,
+    // so the sign-up source and Meta's click tag are still there in the card maker. Nothing is stored on the device.
+    var KEEP = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid'];
+    var q = new URLSearchParams(location.search), tags = KEEP.filter(function (k) { return q.get(k); });
+    if (!tags.length) return;
+    function carry(e) {
+      var a = e.target.closest && e.target.closest('a[href^="/"]');
+      if (!a) return;
+      var u = new URL(a.href);
+      if (u.origin !== location.origin) return;
+      tags.forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, q.get(k)); });
+      a.href = u.href;
+    }
+    document.addEventListener('pointerdown', carry, true);
+    document.addEventListener('click', carry, true);
   })();
 
   /* ---- Meta pixel: loads only after the visitor accepts cookies ---- */
@@ -944,7 +980,7 @@
       catLink(k, 'see-all', 'View all ' + list.length + ' &rarr;') + '</div>' + (state.grp === 'all' ? santaNote(k) : '') + milestone(k) + seeAlso(k) + brandNote(k) +
       rail('cards', list.map(thumb).join(''), 'greeting cards') + '</div>';
   }
-  function renderGrid() { drawGrid(); markTiles(); watchThumbs(); showCatOn(); allArrows(); }
+  function renderGrid() { renderHero(); drawGrid(); markTiles(); watchThumbs(); showCatOn(); allArrows(); }
   function drawGrid() {
     var h = crumbs();
     if (state.occ !== 'all') {
@@ -967,9 +1003,17 @@
   }
   function showBrowse() { var top = $('step1').getBoundingClientRect().top + window.pageYOffset - 70; window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' }); }
   function showGrid() { var top = $('grid').getBoundingClientRect().top + window.pageYOffset - 76; window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' }); }
-  $('heroCards').innerHTML = HERO.map(function (id, i) {
-    var d = D.getDesign(id); return d ? '<div class="hero-card c' + i + '">' + D.frontHtml(d) + '</div>' : '';
-  }).join('');
+  // Top of the page: the season's designs, or Santa's when the Letters from Santa view is open.
+  var SANTA_HERO = ['npl-sleigh', 'npl-list', 'npl-post'], heroSanta = null;
+  function renderHero() {
+    var sn = state.grp === 'santa';
+    if (sn === heroSanta) return;
+    heroSanta = sn;
+    window.dwccHero(sn);
+    $('heroCards').innerHTML = (sn ? SANTA_HERO : HERO).map(function (id, i) {
+      var d = D.getDesign(id); return d ? '<div class="hero-card c' + i + '">' + D.frontHtml(d) + '</div>' : '';
+    }).join('');
+  }
   document.addEventListener('click', function (e) {
     var ra = e.target.closest('.rail-arrow');
     if (ra) { var r = ra.parentNode.querySelector('.rail'); r.scrollBy({ left: (ra.classList.contains('r') ? 1 : -1) * r.clientWidth, behavior: 'smooth' }); return; }

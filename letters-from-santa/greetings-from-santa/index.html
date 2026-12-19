@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 17 December 2026, 19:06 (Kuala Lumpur, UTC+8). Made by build.js from content.js. Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 19 December 2026, 12:53 (Kuala Lumpur, UTC+8). Made by build.js from content.js. Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -732,6 +732,23 @@ main{max-width:1100px;margin:0 auto;padding:0 32px 60px;}
   window.addEventListener('load', check);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
   if ('ResizeObserver' in window) new ResizeObserver(check).observe(r);
+})();
+(function () {
+  // Ad tags: if this page was opened from a tagged link, links to the rest of the site carry the same tags,
+  // so the sign-up source and Meta's click tag are still there in the card maker. Nothing is stored on the device.
+  var KEEP = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid'];
+  var q = new URLSearchParams(location.search), tags = KEEP.filter(function (k) { return q.get(k); });
+  if (!tags.length) return;
+  function carry(e) {
+    var a = e.target.closest && e.target.closest('a[href^="/"]');
+    if (!a) return;
+    var u = new URL(a.href);
+    if (u.origin !== location.origin) return;
+    tags.forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, q.get(k)); });
+    a.href = u.href;
+  }
+  document.addEventListener('pointerdown', carry, true);
+  document.addEventListener('click', carry, true);
 })();</script>
 
 
