@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 19 December 2026, 12:53 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 19 December 2026, 13:24 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -20,21 +20,30 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 19 December 2026, 12:53 | GitHub | Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
+| `index.html` | 19 December 2026, 13:24 | GitHub | Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
 | `cards-core.js` | 15 December 2026, 18:27 | GitHub | 115 categories, 1,035 designs (Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 19 December 2026, 12:53 | GitHub | This file |
+| `README.md` | 19 December 2026, 13:24 | GitHub | This file |
 | 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 19 December 2026, 12:53 | GitHub (13 folders) | Links carry ad tags to the card maker (19 December, 12:53). The free button scrolls to the designs on the same page (19 December). Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
 | `sitemap.xml`, `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Sitemap of the main page and 128 occasion pages; robots.txt points to it and keeps `admin.html` out of search |
 | `site-tools/` (`build.js`, `bake.py`, `content.js`) | `build.js` 19 December 2026, 12:53; `bake.py` 17 December 2026, 19:06; `content.js` 16 December 2026, 14:05 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 19 December 2026, 12:53 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards master prompt.md` | 19 December 2026, 13:24 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 19 December 2026, 13:24 (clearer write step)
+
+Cami approved the three remaining suggestions from today's walk through the site. `index.html` only.
+
+- **Code box:** first-timers see one link, "Have a code?", which opens the box. The box shows at once for Letters from Santa, when the free greeting is used, when a code is already filled in, when the passes are opened and when a saved draft is continued.
+- **Under the Create button:** "Next, you'll get a link to share by WhatsApp, email or text."
+- **Gifts:** the free gifts come first and the Life Direction Report last. The page sorts them, so `cards-core.js` is untouched and a new free gift also lands before the paid one.
+- Upload: `index.html` and `README.md`. The occasion pages stay at 12:53.
 
 ### Session log: 19 December 2026, 12:53 (ad tags carried through the occasion pages)
 
@@ -54,7 +63,7 @@ Free greetings went from zero to 35 sign-ups after the passes were moved into th
 - **Santa ad link (`?tab=santa`, `index.html`):** the top of the page now reads "Letters from Santa, written to your child", with three Santa designs and a "Send a letter from Santa" button that scrolls to the letters. The words come from the approved Letters from Santa page. While this view is open, the "First greeting free" label, the "Free gifts" line and the "See how a greeting card opens" link (its sample says free) are hidden, so the top never says free. Pressing Home brings the general heading back. Code: `dwccHero()` under the promise strip (runs before the designs load) and `renderHero()`.
 - Unchanged: pixel, cookie consent, codes, checkout links, the write and sent steps, `cards-core.js`, the New Year and Love seasons.
 - Tested at 390 x 760 and 1280 x 800: each button, a design opened from a sample of pages, Back, "Choose a different design" and Home. No script errors. Nothing was sent. Every one of the 125 pages was checked for the new button target.
-- Still to decide (suggested, not built): fold the Code box for first-timers, say under the Create button that she gets a link to share, and list the free gifts before the 15 GBP report.
+- Suggested here and built later the same day (see above): fold the Code box for first-timers, say under the Create button that she gets a link to share, and list the free gifts before the 15 GBP report.
 - Upload: `index.html`, `README.md` and 12 group folders, in two batches.
 
 ### Session log: 19 December 2026, 06:12 (shorter write step for first-timers)

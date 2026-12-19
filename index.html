@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 19 December 2026, 12:53 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 19 December 2026, 13:24 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -462,6 +462,7 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
           <input type="email" id="toEmail" maxlength="120" autocomplete="off" placeholder="them@example.com">
           <span class="hint">We email the greeting card to them for you.</span>
         </div>
+        <div class="field" id="codeAsk" hidden><button type="button" class="hint-link" id="codeShow">Have a code?</button></div>
         <div class="field" id="codeField">
           <label for="code">Code <span class="small" id="codeOpt">(if you have one)</span></label>
           <input type="text" id="code" maxlength="30" autocomplete="off" placeholder="DWC-XXXX-XXXX">
@@ -481,6 +482,7 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
         <p class="small">By creating a greeting card you agree to our <a id="termsLink" href="#" target="_blank" rel="noopener">terms</a> and <a id="privacyLink" href="#" target="_blank" rel="noopener">privacy policy</a>.</p>
         <div class="error" id="formError" role="alert"></div>
         <button type="submit" class="btn" id="sendBtn">Create my greeting card</button>
+        <p class="small" id="nextNote">Next, you&rsquo;ll get a link to share by WhatsApp, email or text.</p>
       </form>
     </div>
   </section>
@@ -1138,6 +1140,7 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
     state.tone = d.tone || 'classic'; state.line = d.line || ''; state.gift = d.gift || '';
     renderLines(); renderGifts(); setSide('inside');
     $('draftNote').hidden = false;
+    renderPassBox();
     saveDraft();
     return true;
   }
@@ -1186,7 +1189,8 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
 
   /* ---- Gifts ---- */
   function renderGifts() {
-    $('giftList').innerHTML = (D.config.gifts || []).filter(function (g) { return !g.santa; }).map(function (g) {
+    $('giftList').innerHTML = (D.config.gifts || []).filter(function (g) { return !g.santa; })
+      .sort(function (a, b) { return (a.free ? 0 : 1) - (b.free ? 0 : 1); }).map(function (g) {
       var row = g.free
         ? '<span class="price">Free</span>'
         : '<span class="price">' + D.esc(g.price) + '</span><a href="' + D.esc(g.buyUrl) + '" target="_blank" rel="noopener" data-checkout="gift-' + g.id + '" data-value="' + priceNum(g.price) + '">Buy gift</a>';
@@ -1198,7 +1202,6 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
     var sn = D.isSanta(state.design);
     var paid = !sn && !!(sel && !sel.free);
     $('giftCodeWrap').hidden = !paid;
-    $('codeField').hidden = paid;
     if (paid) $('giftHint').textContent = 'Buy the ' + sel.name + ' first (' + sel.price + ', your greeting card included). Your gift code arrives by email: enter it here.';
     renderPassBox();
   }
@@ -1218,12 +1221,18 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
     }).join('');
   }
   $('passTiers').innerHTML = $('passTiers3').innerHTML = passTiers();
-  var passOpen = false;
+  var passOpen = false, codeOpen = false;
   function renderPassBox() {
     var sel = state.gift && D.getGift(state.gift);
     var sn = !!state.design && D.isSanta(state.design);
     var paid = !sn && !!(sel && !sel.free);
     var hasCode = !!$('code').value.trim();
+    // First greeting: the Code box stays folded behind "Have a code?" (19 December 2026). It shows at once for Letters
+    // from Santa, when the free greeting is used, when a code is filled in, when the passes are open or a draft is back.
+    if (hasCode) codeOpen = true;
+    var codeFold = !sn && !freeUsedNow && !codeOpen && !passOpen && $('draftNote').hidden;
+    $('codeField').hidden = paid || codeFold;
+    $('codeAsk').hidden = paid || !codeFold;
     var head;
     if (sn) head = '<b>Letters from Santa need a code.</b> One letter is ' + D.esc(D.config.bundles[0].price) + ', or send as many as you like with any pass.';
     else if (freeUsedNow) head = '<b>You have used your free greeting.</b> Choose a pass and keep sending.';
@@ -1243,6 +1252,7 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
     $('passBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   $('codeBuy').onclick = openPasses;
+  $('codeShow').onclick = function () { codeOpen = true; renderPassBox(); $('code').focus(); };
   $('freeNote').addEventListener('click', function (e) { if (e.target.closest('[data-passes]')) openPasses(); });
   $('code').addEventListener('input', renderPassBox);
   // Keeps the greeting card safe before checkout opens, in case the app's browser replaces the page
