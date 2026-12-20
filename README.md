@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 20 December 2026, 20:56 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 20 December 2026, 23:08 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -20,22 +20,45 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 20 December 2026, 20:45 | GitHub | Buy links carry the creator code to the Shopify order (20 December, 20:45); Buy links carry the cookie choice to Shopify checkout (19 December, 13:56); Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
-| `cards-core.js` | 15 December 2026, 18:27 | GitHub | 115 categories, 1,035 designs (Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
+| `index.html` | 20 December 2026, 22:58 | GitHub | Two New Year categories in the menu, the seasons and the New Year main page (20 December, 22:58); Buy links carry the creator code to the Shopify order (20 December, 20:45); Buy links carry the cookie choice to Shopify checkout (19 December, 13:56); Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
+| `cards-core.js` | 20 December 2026, 22:58 | GitHub | 117 categories, 1,055 designs (New Year's resolutions, New Year after a hard year, defined watercolour `wcd()`, 20 December; Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 20 December 2026, 20:56 | GitHub | This file |
-| 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 19 December 2026, 12:53 | GitHub (13 folders) | Links carry ad tags to the card maker (19 December, 12:53). The free button scrolls to the designs on the same page (19 December). Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
-| `sitemap.xml`, `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Sitemap of the main page and 128 occasion pages; robots.txt points to it and keeps `admin.html` out of search |
-| `site-tools/` (`build.js`, `bake.py`, `content.js`) | `build.js` 19 December 2026, 12:53; `bake.py` 17 December 2026, 19:06; `content.js` 16 December 2026, 14:05 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
+| `README.md` | 20 December 2026, 23:08 | GitHub | This file |
+| `christmas-and-new-year/` occasion pages (9) | 20 December 2026, 22:58 | GitHub (1 folder) | Two new pages; the other seven rebuilt so their category row lists them |
+| The other 121 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 19 December 2026, 12:53 | GitHub (12 folders) | Links carry ad tags to the card maker (19 December, 12:53). The free button scrolls to the designs on the same page (19 December). Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
+| `sitemap.xml` | 20 December 2026, 22:58 | GitHub (top level) | The main page and 130 occasion pages |
+| `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Points to the sitemap and keeps `admin.html` out of search |
+| `site-tools/` (`build.js`, `bake.py`, `content.js`) | `build.js` 19 December 2026, 12:53; `bake.py` 17 December 2026, 19:06; `content.js` 20 December 2026, 22:58 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 20 December 2026, 20:56 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards master prompt.md` | 20 December 2026, 23:08 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 | `dwc-cards-creators.html` | 20 December 2026, 20:56 | Shopify page (HTML view) | Creator page: fees, terms and application form |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 20 December 2026, 23:08 (New Year ad images and captions)
+
+Documents only: no site file changed after 22:58. Received the 20:56 master prompt from Cami at 22:53 and updated it.
+
+- Cami approved both page introductions and the defined watercolours.
+- Six 9:16 ad images, three from each new category, in a bolder format (see Marketing > New Year ads). The drawing is shown about a third larger on the ad than on the greeting card.
+- Six captions, with "Your first greeting is free" inside the first 80 characters.
+
+### Session log: 20 December 2026, 22:58 (two New Year categories, defined watercolour)
+
+Received from Cami on 20 December 2026 at 22:22 (`index.html`, README, master prompt, 19 December 06:12 zip) and 22:38 (`build.js`, `bake.py`, `content.js`, `cards-core.js`). `cards-core.js` and `index.html` matched the live GitHub copies. An older `build.js` (17 December, 19:06) also came in: delete it, the 19 December 12:53 copy is the current one.
+
+- **New Year's resolutions** (`nyresolutions`, ids `nyr-`): 10 designs, 4 watercolour, 5 flat and the xl word Soon. Tones Classic, Funny, Snarky, Inspiring. The joke is always the resolution, never anyone's weight. Own cat (brown, on a yoga mat) and dog (brown and white, with a slipper).
+- **New Year after a hard year** (`nyhardyear`, ids `nyh-`): 10 designs, 5 watercolour, 4 flat and the xl word Onward. Tones Heartfelt, Comforting, Hopeful, Inspiring. No confetti, no "Happy" headlines, and a better year is a wish, never a promise. Own cat (grey and white, under a blanket) and dog (black and tan, by a gate).
+- No drawing carries a year. For next year, change 2026 and 2027 in the `sub` text of the `nyh-` designs only.
+- **Defined watercolour (Cami's request):** the watercolour filter bent every edge by up to 7.5 units on a 120-unit drawing, which looked distorted when shown large. New helpers `wcd()` and `inkd()` bend the paint by 1.3 units, keep lines clean and put the paint on white paper so nothing shows through. Use them for every new watercolour. `wc()` and `ink()` are unchanged, so the earlier 456 watercolours look as they did.
+- **Seasons (`index.html`):** from 26 December the New Year main page opens with three rows of 10: New Year 2027, New Year's resolutions, New Year after a hard year. Every other row stays, so that list now has 12. All three are hidden from 8 January with `hide`. `firstKey` became `firstKeys` and takes a list. The Christmas main page is unchanged.
+- **Occasion pages:** `/christmas-and-new-year/new-years-resolutions/` and `/christmas-and-new-year/new-year-after-a-hard-year/`. Both introductions approved by Cami on 20 December 2026, 22:53.
+- Tested in a browser at phone and desktop width: all three seasons, the menu row, both new pages, a design opened from each, tones, preview, Back, the recipient page, every one-liner on every new design, and reduced motion. No script errors. Nothing was sent.
+- Upload: `cards-core.js`, `index.html`, `sitemap.xml`, `README.md` and the `christmas-and-new-year` folder, all together.
 
 ### Session log: 20 December 2026, 20:45 (creators)
 
@@ -230,7 +253,7 @@ One page per group and per category, made by `site-tools/build.js` and `site-too
 
 - 16 December 2026: 128 occasion pages for search are live (see "Occasion pages"), the card maker's tiles and buttons open them, and the Seasonal group is now called "Christmas and New Year". The latest session logs are under "Latest updates".
 
-- Live build: 115 categories, 1,035 designs (updated 15 December 2026, 18:27). The latest upload is six files: `index.html`, `cards-core.js`, `card.html`, `admin.html`, `database.rules.json`, `README.md`. Always work from the newest of these, not from older copies.
+- Live build: 117 categories, 1,055 designs (updated 20 December 2026, 22:58). The latest upload is six files: `index.html`, `cards-core.js`, `card.html`, `admin.html`, `database.rules.json`, `README.md`. Always work from the newest of these, not from older copies.
 - Built on 12 December: a Blue Mountain-style main page (round watercolour picture tiles as the menu, 10 featured categories per season, one card at a time with arrows, a Menu button, an FAQ), a buy consent tick box before every Buy button, terms and cookie settings links, the 6-month clean-up in `admin.html` (with new database rules), and a new message in `card.html` for expired greeting cards. Combined privacy, terms and refund policies for dwcmagazine.com and DWC Cards are on Shopify (a solicitor will polish them). Details are in the 12 December session log.
 - Meta: every greeting sent fires Lead (Santa included). Santa ads link to `cards.dwcmagazine.com/?tab=santa`. The five Santa ad images (`santa-letter`, `santa-sleigh`, `santa-chimney`, `santa-cookies`, `santa-key`) and their captions say the letter can be printed and never say "free". Pixel checked on 12 December: one Lead per send, none for refused sends.
 - Next: see "Still to do". Check first with Cami before changing anything outside `cards-core.js`.
@@ -267,11 +290,11 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 
 ## What is built (December 2026)
 
-115 categories, 1,035 designs (456 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
+117 categories, 1,055 designs (465 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
-| Seasonal | Christmas (`christmas`), Christmas after a loss (`xmasgrief`), Christmas for someone facing cancer (`xmascancer`), Christmas after divorce (`xmasdivorce`), Far from home or alone (`xmasalone`), New Year 2027 (`newyear`) |
+| Seasonal | Christmas (`christmas`), Christmas after a loss (`xmasgrief`), Christmas for someone facing cancer (`xmascancer`), Christmas after divorce (`xmasdivorce`), Far from home or alone (`xmasalone`), New Year 2027 (`newyear`), New Year's resolutions (`nyresolutions`), New Year after a hard year (`nyhardyear`) |
 | Christmas for Family | Partner (`xmaspartner`), Our first Christmas together (`xmasfirst`), Husband (`xmashusband`), Wife (`xmaswife`), Mum (`xmasmum`), Dad (`xmasdad`), Stepmum (`xmasstepmum`), Stepdad (`xmasstepdad`), Mother-in-law (`xmasmil`), Father-in-law (`xmasfil`), Brother (`xmasbro`), Sister (`xmassis`), Son (`xmasson`), Daughter (`xmasdau`), Grandma (`xmasgrandma`), Grandad (`xmasgrandad`), Uncle (`xmasuncle`), Auntie (`xmasauntie`), Niece (`xmasniece`), Nephew (`xmasnephew`), Cousin (`xmascousin`), Godmother (`xmasgodmother`), Godfather (`xmasgodfather`), Godson (`xmasgodson`), Goddaughter (`xmasgoddau`), Baby's first Christmas (`xmasbaby`) |
 | Christmas for Friends & More | Small business owner (`xmasbizowner`), Book lover (`xmasbooks`), Cat lover (`xmascats`), Dog lover (`xmasdogs`), New friend (`xmasnewfriend`), Close friend (`xmasclosefriend`), Colleague (`xmascolleague`), Boss (`xmasboss`), Teacher (`xmasteacher`), Carer or nurse (`xmascarer`), Neighbour (`xmasneighbour`), An ex, still friends (`xmasex`) |
 | Letters from Santa | Personalised letter (`santaletter`), Greetings from Santa (`santa`). Paid: a single greeting code or any pass, never the free greeting. |
@@ -368,7 +391,7 @@ Changing a design's theme or art changes how cards already sent with it look. Th
 
 ### Sections 3 onwards: drawing code
 
-**Watercolour.** `wc(inner)` paints soft washes and `ink(inner)` adds fine hand-drawn lines on top. Both use SVG filters (`dwcc-wc`, `dwcc-ink`) that `injectStyles()` adds once per page in a hidden `dwcc-defs` element, so never replace `document.body.innerHTML` on a page that shows cards. Watercolour art keys start with `wc`. `pine()` and `hollyLeaf()` are watercolour helpers. Watercolour takes more work for a phone to draw: if a grid stutters on older phones, keep the watercolour cards still in the grid and animate only the opened card.
+**Watercolour.** For every new drawing use `wcd(inner)` and `inkd(inner)`, the defined version (20 December 2026). The earlier drawings use these two: `wc(inner)` paints soft washes and `ink(inner)` adds fine hand-drawn lines on top. Both use SVG filters (`dwcc-wc`, `dwcc-ink`) that `injectStyles()` adds once per page in a hidden `dwcc-defs` element, so never replace `document.body.innerHTML` on a page that shows cards. Watercolour art keys start with `wc`. `pine()` and `hollyLeaf()` are watercolour helpers. Watercolour takes more work for a phone to draw: if a grid stutters on older phones, keep the watercolour cards still in the grid and animate only the opened card.
 
 Class names inside art must be unique to that art (prefix them with the art's own class, for example `.dwcc-lanterns .lrise`). `.dwcc-art .rise` is a shared rising-heart style.
 
@@ -392,14 +415,14 @@ Every animation stops for visitors who turn on reduced motion.
 - Inside a group, category names are short (Mum, Dad, Book lover). The group heading already says Christmas or Birthdays. A breadcrumb (Home &rsaquo; group &rsaquo; category) sits above every view except the main page.
 - `MILESTONES` adds a gift note under each anniversary milestone heading ("The 1st anniversary is paper. Gift ideas: ..."), in both the category view and the All cards rows. Entries for milestones not yet built stay hidden until the category has designs.
 - `SEE_ALSO` adds a cross-link line under a category heading. Small business thoughts points to both Small business owner categories (Christmas and Birthday), and each of them points back. A second link uses `occ2` and `text2`.
-- **Main page:** only the 10 categories in the current season's `featured` list (in `SEASONS`), each as a rail with "View all", then a "More occasions" list of every group. Featured rows use full names ("Christmas for Mum"), so two rows called Mum never appear. The old All cards page (all 109 rows) is gone.
+- **Main page:** only the categories in the current season's `featured` list (in `SEASONS`; 10, or 12 at New Year), each as a rail with "View all", then a "More occasions" list of every group. Featured rows use full names ("Christmas for Mum"), so two rows called Mum never appear. The old All cards page (all 109 rows) is gone.
   - Christmas (1 to 25 December), approved by Cami (first two swapped 19 December 2026): Christmas, Personalised letter from Santa, Christmas for my partner, Christmas for Mum, Christmas for Dad, Christmas for a close friend, Christmas for a colleague, Christmas after a loss, New Year 2027, Birthdays.
-  - New Year (26 December to 7 January), awaiting approval: New Year 2027, Birthdays, Birthdays for her, Birthdays for him, Thank you, Thinking of you, I love you, Congratulations, New chapter, With sympathy.
+  - New Year (26 December to 7 January), awaiting approval (first three approved 20 December 2026): New Year 2027, New Year's resolutions, New Year after a hard year, Birthdays, Birthdays for her, Birthdays for him, Thank you, Thinking of you, I love you, Congratulations, New chapter, With sympathy.
   - Love (8 January to 30 November), awaiting approval: I love you, Not quite a couple yet, Anniversary for my partner, Birthdays, Birthdays for her, Birthdays for him, Thank you, Thinking of you, Congratulations, DWC Women.
 - **Group view:** a tile opens its group: one rail per category. **View all:** the full grid of one category.
 - Only cards and tiles on screen animate; those out of view (above, below or slid sideways) stay still. This keeps scrolling smooth on phones.
 - Step 2 (write) and step 3 (send) are unchanged from the original build: one-liners, gifts, codes, free card, drafts saved while she pays in another tab, link to a design with `index.html?card=DESIGN-ID`.
-- Seasons (`SEASONS` in `index.html`) switch by the visitor's date every year, with no upload needed: 1 to 25 December the page as built; 26 December to 7 January New Year leads the Seasonal tab and the hero; 8 January to 30 November Love is the first tile, Love greeting cards fill the hero, the three Christmas tabs move to the end of the row and New Year is hidden (its designs stay in `cards-core.js` for next year: relabel to 2028 and change the `year` values). Preview any season with `?season=christmas`, `?season=newyear` or `?season=love`.
+- Seasons (`SEASONS` in `index.html`) switch by the visitor's date every year, with no upload needed: 1 to 25 December the page as built; 26 December to 7 January New Year leads the Seasonal tab and the hero; 8 January to 30 November Love is the first tile, Love greeting cards fill the hero, the three Christmas tabs move to the end of the row and the three New Year categories are hidden (their designs stay in `cards-core.js` for next year: relabel to 2028 and change the `year` values). Preview any season with `?season=christmas`, `?season=newyear` or `?season=love`.
 - The footer newsletter sign-up is a link to dwcmagazine.com, because the PushOwl form only works on Shopify pages.
 - **Hero:** the white button reads "Your first greeting is free" (matching the ad images) and goes to the menu tiles; the first row under them is always one the free greeting covers. On `?tab=santa` the hero is about Letters from Santa (`dwccHero()`, `renderHero()`). The outlined button is "Unlimited greetings from &pound;6".
 - **FAQ** at the bottom of the page: 11 questions (`renderFaq()`), with prices and gifts read from `cards-core.js`, and FAQPage structured data for search. The answers on 6 months and refunds follow the policies: update them if the solicitor changes either. Contact in the FAQ: camille@dwcmagazine.com (Cami's choice).
@@ -439,6 +462,40 @@ To top up codes: create a batch in `admin.html`, download the CSV, File > Import
 - Layout rule: all text and the card sit inside the centre 4:5 area (1080 x 1350, from 285px to 1635px down), so nothing is cut when Meta crops to 4:5. Measured positions: eyebrow 372px, caption 414-557px, card 596-1356px, button 1392-1467px, URL 1485-1522px.
 - Background: soft cream radial (#ffffff to #f9f4ee to #efe3ea). Card scaled 1.9x with a 24px radius and a soft shadow.
 - Made by rendering the real card designs from `cards-core.js` with `promo/tpl.html` (`?d=DESIGN-ID`) and `promo/render.py` in a headless browser with the brand fonts. To make images for another card, change the design ids and the caption in the template. A Claude session can re-run this; it does not run on a Chromebook.
+
+### New Year ads (20 December 2026)
+
+Six 1080 x 1920 images, files `DWC_Cards_9x16_NY27_...png`: treadmill (yellow), cat (teal), chocolates (pink), gold bowl (navy), wellies (plum), dog (terracotta). Text runs from 318px to 1579px, inside the centre 4:5. Each link opens the design in the ad, and "Back to designs" shows the three New Year rows. The links need the 20 December, 22:58 upload to be live first.
+
+1. TREADMILL (1_treadmill, yellow)
+We all know someone who just joined a gym. Your first greeting is free, so send them this one.
+An animated New Year greeting that opens in an envelope on their phone. Choose a design, add your message and share the link by WhatsApp, email or text. It takes minutes.
+Send yours: https://cards.dwcmagazine.com/?season=newyear&card=nyr-treadmill&utm_source=meta&utm_campaign=newyear&utm_content=treadmill
+
+2. CAT (2_cat, teal)
+New year, same magnificent you. Your first greeting is free: send this cat to a friend who needs no improving.
+Ten funny resolution designs, with ready-made lines from classic to snarky. Pick one, sign it and share the link before midnight. Sending to the whole group chat? Unlimited greetings start at &pound;6 for a month.
+Send yours: https://cards.dwcmagazine.com/?season=newyear&card=nyr-cat&utm_source=meta&utm_campaign=newyear&utm_content=cat
+
+3. CHOCOLATES (3_chocolates, pink)
+One chocolate left. Zero resolutions started. Your first greeting is free, so share the feeling with a friend.
+Animated New Year greetings for people who plan to begin on Monday. Write your own message or use one of ours. No stamps and no app: they tap the link and it opens.
+Send yours: https://cards.dwcmagazine.com/?season=newyear&card=nyr-choc&utm_source=meta&utm_campaign=newyear&utm_content=chocolates
+
+4. GOLD BOWL (4_gold-bowl, navy)
+Know someone who had a hard 2026? Your first greeting is free. Send them a few kind words for the new year.
+A bowl mended with gold, with your message inside. Ten gentle New Year designs with heartfelt, comforting and hopeful lines, for when the right words are hard to find. It opens on their phone in an envelope.
+Send yours: https://cards.dwcmagazine.com/?season=newyear&card=nyh-bowl&utm_source=meta&utm_campaign=newyear&utm_content=bowl
+
+5. WELLIES (5_wellies, plum)
+Think of the friend who kept going all year. Your first greeting is free. Send her this: "You Made It."
+Muddy boots, a warm front door and your own message inside. Choose your design, write a line or two and share the link. It arrives the moment you send it, wherever she lives.
+Send yours: https://cards.dwcmagazine.com/?season=newyear&card=nyh-wellies&utm_source=meta&utm_campaign=newyear&utm_content=wellies
+
+6. DOG (6_dog, terracotta)
+For the friend you'd walk beside through anything. Your first greeting is free. Send it before the new year.
+An animated greeting with your message inside, ready in minutes and shared by WhatsApp, email or text. More than one friend to thank? Unlimited greetings start at &pound;6 for a month.
+Send yours: https://cards.dwcmagazine.com/?season=newyear&card=nyh-dog&utm_source=meta&utm_campaign=newyear&utm_content=dog
 
 ### Post captions (Christmas and New Year)
 
