@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 20 December 2026, 20:45 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 20 December 2026, 20:56 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -25,13 +25,13 @@ Rules:
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 20 December 2026, 20:45 | GitHub | This file |
+| `README.md` | 20 December 2026, 20:56 | GitHub | This file |
 | 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 19 December 2026, 12:53 | GitHub (13 folders) | Links carry ad tags to the card maker (19 December, 12:53). The free button scrolls to the designs on the same page (19 December). Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
 | `sitemap.xml`, `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Sitemap of the main page and 128 occasion pages; robots.txt points to it and keeps `admin.html` out of search |
 | `site-tools/` (`build.js`, `bake.py`, `content.js`) | `build.js` 19 December 2026, 12:53; `bake.py` 17 December 2026, 19:06; `content.js` 16 December 2026, 14:05 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 20 December 2026, 20:45 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
-| `dwc-cards-creators.html` | 20 December 2026, 20:32 | Shopify page (HTML view) | Creator page: fees, terms and application form |
+| `DWC Cards master prompt.md` | 20 December 2026, 20:56 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `dwc-cards-creators.html` | 20 December 2026, 20:56 | Shopify page (HTML view) | Creator page: fees, terms and application form |
 
 ## Latest updates (newest first)
 
@@ -41,8 +41,9 @@ New session logs go here, at the top, newest first (Cami's rule from 15 December
 
 Cami is paying creators to post about DWC Cards: nothing upfront, a fee per platform plus 30% commission on passes, paid on day 30.
 
-- **Creator page (`dwc-cards-creators.html`, Shopify):** Facebook and Instagram feed posts only. Fee per platform by followers: 100 to 4,999 50 GBP, 5,000 to 15,000 100 GBP, 15,001 to 30,000 150 GBP. Payment by PayPal or the creator's Stripe payment link. No email within 7 days means no.
+- **Creator page (`dwc-cards-creators.html`, Shopify):** Facebook and Instagram feed posts only. Fee per platform by followers: 1,000 to 4,999 50 GBP, 5,000 to 15,000 100 GBP, 15,001 to 30,000 150 GBP. Payment by PayPal or the creator's Stripe payment link. No email within 7 days means no.
 - **Applications:** one click sends an email to the Shopify Sender email address and a row to the Google Sheet "DWC Cards creator applications" (Make webhook "DWC Card Creators" > Google Sheets Add a Row). Tested by Cami on 20 December: page message, Sheet row and email all arrived. Keep the first seven Sheet headings as they are.
+- **Instagram link (20:52):** creators choose DM or bio (Cami's decision: a bio link for 30 days could clash with their other brand work).
 - **Creator links:** `https://cards.dwcmagazine.com/?utm_source=creator&utm_campaign=CODE`. Codes use lower-case letters, numbers and hyphens only.
 - **`index.html`:** `CREATOR` reads the code from the link, and `tagBuyLink()` adds it to every Buy link as `attributes[creator]`, so the Shopify order shows "creator: CODE". Visits without a creator link are unchanged. Nothing is stored on the device, so a sale counts only in the same visit.
 - **Counting commission on day 30:** Shopify > Orders > Export, then the Note Attributes column. Count the 6, 15 and 27 GBP passes only (1.80, 4.50 and 8.10 GBP each). Leave out single greetings, gifts and refunds.
