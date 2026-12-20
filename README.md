@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 19 December 2026, 13:56 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 20 December 2026, 20:45 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -20,21 +20,34 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 19 December 2026, 13:56 | GitHub | Buy links carry the cookie choice to Shopify checkout (19 December, 13:56); Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
+| `index.html` | 20 December 2026, 20:45 | GitHub | Buy links carry the creator code to the Shopify order (20 December, 20:45); Buy links carry the cookie choice to Shopify checkout (19 December, 13:56); Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
 | `cards-core.js` | 15 December 2026, 18:27 | GitHub | 115 categories, 1,035 designs (Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 19 December 2026, 13:56 | GitHub | This file |
+| `README.md` | 20 December 2026, 20:45 | GitHub | This file |
 | 128 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 19 December 2026, 12:53 | GitHub (13 folders) | Links carry ad tags to the card maker (19 December, 12:53). The free button scrolls to the designs on the same page (19 December). Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
 | `sitemap.xml`, `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Sitemap of the main page and 128 occasion pages; robots.txt points to it and keeps `admin.html` out of search |
 | `site-tools/` (`build.js`, `bake.py`, `content.js`) | `build.js` 19 December 2026, 12:53; `bake.py` 17 December 2026, 19:06; `content.js` 16 December 2026, 14:05 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 19 December 2026, 13:56 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards master prompt.md` | 20 December 2026, 20:45 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `dwc-cards-creators.html` | 20 December 2026, 20:32 | Shopify page (HTML view) | Creator page: fees, terms and application form |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 20 December 2026, 20:45 (creators)
+
+Cami is paying creators to post about DWC Cards: nothing upfront, a fee per platform plus 30% commission on passes, paid on day 30.
+
+- **Creator page (`dwc-cards-creators.html`, Shopify):** Facebook and Instagram feed posts only. Fee per platform by followers: 100 to 4,999 50 GBP, 5,000 to 15,000 100 GBP, 15,001 to 30,000 150 GBP. Payment by PayPal or the creator's Stripe payment link. No email within 7 days means no.
+- **Applications:** one click sends an email to the Shopify Sender email address and a row to the Google Sheet "DWC Cards creator applications" (Make webhook "DWC Card Creators" > Google Sheets Add a Row). Tested by Cami on 20 December: page message, Sheet row and email all arrived. Keep the first seven Sheet headings as they are.
+- **Creator links:** `https://cards.dwcmagazine.com/?utm_source=creator&utm_campaign=CODE`. Codes use lower-case letters, numbers and hyphens only.
+- **`index.html`:** `CREATOR` reads the code from the link, and `tagBuyLink()` adds it to every Buy link as `attributes[creator]`, so the Shopify order shows "creator: CODE". Visits without a creator link are unchanged. Nothing is stored on the device, so a sale counts only in the same visit.
+- **Counting commission on day 30:** Shopify > Orders > Export, then the Note Attributes column. Count the 6, 15 and 27 GBP passes only (1.80, 4.50 and 8.10 GBP each). Leave out single greetings, gifts and refunds.
+- Tested with a stand-in shop. Still to confirm once live: one 1 GBP order through a test creator link, refunded afterwards, showing the code on the order. Publish the creator page after that.
+- Upload: `index.html` and `README.md`.
 
 ### Session log: 19 December 2026, 13:56 (cookie choice reaches checkout)
 

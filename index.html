@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 19 December 2026, 13:56 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 20 December 2026, 20:45 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -720,6 +720,14 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
     return parts.filter(Boolean).join('/').replace(/[^A-Za-z0-9 _.\/-]/g, '').slice(0, 80);
   })();
 
+  // Creator links (20 December 2026): ?utm_source=creator&utm_campaign=CODE. Buy links carry the code to Shopify, where the
+  // order shows "creator: CODE" (commission is counted from this). Read from this visit's link only, nothing stored.
+  var CREATOR = (function () {
+    var q = new URLSearchParams(location.search);
+    if ((q.get('utm_source') || '').trim().toLowerCase() !== 'creator') return '';
+    return (q.get('utm_campaign') || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+  })();
+
   /* ---- Ad tags on links to the occasion pages (same code as the pages, made by build.js) ---- */
   (function () {
     // Ad tags: if this page was opened from a tagged link, links to the rest of the site carry the same tags,
@@ -803,6 +811,7 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
     if (!a) return;
     var u = new URL(a.href);
     if (checkoutTag) u.searchParams.set('_cs', checkoutTag); else u.searchParams.delete('_cs');
+    if (CREATOR) u.searchParams.set('attributes[creator]', CREATOR);
     a.href = u.href;
   }
   document.addEventListener('pointerdown', tagBuyLink, true);
