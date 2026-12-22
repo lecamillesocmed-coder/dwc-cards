@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 20 December 2026, 23:08 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 22 December 2026, 21:30 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -20,24 +20,34 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 20 December 2026, 22:58 | GitHub | Two New Year categories in the menu, the seasons and the New Year main page (20 December, 22:58); Buy links carry the creator code to the Shopify order (20 December, 20:45); Buy links carry the cookie choice to Shopify checkout (19 December, 13:56); Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
-| `cards-core.js` | 20 December 2026, 22:58 | GitHub | 117 categories, 1,055 designs (New Year's resolutions, New Year after a hard year, defined watercolour `wcd()`, 20 December; Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
+| `index.html` | 22 December 2026, 21:30 | GitHub | Design count under the hero text; pass bonuses in the pass boxes and the FAQ (22 December, 17:30); Two New Year categories in the menu, the seasons and the New Year main page (20 December, 22:58); Buy links carry the creator code to the Shopify order (20 December, 20:45); Buy links carry the cookie choice to Shopify checkout (19 December, 13:56); Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
+| `cards-core.js` | 22 December 2026, 21:30 | GitHub | Pass bonuses in `CONFIG.bundles` (`detail`, new `perk`), 22 December; 117 categories, 1,055 designs (New Year's resolutions, New Year after a hard year, defined watercolour `wcd()`, 20 December; Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 20 December 2026, 23:08 | GitHub | This file |
+| `README.md` | 22 December 2026, 21:30 | GitHub | This file |
 | `christmas-and-new-year/` occasion pages (9) | 20 December 2026, 22:58 | GitHub (1 folder) | Two new pages; the other seven rebuilt so their category row lists them |
 | The other 121 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 19 December 2026, 12:53 | GitHub (12 folders) | Links carry ad tags to the card maker (19 December, 12:53). The free button scrolls to the designs on the same page (19 December). Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
 | `sitemap.xml` | 20 December 2026, 22:58 | GitHub (top level) | The main page and 130 occasion pages |
 | `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Points to the sitemap and keeps `admin.html` out of search |
 | `site-tools/` (`build.js`, `bake.py`, `content.js`) | `build.js` 19 December 2026, 12:53; `bake.py` 17 December 2026, 19:06; `content.js` 20 December 2026, 22:58 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 20 December 2026, 23:08 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards master prompt.md` | 22 December 2026, 21:30 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
 | `dwc-cards-creators.html` | 20 December 2026, 20:56 | Shopify page (HTML view) | Creator page: fees, terms and application form |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 22 December 2026, 21:30 (pass bonuses, design count)
+
+Received from Cami at 17:12: `index.html` and `cards-core.js`, both matching the 20 December 22:58 versions.
+
+- **Pass bonuses (Cami's decision):** 1 month (6 GBP) has none. 3 months (15 GBP): a Life Direction Report for the buyer, written by Michelle Wollaston, three a week in order of purchase. 1 year (27 GBP): the printed DWC Calendar & Journal (460 pages, undated, worth 55 GBP), posted free worldwide (sponsors cover postage; up to 3 weeks). The gift-pass idea was dropped. Wording lives in `CONFIG.bundles` (`detail` for the Passes section, `perk` for the pass boxes in the write and sent steps); the FAQ "How much is it after that?" names both bonuses.
+- **Design count (Cami's request):** under the hero text, "1,055 animated designs for 117 occasions", counted from `cards-core.js`, so it updates itself. Designs hidden by the season are left out (1,025 and 114 in the Love season). Hidden on `?tab=santa`.
+- **Before uploading:** the Make email for the 3-month pass needs the report line (Michelle's form link; the buyer enters the same pass code), and the 1-year Shopify variant needs "physical product" turned on with a free shipping rate for every country. The site terms need the bonus wording with the two [X] times filled in.
+- Tested at phone and desktop width: all three seasons, `?tab=santa`, the Passes section, the pass box and the FAQ. No script errors.
+- Upload: `index.html`, `cards-core.js` and `README.md`. No occasion page changes.
 
 ### Session log: 20 December 2026, 23:08 (New Year ad images and captions)
 

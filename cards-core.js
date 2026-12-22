@@ -1,4 +1,4 @@
-/* VERSION: 20 December 2026, 22:58 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. */
+/* VERSION: 22 December 2026, 21:30 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. */
 /* DWC Cards - shared core
    Settings, card designs, card drawing and storage.
    Used by index.html (card maker), card.html (card viewer) and admin.html.
@@ -25,14 +25,18 @@
     privacyUrl: 'https://dwcmagazine.com/policies/privacy-policy',
     // tier: single (one card) or a pass. Pass length in days lives in PASS_DAYS below.
     // A pass starts on the day its first card is sent, not on the day of purchase.
+    // perk: the short line in the pass boxes of the write and sent steps (22 December 2026). Bonuses: 3 months a Life Direction
+    // Report (Make emails the form link), 1 year the printed DWC Calendar & Journal, posted free worldwide (Shopify asks for the address). 1 month has none.
     bundles: [
       { tier: 'single', name: 'One Greeting Card', detail: 'One greeting card, sent whenever you are ready', price: '\u00A31',
         url: 'https://dwcmagazine.com/cart/68940695437533:1' },
       { tier: 'month', name: '1 Month', detail: 'Unlimited greeting cards for one month', price: '\u00A36',
         url: 'https://dwcmagazine.com/cart/68940695470301:1' },
-      { tier: 'quarter', name: '3 Months', detail: 'Unlimited greeting cards for three months', price: '\u00A315',
+      { tier: 'quarter', name: '3 Months', detail: 'Unlimited greeting cards for three months, plus your own Life Direction Report from Michelle Wollaston, the six-time Stevie Award-winning Life Directionist: a personal report on what you are built for and where to put your energy next. Three reports a week, in order of purchase.',
+        perk: 'Unlimited, plus your own Life Direction Report', price: '\u00A315',
         url: 'https://dwcmagazine.com/cart/68940695503069:1' },
-      { tier: 'year', name: '1 Year', detail: 'Unlimited greeting cards for a whole year', price: '\u00A327',
+      { tier: 'year', name: '1 Year', detail: 'Unlimited greeting cards all year, plus the printed DWC Calendar & Journal, worth \u00A355: 460 pages to plan, reflect and slow down, with Michelle Wollaston\'s 2027 moon phases and a woman to meet every week. Undated, so you can begin any day. Posted free worldwide.',
+        perk: 'Unlimited, plus a 460-page printed journal', price: '\u00A327',
         url: 'https://dwcmagazine.com/cart/68940695535837:1' }
     ]
     ,
@@ -42,7 +46,7 @@
     // Adding a new FREE gift? Add its id to the free gift list in database.rules.json too.
     gifts: [
       { id: 'report', name: 'Life Direction Report', by: 'Michelle Wollaston', price: '\u00A315',
-        detail: 'A personalised report written for them.',
+        detail: 'A personal report from an award-winning Life Directionist on what they are built for.',
         // Shopify direct-checkout link (variant 68948469579997).
         buyUrl: 'https://dwcmagazine.com/cart/68948469579997:1',
         openUrl: 'https://forms.gle/p21LUYXpCtSoMJ5y5', cta: 'Request your report', claim: true },

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 20 December 2026, 22:58 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 22 December 2026, 21:30 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -42,7 +42,10 @@
   .hero-eyebrow{display:block;margin:0 0 12px;font-family:"DM Sans",Arial,sans-serif;font-size:11px;font-weight:400;line-height:1.5;letter-spacing:3px;text-transform:uppercase;color:#e8d3e2;}
   .hero h1{margin:0 0 14px;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:46px;line-height:1.1;}
   .hero h1 em{color:#e8d3e2;}
-  .hero p.lede{margin:0 0 24px;font-size:17px;line-height:1.6;color:#f3e6ef;max-width:460px;}
+  .hero p.lede{margin:0 0 14px;font-size:17px;line-height:1.6;color:#f3e6ef;max-width:460px;}
+  /* Count of designs and occasions under the hero text (22 December 2026) */
+  .hero-count{margin:0 0 24px;font-size:15px;color:#f3e6ef;}
+  .hero-count b{color:#ffd98a;font-weight:700;}
   .hero-actions{display:flex;flex-wrap:wrap;gap:10px;}
   .hero-actions .btn-light{background:#fff;color:#320f2c;border-color:#fff;}
   .hero-actions .btn-light:hover{background:#f5ecf2;border-color:#f5ecf2;color:#320f2c;}
@@ -351,6 +354,7 @@
     <div>
       <h1><span class="hero-eyebrow">DWC Magazine &middot; Animated Greeting Cards</span> <span id="heroTitle">Say it <em>beautifully.</em></span></h1>
       <p class="lede" id="heroLede">Animated greeting cards for every occasion, from Christmas to &ldquo;not quite a couple yet&rdquo;. Choose a design, write from the heart and share it in minutes. Your first greeting is free.</p>
+      <p class="hero-count" id="heroCount" hidden></p>
       <div class="hero-actions">
         <a class="btn btn-light" id="heroBtn" href="#browse">Your first greeting is free</a>
         <a class="btn btn-outline-light" href="#pricing">Unlimited greetings from &pound;6</a>
@@ -380,6 +384,7 @@ window.dwccHero = (function () {
     el('heroBtn').innerHTML = santa ? 'Send a letter from Santa' : btn;
     el('heroBtn').setAttribute('href', santa ? '#grid' : '#browse');
     el('heroPeek').hidden = el('freePill').hidden = el('promiseGift').hidden = santa;
+    el('heroCount').hidden = santa || !el('heroCount').innerHTML;
   };
 })();
 if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero(true);
@@ -710,6 +715,14 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
   var HIDDEN = {};
   (SEASONS[SEASON].hide || []).forEach(function (k) { HIDDEN[k] = 1; });
   var HERO = SEASONS[SEASON].hero;
+  // Design and occasion count under the hero text (22 December 2026). Counted from cards-core.js, so it updates itself
+  // when designs are added. Designs hidden this season (New Year from 8 January) are left out.
+  (function () {
+    var occ = {}, n = 0;
+    D.designs.forEach(function (d) { if (D.occasions[d.occasion] && !HIDDEN[d.occasion]) { n++; occ[d.occasion] = 1; } });
+    $('heroCount').innerHTML = '<b>' + n.toLocaleString('en-GB') + '</b> animated designs for <b>' + Object.keys(occ).length + '</b> occasions';
+    $('heroCount').hidden = new URLSearchParams(location.search).get('tab') === 'santa';
+  })();
 
   // Where this visitor came from, read from the link (utm_source / utm_campaign / utm_content).
   // Kept for this visit only, nothing stored on the device. Saved with a free greeting's sign-up.
@@ -1254,7 +1267,7 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
     quarter: ['3 months', 'Unlimited greetings'], year: ['1 year', 'Unlimited greetings'] };
   function passTiers() {
     return D.config.bundles.map(function (b) {
-      var l = PASS_LABEL[b.tier] || [b.name, ''], best = b.tier === 'year';
+      var l = PASS_LABEL[b.tier] || [b.name, '']; if (b.perk) l = [l[0], b.perk]; var best = b.tier === 'year';
       return '<div class="pt' + (best ? ' best' : '') + '">' + (best ? '<span class="pt-badge">Best value</span>' : '') +
         '<span class="pt-name">' + D.esc(l[0]) + '</span><span class="pt-price">' + D.esc(b.price) + '</span><span class="pt-sub">' + D.esc(l[1]) + '</span>' +
         '<a class="pt-buy" href="' + D.esc(b.url) + '" target="_blank" rel="noopener" data-checkout="' + b.tier + '" data-value="' + priceNum(b.price) + '">Buy</a></div>';
@@ -1532,7 +1545,7 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
       ['Is my first greeting free?',
        '<p>Yes. Every email address gets one free greeting, and you can attach a free gift to it. Letters from Santa are the exception: they need a code or a pass.</p>'],
       ['How much is it after that?',
-       '<p>A single greeting is ' + P.single + '. For more, a pass gives you unlimited greetings: ' + P.month + ' for 1 month, ' + P.quarter + ' for 3 months or ' + P.year + ' for a year. <a href="#pricing">See the passes</a></p>'],
+       '<p>A single greeting is ' + P.single + '. For more, a pass gives you unlimited greetings: ' + P.month + ' for 1 month, ' + P.quarter + ' for 3 months or ' + P.year + ' for a year. The 3-month pass comes with your own Life Direction Report from Michelle Wollaston (three a week, in order of purchase): enter the same code on her form. The 1-year pass comes with the 460-page printed DWC Calendar &amp; Journal, posted free worldwide. <a href="#pricing">See the passes</a></p>'],
       ['When does my pass start?',
        '<p>On the day you send your first greeting with it, so you can buy it now and start whenever you are ready.</p>'],
       ['How do I get my code?',
