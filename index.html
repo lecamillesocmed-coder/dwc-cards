@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 27 December 2026, 21:27 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 27 December 2026, 22:16 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -682,13 +682,13 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
   }
   // Seasons. The page picks one by the visitor's date. Preview another with ?season=christmas, newyear or love.
   // Repeats every year:
-  //   christmas: 1 to 25 December, the page as built.
+  //   christmas: 1 November to 25 December, the page as built (from 1 December until 27 December 2026).
   //   newyear:   26 December to 3 January. The three New Year categories get their own tile (newyears), first in the row, and lead the
   //              main page. Two Valentine's Day rows close it.
-  //   love:      4 January to 30 November. Love greeting cards fill the hero, the three New Year categories are hidden
+  //   love:      4 January to 31 October. Love greeting cards fill the hero, the three New Year categories are hidden
   //              and four Valentine's Day rows (romantic love, new love, for him, for her) lead the main page until 14 February.
   //   offMain: groups kept off the main page (tiles and More occasions), Cami's decision, 27 December 2026. They still open from their
-  //            own addresses, the footer links and ?tab=. Christmas and Letters from Santa come back by themselves on 1 December.
+  //            own addresses, the footer links and ?tab=. Christmas and Letters from Santa come back by themselves on 1 November.
   //   Valentine's Day (27 December 2026): its own tile from 26 December to 14 February (second after New Year, then first from 4 January). Hidden on every other date
   //   (its designs stay in cards-core.js for next year). See VALENTINES below. ?season=newyear and ?season=love both show it.
   //   featured: the categories on the main page (10; New Year has 12), in order, with the full name each row shows.
@@ -706,7 +706,7 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
     if (q && SEASONS[q]) return q;
     var now = new Date(), md = (now.getMonth() + 1) * 100 + now.getDate();
     if (md >= 1226 || md <= 103) return 'newyear';
-    if (md >= 1201) return 'christmas';
+    if (md >= 1101) return 'christmas';
     return 'love';
   })();
   // Valentine's Day shows from 26 December to 14 February. On other dates its categories join this season's hide list.
