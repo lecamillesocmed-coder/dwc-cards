@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 27 December 2026, 22:16 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 27 December 2026, 23:40 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -21,26 +21,68 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 27 December 2026, 22:16 | GitHub | Christmas season starts 1 November (was 1 December); Valentine's Day: long-distance love, family and pets added to the tile and the page list; Valentine's Day: for him, for her, marriage and long-term love added to the tile, the page list and (for him, for her) the main page rows from 4 January; Valentine's Day pages in `PAGES` and the footer list (20:30); Main page: New Year first until 3 January, Valentine's Day first from 4 January to 14 February, Christmas and Santa off the page until 1 December; Valentine's Day tile with six sections (27 December); Design count under the hero text; pass bonuses in the pass boxes and the FAQ (22 December, 17:30); Two New Year categories in the menu, the seasons and the New Year main page (20 December, 22:58); Buy links carry the creator code to the Shopify order (20 December, 20:45); Buy links carry the cookie choice to Shopify checkout (19 December, 13:56); Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
-| `cards-core.js` | 27 December 2026, 21:27 | GitHub | Valentine's Day: Long-distance love, Family, From the pets, 129 categories, 1,175 designs; Valentine's Day: For him, For her, Marriage and long-term love, 126 categories, 1,145 designs; Valentine's Day: Romantic love, New love and crushes, Funny and cheeky, For friends, Spicy and naughty, Breakups and moving on, 123 categories, 1,115 designs (27 December); Pass bonuses in `CONFIG.bundles` (`detail`, new `perk`), 22 December; 117 categories, 1,055 designs (New Year's resolutions, New Year after a hard year, defined watercolour `wcd()`, 20 December; Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
+| `index.html` | 27 December 2026, 23:40 | GitHub | New and Full Moons and Mercury Retrograde in the Inspire group and in `PAGES`; Christmas season starts 1 November (was 1 December); Valentine's Day: long-distance love, family and pets added to the tile and the page list; Valentine's Day: for him, for her, marriage and long-term love added to the tile, the page list and (for him, for her) the main page rows from 4 January; Valentine's Day pages in `PAGES` and the footer list (20:30); Main page: New Year first until 3 January, Valentine's Day first from 4 January to 14 February, Christmas and Santa off the page until 1 December; Valentine's Day tile with six sections (27 December); Design count under the hero text; pass bonuses in the pass boxes and the FAQ (22 December, 17:30); Two New Year categories in the menu, the seasons and the New Year main page (20 December, 22:58); Buy links carry the creator code to the Shopify order (20 December, 20:45); Buy links carry the cookie choice to Shopify checkout (19 December, 13:56); Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
+| `cards-core.js` | 27 December 2026, 23:40 | GitHub | New and Full Moons (72 designs) and Mercury Retrograde (10 designs): 131 categories, 1,257 designs; Valentine's Day: Long-distance love, Family, From the pets, 129 categories, 1,175 designs; Valentine's Day: For him, For her, Marriage and long-term love, 126 categories, 1,145 designs; Valentine's Day: Romantic love, New love and crushes, Funny and cheeky, For friends, Spicy and naughty, Breakups and moving on, 123 categories, 1,115 designs (27 December); Pass bonuses in `CONFIG.bundles` (`detail`, new `perk`), 22 December; 117 categories, 1,055 designs (New Year's resolutions, New Year after a hard year, defined watercolour `wcd()`, 20 December; Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 27 December 2026, 22:16 | GitHub | VERSION line added; Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 27 December 2026, 22:16 | GitHub | VERSION line added; Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 27 December 2026, 22:16 | GitHub | This file |
+| `README.md` | 27 December 2026, 23:40 | GitHub | This file |
 | `valentines-day/` occasion pages (13) | 27 December 2026, 21:27 | GitHub (1 folder) | The Valentine's Day page and one page per section |
 | `christmas-and-new-year/` occasion pages (9) | 27 December 2026, 22:01 | GitHub (1 folder) | Valentine's Day added to "More occasions". Two new pages; the other seven rebuilt so their category row lists them |
-| The other 121 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 27 December 2026, 22:01 | GitHub (12 folders) | Valentine's Day added to "More occasions". Links carry ad tags to the card maker (19 December, 12:53). The free button scrolls to the designs on the same page (19 December). Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
-| `sitemap.xml` | 27 December 2026, 21:27 | GitHub (top level) | The main page and 143 occasion pages |
+| The other 117 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 27 December 2026, 22:01 | GitHub (11 folders) | Valentine's Day added to "More occasions". Links carry ad tags to the card maker (19 December, 12:53). The free button scrolls to the designs on the same page (19 December). Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
+| `inspire/` occasion pages (6) | 27 December 2026, 23:40 | GitHub (1 folder) | Two new pages: `new-and-full-moons/` (grouped by sign, 12 sign buttons) and `mercury-retrograde/`. The other four rebuilt so their category row lists both |
+| `sitemap.xml` | 27 December 2026, 23:40 | GitHub (top level) | The main page and 145 occasion pages |
 | `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Points to the sitemap and keeps `admin.html` out of search |
-| `site-tools/` (`build.js`, `bake.py`, `content.js`) | `build.js` 19 December 2026, 12:53; `bake.py` 17 December 2026, 19:06; `content.js` 27 December 2026, 21:27 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
+| `site-tools/` (`build.js`, `bake.py`, `content.js`) | `build.js` 27 December 2026, 23:40; `bake.py` 17 December 2026, 19:06; `content.js` 27 December 2026, 23:40 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 27 December 2026, 22:16 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
-| `DWC Cards design handoff.md` | 27 December 2026, 22:16 | Cami's computer, pasted into new design chats | Design rules, what to build next |
+| `DWC Cards master prompt.md` | 27 December 2026, 23:40 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards design handoff.md` | 27 December 2026, 23:40 | Cami's computer, pasted into new design chats | Design rules, what to build next |
 | `dwc-cards-creators.html` | 20 December 2026, 20:56 | Shopify page (HTML view) | Creator page: fees, terms and application form |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 27 December 2026, 23:40 (Mercury Retrograde, and one upload for both sections)
+
+- Round 4 and the moon page approved by Cami. **Mercury Retrograde** (`mercury`, ids `mr-`): 10 designs, 5 watercolour, in Inspire after New and Full Moons. Headlines, lines, one-liners and page words all approved.
+- **No names on Mercury Retrograde (Cami's decision):** Michelle's Moon Phases guide covers the moons only.
+- Ragdoll cat (`mr-cat`), bearded collie (`mr-dog`). Big word: Undo. `wide: true` on a big-word design gives it the 88px size, because "Undo" at 104px lost the edge of its last letter.
+- Page `/inspire/mercury-retrograde/`. `sitemap.xml` now has 146 addresses. Totals: 131 categories, 1,257 designs, 565 watercolour.
+- In 2027 Mercury is retrograde from about 9 February to 3 March, 10 June to 5 July, and 7 to 28 October. The designs carry no dates.
+- Tested on a full copy of the live site at phone and desktop width: every sitemap address has a page, no dead links on the main page or in Inspire, every season, ad tags carried through, the four tones, Back returning to the page, reduced motion, and all 82 new designs opened from the envelope. No script errors. The 1,175 live designs are unchanged.
+- **Upload in one go (10 files):** `cards-core.js`, `index.html`, `sitemap.xml`, `README.md` and the `inspire` folder, dragged closed.
+
+### Session log: 27 December 2026, 23:05 (Moon Phases complete, round 4 of 4)
+
+- Round 3 and the page words approved by Cami. Round 4 (18 designs, 9 watercolour): Capricorn, Aquarius, Pisces. All 72 done, 36 watercolour.
+- **Order set by Cami: Mercury Retrograde next, then one upload for everything.**
+- New page `/inspire/new-and-full-moons/`: grouped by sign, 12 sign buttons, "All signs" link on each sign. Built by `moonBody()` in `build.js`. 558 KB, 87 KB when compressed for sending; the browser draws each sign as the visitor reaches it.
+- Tested at phone and desktop width: 72 designs, 12 buttons, a design opened in the card maker with its ad tags, no script errors. All 72 opened from the envelope across the four rounds. All one-liners fit on all 72. The 1,175 live designs are unchanged.
+
+### Session log: 27 December 2026, 22:57 (Moon Phases, round 3 of 4)
+
+- Round 2 approved by Cami. Round 3 (18 designs, 9 watercolour): Libra, Scorpio, Sagittarius. 54 of 72 done. **Still upload only when all 72 are done.**
+- Next: round 4, Capricorn, Aquarius, Pisces, with the page and the sign buttons. Then Mercury Retrograde (propose first).
+- Breeds used for Moon Phases: Burmese cat (`mn-lib-door`), border collie (`mn-sag-van`).
+- All 12 one-liners fit on all 54 designs. Rounds 1 and 2 and the 1,175 live designs are unchanged.
+
+### Session log: 27 December 2026, 22:50 (Moon Phases, round 2 of 4)
+
+- Round 1 approved by Cami. Round 2 (18 designs, 9 watercolour): Cancer, Leo, Virgo. 36 of 72 done. **Still upload only when all 72 are done.**
+- Next: Libra, Scorpio, Sagittarius; then Capricorn, Aquarius, Pisces with the page and sign buttons.
+- Issue 111 (Michelle's Moon Phases page) stays as it is, 2026 dates included (Cami's decision).
+- All 12 one-liners fit on all 36 designs. Round 1 and the 1,175 live designs are unchanged.
+
+### Session log: 27 December 2026, 22:42 (Moon Phases, round 1 of 4)
+
+- New section New and Full Moons (`moons`, ids `mn-`), one section in the Inspire group, 72 designs: three for each New Moon and Full Moon in the 12 signs. Approved by Cami, 18 per round. **Upload only when all 72 are done.**
+- Round 1 (18 designs, 9 watercolour): Aries, Taurus, Gemini. Next: Cancer, Leo, Virgo; then Libra, Scorpio, Sagittarius; then Capricorn, Aquarius, Pisces.
+- **Every design carries the credit "Moon Phases with Michelle Wollaston" (Cami's decision)** above the DWC mark: the moon phases exist with or without her, and these are her interpretations. "Moon Phases" is Playfair Display italic at 17px, "with Michelle Wollaston" is DM Sans at 11px. Use this wording on the page and in posts too, and a label such as "New Moon in Aries" above the drawing. Both come from the `moon` field in `frontHtml()`.
+- A New Moon is always a dark disc with a thin bright rim (`mnNew()`); a Full Moon is always whole and glowing (`mnFull()`). `mnArch()` draws the gold window. No dates on any design. Art names start `wcmn` or `mn`.
+- One set of 12 one-liners for the whole section. All fit on all 18 designs with the real fonts. The 1,175 live designs are unchanged.
+- Uploads of 27 December, 22:26 received and checked: every file matched the File versions table.
+- Still to do after round 4: `GROUPS` in `index.html` (Inspire), the 12 sign buttons and page in `build.js`, page words in `content.js`, `sitemap.xml`. Then Mercury Retrograde (Cami's order), then Mother's Day and International Women's Day.
 
 ### Session log: 27 December 2026, 22:16 (Christmas from 1 November, version lines)
 
@@ -356,7 +398,7 @@ One page per group and per category, made by `site-tools/build.js` and `site-too
 
 - 16 December 2026: 128 occasion pages for search are live (see "Occasion pages"), the card maker's tiles and buttons open them, and the Seasonal group is now called "Christmas and New Year". The latest session logs are under "Latest updates".
 
-- Live build: 129 categories, 1,175 designs (updated 27 December 2026, 21:27). The latest upload is six files: `index.html`, `cards-core.js`, `card.html`, `admin.html`, `database.rules.json`, `README.md`. Always work from the newest of these, not from older copies.
+- Live build: 131 categories, 1,257 designs (updated 27 December 2026, 23:40). The latest upload is six files: `index.html`, `cards-core.js`, `card.html`, `admin.html`, `database.rules.json`, `README.md`. Always work from the newest of these, not from older copies.
 - Built on 12 December: a Blue Mountain-style main page (round watercolour picture tiles as the menu, 10 featured categories per season, one card at a time with arrows, a Menu button, an FAQ), a buy consent tick box before every Buy button, terms and cookie settings links, the 6-month clean-up in `admin.html` (with new database rules), and a new message in `card.html` for expired greeting cards. Combined privacy, terms and refund policies for dwcmagazine.com and DWC Cards are on Shopify (a solicitor will polish them). Details are in the 12 December session log.
 - Meta: every greeting sent fires Lead (Santa included). Santa ads link to `cards.dwcmagazine.com/?tab=santa`. The five Santa ad images (`santa-letter`, `santa-sleigh`, `santa-chimney`, `santa-cookies`, `santa-key`) and their captions say the letter can be printed and never say "free". Pixel checked on 12 December: one Lead per send, none for refused sends.
 - Next: see "Still to do". Check first with Cami before changing anything outside `cards-core.js`.
@@ -393,7 +435,7 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 
 ## What is built (December 2026)
 
-129 categories, 1,175 designs (524 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
+131 categories, 1,257 designs (565 of them watercolour). Every category has 10 designs except New and Full Moons (72), DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
@@ -409,7 +451,7 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 | Anniversaries | For a couple (`annicouple`), For my partner (`annipartner`), 1st Paper (`anni1`), 2nd Cotton (`anni2`), 3rd Leather (`anni3`), 5th Wood (`anni5`), 10th Tin (`anni10`), 15th Crystal (`anni15`), 20th China (`anni20`), 25th Silver (`anni25`), 30th Pearl (`anni30`), 35th Coral (`anni35`), 40th Ruby (`anni40`), 45th Sapphire (`anni45`), 50th Gold (`anni50`), 55th Emerald (`anni55`), 60th Diamond (`anni60`), 70th Platinum (`anni70`), Anniversary after a loss (`annigrief`) |
 | Celebrate | Congratulations (`congrats`), Thank you (`thankyou`), New chapter (`newchapter`) |
 | Care | Thinking of you (`thinking`), Get well soon (`getwell`), With sympathy (`sympathy`) |
-| Inspire | Empowerment (`empowerment`), DWC Women (`dwcwomen`), Small business thoughts (`smallbiz`) |
+| Inspire | Empowerment (`empowerment`), New and Full Moons (`moons`), Mercury Retrograde (`mercury`), DWC Women (`dwcwomen`), Small business thoughts (`smallbiz`) |
 | Sorry | I'm sorry (`sorry`), Sorry I said something stupid (`sorrysaid`), Sorry I forgot your birthday (`sorrybday`), Sorry I've been a bad friend (`sorryfriend`) |
 
 Standing design decisions:
@@ -945,7 +987,7 @@ Promises the site must keep, because the policies state them:
 21. Occasion pages: sitemap submitted in Search Console on 16 December 2026 (Domain property `dwcmagazine.com`; Success, 129 pages). Request indexing for the home page and key group pages, about 10 a day; check Indexing > Pages in a week.
 22. DWC Women occasion page shows Julie Hayes's two placeholder designs, as the card maker does. Rebuild the DWC Women page (and the Inspire group page) once Julie's photo and quotes are in.
 23. Valentine's Day: all 12 sections built, with their pages (27 December 2026). Ads start mid-January. LGBTQ+ love and Self-love are on hold until there is enough interest.
-24. Next designs: Mother's Day (UK: 7 March 2027) and International Women's Day (8 March 2027), once Michelle's Moon Phases is done.
+24. Next designs: Mother's Day (UK: 7 March 2027) and International Women's Day (8 March 2027). Both need to be live by mid-February.
 25. Before 1 November 2027: change "New Year 2027" to the new year in the words.
 26. Valentine's Day ads: images and copy, using the eight ad-safe sections, ready for mid-January.
 
