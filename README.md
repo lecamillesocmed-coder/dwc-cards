@@ -1,6 +1,6 @@
 # DWC Cards - project notes
 
-VERSION: 27 December 2026, 20:30 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
+VERSION: 27 December 2026, 22:01 (Kuala Lumpur, UTC+8). Check this line against File versions below before uploading.
 
 Live at https://cards.dwcmagazine.com (GitHub Pages, repo `lecamillesocmed-coder/dwc-cards`, custom subdomain).
 Firebase project `dwc-cards` (Realtime Database, Belgium europe-west1). Codes are sold on Shopify and emailed by Make.
@@ -21,26 +21,56 @@ Rules:
 
 | File | Version (Kuala Lumpur, UTC+8) | Where it lives | Contains |
 |---|---|---|---|
-| `index.html` | 27 December 2026, 20:30 | GitHub | Valentine's Day pages in `PAGES` and the footer list (20:30); Main page: New Year first until 3 January, Valentine's Day first from 4 January to 14 February, Christmas and Santa off the page until 1 December; Valentine's Day tile with six sections (27 December); Design count under the hero text; pass bonuses in the pass boxes and the FAQ (22 December, 17:30); Two New Year categories in the menu, the seasons and the New Year main page (20 December, 22:58); Buy links carry the creator code to the Shopify order (20 December, 20:45); Buy links carry the cookie choice to Shopify checkout (19 December, 13:56); Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
-| `cards-core.js` | 27 December 2026, 20:10 | GitHub | Valentine's Day: Romantic love, New love and crushes, Funny and cheeky, For friends, Spicy and naughty, Breakups and moving on, 123 categories, 1,115 designs (27 December); Pass bonuses in `CONFIG.bundles` (`detail`, new `perk`), 22 December; 117 categories, 1,055 designs (New Year's resolutions, New Year after a hard year, defined watercolour `wcd()`, 20 December; Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
+| `index.html` | 27 December 2026, 21:27 | GitHub | Valentine's Day: long-distance love, family and pets added to the tile and the page list; Valentine's Day: for him, for her, marriage and long-term love added to the tile, the page list and (for him, for her) the main page rows from 4 January; Valentine's Day pages in `PAGES` and the footer list (20:30); Main page: New Year first until 3 January, Valentine's Day first from 4 January to 14 February, Christmas and Santa off the page until 1 December; Valentine's Day tile with six sections (27 December); Design count under the hero text; pass bonuses in the pass boxes and the FAQ (22 December, 17:30); Two New Year categories in the menu, the seasons and the New Year main page (20 December, 22:58); Buy links carry the creator code to the Shopify order (20 December, 20:45); Buy links carry the cookie choice to Shopify checkout (19 December, 13:56); Code box folded for first-timers, a line under the Create button, free gifts first (19 December, 13:24); Ad tags carried to the occasion pages (19 December, 12:53); free Christmas row first on the main page, Letters from Santa second; Santa ad link opens on a Santa heading (19 December, 12:42); Shorter write step on phones for first-timers (19 December, 06:12); Passes with Buy buttons inside the write step and the sent screen (19 December, 06:03); Browser Back works between the menu, the write step and the occasion pages; a draft is offered in a bar ("Continue it") instead of opening by itself; "Back to designs" link at the top of the write step (18 December, 04:28); Tiles, category buttons, View all and More occasions open the occasion pages; Choose a different design goes back to the occasion page (16 December, 16:50); Arrows re-checked after load and on resize (16 December, 15:15); occasion page links above the footer and the Seasonal tile renamed "Christmas and New Year" (16 December, 14:05); Far from home or alone, Cousin, Carer or nurse in `GROUPS` (15 December, 18:20); Teacher, Neighbour and An ex, still friends (18:07); menu tiles centred (15 December); category buttons (15 December); Shopify consent link (Customer Privacy API, 15 December), 1 GBP single greeting and passes from 6 GBP |
+| `cards-core.js` | 27 December 2026, 21:27 | GitHub | Valentine's Day: Long-distance love, Family, From the pets, 129 categories, 1,175 designs; Valentine's Day: For him, For her, Marriage and long-term love, 126 categories, 1,145 designs; Valentine's Day: Romantic love, New love and crushes, Funny and cheeky, For friends, Spicy and naughty, Breakups and moving on, 123 categories, 1,115 designs (27 December); Pass bonuses in `CONFIG.bundles` (`detail`, new `perk`), 22 December; 117 categories, 1,055 designs (New Year's resolutions, New Year after a hard year, defined watercolour `wcd()`, 20 December; Carer or nurse, Cousin, Far from home or alone, 18:20, seven drawings redrawn flat 18:27; Teacher, Neighbour, An ex, still friends, and the No hard feelings tone, 18:07); prices 1 / 6 / 15 / 27 GBP; gift `detail` lines; 38 Christmas and Santa drawings redrawn, four-letter capital big words at 88px (15 December) |
 | `card.html` | 15 December 2026, 03:28 | GitHub | Gift prompt for recipients, expired-card message, Santa print |
 | `admin.html` | 15 December 2026, 03:28 | GitHub | Codes, sign-ups CSV, Recent free cards, 6-month clean-up |
 | `database.rules.json` | 15 December 2026, 03:28 | Firebase console (Rules > Publish) | Admin read and delete, `access` and `created` indexes, free gift list |
-| `README.md` | 27 December 2026, 20:30 | GitHub | This file |
-| `valentines-day/` occasion pages (7) | 27 December 2026, 20:30 | GitHub (1 folder) | The Valentine's Day page and one page per section |
-| `christmas-and-new-year/` occasion pages (9) | 20 December 2026, 22:58 | GitHub (1 folder) | Two new pages; the other seven rebuilt so their category row lists them |
-| The other 121 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 19 December 2026, 12:53 | GitHub (12 folders) | Links carry ad tags to the card maker (19 December, 12:53). The free button scrolls to the designs on the same page (19 December). Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
-| `sitemap.xml` | 27 December 2026, 20:30 | GitHub (top level) | The main page and 137 occasion pages |
+| `README.md` | 27 December 2026, 22:01 | GitHub | This file |
+| `valentines-day/` occasion pages (13) | 27 December 2026, 21:27 | GitHub (1 folder) | The Valentine's Day page and one page per section |
+| `christmas-and-new-year/` occasion pages (9) | 27 December 2026, 22:01 | GitHub (1 folder) | Valentine's Day added to "More occasions". Two new pages; the other seven rebuilt so their category row lists them |
+| The other 121 occasion pages (`<group>/index.html`, `<group>/<category>/index.html`) | 27 December 2026, 22:01 | GitHub (12 folders) | Valentine's Day added to "More occasions". Links carry ad tags to the card maker (19 December, 12:53). The free button scrolls to the designs on the same page (19 December). Search pages made by `build.js` and `bake.py`, one per group and category. Big one-word designs show their word again; "Choose a category" row with arrows at the top (17 December). Each holds its own VERSION line |
+| `sitemap.xml` | 27 December 2026, 21:27 | GitHub (top level) | The main page and 143 occasion pages |
 | `robots.txt` | 16 December 2026, 14:05 | GitHub (top level) | Points to the sitemap and keeps `admin.html` out of search |
-| `site-tools/` (`build.js`, `bake.py`, `content.js`) | `build.js` 19 December 2026, 12:53; `bake.py` 17 December 2026, 19:06; `content.js` 27 December 2026, 20:30 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
+| `site-tools/` (`build.js`, `bake.py`, `content.js`) | `build.js` 19 December 2026, 12:53; `bake.py` 17 December 2026, 19:06; `content.js` 27 December 2026, 21:27 | Cami's computer, not GitHub | Builds the occasion pages. `content.js` holds every page's words |
 | `dwc-cards-product-description.html` | 15 December 2026, 03:28 | Shopify product Description (Show HTML) | Product description at 1 / 6 / 15 / 27 GBP, instant delivery wording |
-| `DWC Cards master prompt.md` | 27 December 2026, 20:30 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
-| `DWC Cards design handoff.md` | 27 December 2026, 20:30 | Cami's computer, pasted into new design chats | Design rules, what to build next |
+| `DWC Cards master prompt.md` | 27 December 2026, 22:01 | Cami's computer, pasted into new chats | Everything a new conversation needs, including the Meta tracking handoff |
+| `DWC Cards design handoff.md` | 27 December 2026, 22:01 | Cami's computer, pasted into new design chats | Design rules, what to build next |
 | `dwc-cards-creators.html` | 20 December 2026, 20:56 | Shopify page (HTML view) | Creator page: fees, terms and application form |
 
 ## Latest updates (newest first)
 
 New session logs go here, at the top, newest first (Cami's rule from 15 December 2026). Older logs further down stay in date order.
+
+### Session log: 27 December 2026, 22:01 (Valentine's Day added to "More occasions")
+
+- Cami approved adding Valentine's Day to the "More occasions" list on the other 130 occasion pages. It is first in the list, matching the Valentine's pages.
+- The link was added straight to the live pages. In each file two lines changed: the VERSION line and the "More occasions" list. The designs, words and addresses are untouched, and `build.js` will write the same list at the next rebuild.
+- `cards-core.js`, `index.html`, `sitemap.xml` and the `valentines-day` folder stay at 21:27.
+- Upload in two goes, because GitHub takes at most 100 files at a time. First: `cards-core.js`, `index.html`, `sitemap.xml` and the `valentines-day`, `christmas-and-new-year`, `christmas-for-family`, `christmas-for-friends` and `letters-from-santa` folders. Second: `README.md` and the `anniversaries`, `birthdays`, `birthdays-for-family`, `birthdays-for-friends`, `care`, `celebrate`, `inspire`, `love` and `sorry` folders. Drag every folder closed.
+
+### Session log: 27 December 2026, 21:27 (Valentine's Day complete: long-distance love, family, pets)
+
+- Last 30 designs, approved by Cami: Long-distance love (`valdistance`, ids `vld-`), Family (`valfamily`, ids `vfa-`), From the pets (`valpets`, ids `vpe-`). All three are safe for Meta ads. New art names start `wcvn` or `vn`. Totals: 129 categories, 1,175 designs, 524 watercolour. Valentine's Day has 12 sections and 120 designs.
+- **From the pets is written from the pet to its human (Cami's decision)**, because a pet cannot open a greeting. Keep new lines in the pet's voice, and make them fit any animal.
+- Three new pages: `/valentines-day/long-distance-love/`, `/valentines-day/family/`, `/valentines-day/pets/`. All 13 Valentine's pages rebuilt. The three introductions are new: Cami to approve.
+- `index.html`: the three sections added to the Valentine's Day tile and to `PAGES`. They are not main page rows (Cami's decision). `sitemap.xml`: 144 addresses.
+- "Love You Fur-ever" is already live in I love you, so the pets section uses "Fur Ever Yours".
+- LGBTQ+ love and Self-love stay on hold until there is enough interest.
+- This upload replaces the 21:00 and 21:05 ones: `cards-core.js`, `index.html`, `sitemap.xml`, `README.md` and the closed `valentines-day` folder, together. Every line in GitHub's list for the pages must start `valentines-day/`.
+
+### Session log: 27 December 2026, 21:05 (cheese drawing)
+
+- Cami asked for the red flag to come off "Love Gets Better With Time" (`vma-cheese`). Flag and its stick removed. Changed: `cards-core.js` and the `valentines-day` pages (rebuilt). `index.html` and `sitemap.xml` stay at 21:00.
+- This upload replaces the 21:00 one: `cards-core.js`, `index.html`, `sitemap.xml`, `README.md` and the closed `valentines-day` folder, together.
+
+### Session log: 27 December 2026, 21:00 (Valentine's Day: for him, for her, marriage and long-term love)
+
+- 30 new designs, approved by Cami: For him (`valhim`, ids `vhi-`), For her (`valher`, ids `vhe-`), Marriage and long-term love (`valmarriage`, ids `vma-`). All three are safe for Meta ads. New art names start `wcvm` or `vm`. Totals: 126 categories, 1,145 designs, 509 watercolour.
+- Three new pages: `/valentines-day/for-him/`, `/valentines-day/for-her/`, `/valentines-day/marriage-and-long-term-love/`. All ten Valentine's pages rebuilt so each one lists the new sections. The three introductions are new: Cami to approve.
+- `index.html`: the three sections added to the Valentine's Day tile and to `PAGES`. For him and For her are main page rows from 4 January to 14 February, under Romantic love and New love and crushes. `sitemap.xml`: 141 addresses.
+- **Plan changed (Cami):** Valentine's Day is now 12 sections. LGBTQ+ love and Self-love are on hold until there is enough interest. Last round: Family, Long-distance love, Pets.
+- Upload: `cards-core.js`, `index.html`, `sitemap.xml`, `README.md` and the closed `valentines-day` folder, together. Drag the folder closed: every line in GitHub's list must start `valentines-day/`.
 
 ### Session log: 27 December 2026, 20:30 (Valentine's Day pages)
 
@@ -310,7 +340,7 @@ One page per group and per category, made by `site-tools/build.js` and `site-too
 
 - 16 December 2026: 128 occasion pages for search are live (see "Occasion pages"), the card maker's tiles and buttons open them, and the Seasonal group is now called "Christmas and New Year". The latest session logs are under "Latest updates".
 
-- Live build: 123 categories, 1,115 designs (updated 27 December 2026, 20:10). The latest upload is six files: `index.html`, `cards-core.js`, `card.html`, `admin.html`, `database.rules.json`, `README.md`. Always work from the newest of these, not from older copies.
+- Live build: 129 categories, 1,175 designs (updated 27 December 2026, 21:27). The latest upload is six files: `index.html`, `cards-core.js`, `card.html`, `admin.html`, `database.rules.json`, `README.md`. Always work from the newest of these, not from older copies.
 - Built on 12 December: a Blue Mountain-style main page (round watercolour picture tiles as the menu, 10 featured categories per season, one card at a time with arrows, a Menu button, an FAQ), a buy consent tick box before every Buy button, terms and cookie settings links, the 6-month clean-up in `admin.html` (with new database rules), and a new message in `card.html` for expired greeting cards. Combined privacy, terms and refund policies for dwcmagazine.com and DWC Cards are on Shopify (a solicitor will polish them). Details are in the 12 December session log.
 - Meta: every greeting sent fires Lead (Santa included). Santa ads link to `cards.dwcmagazine.com/?tab=santa`. The five Santa ad images (`santa-letter`, `santa-sleigh`, `santa-chimney`, `santa-cookies`, `santa-key`) and their captions say the letter can be printed and never say "free". Pixel checked on 12 December: one Lead per send, none for refused sends.
 - Next: see "Still to do". Check first with Cami before changing anything outside `cards-core.js`.
@@ -347,7 +377,7 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 
 ## What is built (December 2026)
 
-123 categories, 1,115 designs (494 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
+129 categories, 1,175 designs (524 of them watercolour). Every category has 10 designs except DWC Women (7: Julie 2, Michelle 5) and the anniversary milestones (3 each).
 
 | Group on the page | Categories (key in `cards-core.js`) |
 |---|---|
@@ -358,7 +388,7 @@ Upload changed files in the GitHub web editor (Add file > Upload files, or open 
 | Birthdays | Birthdays (`birthday`), Birthdays for him (`birthdayhim`), Birthdays for her (`birthdayher`), Birthday after a loss (`bdaygrief`), Birthday after divorce (`bdaydivorce`) |
 | Birthdays for Family | My partner (`bdaypartner`), Husband (`bdayhusband`), Wife (`bdaywife`), Mum (`bdaymum`), Dad (`bdaydad`), Stepmum (`bdaystepmum`), Stepdad (`bdaystepdad`), Mother-in-law (`bdaymil`), Father-in-law (`bdayfil`), Brother (`bdaybro`), Sister (`bdaysis`), Son (`bdayson`), Daughter (`bdaydau`), Grandma (`bdaygrandma`), Grandad (`bdaygrandad`), Uncle (`bdayuncle`), Auntie (`bdayauntie`), Niece (`bdayniece`), Nephew (`bdaynephew`), Godmother (`bdaygodmother`), Godfather (`bdaygodfather`), Godson (`bdaygodson`), Goddaughter (`bdaygoddau`), Baby's first birthday (`bdaybaby`) |
 | Birthdays for Friends & More | Small business owner (`bdaybizowner`), Book lover (`bdaybooks`), Cat lover (`bdaycats`), Dog lover (`bdaydogs`), New friend (`bdaynewfriend`), Close friend (`bdayclosefriend`) |
-| Valentine's Day | Romantic love (`valromantic`), New love and crushes (`valnew`), Funny and cheeky (`valcheeky`), For friends (`valfriends`), Spicy and naughty (`valspicy`), Breakups and moving on (`valbreakup`) |
+| Valentine's Day | Romantic love (`valromantic`), New love and crushes (`valnew`), For him (`valhim`), For her (`valher`), Marriage and long-term love (`valmarriage`), Long-distance love (`valdistance`), Family (`valfamily`), From the pets (`valpets`), Funny and cheeky (`valcheeky`), For friends (`valfriends`), Spicy and naughty (`valspicy`), Breakups and moving on (`valbreakup`) |
 | Love | I love you (`loveyou`), Not quite a couple yet (`dating`) |
 | Anniversaries | For a couple (`annicouple`), For my partner (`annipartner`), 1st Paper (`anni1`), 2nd Cotton (`anni2`), 3rd Leather (`anni3`), 5th Wood (`anni5`), 10th Tin (`anni10`), 15th Crystal (`anni15`), 20th China (`anni20`), 25th Silver (`anni25`), 30th Pearl (`anni30`), 35th Coral (`anni35`), 40th Ruby (`anni40`), 45th Sapphire (`anni45`), 50th Gold (`anni50`), 55th Emerald (`anni55`), 60th Diamond (`anni60`), 70th Platinum (`anni70`), Anniversary after a loss (`annigrief`) |
 | Celebrate | Congratulations (`congrats`), Thank you (`thankyou`), New chapter (`newchapter`) |
@@ -477,7 +507,7 @@ Every animation stops for visitors who turn on reduced motion.
 - **Main page:** only the categories in the current season's `featured` list (in `SEASONS`; 10, or 12 at New Year), each as a rail with "View all", then a "More occasions" list of every group. Featured rows use full names ("Christmas for Mum"), so two rows called Mum never appear. The old All cards page (all 109 rows) is gone.
   - Christmas (1 to 25 December), approved by Cami (first two swapped 19 December 2026): Christmas, Personalised letter from Santa, Christmas for my partner, Christmas for Mum, Christmas for Dad, Christmas for a close friend, Christmas for a colleague, Christmas after a loss, New Year 2027, Birthdays.
   - New Year (26 December to 3 January; two Valentine's Day rows added at the end, 27 December 2026): New Year 2027, New Year's resolutions, New Year after a hard year, Birthdays, Birthdays for her, Birthdays for him, Thank you, Thinking of you, I love you, Congratulations, New chapter, With sympathy.
-  - Love (4 January to 30 November; two Valentine's Day rows first until 14 February, 27 December 2026): I love you, Not quite a couple yet, Anniversary for my partner, Birthdays, Birthdays for her, Birthdays for him, Thank you, Thinking of you, Congratulations, DWC Women.
+  - Love (4 January to 30 November; four Valentine's Day rows first until 14 February, 27 December 2026): I love you, Not quite a couple yet, Anniversary for my partner, Birthdays, Birthdays for her, Birthdays for him, Thank you, Thinking of you, Congratulations, DWC Women.
 - **Group view:** a tile opens its group: one rail per category. **View all:** the full grid of one category.
 - Only cards and tiles on screen animate; those out of view (above, below or slid sideways) stay still. This keeps scrolling smooth on phones.
 - Step 2 (write) and step 3 (send) are unchanged from the original build: one-liners, gifts, codes, free card, drafts saved while she pays in another tab, link to a design with `index.html?card=DESIGN-ID`.
@@ -898,7 +928,7 @@ Promises the site must keep, because the policies state them:
 20. If Meta rejects the greeting ads again: a landing page on dwcmagazine.com (Shopify) with greeting card wording and a button to the card maker.
 21. Occasion pages: sitemap submitted in Search Console on 16 December 2026 (Domain property `dwcmagazine.com`; Success, 129 pages). Request indexing for the home page and key group pages, about 10 a day; check Indexing > Pages in a week.
 22. DWC Women occasion page shows Julie Hayes's two placeholder designs, as the card maker does. Rebuild the DWC Women page (and the Inspire group page) once Julie's photo and quotes are in.
-23. Valentine's Day: six of 14 sections built (27 December 2026). Build the other eight, three at a time, then the occasion pages, `PAGES` and sitemap entries, before the mid-January ads.
+23. Valentine's Day: all 12 sections built, with their pages (27 December 2026). Ads start mid-January. LGBTQ+ love and Self-love are on hold until there is enough interest.
 24. Decide: bring Christmas back to the main page before 1 December (for example 1 November), for early shoppers.
 
 ## Known limits
