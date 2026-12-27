@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- VERSION: 22 December 2026, 21:30 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
+<!-- VERSION: 27 December 2026, 19:56 (Kuala Lumpur, UTC+8). Check this line against README.md > File versions before uploading. -->
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -606,6 +606,7 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
   var state = { gift: '', tone: 'classic', line: '', grp: 'all', occ: 'all', design: null, side: 'front', busy: false, lastLetter: '', letterEdited: false };
   // Browse groups. A category not listed here appears under More.
   var GROUPS = [
+    { id: 'valentines', name: 'Valentine\'s Day', keys: ['valromantic', 'valnew', 'valcheeky'] },
     { id: 'santa', name: 'Letters from Santa', keys: ['santaletter', 'santa'] },
     { id: 'seasonal', name: 'Christmas and New Year', keys: ['christmas', 'xmasgrief', 'xmascancer', 'xmasdivorce', 'xmasalone', 'newyear', 'nyresolutions', 'nyhardyear'] },
     { id: 'xmasfamily', name: 'Christmas for Family', keys: ['xmaspartner', 'xmasfirst', 'xmashusband', 'xmaswife', 'xmasmum', 'xmasdad', 'xmasstepmum', 'xmasstepdad', 'xmasmil', 'xmasfil', 'xmasbro', 'xmassis', 'xmasson', 'xmasdau', 'xmasgrandma', 'xmasgrandad', 'xmasuncle', 'xmasauntie', 'xmasniece', 'xmasnephew', 'xmascousin', 'xmasgodmother', 'xmasgodfather', 'xmasgodson', 'xmasgoddau', 'xmasbaby'] },
@@ -682,15 +683,18 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
   // Repeats every year:
   //   christmas: 1 to 25 December, the page as built.
   //   newyear:   26 December to 7 January. The three New Year categories lead the Christmas and New Year tab and the main page.
+  //              Letters from Santa, Christmas for Family and Christmas for Friends & More move to the end of the row.
   //   love:      8 January to 30 November. Love is the first tab, Love cards fill the hero, the three New Year categories are hidden
   //              and the three Christmas tabs and Letters from Santa move to the end of the row.
   //   Letters from Santa is the first tab (after All cards) until 25 December, then moves to the end.
+  //   Valentine's Day (27 December 2026): its own tile, always first, from 26 December to 14 February. Hidden on every other date
+  //   (its designs stay in cards-core.js for next year). See VALENTINES below. ?season=newyear and ?season=love both show it.
   //   featured: the categories on the main page (10; New Year has 12), in order, with the full name each row shows.
   //   The first row is always covered by the free greeting, because the hero's free button leads to it.
   var SEASONS = {
     christmas: { hero: ['xmas-star', 'ly-roses', 'bd-cat'],
       featured: [['christmas', 'Christmas'], ['santaletter', 'Personalised letter from Santa'], ['xmaspartner', 'Christmas for my partner'], ['xmasmum', 'Christmas for Mum'], ['xmasdad', 'Christmas for Dad'], ['xmasclosefriend', 'Christmas for a close friend'], ['xmascolleague', 'Christmas for a colleague'], ['xmasgrief', 'Christmas after a loss'], ['newyear', 'New Year 2027'], ['birthday', 'Birthdays']] },
-    newyear: { hero: ['ny-countdown', 'ny-champagne', 'ny-sparkler'], firstKeys: { seasonal: ['newyear', 'nyresolutions', 'nyhardyear'] }, lastGroups: ['santa'],
+    newyear: { hero: ['ny-countdown', 'ny-champagne', 'ny-sparkler'], firstKeys: { seasonal: ['newyear', 'nyresolutions', 'nyhardyear'] }, lastGroups: ['santa', 'xmasfamily', 'xmasfriends'],
       featured: [['newyear', 'New Year 2027'], ['nyresolutions', 'New Year\'s resolutions'], ['nyhardyear', 'New Year after a hard year'], ['birthday', 'Birthdays'], ['birthdayher', 'Birthdays for her'], ['birthdayhim', 'Birthdays for him'], ['thankyou', 'Thank you'], ['thinking', 'Thinking of you'], ['loveyou', 'I love you'], ['congrats', 'Congratulations'], ['newchapter', 'New chapter'], ['sympathy', 'With sympathy']] },
     love: { hero: ['ly-cat', 'ly-roses', 'dt-butterflies'], firstGroup: 'love', lastGroups: ['seasonal', 'xmasfamily', 'xmasfriends', 'santa'], hide: ['newyear', 'nyresolutions', 'nyhardyear'],
       featured: [['loveyou', 'I love you'], ['dating', 'Not quite a couple yet'], ['annipartner', 'Anniversary for my partner'], ['birthday', 'Birthdays'], ['birthdayher', 'Birthdays for her'], ['birthdayhim', 'Birthdays for him'], ['thankyou', 'Thank you'], ['thinking', 'Thinking of you'], ['congrats', 'Congratulations'], ['dwcwomen', 'DWC Women']] }
@@ -703,13 +707,20 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
     if (md >= 1201) return 'christmas';
     return 'love';
   })();
+  // Valentine's Day shows from 26 December to 14 February. On other dates its categories join this season's hide list.
+  (function () {
+    var q = new URLSearchParams(location.search).get('season'), now = new Date(), md = (now.getMonth() + 1) * 100 + now.getDate();
+    var on = q && SEASONS[q] ? q !== 'christmas' : (md >= 1226 || md <= 214);
+    var VALENTINES = GROUPS.filter(function (g) { return g.id === 'valentines'; })[0].keys;
+    if (!on) SEASONS[SEASON].hide = (SEASONS[SEASON].hide || []).concat(VALENTINES);
+  })();
   (function (s) {
     (s.hide || []).forEach(function (k) { GROUPS.forEach(function (g) { g.keys = g.keys.filter(function (x) { return x !== k; }); }); });
     if (s.firstKeys) GROUPS.forEach(function (g) {
       var ks = s.firstKeys[g.id];
       if (ks) g.keys = ks.concat(g.keys.filter(function (x) { return ks.indexOf(x) < 0; }));
     });
-    var rank = function (g) { return g.id === s.firstGroup ? -1 : (s.lastGroups || []).indexOf(g.id) > -1 ? 1 : 0; };
+    var rank = function (g) { return g.id === 'valentines' ? -2 : g.id === s.firstGroup ? -1 : (s.lastGroups || []).indexOf(g.id) > -1 ? 1 : 0; };
     GROUPS.sort(function (a, b) { return rank(a) - rank(b); });
   })(SEASONS[SEASON]);
   var HIDDEN = {};
@@ -902,7 +913,7 @@ if (new URLSearchParams(location.search).get('tab') === 'santa') window.dwccHero
   // Menu tile pictures: a watercolour design from each group (its words are hidden on the tile).
   // Love, Care and Inspire have no watercolour designs yet, so they use a flat one.
   // A group not listed here uses its first watercolour design, or its first design with a drawing.
-  var TILE_ART = { santa: 'npl-shop', seasonal: 'xdau-wreath', xmasfamily: 'xsis-gifts', xmasfriends: 'xco-mug',
+  var TILE_ART = { valentines: 'vro-hearts', santa: 'npl-shop', seasonal: 'xdau-wreath', xmasfamily: 'xsis-gifts', xmasfriends: 'xco-mug',
     birthdays: 'bdv-slice', bdayfamily: 'bmu-cake', bdayfriends: 'bdl-balloons', love: 'ly-roses', anniversaries: 'anc-birds',
     celebrate: 'nc-case', care: 'ty-tulip', inspire: 'em-rocket', sorry: 'sr-tulips' };
   function tileArt(g) {
